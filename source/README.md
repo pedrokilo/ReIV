@@ -55,3 +55,5 @@ La capa `core/OriginalCall.h/.cpp` resuelve RVA para el EXE canónico con compro
 ## Regla de pares `.h` / `.cpp`
 
 Como en ReSA, cada clase o módulo con código tiene su `.h` (declaraciones) y su `.cpp` (cuerpos) en la misma carpeta. Los tipos RTTI generados no tienen código y no necesitan `.cpp` hasta que se reconstruyen. Los headers de solo datos (`HooksCatalog.h`, `PendingHook.h`, tablas `*Bindings.h`) no llevan cuerpos de función. Excepciones: `core/ReIV.cpp` es el punto de entrada y las sondas que usan el IV-SDK se compilan dentro de esa unidad. Estado actual en [SourceAudit.md](../docs/SourceAudit.md), generado con `tools/ReIV.Tools audit`; `ReIV.Tools split <header>` mueve los cuerpos de un header a su `.cpp`.
+
+**Objetivo de lenguaje:** todo `source/` debe estar escrito en C++ y no en ensamblador. Hoy quedan tres archivos con ensamblador en línea (`game/Peds/CPlayerPed.h`, `game/Peds/CPlayerPed.cpp` y `hooks/PlayerPedProbe.cpp`), pendientes de migrar; la lista exacta está en [SourceAudit.md](../docs/SourceAudit.md).

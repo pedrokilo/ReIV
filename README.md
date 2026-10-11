@@ -23,6 +23,10 @@ La primera etapa prevé compilar una DLL x86 y cargarla en una copia de pruebas 
 
 La segunda etapa reducirá las llamadas directas y transitivas al ejecutable. El standalone llegará cuando los subsistemas necesarios puedan funcionar con implementaciones propias; tener todas las clases declaradas no demuestra esa independencia.
 
+### Lenguajes y estilo
+
+**Todo el código del juego se escribe en C++**, sin ensamblador en línea (`__asm`, `naked`), con un `.h` y un `.cpp` por clase o módulo y sus subcarpetas, como en ReSA. Un cuerpo escrito en ensamblador solo se admite de forma transitoria para reproducir el original byte a byte; cuenta como reconstruido, pero queda pendiente de migrar a C++ equivalente y de repetir el banco comparativo. Todo lo que no sea código del juego (generadores, auditorías, informes) se escribe **únicamente en C#** en [tools](tools/README.md). Estado actual en la [auditoría de source](docs/SourceAudit.md).
+
 ### Versión de referencia
 
 | Dato | Objetivo |
@@ -112,7 +116,7 @@ Cada función tendrá estados separados:
 | Estado | Condición para registrarlo |
 | --- | --- |
 | `identified` | Dirección y firma identificadas para el hash canónico, con evidencia |
-| `reversed` | Implementación propia reconstruida; un wrapper que llama al EXE no basta |
+| `reversed` | Implementación propia reconstruida en C++; un wrapper que llama al EXE no basta, y el ensamblador en línea es solo un paso transitorio |
 | `hooked` | Redirección a la implementación propia comprobada en ejecución |
 | `validated` | Banco comparativo aprobado y evidencia vinculada a la revisión probada |
 | `standalone` | Dependencias directas y transitivas de funciones originales eliminadas y comprobadas |
@@ -129,6 +133,7 @@ También se registrarán bloqueos, dependencias y vigencia de las pruebas. Un ca
 | 3 · Compilación | Preparar C++ x86, CMake y carga de DLL | Artefacto reproducible que arranca en la copia de pruebas |
 | 4 · Primera reconstrucción | Implementar una clase pequeña y conectar sus hooks | Sustituciones verificadas en runtime |
 | 5 · Primera validación | Comparar original y reconstrucción con entradas equivalentes | Banco aprobado, logs y hashes archivados |
+| 5b · C++ puro | Sustituir todo ensamblador en línea por C++ equivalente y repetir el banco original/reconstrucción | Cero `__asm` y `naked` en `source/`, bancos aprobados |
 | 6 · Automatización | Auditar fuente, catálogo, hooks activos y evidencias | Detectar estados incoherentes y validaciones sin respaldo |
 | 7 · Subsistemas | Extender reconstrucción y bancos según dependencias | Avance medido por función y subsistema |
 | 8 · Comparación adicional | Contrastar otras versiones PC, Xbox 360 y EFLC cuando ayuden | Hipótesis confirmadas en el binario canónico |

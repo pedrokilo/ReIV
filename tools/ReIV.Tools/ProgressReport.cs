@@ -135,6 +135,8 @@ namespace ReIV.Tools
             line("");
             line("Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una dirección o llamar al original acredita ese alcance de prueba; no cuenta como código revertido.");
             line("");
+            line("**Todo se escribe en C++**, sin ensamblador en línea, con un `.h` y un `.cpp` por clase como en ReSA; el ensamblador es solo un paso transitorio para reproducir el original byte a byte. Las herramientas se escriben únicamente en C#.");
+            line("");
             line("| Dimensión | Progreso | Medición |");
             line("| --- | --- | --- |");
             line("| Clases completamente revertidas | `" + Bar(complete.Count, totalClasses) + "` | " + N(complete.Count) + "/" + N(totalClasses) + " · " + Pct(complete.Count, totalClasses) + " |");
@@ -151,6 +153,14 @@ namespace ReIV.Tools
             line("| --- | --- | --- |");
             line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas; " + N(unidentified) + " sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |");
             line("| Dependencias de funciones originales eliminadas | " + N(dependencyCount) + " direcciones externas en los cuerpos de CPlayerPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |");
+            int asmBlocks = 0, nakedFunctions = 0, asmFiles = 0;
+            foreach (var r in Csv.Read(Path.Combine(root, "docs", "source_audit.csv")))
+            {
+                int b, n; int.TryParse(r.Get("asm_blocks"), out b); int.TryParse(r.Get("naked_functions"), out n);
+                if (b > 0 || n > 0) asmFiles++;
+                asmBlocks += b; nakedFunctions += n;
+            }
+            line("| Ensamblador en línea (objetivo: cero, todo en C++) | " + N(asmFiles) + " archivos, " + N(asmBlocks) + " bloques `__asm` y " + N(nakedFunctions) + " funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |");
             line("| Inventario exhaustivo de métodos | " + N(exhaustive.Count) + " clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |");
             line("");
             line("## Vista general");

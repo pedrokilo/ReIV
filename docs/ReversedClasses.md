@@ -2,11 +2,13 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-10-11 20:09 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-10-11 20:39 UTC por `tools/ReIV.Tools`
 
 ## Objetivo y dimensiones de progreso
 
 Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una dirección o llamar al original acredita ese alcance de prueba; no cuenta como código revertido.
+
+**Todo se escribe en C++**, sin ensamblador en línea, con un `.h` y un `.cpp` por clase como en ReSA; el ensamblador es solo un paso transitorio para reproducir el original byte a byte. Las herramientas se escriben únicamente en C#.
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
@@ -24,6 +26,7 @@ Hay 15,995 entradas por propietario y RVA, correspondientes a 2,077 destinos ún
 | --- | --- | --- |
 | Clasificación de funciones por procedencia | 34,141 entradas de código clasificadas; 23,967 sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |
 | Dependencias de funciones originales eliminadas | 154 direcciones externas en los cuerpos de CPlayerPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
+| Ensamblador en línea (objetivo: cero, todo en C++) | 3 archivos, 59 bloques `__asm` y 20 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
 | Inventario exhaustivo de métodos | 0 clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |
 
 ## Vista general
