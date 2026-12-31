@@ -14,9 +14,21 @@ static void W(void*p,unsigned o,unsigned x){std::memcpy(static_cast<unsigned cha
 static unsigned R(void*p,unsigned o){unsigned x;std::memcpy(&x,static_cast<unsigned char*>(p)+o,4);return x;}
 static unsigned Norm(unsigned x){return x>=stackLow&&x<stackHigh?0xCCCC0000u+(x-stackAnchor):x;}
 static const unsigned patterns[]={0,0x80000000,0x3F800000,0x40000000,0xBF800000,0x7F800000,0xFF800000,0x7FC00001,0x7F800001,1};
+// Accepted difference: the C++ Select cannot place its locals at the original stack
+// addresses. Only these pointer slots are renamed: ECX of 009E9090/009E9340
+// (iterator), argument 1 of 009C07A0 (vector) and argument 3 of 009C03E0 (hit flag).
+// Ids follow first appearance, so reuse of the same local is still compared, and the
+// pointed-to contents are recorded. Everything else is compared exactly; a non-stack
+// pointer in these slots keeps its raw value.
+static std::vector<unsigned> locals;
+static unsigned Local(unsigned x){if(x<stackLow||x>=stackHigh)return x;unsigned i=0;while(i<locals.size()&&locals[i]!=x)++i;if(i==locals.size())locals.push_back(x);return 0x57AC0000u+i;}
 static unsigned __cdecl Record(unsigned f,void*p,unsigned*args,unsigned words){
  bool callerPops=f==0x441F20||f==0x462F90||f==0xD0C8E4;
- trace.insert(trace.end(),{f,callerPops?0:Norm(U(p)),words});for(unsigned i=0;i<words;++i)trace.push_back(Norm(args[i]));for(unsigned i=0;i<13;++i)if(SelectionCallBindings[i].original==f)++callCounts[i];
+ bool iterator=f==0x9E9090||f==0x9E9340;trace.insert(trace.end(),{f,callerPops?0:iterator?Local(U(p)):Norm(U(p)),words});for(unsigned i=0;i<words;++i){bool local=(f==0x9C07A0&&i==1)||(f==0x9C03E0&&i==3);trace.push_back(local?Local(args[i]):Norm(args[i]));}
+ if(f==0x9E9340)trace.push_back(R(p,0));
+ if(f==0x9C07A0)for(unsigned o:{0u,4u,8u})trace.push_back(R(reinterpret_cast<void*>(args[1]),o));
+ if(f==0x9C03E0)trace.push_back(*reinterpret_cast<unsigned char*>(args[3]));
+ for(unsigned i=0;i<13;++i)if(SelectionCallBindings[i].original==f)++callCounts[i];
  switch(f){case 0x9E9090:W(p,0,0);return 0;
  case 0x9E9340:{unsigned i=R(p,0);W(p,0,i+1);return i==0?U(candidate.data()):i==1?U(candidate2.data()):0;}
  case 0x9C03E0:*reinterpret_cast<unsigned char*>(args[3])=static_cast<unsigned char>((scenario>>1)&1);return scenario&1;
@@ -30,7 +42,7 @@ static unsigned __cdecl Record(unsigned f,void*p,unsigned*args,unsigned words){
 }
 #include "selection-stubs.h"
 static float output;static unsigned outputInitial;
-static void Init(){for(auto*p:{&player,&candidate,&candidate2,&transform,&direction,&tls})p->fill(0);trace.clear();stackAnchor=0;outputInitial=0xDEADBEEF;std::memcpy(&output,&outputInitial,4);
+static void Init(){for(auto*p:{&player,&candidate,&candidate2,&transform,&direction,&tls})p->fill(0);trace.clear();locals.clear();stackAnchor=0;outputInitial=0xDEADBEEF;std::memcpy(&output,&outputInitial,4);
  W(player.data(),0xE7C,U(player.data()));W(player.data(),0x20,U(transform.data()));W(player.data(),0xD78,(scenario&32)?1:0);player[0x267]=(scenario&64)?1:0;
  for(auto*p:{&candidate,&candidate2}){W(p->data(),0x28,(scenario&128)?0xC0:0);(*p)[0xA70]=(scenario&256)?2:0;}
  for(unsigned o=0x10;o<=0x38;o+=4)W(transform.data(),o,patterns[(fpPattern+1)%10]);for(unsigned o:{0u,4u,8u})W(direction.data(),o,patterns[(fpPattern+3)%10]);

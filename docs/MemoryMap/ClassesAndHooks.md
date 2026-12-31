@@ -73318,7 +73318,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `55b0d9a0f4287d6620adf3bf1e650571faa10e1959b9e2b0789a399f4ceeacf2`.
+- `docs/hooks.csv`: `0d245337482fbf5bdda3efab366ec91f9d77bc73bf25791a6f43b5ffa4e82b75`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

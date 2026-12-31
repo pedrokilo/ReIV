@@ -6,8 +6,8 @@ source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
 source/core/ReIV.cpp,cpp,core,118,0,0,0,0
-source/core/X87.cpp,cpp,core,10,1,0,0,0
-source/core/X87.h,h-data,core,11,1,0,0,0
+source/core/X87.cpp,cpp,core,14,1,0,0,0
+source/core/X87.h,h-data,core,17,1,0,0,0
 source/external/ART/APILogger.h,h-rtti,external,39,0,0,0,0
 source/external/ART/ARTFeedbackInterface.h,h-rtti,external,44,0,0,0,0
 source/external/ART/AgentComponentsManager.h,h-rtti,external,40,0,0,0,0
@@ -88,7 +88,7 @@ source/game/Peds/CPedShelterAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStepAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStopAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedTriggerScriptAttractor.h,h-rtti,game/Peds,43,0,0,0,0
-source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1318,1,3,2,0
+source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,982,1,0,0,0
 source/game/Peds/CPlayerPed.h,h-rtti,game/Peds,2197,1,3,3,0
 source/game/Peds/PedIntelligence/CEntityScanner.h,h-rtti,game/Peds,39,0,0,0,0
 source/game/Peds/PedIntelligence/CEntitySeekPosCalculator.h,h-rtti,game/Peds,39,0,0,0,0

@@ -41,6 +41,11 @@ ITEMS = {
     'reversing/PlayerPedFloatCopy/native-summary.json': (62976, [('reversing/PlayerPedFloatCopy/check.cpp', 'check-PlayerPedFloatCopy')]),
 }
 
+# Diferencias aceptadas que limitan lo que un banco compara.
+ITEM_SCOPES = {
+    CP + 'evidence/action-selection-validation.json': 'Accepted difference: stack addresses of Select locals (ECX of 009E9090/009E9340, argument 1 of 009C07A0, argument 3 of 009C03E0) are renamed by first appearance; pointed-to contents, call order, other arguments, memory, return and FP state are compared exactly.',
+}
+
 
 def sha(path):
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
@@ -71,6 +76,8 @@ def main():
         if total != expected:
             raise SystemExit('Recuento distinto en ' + evidence_path + ': ' + str(total) + ' != ' + str(expected))
         items[evidence_path] = dict(comparisons=total, runs=runs, sources={s: sha(s) for s in SOURCES})
+        if evidence_path in ITEM_SCOPES:
+            items[evidence_path]['scope'] = ITEM_SCOPES[evidence_path]
     out = dict(schema=2, passed=True, exe_sha256=CANONICAL,
                generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                scope='Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.',

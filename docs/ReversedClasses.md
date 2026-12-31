@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-12-31 18:55 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-12-31 19:20 UTC por `tools/ReIV.Tools`
 
 ## Objetivo y dimensiones de progreso
 
@@ -26,7 +26,7 @@ Hay 16,003 entradas por propietario y RVA, correspondientes a 2,084 destinos ún
 | --- | --- | --- |
 | Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,966 sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |
 | Dependencias de funciones originales eliminadas | 154 direcciones externas en los cuerpos de CPlayerPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
-| Ensamblador en línea (objetivo: cero, todo en C++) | 2 archivos, 6 bloques `__asm` y 5 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
+| Ensamblador en línea (objetivo: cero, todo en C++) | 1 archivos, 3 bloques `__asm` y 3 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
 | Inventario exhaustivo de métodos | 0 clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |
 
 ## Vista general

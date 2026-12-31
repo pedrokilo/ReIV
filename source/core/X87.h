@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 
 // x87 operations needed to match the original bit for bit: an x87 load quiets
 // signaling NaNs, and x87 arithmetic ignores MXCSR DAZ/FTZ. X87.cpp must be
@@ -8,4 +9,9 @@ namespace reiv::core::x87 {
 float Load(const float& value);
 // FLD left, FADD right under the current x87 precision and rounding control.
 float Add(const float& left, const float& right);
+// FLD left, FMUL right under the current x87 precision and rounding control.
+float Multiply(const float& left, const float& right);
+// FILD value, FMUL left, FMUL right on ST0, converted to a truncated integer;
+// returns the low 32 bits.
+std::uint32_t TruncatedProduct(std::uint32_t value, const float& left, const float& right);
 }

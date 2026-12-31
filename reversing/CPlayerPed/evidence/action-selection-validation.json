@@ -2765,7 +2765,8 @@
     "dependencies_reconstructed": false,
     "live_player_execution": false,
     "exhaustive_edge_coverage": false,
-    "canonical_c28820_no_effect_ret": true
+    "canonical_c28820_no_effect_ret": true,
+    "cpp_revalidation_stack_local_addresses": "Original results above are for the ASM body with exact stack offsets. The C++ body is revalidated with only the stack addresses of its locals renamed (ECX of 009E9090/009E9340, argument 1 of 009C07A0, argument 3 of 009C03E0); pointed-to contents and everything else compared exactly."
   },
   "receiver": "embedded CPlayerPed+0xE7C auxiliary",
   "tls_environment_remap": "FS:[2C] -> supplied vector via NOP/absolute operand, same instruction length",

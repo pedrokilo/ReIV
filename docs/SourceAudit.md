@@ -19,9 +19,9 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | Headers sin `.cpp` | 4,023 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
 | `.cpp` sin `.h` | 1 |
-| Archivos con ensamblador (`__asm` o `naked`) | 2 |
-| Bloques `__asm` | 6 |
-| Funciones `naked` | 5 |
+| Archivos con ensamblador (`__asm` o `naked`) | 1 |
+| Bloques `__asm` | 3 |
+| Funciones `naked` | 3 |
 
 ## Headers sin `.cpp` por carpeta
 
@@ -72,7 +72,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16010 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
-| [source/core/X87.h](../source/core/X87.h) | 11 | 0 | sí | no |
+| [source/core/X87.h](../source/core/X87.h) | 17 | 0 | sí | no |
 | [source/hooks/ARTComplexProbe.h](../source/hooks/ARTComplexProbe.h) | 49 | 0 | sí | no |
 | [source/hooks/ARTExtraProbe.h](../source/hooks/ARTExtraProbe.h) | 51 | 0 | sí | no |
 | [source/hooks/ARTFixtureProbe.h](../source/hooks/ARTFixtureProbe.h) | 67 | 0 | sí | no |
@@ -118,7 +118,6 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 
 | Archivo | Bloques `__asm` | Funciones `naked` |
 | --- | ---: | ---: |
-| [source/game/Peds/CPlayerPed.cpp](../source/game/Peds/CPlayerPed.cpp) | 3 | 2 |
 | [source/game/Peds/CPlayerPed.h](../source/game/Peds/CPlayerPed.h) | 3 | 3 |
 
 ## `.cpp` sin `.h`

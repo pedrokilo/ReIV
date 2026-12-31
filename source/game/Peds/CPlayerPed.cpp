@@ -278,25 +278,13 @@ std::uint32_t PlayerPedConstruction::LoadStoreX87(std::uint32_t bits) {
         return result;
     }
 
-    // Exactly the original x87 arithmetic and saved-control-word sequence.
-    // Isolated for independent FPU-state comparison; MSVC x86 only.
+    // value * scale * range on the x87 stack under the caller's precision and
+    // rounding control, converted with truncation (core/X87, built /arch:IA32).
 std::uint32_t PlayerPedConstruction::RandomOffset(std::uint32_t random, std::uint32_t scaleBits, std::uint32_t rangeBits) {
-        const std::uint32_t value=random&0xFFFFu;
-        std::uint16_t saved, truncate;
-        std::uint64_t result;
-        __asm {
-            fild dword ptr value
-            fnstcw word ptr saved
-            fmul dword ptr scaleBits
-            mov ax, saved
-            or ax, 0C00h
-            mov truncate, ax
-            fmul dword ptr rangeBits
-            fldcw word ptr truncate
-            fistp qword ptr result
-            fldcw word ptr saved
-        }
-        return static_cast<std::uint32_t>(result);
+        float scale, range;
+        std::memcpy(&scale, &scaleBits, 4);
+        std::memcpy(&range, &rangeBits, 4);
+        return reiv::core::x87::TruncatedProduct(random & 0xFFFFu, scale, range);
     }
 
 void* PlayerPedConstruction::Construct(void* player, std::uint32_t a1, std::uint32_t a2, std::uint32_t a3,
@@ -572,163 +560,76 @@ void __fastcall StoreQuery8AndClearFlag(void* player, const StateHelperDependenc
 // ActionRange
 // ======================================================================
 namespace reiv::game::player_action_range {
-__declspec(naked) std::uint8_t __fastcall Act(void* object, void*, std::uint32_t flag) {
- __asm {
-  sub esp, 010h
-  push ebx
-  push ebp
-  push esi
-  mov esi, ecx
-  mov eax, dword ptr [esi + 02C8h]
-  lea ecx, [esi + 02B0h]
-  add eax, 5
-  lea eax, [eax + eax*2]
-  mov eax, dword ptr [ecx + eax*4]
-  push edi
-  push eax
-  mov dword ptr [esp + 018h], ecx
-  call dword ptr [call00924E80]
-  mov ebp, eax
-  movss xmm0, dword ptr [ebp + 014h]
-  add esp, 4
-  cmp dword ptr [g010F8044], 2
-  movss dword ptr [esp + 010h], xmm0
-  jne L009C1FF8
-  call dword ptr [call00462F90]
-  test al, al
-  je L009C1FF8
-  mov eax, dword ptr [esi + 0228h]
-  test eax, eax
-  je L009C1FF8
-  movss xmm0, dword ptr [eax + 05A8h]
-  mulss xmm0, dword ptr [esp + 010h]
-  movss dword ptr [esp + 010h], xmm0
- L009C1FF8:
-  cmp byte ptr [esp + 024h], 0
-  mov ebx, 026E3h
-  je L009C2009
-  mov ebx, 022E3h
- L009C2009:
-  mov edi, dword ptr [esi + 03A8h]
-  test edi, edi
-  je L009C2109
-  mov ecx, dword ptr [esi + 0E7Ch]
-  test dword ptr [ecx + 0264h], 0800000h
-  jne L009C2044
-  cmp dword ptr [g010C7A08], 0
-  je L009C2044
-  call dword ptr [call00462F90]
-  test al, al
-  je L009C2072
-  cmp byte ptr [g00FC7EFF], 0
-  jne L009C2072
- L009C2044:
-  test ebx, 01000h
-  jne L009C2072
-  mov edx, dword ptr [edi + 028h]
-  and edx, 03C0h
-  cmp edx, 0C0h
-  jne L009C2109
-  mov eax, dword ptr [edi + 0270h]
-  shr eax, 4
-  test al, 1
-  je L009C2109
- L009C2072:
-  mov eax, dword ptr [esi + 03A8h]
-  mov ecx, dword ptr [eax + 020h]
-  test ecx, ecx
-  lea edx, [ecx + 030h]
-  jne L009C2085
-  lea edx, [eax + 010h]
- L009C2085:
-  movss xmm0, dword ptr [edx]
-  mov ecx, dword ptr [esi + 020h]
-  mov edx, dword ptr [eax + 020h]
-  test edx, edx
-  subss xmm0, dword ptr [ecx + 030h]
-  movss dword ptr [esp + 018h], xmm0
-  je L009C20A3
-  add edx, 030h
-  jmp L009C20A6
- L009C20A3:
-  lea edx, [eax + 010h]
- L009C20A6:
-  movss xmm0, dword ptr [edx + 4]
-  subss xmm0, dword ptr [ecx + 034h]
-  lea ecx, [esp + 010h]
-  push ecx
-  push esi
-  push eax
-  movss dword ptr [esp + 028h], xmm0
-  call dword ptr [call00C28820]
-  movss xmm0, dword ptr [esp + 028h]
-  movaps xmm1, xmm0
-  mulss xmm1, xmm0
-  movss xmm0, dword ptr [esp + 024h]
-  movaps xmm2, xmm0
-  mulss xmm2, xmm0
-  addss xmm1, xmm2
-  sqrtss xmm0, xmm1
-  movss xmm1, dword ptr [esp + 01Ch]
-  add esp, 0Ch
-  comiss xmm1, xmm0
-  jae L009C2167
-  mov ecx, dword ptr [esp + 014h]
-  push 0
-  call dword ptr [call009A9EF0]
- L009C20FD:
-  pop edi
-  pop esi
-  pop ebp
-  xor al, al
-  pop ebx
-  add esp, 010h
-  ret 4
- L009C2109:
-  cmp dword ptr [ebp + 0Ch], 1
-  fld dword ptr [esp + 010h]
-  push 0
-  push 0
-  push 0
-  push ecx
-  fstp dword ptr [esp]
-  lea ecx, [esi + 0E7Ch]
-  jne L009C212A
-  push 036F3h
-  jmp L009C212B
- L009C212A:
-  push ebx
- L009C212B:
-  call dword ptr [call009C1300]
-  test eax, eax
-  je L009C20FD
-  mov ecx, dword ptr [esp + 014h]
-  push eax
-  call dword ptr [call009A9EF0]
-  mov esi, dword ptr [esi + 0228h]
-  test esi, esi
-  je L009C215E
-  pop edi
-  lea eax, [esi + 060h]
-  pop esi
-  pop ebp
-  mov byte ptr [eax + 0415h], 1
-  mov al, 1
-  pop ebx
-  add esp, 010h
-  ret 4
- L009C215E:
-  xor eax, eax
-  mov byte ptr [eax + 0415h], 1
- L009C2167:
-  pop edi
-  pop esi
-  pop ebp
-  mov al, 1
-  pop ebx
-  add esp, 010h
-  ret 4
- }
+namespace {
+std::uint32_t Read(std::uint32_t address) {
+    std::uint32_t value;
+    std::memcpy(&value, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(address)), 4);
+    return value;
+}
+std::uint8_t ReadByte(std::uint32_t address) { return *reinterpret_cast<const std::uint8_t*>(static_cast<std::uintptr_t>(address)); }
+void* Pointer(std::uint32_t address) { return reinterpret_cast<void*>(static_cast<std::uintptr_t>(address)); }
+std::uint32_t Bits(const void* pointer) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pointer)); }
+__m128 Single(std::uint32_t address) { return _mm_load_ss(static_cast<const float*>(Pointer(address))); }
+}
+
+// 0x009C1F90
+std::uint8_t __fastcall Act(void* object, void*, std::uint32_t flag) {
+    using Lookup = std::uint32_t(__cdecl*)(std::uint32_t);
+    using Query = std::uint8_t(__cdecl*)();
+    using Measure = void(__cdecl*)(std::uint32_t, std::uint32_t, float*);
+    using Create = std::uint32_t(__thiscall*)(void*, std::uint32_t, float, std::uint32_t, std::uint32_t, std::uint32_t);
+    using Apply = void(__thiscall*)(void*, std::uint32_t);
+    const std::uint32_t player = Bits(object);
+    void* const embedded = Pointer(player + 0x2B0u);
+
+    const std::uint32_t current = Read(player + 0x2C8u);
+    const std::uint32_t info = reinterpret_cast<Lookup>(call00924E80)(Read(player + 0x2B0u + (current + 5u) * 12u));
+    float speed = _mm_cvtss_f32(Single(info + 0x14u));
+    if (g010F8044 == 2u && reinterpret_cast<Query>(call00462F90)()) {
+        const std::uint32_t link = Read(player + 0x228u);
+        if (link) _mm_store_ss(&speed, _mm_mul_ss(Single(link + 0x5A8u), _mm_load_ss(&speed)));
+    }
+
+    const std::uint32_t id = (flag & 0xFFu) ? 0x22E3u : 0x26E3u;
+    const std::uint32_t target = Read(player + 0x3A8u);
+    bool measure = false;
+    if (target) {
+        if (!(Read(Read(player + 0xE7Cu) + 0x264u) & 0x800000u) && g010C7A08 != 0u &&
+            (!reinterpret_cast<Query>(call00462F90)() || static_cast<std::uint8_t>(g00FC7EFF) != 0)) {
+            measure = true;
+        } else {
+            measure = (id & 0x1000u) != 0u ||
+                ((Read(target + 0x28u) & 0x3C0u) == 0xC0u && (Read(target + 0x270u) & 0x10u) != 0u);
+        }
+    }
+
+    if (measure) {
+        const std::uint32_t other = Read(player + 0x3A8u);
+        const std::uint32_t matrix = Read(other + 0x20u);
+        const std::uint32_t position = matrix ? matrix + 0x30u : other + 0x10u;
+        const std::uint32_t own = Read(player + 0x20u);
+        const std::uint32_t matrix2 = Read(other + 0x20u);
+        const __m128 dx = _mm_sub_ss(Single(position), Single(own + 0x30u));
+        const std::uint32_t position2 = matrix2 ? matrix2 + 0x30u : other + 0x10u;
+        const __m128 dy = _mm_sub_ss(Single(position2 + 4u), Single(own + 0x34u));
+        reinterpret_cast<Measure>(call00C28820)(other, player, &speed);
+        const __m128 distance = _mm_sqrt_ss(_mm_add_ss(_mm_mul_ss(dy, dy), _mm_mul_ss(dx, dx)));
+        if (_mm_comige_ss(_mm_load_ss(&speed), distance)) return 1;
+        reinterpret_cast<Apply>(call009A9EF0)(embedded, 0u);
+        return 0;
+    }
+
+    const std::uint32_t variant = Read(info + 0xCu) == 1u ? 0x36F3u : id;
+    // The original passes the value through FLD/FSTP.
+    const float passed = reiv::core::x87::Load(speed);
+    const std::uint32_t created = reinterpret_cast<Create>(call009C1300)(Pointer(player + 0xE7Cu), variant, passed, 0u, 0u, 0u);
+    if (!created) return 0;
+    reinterpret_cast<Apply>(call009A9EF0)(embedded, created);
+    const std::uint32_t link = Read(player + 0x228u);
+    // Without player info the original writes to address 0x415 and faults.
+    const std::uint32_t member = link ? link + 0x60u : 0u;
+    *static_cast<volatile std::uint8_t*>(Pointer(member + 0x415u)) = 1;
+    return 1;
 }
 }
 
@@ -783,448 +684,211 @@ std::uint8_t __fastcall Act(void* object, void*, std::uint32_t flag, std::uint32
 // ActionSelection
 // ======================================================================
 namespace reiv::game::player_action_selection {
-__declspec(naked) std::uint32_t __fastcall Select(void* embeddedReceiver, void*, std::uint32_t flags, std::uint32_t rangeBits, std::uint32_t argument, float* output, std::uint32_t last) {
- __asm {
-  push ebp
-  mov ebp, esp
-  and esp, 0FFFFFFF0h
-  sub esp, 0A4h
-  xorps xmm0, xmm0
-  mov al, byte ptr [g00F2F869]
-  test al, al
-  push ebx
-  mov ebx, dword ptr [ebp + 8]
-  push esi
-  push edi
-  mov edi, ecx
-  mov dword ptr [esp + 018h], 0
-  movss dword ptr [esp + 028h], xmm0
-  movss dword ptr [esp + 02Ch], xmm0
-  movss dword ptr [esp + 020h], xmm0
-  jne L009C133D
-  and ebx, 0FFFFFFFDh
- L009C133D:
-  mov ecx, dword ptr [edi]
-  cmp dword ptr [ecx + 0D78h], 0
-  mov cl, byte ptr [g01618106]
-  jne L009C1352
-  test cl, cl
-  jne L009C1355
- L009C1352:
-  and ebx, 0FFFFFFFEh
- L009C1355:
-  test al, al
-  jne L009C1360
-  test cl, cl
-  jne L009C1360
-  or ebx, 010h
- L009C1360:
-  cmp byte ptr [g00F2F86A], 0
-  jne L009C136F
-  and ebx, 0FFFFFEFFh
- L009C136F:
-  xor eax, eax
-  test bl, 020h
-  je L009C137B
-  mov eax, 1
- L009C137B:
-  test bl, 040h
-  je L009C1383
-  or eax, 2
- L009C1383:
-  test bl, bl
-  jns L009C138A
-  or eax, 4
- L009C138A:
-  test ebx, 0100h
-  je L009C1395
-  or eax, 040h
- L009C1395:
-  fld dword ptr [g00EBE294]
-  mov edx, dword ptr [ebp + 010h]
-  push ecx
-  fstp dword ptr [esp]
-  push 0
-  push edx
-  push eax
-  lea ecx, [esp + 090h]
-  call dword ptr [call009E9090]
-  lea ecx, [esp + 080h]
-  call dword ptr [call009E9340]
-  movss xmm1, dword ptr [g00F317A8]
-  movss xmm0, dword ptr [g00EBE128]
-  mov esi, eax
-  mov eax, ebx
-  and eax, 4
-  mulss xmm1, xmm0
-  movss dword ptr [esp + 01Ch], xmm1
-  mov dword ptr [esp + 038h], eax
-  jne L009C13EA
-  test bl, 8
-  je L009C13FC
- L009C13EA:
-  movss xmm1, dword ptr [g00F317AC]
-  mulss xmm1, xmm0
-  movss dword ptr [esp + 01Ch], xmm1
- L009C13FC:
-  mov eax, ebx
-  and eax, 010h
-  mov dword ptr [esp + 058h], eax
-  je L009C1415
-  movss xmm0, dword ptr [g00EBDEE4]
-  movss dword ptr [esp + 01Ch], xmm0
- L009C1415:
-  test esi, esi
-  je L009C17F6
- L009C141D:
-  mov eax, dword ptr [ebp + 018h]
-  fld dword ptr [ebp + 0Ch]
-  push eax
-  lea ecx, [esp + 017h]
-  push ecx
-  push ecx
-  fstp dword ptr [esp]
-  push esi
-  push ebx
-  mov ecx, edi
-  mov byte ptr [esp + 027h], 0
-  call dword ptr [call009C03E0]
-  test al, al
-  jne L009C1449
-  cmp byte ptr [esp + 013h], al
-  je L009C17E0
- L009C1449:
-  test bl, 1
-  xorps xmm0, xmm0
-  movss dword ptr [esp + 014h], xmm0
-  movss xmm0, dword ptr [g00D50398]
-  movss dword ptr [esp + 030h], xmm0
-  movss dword ptr [esp + 024h], xmm0
-  movss xmm0, dword ptr [g00D81958]
-  movss dword ptr [esp + 03Ch], xmm0
-  je L009C14D6
-  mov edx, dword ptr [edi]
-  fld dword ptr [esp + 01Ch]
-  mov eax, dword ptr [edx + 020h]
-  movss xmm0, dword ptr [eax + 010h]
-  push ebx
-  push 0
-  movss dword ptr [esp + 078h], xmm0
-  movss xmm0, dword ptr [eax + 014h]
-  push ecx
-  movss dword ptr [esp + 080h], xmm0
-  fstp dword ptr [esp]
-  movss xmm0, dword ptr [eax + 018h]
-  add eax, 030h
-  push eax
-  lea eax, [esp + 080h]
-  push eax
-  push esi
-  mov ecx, edi
-  movss dword ptr [esp + 090h], xmm0
-  call dword ptr [call009C07A0]
-  fstp dword ptr [esp + 014h]
-  movss xmm0, dword ptr [g00D50398]
-  movss dword ptr [esp + 03Ch], xmm0
- L009C14D6:
-  test bl, 2
-  je L009C153F
-  mov ecx, dword ptr [edi]
-  fld dword ptr [esp + 01Ch]
-  mov eax, dword ptr [ecx + 020h]
-  movss xmm0, dword ptr [g011DC4C0]
-  push ebx
-  push 0
-  push ecx
-  fstp dword ptr [esp]
-  add eax, 030h
-  push eax
-  movss dword ptr [esp + 070h], xmm0
-  movss xmm0, dword ptr [g011DC4C4]
-  lea edx, [esp + 070h]
-  push edx
-  movss dword ptr [esp + 078h], xmm0
-  movss xmm0, dword ptr [g011DC4C8]
-  push esi
-  mov ecx, edi
-  movss dword ptr [esp + 080h], xmm0
-  call dword ptr [call009C07A0]
-  fadd dword ptr [esp + 014h]
-  movss xmm0, dword ptr [esp + 03Ch]
-  mulss xmm0, dword ptr [g00DCE03C]
-  fstp dword ptr [esp + 014h]
- L009C153F:
-  cmp dword ptr [esp + 038h], 0
-  mulss xmm0, dword ptr [esp + 014h]
-  movss dword ptr [esp + 014h], xmm0
-  jne L009C155B
-  test bl, 8
-  je L009C167C
- L009C155B:
-  movss xmm0, dword ptr [g011DC4C0]
-  mov ecx, dword ptr [ebp + 010h]
-  test ecx, ecx
-  movss dword ptr [esp + 040h], xmm0
-  movss xmm0, dword ptr [g011DC4C4]
-  movss dword ptr [esp + 044h], xmm0
-  movss xmm0, dword ptr [g011DC4C8]
-  movss dword ptr [esp + 048h], xmm0
-  je L009C1626
-  call dword ptr [call00441F20]
-  movss xmm0, dword ptr [eax + 4]
-  movss xmm1, dword ptr [eax + 8]
-  movss xmm2, dword ptr [esp + 06Ch]
-  subss xmm0, dword ptr [g011DC4E4]
-  subss xmm1, dword ptr [g011DC4E8]
-  movss xmm3, dword ptr [eax]
-  subss xmm3, dword ptr [g011DC4E0]
-  movss dword ptr [esp + 04Ch], xmm2
-  movaps xmm2, xmm0
-  mulss xmm2, xmm0
-  movaps xmm4, xmm1
-  mulss xmm4, xmm1
-  addss xmm2, xmm4
-  movaps xmm4, xmm3
-  mulss xmm4, xmm3
-  addss xmm2, xmm4
-  xorps xmm4, xmm4
-  ucomiss xmm2, xmm4
-  lahf 
-  test ah, 044h
-  jp L009C15F5
-  movaps xmm2, xmm4
-  jmp L009C1605
- L009C15F5:
-  sqrtss xmm4, xmm2
-  movss xmm2, dword ptr [g00D50398]
-  divss xmm2, xmm4
- L009C1605:
-  movaps xmm4, xmm2
-  mulss xmm4, xmm3
-  mulss xmm0, xmm2
-  mulss xmm1, xmm2
-  movss dword ptr [esp + 040h], xmm4
-  movss dword ptr [esp + 044h], xmm0
-  movss dword ptr [esp + 048h], xmm1
- L009C1626:
-  cmp dword ptr [esp + 038h], 0
-  je L009C1652
-  fld dword ptr [esp + 01Ch]
-  push ebx
-  push 1
-  push ecx
-  fstp dword ptr [esp]
-  push 011DC4E0h
-  lea eax, [esp + 050h]
-  push eax
-  push esi
-  mov ecx, edi
-  call dword ptr [call009C07A0]
-  fadd dword ptr [esp + 014h]
-  fstp dword ptr [esp + 014h]
- L009C1652:
-  test bl, 8
-  je L009C167C
-  fld dword ptr [esp + 01Ch]
-  push ebx
-  push 2
-  push ecx
-  fstp dword ptr [esp]
-  push 011DC4E0h
-  lea ecx, [esp + 050h]
-  push ecx
-  push esi
-  mov ecx, edi
-  call dword ptr [call009C07A0]
-  fadd dword ptr [esp + 014h]
-  fstp dword ptr [esp + 014h]
- L009C167C:
-  movss xmm0, dword ptr [esp + 014h]
-  ucomiss xmm0, dword ptr [g00DECD60]
-  lahf 
-  test ah, 044h
-  jp L009C169A
-  cmp dword ptr [esp + 058h], 0
-  je L009C17E0
- L009C169A:
-  test ebx, 0400h
-  je L009C16B4
-  push esi
-  mov ecx, edi
-  call dword ptr [call009BF390]
-  fmul dword ptr [g00F317B4]
-  fstp dword ptr [esp + 030h]
- L009C16B4:
-  push esi
-  mov ecx, edi
-  call dword ptr [call009BF420]
-  fmul dword ptr [g00F317B0]
-  test ebx, 0200h
-  fstp dword ptr [esp + 05Ch]
-  je L009C16DA
-  movss xmm0, dword ptr [esp + 05Ch]
-  movss dword ptr [esp + 024h], xmm0
- L009C16DA:
-  cmp byte ptr [g01618101], 0
-  movss xmm0, dword ptr [esp + 030h]
-  mulss xmm0, dword ptr [esp + 014h]
-  addss xmm0, dword ptr [esp + 024h]
-  movss dword ptr [esp + 034h], xmm0
-  je L009C176C
-  mov edx, ebx
-  shr edx, 0Eh
-  and edx, 0FFFFFF01h
-  push edx
-  push 0
-  push esi
-  mov ecx, edi
-  call dword ptr [call009C0660]
-  cvtss2sd xmm0, dword ptr [esp + 024h]
-  mov eax, dword ptr [g0000002C]
-  mov ecx, dword ptr [g017237B0]
-  mov edx, dword ptr [eax + ecx*4]
-  sub esp, 020h
-  movsd qword ptr [esp + 018h], xmm0
-  cvtss2sd xmm0, dword ptr [esp + 050h]
-  movsd qword ptr [esp + 010h], xmm0
-  cvtss2sd xmm0, dword ptr [esp + 034h]
-  movsd qword ptr [esp + 8], xmm0
-  cvtss2sd xmm0, dword ptr [esp + 054h]
-  movsd qword ptr [esp], xmm0
-  add edx, 04D0h
-  push 0D81968h
-  push edx
-  call dword ptr [call00D0C8E4]
-  movss xmm0, dword ptr [esp + 05Ch]
-  add esp, 028h
- L009C176C:
-  cmp dword ptr [esp + 018h], 0
-  je L009C1783
-  movss xmm1, dword ptr [esp + 028h]
-  comiss xmm0, xmm1
-  jbe L009C17E0
-  comiss xmm0, xmm1
-  jbe L009C17E0
- L009C1783:
-  cmp byte ptr [esp + 013h], 0
-  jne L009C17CD
-  push esi
-  mov ecx, edi
-  call dword ptr [call009BF360]
-  test al, al
-  je L009C17B5
-  mov eax, ebx
-  shr eax, 0Eh
-  and eax, 0FFFFFF01h
-  push eax
-  push 0
-  push esi
-  mov ecx, edi
-  call dword ptr [call009C0660]
-  test al, al
-  jne L009C17CD
-  movss xmm0, dword ptr [esp + 034h]
- L009C17B5:
-  movss dword ptr [esp + 028h], xmm0
-  movss xmm0, dword ptr [esp + 024h]
-  mov dword ptr [esp + 018h], esi
-  movss dword ptr [esp + 02Ch], xmm0
-  jmp L009C17E0
- L009C17CD:
-  movss xmm0, dword ptr [esp + 024h]
-  comiss xmm0, dword ptr [esp + 020h]
-  jbe L009C17E0
-  movss dword ptr [esp + 020h], xmm0
- L009C17E0:
-  lea ecx, [esp + 080h]
-  call dword ptr [call009E9340]
-  mov esi, eax
-  test esi, esi
-  jne L009C141D
- L009C17F6:
-  mov eax, dword ptr [ebp + 014h]
-  test eax, eax
-  movss xmm1, dword ptr [esp + 02Ch]
-  je L009C1807
-  movss dword ptr [eax], xmm1
- L009C1807:
-  movss xmm2, dword ptr [g00DC9290]
-  movaps xmm0, xmm1
-  divss xmm0, dword ptr [g00F317B0]
-  comiss xmm2, xmm0
-  jb L009C18F2
-  test eax, eax
-  jne L009C18F2
-  movss xmm0, dword ptr [esp + 020h]
-  comiss xmm0, xmm1
-  mov byte ptr [esp + 013h], al
-  jbe L009C1894
-  test ebx, 04000h
-  jne L009C1894
-  mov edx, dword ptr [ebp + 010h]
-  fld dword ptr [ebp + 0Ch]
-  xorps xmm0, xmm0
-  push eax
-  lea ecx, [esp + 02Ch]
-  push ecx
-  push edx
-  push ecx
-  fstp dword ptr [esp]
-  or ebx, 04000h
-  push ebx
-  mov ecx, edi
-  movss dword ptr [esp + 03Ch], xmm0
-  call Select
-  test eax, eax
-  je L009C188E
-  movss xmm0, dword ptr [esp + 028h]
-  divss xmm0, dword ptr [g00F317B0]
-  comiss xmm0, dword ptr [g00DC9290]
-  jbe L009C188E
-  mov byte ptr [esp + 013h], 1
-  mov esi, eax
-  jmp L009C18B1
- L009C188E:
-  movss xmm0, dword ptr [esp + 020h]
- L009C1894:
-  divss xmm0, dword ptr [g00F317B0]
-  comiss xmm0, dword ptr [g00DCB2A8]
-  jbe L009C18AD
-  mov dword ptr [esp + 018h], 0
- L009C18AD:
-  mov esi, dword ptr [esp + 018h]
- L009C18B1:
-  call dword ptr [call00462F90]
-  test al, al
-  je L009C18F6
-  cmp byte ptr [esp + 013h], 0
-  jne L009C18F6
-  mov eax, dword ptr [edi]
-  test byte ptr [eax + 0267h], 1
-  jne L009C18F6
-  test esi, esi
-  je L009C18EA
-  mov ecx, dword ptr [esi + 028h]
-  and ecx, 03C0h
-  cmp ecx, 0C0h
-  jne L009C18EA
-  cmp byte ptr [esi + 0A70h], 2
-  je L009C18F6
- L009C18EA:
-  mov dword ptr [esp + 018h], 0
- L009C18F2:
-  mov esi, dword ptr [esp + 018h]
- L009C18F6:
-  lea ecx, [esp + 080h]
-  call dword ptr [call00C28820]
-  pop edi
-  mov eax, esi
-  pop esi
-  pop ebx
-  mov esp, ebp
-  pop ebp
-  ret 014h
- }
+namespace {
+std::uint32_t Read(std::uint32_t address) {
+    std::uint32_t value;
+    std::memcpy(&value, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(address)), 4);
+    return value;
+}
+std::uint8_t ReadByte(std::uint32_t address) { return *reinterpret_cast<const std::uint8_t*>(static_cast<std::uintptr_t>(address)); }
+void* Pointer(std::uint32_t address) { return reinterpret_cast<void*>(static_cast<std::uintptr_t>(address)); }
+std::uint32_t Bits(const void* pointer) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pointer)); }
+__m128 Single(std::uint32_t address) { return _mm_load_ss(static_cast<const float*>(Pointer(address))); }
+__m128 Global(const std::uint32_t& bits) { return _mm_load_ss(reinterpret_cast<const float*>(&bits)); }
+__m128 Value(const float& value) { return _mm_load_ss(&value); }
+float Scalar(__m128 value) { return _mm_cvtss_f32(value); }
+float FromBits(std::uint32_t bits) { float value; std::memcpy(&value, &bits, 4); return value; }
+std::uint32_t ToBits(float value) { std::uint32_t bits; std::memcpy(&bits, &value, 4); return bits; }
+
+// Locals of 0x009C1300 that live in memory. Their stack addresses differ from the
+// original (accepted difference, see reversing/CPlayerPed/Actions.md).
+struct Frame {
+    std::uint8_t hit;
+    float score;
+    std::uint32_t best;
+    float range;
+    float priority;
+    float extra;
+    float bestScore;
+    float bestExtra;
+    float weight;
+    float total;
+    std::uint32_t pointFlags;
+    float direction;
+    float toTarget[4];
+    std::uint32_t keepZero;
+    float reach;
+    float cameraVector[4];
+    float forwardVector[4];
+    std::uint8_t iterator[0x30];
+};
+}
+
+// 0x009C1300.
+__declspec(noinline) __declspec(safebuffers) std::uint32_t __fastcall Select(void* embeddedReceiver, void*, std::uint32_t flags, std::uint32_t rangeBits, std::uint32_t argument, float* output, std::uint32_t last) {
+    namespace x87 = reiv::core::x87;
+    using Begin = void(__thiscall*)(void*, std::uint32_t, std::uint32_t, std::uint32_t, float);
+    using Next = std::uint32_t(__thiscall*)(void*);
+    using Filter = std::uint8_t(__thiscall*)(void*, std::uint32_t, std::uint32_t, float, std::uint8_t*, std::uint32_t);
+    using Score = float(__thiscall*)(void*, std::uint32_t, const float*, std::uint32_t, float, std::uint32_t, std::uint32_t);
+    using Factor = float(__thiscall*)(void*, std::uint32_t);
+    using Check = std::uint8_t(__thiscall*)(void*, std::uint32_t);
+    using Visible = std::uint8_t(__thiscall*)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
+    using Camera = std::uint32_t(__cdecl*)();
+    using Query = std::uint8_t(__cdecl*)();
+    using Format = void(__cdecl*)(char*, std::uint32_t, ...);
+    using End = void(__thiscall*)(void*);
+
+    Frame f;
+    f.best = 0;
+    f.bestScore = 0.0f;
+    f.bestExtra = 0.0f;
+    f.priority = 0.0f;
+    const std::uint32_t self = Bits(embeddedReceiver);
+    const std::uint8_t modeA = static_cast<std::uint8_t>(g00F2F869);
+    if (!modeA) flags &= ~2u;
+    const bool busy = Read(Read(self) + 0xD78u) != 0u;
+    const std::uint8_t modeB = static_cast<std::uint8_t>(g01618106);
+    if (busy || !modeB) flags &= ~1u;
+    if (!modeA && !modeB) flags |= 0x10u;
+    if (static_cast<std::uint8_t>(g00F2F86A) == 0) flags &= ~0x100u;
+
+    std::uint32_t mask = (flags & 0x20u) ? 1u : 0u;
+    if (flags & 0x40u) mask |= 2u;
+    if (flags & 0x80u) mask |= 4u;
+    if (flags & 0x100u) mask |= 0x40u;
+    reinterpret_cast<Begin>(call009E9090)(f.iterator, mask, argument, 0u, x87::Load(FromBits(g00EBE294)));
+    std::uint32_t candidate = reinterpret_cast<Next>(call009E9340)(f.iterator);
+
+    f.range = Scalar(_mm_mul_ss(Global(g00F317A8), Global(g00EBE128)));
+    f.pointFlags = flags & 4u;
+    if (f.pointFlags || (flags & 8u)) f.range = Scalar(_mm_mul_ss(Global(g00F317AC), Global(g00EBE128)));
+    f.keepZero = flags & 0x10u;
+    if (f.keepZero) f.range = Scalar(Global(g00EBDEE4));
+
+    for (; candidate; candidate = reinterpret_cast<Next>(call009E9340)(f.iterator)) {
+        const float range = FromBits(rangeBits);
+        f.hit = 0;
+        if (!reinterpret_cast<Filter>(call009C03E0)(embeddedReceiver, flags, candidate, x87::Load(range), &f.hit, last) && !f.hit)
+            continue;
+
+        f.score = 0.0f;
+        f.weight = f.extra = Scalar(Global(g00D50398));
+        f.direction = Scalar(Global(g00D81958));
+        if (flags & 1u) {
+            const std::uint32_t matrix = Read(Read(self) + 0x20u);
+            f.forwardVector[0] = Scalar(Single(matrix + 0x10u));
+            f.forwardVector[1] = Scalar(Single(matrix + 0x14u));
+            f.forwardVector[2] = Scalar(Single(matrix + 0x18u));
+            f.score = reinterpret_cast<Score>(call009C07A0)(embeddedReceiver, candidate, f.forwardVector, matrix + 0x30u,
+                x87::Load(f.range), 0u, flags);
+            f.direction = Scalar(Global(g00D50398));
+        }
+        float factor = f.direction;
+        if (flags & 2u) {
+            const std::uint32_t matrix = Read(Read(self) + 0x20u);
+            f.cameraVector[0] = Scalar(Global(g011DC4C0));
+            f.cameraVector[1] = Scalar(Global(g011DC4C4));
+            f.cameraVector[2] = Scalar(Global(g011DC4C8));
+            const float value = reinterpret_cast<Score>(call009C07A0)(embeddedReceiver, candidate, f.cameraVector, matrix + 0x30u,
+                x87::Load(f.range), 0u, flags);
+            factor = Scalar(_mm_mul_ss(Value(f.direction), Global(g00DCE03C)));
+            f.score = x87::Add(value, f.score);
+        }
+        f.score = Scalar(_mm_mul_ss(Value(factor), Value(f.score)));
+
+        if (f.pointFlags || (flags & 8u)) {
+            f.toTarget[0] = Scalar(Global(g011DC4C0));
+            f.toTarget[1] = Scalar(Global(g011DC4C4));
+            f.toTarget[2] = Scalar(Global(g011DC4C8));
+            if (argument) {
+                const std::uint32_t camera = reinterpret_cast<Camera>(call00441F20)();
+                const __m128 dy = _mm_sub_ss(Single(camera + 4u), Global(g011DC4E4));
+                const __m128 dz = _mm_sub_ss(Single(camera + 8u), Global(g011DC4E8));
+                const __m128 dx = _mm_sub_ss(Single(camera), Global(g011DC4E0));
+                const __m128 length = _mm_add_ss(_mm_add_ss(_mm_mul_ss(dy, dy), _mm_mul_ss(dz, dz)), _mm_mul_ss(dx, dx));
+                __m128 inverse = _mm_setzero_ps();
+                if (Scalar(length) != 0.0f)
+                    inverse = _mm_div_ss(Global(g00D50398), _mm_sqrt_ss(length));
+                f.toTarget[0] = Scalar(_mm_mul_ss(inverse, dx));
+                f.toTarget[1] = Scalar(_mm_mul_ss(dy, inverse));
+                f.toTarget[2] = Scalar(_mm_mul_ss(dz, inverse));
+            }
+            // 0x011DC4E0 is passed as the literal game address, as in the original.
+            if (f.pointFlags)
+                f.score = x87::Add(reinterpret_cast<Score>(call009C07A0)(embeddedReceiver, candidate, f.toTarget, 0x011DC4E0u,
+                    x87::Load(f.range), 1u, flags), f.score);
+            if (flags & 8u)
+                f.score = x87::Add(reinterpret_cast<Score>(call009C07A0)(embeddedReceiver, candidate, f.toTarget, 0x011DC4E0u,
+                    x87::Load(f.range), 2u, flags), f.score);
+        }
+
+        if (!(f.score != Scalar(Global(g00DECD60))) && !f.keepZero) continue;
+        if (flags & 0x400u)
+            f.weight = x87::Multiply(reinterpret_cast<Factor>(call009BF390)(embeddedReceiver, candidate), FromBits(g00F317B4));
+        f.reach = x87::Multiply(reinterpret_cast<Factor>(call009BF420)(embeddedReceiver, candidate), FromBits(g00F317B0));
+        if (flags & 0x200u) f.extra = f.reach;
+
+        __m128 total = _mm_add_ss(_mm_mul_ss(Value(f.weight), Value(f.score)), Value(f.extra));
+        f.total = Scalar(total);
+        if (static_cast<std::uint8_t>(g01618101) != 0) {
+            reinterpret_cast<Visible>(call009C0660)(embeddedReceiver, candidate, 0u, (flags >> 14) & 0xFFFFFF01u);
+            const std::uint32_t block = Read(g0000002C + g017237B0 * 4u);
+            reinterpret_cast<Format>(call00D0C8E4)(static_cast<char*>(Pointer(block + 0x4D0u)), 0x00D81968u,
+                static_cast<double>(f.total), static_cast<double>(f.score), static_cast<double>(f.weight), static_cast<double>(f.extra));
+            total = Value(f.total);
+        }
+        if (f.best && !_mm_comigt_ss(total, Value(f.bestScore))) continue;
+
+        if (!f.hit) {
+            // 0x009BF360 leaves XMM0 (the total) untouched in the original.
+            bool visible = false;
+            if (reinterpret_cast<Check>(call009BF360)(embeddedReceiver, candidate))
+                visible = reinterpret_cast<Visible>(call009C0660)(embeddedReceiver, candidate, 0u, (flags >> 14) & 0xFFFFFF01u) != 0;
+            if (!visible) {
+                f.bestScore = f.total;
+                f.best = candidate;
+                f.bestExtra = f.extra;
+                continue;
+            }
+        }
+        if (_mm_comigt_ss(Value(f.extra), Value(f.priority))) f.priority = f.extra;
+    }
+
+    if (output) *output = f.bestExtra;
+    std::uint32_t result = f.best;
+    if (_mm_comige_ss(Global(g00DC9290), _mm_div_ss(Value(f.bestExtra), Global(g00F317B0)))) {
+        if (!output) {
+            __m128 value = Value(f.priority);
+            f.hit = 0;
+            bool nested = false;
+            if (_mm_comigt_ss(value, Value(f.bestExtra)) && !(flags & 0x4000u)) {
+                const float range = FromBits(rangeBits);
+                flags |= 0x4000u;
+                f.bestScore = 0.0f;
+                const std::uint32_t found = Select(embeddedReceiver, nullptr, flags, ToBits(x87::Load(range)), argument, &f.bestScore, 0u);
+                if (found && _mm_comigt_ss(_mm_div_ss(Value(f.bestScore), Global(g00F317B0)), Global(g00DC9290))) {
+                    f.hit = 1;
+                    result = found;
+                    nested = true;
+                } else {
+                    value = Value(f.priority);
+                }
+            }
+            if (!nested) {
+                if (_mm_comigt_ss(_mm_div_ss(value, Global(g00F317B0)), Global(g00DCB2A8))) f.best = 0;
+                result = f.best;
+            }
+            if (reinterpret_cast<Query>(call00462F90)() && !f.hit && !(ReadByte(Read(self) + 0x267u) & 1)) {
+                if (!result || (Read(result + 0x28u) & 0x3C0u) != 0xC0u || ReadByte(result + 0xA70u) != 2) {
+                    f.best = 0;
+                    result = 0;
+                }
+            }
+        }
+    }
+    reinterpret_cast<End>(call00C28820)(f.iterator);
+    return result;
 }
 }
 
