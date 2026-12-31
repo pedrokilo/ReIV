@@ -70,6 +70,7 @@
     <ClCompile Include="..\source\game\Peds\CPlayerPed.cpp" />
     <ClCompile Include="..\source\game\renderer\DrawLists\CBaseDC.cpp" />
     <ClCompile Include="..\source\game\renderer\DrawLists\CDrawRectDC.cpp" />
+    <ClCompile Include="..\source\game\renderer\DrawLists\CDrawSpriteDC.cpp" />
     <ClCompile Include="..\source\hooks\ARTComplexProbe.cpp" />
     <ClCompile Include="..\source\hooks\ARTExtraProbe.cpp" />
     <ClCompile Include="..\source\hooks\ARTFixtureProbe.cpp" />

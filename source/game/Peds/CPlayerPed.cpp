@@ -2,6 +2,7 @@
 #include "core/X87.h"
 #include <cstdint>
 #include <cstring>
+#include <xmmintrin.h>
 #include <initializer_list>
 
 // ======================================================================
@@ -269,11 +270,11 @@ void* PlayerPedConstruction::LinkReceiver(void* player) {
 
     // FLD/FSTP keeps original single-precision conversion behavior for NaNs.
 std::uint32_t PlayerPedConstruction::LoadStoreX87(std::uint32_t bits) {
+        float value;
+        std::memcpy(&value,&bits,4);
+        const float loaded=reiv::core::x87::Load(value);
         std::uint32_t result;
-        __asm {
-            fld dword ptr bits
-            fstp dword ptr result
-        }
+        std::memcpy(&result,&loaded,4);
         return result;
     }
 
@@ -437,31 +438,22 @@ void PlayerPedNonvirtual::CallBlockIfPlayerFlags(void* player, const PlayerPedNo
 // Accumulation
 // ======================================================================
 namespace reiv { namespace game {
-    // VA 0x009BF5F0. SSE instructions preserve NaNs, MXCSR, and store order.
-    // COMISS runs before the EE0 store; an unmasked comparison exception must
-    // therefore occur before that store. Unordered and <= skip the reset.
+    // VA 0x009BF5F0. SSE intrinsics preserve NaNs, MXCSR, and store order.
+    // COMISS runs before the EE0 store, as in the original. Unordered and <= skip the reset.
+    // Operand order of MULSS/ADDSS decides which NaN payload propagates.
 void PlayerPedAccumulation::AdvanceFieldEE0(void* object, const PlayerPedAccumulationGlobals& globals) {
         const auto value=globals.value11DDE7C;
         const auto multiplier=globals.multiplierDCC5EC;
         const auto limit=globals.limitD81948;
         const auto reset=globals.resetD81950;
-        __asm {
-            mov ecx, object
-            mov eax, value
-            movss xmm0, dword ptr [eax]
-            mov eax, multiplier
-            mulss xmm0, dword ptr [eax]
-            addss xmm0, dword ptr [ecx+0EE0h]
-            mov eax, limit
-            comiss xmm0, dword ptr [eax]
-            movss dword ptr [ecx+0EE0h], xmm0
-            jbe accumulation_done
-            mov eax, reset
-            movss xmm0, dword ptr [eax]
-            movss dword ptr [ecx+0EE4h], xmm0
-            xorps xmm0, xmm0
-            movss dword ptr [ecx+0EE0h], xmm0
-        accumulation_done:
+        const auto field=reinterpret_cast<float*>(static_cast<std::uint8_t*>(object)+0xEE0);
+        __m128 sum=_mm_mul_ss(_mm_load_ss(reinterpret_cast<const float*>(value)),_mm_load_ss(reinterpret_cast<const float*>(multiplier)));
+        sum=_mm_add_ss(sum,_mm_load_ss(field));
+        const int above=_mm_comigt_ss(sum,_mm_load_ss(reinterpret_cast<const float*>(limit)));
+        _mm_store_ss(field,sum);
+        if(above) {
+            _mm_store_ss(field+1,_mm_load_ss(reinterpret_cast<const float*>(reset)));
+            _mm_store_ss(field,_mm_setzero_ps());
         }
     }
 } }
@@ -473,35 +465,16 @@ namespace reiv { namespace game {
     // VA 0x009BF5D0. The original defines AL only. Unordered COMISS returns one.
 std::uint8_t PlayerPedExtraFields::TestFieldEE4(const void* object, const PlayerPedExtraFieldsGlobals& globals) {
         const auto limit=globals.limitDECD60;
-        std::uint8_t result;
-        __asm {
-            mov ecx, object
-            mov eax, limit
-            movss xmm0, dword ptr [ecx+0EE4h]
-            comiss xmm0, dword ptr [eax]
-            jbe field_ee4_one
-            mov result, 0
-            jmp field_ee4_done
-        field_ee4_one:
-            mov result, 1
-        field_ee4_done:
-        }
-        return result;
+        const auto field=reinterpret_cast<const float*>(static_cast<const std::uint8_t*>(object)+0xEE4);
+        return _mm_comigt_ss(_mm_load_ss(field),_mm_load_ss(reinterpret_cast<const float*>(limit)))?std::uint8_t{0}:std::uint8_t{1};
     }
 
     // VA 0x009BF640. Ordered zero/negative resets; unordered comparison skips.
 void PlayerPedExtraFields::ResetFieldEEC(void* object, const PlayerPedExtraFieldsGlobals& globals) {
         const auto reset=globals.resetD81958;
-        __asm {
-            mov ecx, object
-            xorps xmm0, xmm0
-            comiss xmm0, dword ptr [ecx+0EECh]
-            jb field_eec_done
-            mov eax, reset
-            movss xmm0, dword ptr [eax]
-            movss dword ptr [ecx+0EECh], xmm0
-        field_eec_done:
-        }
+        const auto field=reinterpret_cast<float*>(static_cast<std::uint8_t*>(object)+0xEEC);
+        if(_mm_comige_ss(_mm_setzero_ps(),_mm_load_ss(field)))
+            _mm_store_ss(field,_mm_load_ss(reinterpret_cast<const float*>(reset)));
     }
 } }
 
@@ -763,85 +736,46 @@ __declspec(naked) std::uint8_t __fastcall Act(void* object, void*, std::uint32_t
 // ActionRequest
 // ======================================================================
 namespace reiv::game::player_action_request {
-__declspec(naked) std::uint8_t __fastcall Act(void* object, void*, std::uint32_t flag, std::uint32_t argument) {
- __asm {
-  push ecx
-  push esi
-  mov esi, ecx
-  push edi
-  lea edi, [esi + 02B0h]
-  mov ecx, edi
-  call dword ptr [call009A9CF0]
-  test eax, eax
-  je L009C2252
-  mov eax, dword ptr [eax + 018h]
-  push eax
-  call dword ptr [call00924E80]
-  movss xmm0, dword ptr [eax + 014h]
-  add esp, 4
-  cmp dword ptr [g010F8044], 2
-  movss dword ptr [esp + 8], xmm0
-  jne L009C21E1
-  call dword ptr [call00462F90]
-  test al, al
-  je L009C21E1
-  mov eax, dword ptr [esi + 0228h]
-  test eax, eax
-  je L009C21E1
-  movss xmm0, dword ptr [eax + 05A8h]
-  mulss xmm0, dword ptr [esp + 8]
-  movss dword ptr [esp + 8], xmm0
- L009C21E1:
-  cmp byte ptr [esp + 014h], 0
-  fld dword ptr [esp + 8]
-  push 0
-  push 0
-  je L009C2200
-  mov ecx, dword ptr [esp + 018h]
-  push ecx
-  push ecx
-  fstp dword ptr [esp]
-  push 022E4h
-  jmp L009C220E
- L009C2200:
-  mov edx, dword ptr [esp + 018h]
-  push edx
-  push ecx
-  fstp dword ptr [esp]
-  push 022E8h
- L009C220E:
-  lea ecx, [esi + 0E7Ch]
-  call dword ptr [call009C1300]
-  test eax, eax
-  je L009C2252
-  push eax
-  mov ecx, edi
-  call dword ptr [call009A9EF0]
-  mov esi, dword ptr [esi + 0228h]
-  test esi, esi
-  je L009C2241
-  lea eax, [esi + 060h]
-  pop edi
-  mov byte ptr [eax + 0415h], 1
-  mov al, 1
-  pop esi
-  pop ecx
-  ret 8
- L009C2241:
-  xor eax, eax
-  pop edi
-  mov byte ptr [eax + 0415h], 1
-  mov al, 1
-  pop esi
-  pop ecx
-  ret 8
- L009C2252:
-  pop edi
-  xor al, al
-  pop esi
-  pop ecx
-  ret 8
- }
+namespace {
+std::uint32_t Read(std::uint32_t address) {
+    std::uint32_t value;
+    std::memcpy(&value, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(address)), 4);
+    return value;
+}
+void* Pointer(std::uint32_t address) { return reinterpret_cast<void*>(static_cast<std::uintptr_t>(address)); }
+std::uint32_t Bits(const void* pointer) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pointer)); }
+}
+
+// 0x009C2180. 0x00C28820 is not used by this caller.
+std::uint8_t __fastcall Act(void* object, void*, std::uint32_t flag, std::uint32_t argument) {
+    using Current = std::uint32_t(__thiscall*)(void*);
+    using Lookup = std::uint32_t(__cdecl*)(std::uint32_t);
+    using Query = std::uint8_t(__cdecl*)();
+    using Create = std::uint32_t(__thiscall*)(void*, std::uint32_t, float, std::uint32_t, std::uint32_t, std::uint32_t);
+    using Apply = void(__thiscall*)(void*, std::uint32_t);
+    const std::uint32_t player = Bits(object);
+    void* const embedded = Pointer(player + 0x2B0u);
+
+    const std::uint32_t current = reinterpret_cast<Current>(call009A9CF0)(embedded);
+    if (!current) return 0;
+    const std::uint32_t info = reinterpret_cast<Lookup>(call00924E80)(Read(current + 0x18u));
+    float speed = _mm_cvtss_f32(_mm_load_ss(static_cast<const float*>(Pointer(info + 0x14u))));
+    if (g010F8044 == 2u && reinterpret_cast<Query>(call00462F90)()) {
+        const std::uint32_t link = Read(player + 0x228u);
+        if (link)
+            _mm_store_ss(&speed, _mm_mul_ss(_mm_load_ss(static_cast<const float*>(Pointer(link + 0x5A8u))), _mm_load_ss(&speed)));
+    }
+    // The original passes the value through FLD/FSTP.
+    const float passed = reiv::core::x87::Load(speed);
+    const std::uint32_t id = (argument & 0xFFu) ? 0x22E4u : 0x22E8u;
+    const std::uint32_t created = reinterpret_cast<Create>(call009C1300)(Pointer(player + 0xE7Cu), id, passed, flag, 0u, 0u);
+    if (!created) return 0;
+    reinterpret_cast<Apply>(call009A9EF0)(embedded, created);
+    const std::uint32_t link = Read(player + 0x228u);
+    // Without player info the original writes to address 0x415 and faults.
+    const std::uint32_t target = link ? link + 0x60u : 0u;
+    *static_cast<volatile std::uint8_t*>(Pointer(target + 0x415u)) = 1;
+    return 1;
 }
 }
 
@@ -1298,112 +1232,59 @@ __declspec(naked) std::uint32_t __fastcall Select(void* embeddedReceiver, void*,
 // ReceiverHelpers
 // ======================================================================
 namespace reiv::game::player_receiver_helpers {
-__declspec(naked) std::uint8_t __fastcall TestEitherPredicate(void* player, void*) {
- __asm {
-  push esi
-  mov esi, ecx
-  call dword ptr [call008A3390]
-  test al, al
-  jne L009BE609
-  mov ecx, esi
-  call dword ptr [call0089DFB0]
-  test al, al
-  jne L009BE609
-  pop esi
-  ret 
- L009BE609:
-  mov al, 1
-  pop esi
-  ret 
- }
+namespace {
+std::uint32_t Read(std::uint32_t address) {
+    std::uint32_t value;
+    std::memcpy(&value, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(address)), 4);
+    return value;
+}
+void* Pointer(std::uint32_t address) { return reinterpret_cast<void*>(static_cast<std::uintptr_t>(address)); }
+std::uint32_t Bits(const void* pointer) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pointer)); }
+
+// Player info +0x60, or zero when the player has no info.
+std::uint32_t Member(const void* player) {
+    const std::uint32_t info = Read(Bits(player) + 0x228u);
+    return info ? info + 0x60u : 0u;
 }
 
-__declspec(naked) std::uint32_t __fastcall SetPairFirstRaw(void* player, void*, std::uint32_t a1, std::uint32_t a2) {
- __asm {
-  mov eax, dword ptr [ecx + 0228h]
-  test eax, eax
-  je L009BEEFF
-  add eax, 060h
-  jmp L009BEF01
- L009BEEFF:
-  xor eax, eax
- L009BEF01:
-  mov edx, dword ptr [esp + 8]
-  mov ecx, dword ptr [ecx + 020h]
-  push 1
-  push edx
-  mov edx, dword ptr [esp + 0Ch]
-  add ecx, 030h
-  push edx
-  push ecx
-  mov ecx, eax
-  call dword ptr [call00921E00]
-  ret 8
- }
+std::uint32_t SetPair(void* target, void* player, std::uint32_t a1, std::uint32_t a2) {
+    using Set = std::uint32_t(__thiscall*)(void*, void*, std::uint32_t, std::uint32_t, std::uint32_t);
+    const std::uint32_t member = Member(player);
+    const std::uint32_t position = Read(Bits(player) + 0x20u) + 0x30u;
+    return reinterpret_cast<Set>(target)(Pointer(member), Pointer(position), a1, a2, 1u);
+}
 }
 
-__declspec(naked) std::uint32_t __fastcall SetPairSecondRaw(void* player, void*, std::uint32_t a1, std::uint32_t a2) {
- __asm {
-  mov eax, dword ptr [ecx + 0228h]
-  test eax, eax
-  je L009BEF2F
-  add eax, 060h
-  jmp L009BEF31
- L009BEF2F:
-  xor eax, eax
- L009BEF31:
-  mov edx, dword ptr [esp + 8]
-  mov ecx, dword ptr [ecx + 020h]
-  push 1
-  push edx
-  mov edx, dword ptr [esp + 0Ch]
-  add ecx, 030h
-  push edx
-  push ecx
-  mov ecx, eax
-  call dword ptr [call00922020]
-  ret 8
- }
+// 0x009BE5F0
+std::uint8_t __fastcall TestEitherPredicate(void* player, void*) {
+    using Predicate = std::uint8_t(__thiscall*)(void*);
+    if (reinterpret_cast<Predicate>(call008A3390)(player)) return 1;
+    return reinterpret_cast<Predicate>(call0089DFB0)(player) ? std::uint8_t{1} : std::uint8_t{0};
 }
 
-__declspec(naked) std::uint32_t __fastcall GetRelatedRaw(void* player, void*) {
- __asm {
-  mov eax, dword ptr [ecx + 0228h]
-  test eax, eax
-  je L009BEF82
-  lea ecx, [eax + 060h]
-  jmp dword ptr [call00921320]
- L009BEF82:
-  xor ecx, ecx
-  jmp dword ptr [call00921320]
- }
+// 0x009BEEF0
+std::uint32_t __fastcall SetPairFirstRaw(void* player, void*, std::uint32_t a1, std::uint32_t a2) {
+    return SetPair(call00921E00, player, a1, a2);
 }
 
-__declspec(naked) std::uint8_t __fastcall TestActionAllowed(void* player, void*, std::uint32_t action, std::uint32_t flag) {
- __asm {
-  push esi
-  push edi
-  mov edi, dword ptr [esp + 0Ch]
-  push edi
-  mov esi, ecx
-  call dword ptr [call00924E80]
-  mov eax, dword ptr [eax + 4]
-  lea eax, [eax + eax*2]
-  mov eax, dword ptr [esi + eax*4 + 02ECh]
-  add esp, 4
-  cmp eax, edi
-  pop edi
-  pop esi
-  je L009BE7C3
-  test eax, eax
-  je L009BE7C3
-  cmp byte ptr [esp + 8], 0
-  sete al
-  ret 8
- L009BE7C3:
-  mov al, 1
-  ret 8
- }
+// 0x009BEF20
+std::uint32_t __fastcall SetPairSecondRaw(void* player, void*, std::uint32_t a1, std::uint32_t a2) {
+    return SetPair(call00922020, player, a1, a2);
+}
+
+// 0x009BEF70. The original tail-jumps; the callee result is returned unchanged.
+std::uint32_t __fastcall GetRelatedRaw(void* player, void*) {
+    using Get = std::uint32_t(__thiscall*)(void*);
+    return reinterpret_cast<Get>(call00921320)(Pointer(Member(player)));
+}
+
+// 0x009BE790
+std::uint8_t __fastcall TestActionAllowed(void* player, void*, std::uint32_t action, std::uint32_t flag) {
+    using Lookup = std::uint32_t(__cdecl*)(std::uint32_t);
+    const std::uint32_t info = reinterpret_cast<Lookup>(call00924E80)(action);
+    const std::uint32_t current = Read(Bits(player) + Read(info + 4u) * 12u + 0x2ECu);
+    if (current == action || current == 0u) return 1;
+    return (flag & 0xFFu) == 0u ? std::uint8_t{1} : std::uint8_t{0};
 }
 }
 

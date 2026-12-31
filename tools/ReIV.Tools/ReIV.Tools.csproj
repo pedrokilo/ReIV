@@ -37,6 +37,8 @@
     <Compile Include="SdkNetReport.cs" />
     <Compile Include="CatalogGapReport.cs" />
     <Compile Include="DrawRectBank.cs" />
+    <Compile Include="DrawListBank.cs" />
+    <Compile Include="DrawSpriteBank.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

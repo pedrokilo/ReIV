@@ -1,7 +1,7 @@
 path,kind,folder,lines,has_pair,asm_blocks,naked_functions,inline_bodies
 source/core/DebugLog.cpp,cpp,core,96,1,0,0,0
 source/core/DebugLog.h,h-data,core,9,1,0,0,0
-source/core/HooksCatalog.h,h-data,core,16007,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16010,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -88,7 +88,7 @@ source/game/Peds/CPedShelterAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStepAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStopAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedTriggerScriptAttractor.h,h-rtti,game/Peds,43,0,0,0,0
-source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1437,1,13,8,0
+source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1318,1,3,2,0
 source/game/Peds/CPlayerPed.h,h-rtti,game/Peds,2197,1,3,3,0
 source/game/Peds/PedIntelligence/CEntityScanner.h,h-rtti,game/Peds,39,0,0,0,0
 source/game/Peds/PedIntelligence/CEntitySeekPosCalculator.h,h-rtti,game/Peds,39,0,0,0,0
@@ -747,7 +747,8 @@ source/game/renderer/DrawLists/CDrawRectDC.cpp,cpp,game/renderer,60,1,0,0,0
 source/game/renderer/DrawLists/CDrawRectDC.h,h-rtti,game/renderer,74,1,0,0,0
 source/game/renderer/DrawLists/CDrawSLODPedDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawSkinnedEntityDC.h,h-rtti,game/renderer,43,0,0,0,0
-source/game/renderer/DrawLists/CDrawSpriteDC.h,h-rtti,game/renderer,44,0,0,0,0
+source/game/renderer/DrawLists/CDrawSpriteDC.cpp,cpp,game/renderer,60,1,0,0,0
+source/game/renderer/DrawLists/CDrawSpriteDC.h,h-rtti,game/renderer,79,1,0,0,0
 source/game/renderer/DrawLists/CDrawSpriteInPerspectiveDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawSpritePerspDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawSpriteUVDC.h,h-rtti,game/renderer,44,0,0,0,0
@@ -1324,7 +1325,7 @@ source/hooks/PendingScalarProbe.cpp,cpp,hooks,130,1,0,0,0
 source/hooks/PendingScalarProbe.h,h-data,hooks,185,1,0,0,0
 source/hooks/PlayerPedNativeProbe.cpp,cpp,hooks,70,1,0,0,0
 source/hooks/PlayerPedNativeProbe.h,h-data,hooks,23,1,0,0,0
-source/hooks/PlayerPedProbe.cpp,cpp,hooks,134,1,16,0,0
+source/hooks/PlayerPedProbe.cpp,cpp,hooks,141,1,0,0,0
 source/hooks/PlayerPedProbe.h,h-data,hooks,30,1,0,0,0
 source/hooks/ProbeCommon.h,h-data,hooks,11,0,0,0,0
 source/hooks/RageComplexProbe.cpp,cpp,hooks,664,1,0,0,0

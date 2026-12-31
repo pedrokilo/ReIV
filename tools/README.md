@@ -15,6 +15,7 @@ bin\tools\ReIV.Tools.exe audit
 bin\tools\ReIV.Tools.exe sdknet     # opcional: ruta del EXE canónico
 bin\tools\ReIV.Tools.exe gaps       # opcional: ruta del EXE canónico
 bin\tools\ReIV.Tools.exe drawrect   # banco aislado de CDrawRectDC; después, generate.py y all
+bin\tools\ReIV.Tools.exe drawsprite # banco aislado de CDrawSpriteDC; después, generate.py y all
 ```
 
 | Comando | Genera |

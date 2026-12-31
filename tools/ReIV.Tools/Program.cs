@@ -13,6 +13,7 @@ namespace ReIV.Tools
     ///   sdknet      inventaria IV-SDK.Net y clasifica sus direcciones fuera del mapa (argumento opcional: ruta del EXE)
     ///   gaps        mide los huecos del catalogo y propone entradas de funcion nuevas (argumento opcional: ruta del EXE)
     ///   drawrect    banco aislado de CDrawRectDC contra el EXE canonico y registro en el catalogo
+    ///   drawsprite  banco aislado de CDrawSpriteDC contra el EXE canonico y registro en el catalogo
     ///   all         ejecuta provenance y progress (por defecto)
     /// </summary>
     public static class Program
@@ -37,13 +38,15 @@ namespace ReIV.Tools
                         CatalogGapReport.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
                         break;
                     case "drawrect":
-                        return DrawRectBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
+                        return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawRectBank.Spec);
+                    case "drawsprite":
+                        return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawSpriteBank.Spec);
                     case "all":
                         ProvenanceReport.Write(root);
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|drawrect]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|drawrect|drawsprite]");
                         return 2;
                 }
                 return 0;

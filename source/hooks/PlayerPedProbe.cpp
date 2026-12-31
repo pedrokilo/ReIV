@@ -1,13 +1,27 @@
 #include "PlayerPedProbe.h"
+#include <immintrin.h>
 // Se compila dentro de core/ReIV.cpp (despues de IVSDK.cpp): el IV-SDK solo admite una unidad de compilacion.
 
 namespace playerprobe {
 void Report() {FILE* f=nullptr; if(fopen_s(&f,hashprobe::GameFile("ReIV-CPlayerPed.json").c_str(),"w")||!f)return;
  fprintf(f,"{\"passed\":%s,\"samples_per_method\":%u,\"comparisons\":%u,\"method_count\":12,\"accumulator_scope\":\"isolated-buffer-only\",\"extra_fields_scope\":\"isolated-buffer-only\",\"failures\":%u,\"exceptions\":%u,\"player\":\"0x%08X\",\"live_writes\":\"same-value only\",\"replacement_installed\":false}",samples==64&&!failures?"true":"false",samples,samples*12,failures,exceptions,unsigned(player));fclose(f);}
 
+// Raw x87 control and status words from an FXSAVE image (does not change FPU state).
+struct X87Words { unsigned short control, status; };
+X87Words ReadX87() {
+ __declspec(align(16)) unsigned char image[512];
+ _fxsave(image);
+ X87Words words; memcpy(&words.control,image,2); memcpy(&words.status,image+2,2);
+ return words;
+}
+
+bool SameX87(const X87Words& a,const X87Words& b,const X87Words& c) {
+ return a.control==b.control&&b.control==c.control&&a.status==b.status&&b.status==c.status;
+}
+
 int CheckAccumulation(unsigned char* original, unsigned char* rebuilt) {
  __declspec(align(16)) unsigned char savedFpu[512];
- __asm fxsave savedFpu
+ _fxsave(savedFpu);
  int result=0;
  __try {
   const unsigned patterns[]={0u,0x80000000u,1u,0x80000001u,0x007FFFFFu,0x00800000u,0x3f800000u,0xbf800000u,0x41a00000u,0x419fffffu,0x41a00001u,0x7f7fffffu,0x7f800000u,0xff800000u,0x7fc12345u,0x7f812345u};
@@ -17,51 +31,44 @@ int CheckAccumulation(unsigned char* original, unsigned char* rebuilt) {
   unsigned before[6];for(unsigned i=0;i<6;++i)memcpy(before+i,fields[i],4);
   const unsigned mode=samples>>2;
   const unsigned csr=0x1f80u|((mode&3u)<<13)|(((mode>>2)&1u)<<6)|(((mode>>3)&1u)<<15);
-  unsigned short cw0,sw0,cw1,sw1,cw2,sw2;
-  __asm { fnstcw word ptr cw0 }
-  __asm { fnstsw word ptr sw0 }
+  X87Words state0,state1,state2;
+  state0=ReadX87();
   _mm_setcsr(csr);
   using Call=reiv::original::Thiscall<void,void>;
   reinterpret_cast<Call>(functions[9])(original);
   const unsigned originalCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw1 }
-  __asm { fnstsw word ptr sw1 }
+  state1=ReadX87();
   _mm_setcsr(csr);
   reiv::game::CPlayerPed::AdvanceFieldEE0(rebuilt,accumulationGlobals);
   const unsigned rebuiltCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw2 }
-  __asm { fnstsw word ptr sw2 }
-  if(memcmp(original,rebuilt,4096)||originalCsr!=rebuiltCsr||cw0!=cw1||cw1!=cw2||sw0!=sw1||sw1!=sw2)result=9;
+  state2=ReadX87();
+  if(memcmp(original,rebuilt,4096)||originalCsr!=rebuiltCsr||!SameX87(state0,state1,state2))result=9;
   const unsigned ee4=patterns[(samples+7u)&15u];
   memcpy(original+0xee4,&ee4,4);memcpy(rebuilt+0xee4,&ee4,4);
   _mm_setcsr(csr);
   using ByteCall=reiv::original::Thiscall<unsigned char,void>;
   const auto nativeResult=reinterpret_cast<ByteCall>(functions[10])(original);
   const unsigned testOriginalCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw1 }
-  __asm { fnstsw word ptr sw1 }
+  state1=ReadX87();
   _mm_setcsr(csr);
   const auto rebuiltResult=reiv::game::CPlayerPed::TestFieldEE4(rebuilt,extraGlobals);
   const unsigned testRebuiltCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw2 }
-  __asm { fnstsw word ptr sw2 }
-  if(nativeResult!=rebuiltResult||memcmp(original,rebuilt,4096)||testOriginalCsr!=testRebuiltCsr||cw0!=cw1||cw1!=cw2||sw0!=sw1||sw1!=sw2)result=11;
+  state2=ReadX87();
+  if(nativeResult!=rebuiltResult||memcmp(original,rebuilt,4096)||testOriginalCsr!=testRebuiltCsr||!SameX87(state0,state1,state2))result=11;
   const unsigned eec=patterns[(samples+11u)&15u];
   memcpy(original+0xeec,&eec,4);memcpy(rebuilt+0xeec,&eec,4);
   _mm_setcsr(csr);
   reinterpret_cast<Call>(functions[11])(original);
   const unsigned resetOriginalCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw1 }
-  __asm { fnstsw word ptr sw1 }
+  state1=ReadX87();
   _mm_setcsr(csr);
   reiv::game::CPlayerPed::ResetFieldEEC(rebuilt,extraGlobals);
   const unsigned resetRebuiltCsr=_mm_getcsr();
-  __asm { fnstcw word ptr cw2 }
-  __asm { fnstsw word ptr sw2 }
-  if(memcmp(original,rebuilt,4096)||resetOriginalCsr!=resetRebuiltCsr||cw0!=cw1||cw1!=cw2||sw0!=sw1||sw1!=sw2)result=12;
+  state2=ReadX87();
+  if(memcmp(original,rebuilt,4096)||resetOriginalCsr!=resetRebuiltCsr||!SameX87(state0,state1,state2))result=12;
   for(unsigned i=0;i<6;++i)if(memcmp(before+i,fields[i],4))result=10;
  } __finally {
-  __asm fxrstor savedFpu
+  _fxrstor(savedFpu);
  }
  return result;
 }
