@@ -10,7 +10,7 @@ Genera `bin/ReIV.asi` y `bin/ReIV.pdb`, x86. Incluye los hooks de eventos del SD
 
 ## Copia de pruebas
 
-Ruta: `C:\Users\pedro\OneDrive\Desktop\GTA IV\Grand Theft Auto IV - copia`.
+Ruta: `D:\GTA IV\Grand Theft Auto IV - copia`.
 
 El SHA-256 de su `GTAIV.exe` coincide con el [binario registrado](../docs/ReferenceBinary.md). Se instalaron `ReIV.asi` y los símbolos en esta copia.
 

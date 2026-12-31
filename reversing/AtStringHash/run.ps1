@@ -1,5 +1,5 @@
 param(
-    [string]$GameDirectory = 'C:\Users\pedro\OneDrive\Desktop\GTA IV\Grand Theft Auto IV - copia'
+    [string]$GameDirectory = 'D:\GTA IV\Grand Theft Auto IV - copia'
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
