@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 208896,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 4 complete original bodies of CPed vtable slots (3, 5 and 26, inherited by CPlayerPed; 29, overridden by it), against CPed.cpp. The original side also runs its original leaf helpers; the rebuild reaches 0x506C80 (with its callees) through its dependency, as an unchanged original copy, and reconstructs 0x441ED0, 0x5090F0, 0x5171A0, 0x535080, 0x9E77F0 and 0x9E9440 inline. Synthetic objects and globals, deterministic stubs for CRT sin/cos/acos and every other external callee; full arena, call trace, return value, x87 status and MXCSR under varied FP environments. Nothing is ignored or normalized. No native ABI, no gameplay validation.",
+  "implementation_sha256": "fcf445916266d2ad719413e1a162b91e4aff8f61dde2151d22896fb229814951",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "fcf445916266d2ad719413e1a162b91e4aff8f61dde2151d22896fb229814951",
+    "source/game/Peds/CPed.cpp": "68b8de3e812663945d7fe4ddc42f96dba338c8268f81118f6e30ed3933eeb6b7",
+    "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
+    "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
+    "reversing/CPed/check-large-slots.cpp": "24b76ee49bef9d170e99b38022298c2432aea746282826e35354cb48154f5e65",
+    "reversing/CPed/large-fixture.h": "c89379c2bfdbf9f55558cab51c53ab2af098332287d009ec428480045e18c083"
+  },
+  "bodies": {
+    "S3": {
+      "va": "0x89ed00",
+      "size": 724,
+      "cases": 49152
+    },
+    "S5": {
+      "va": "0x9e9e10",
+      "size": 1516,
+      "cases": 12288
+    },
+    "S26": {
+      "va": "0x9e06c0",
+      "size": 1287,
+      "cases": 49152
+    },
+    "S29": {
+      "va": "0x8aadc0",
+      "size": 1075,
+      "cases": 98304
+    }
+  },
+  "additional_source_sha256":  {
+    "source/game/Peds/CPed.h":  "fcf445916266d2ad719413e1a162b91e4aff8f61dde2151d22896fb229814951",
+    "source/game/Peds/CPed.cpp":  "68b8de3e812663945d7fe4ddc42f96dba338c8268f81118f6e30ed3933eeb6b7"
+  }
+}

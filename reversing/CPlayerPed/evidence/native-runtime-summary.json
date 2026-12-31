@@ -1,7 +1,7 @@
 ﻿{
     "passed":  true,
     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
+    "asi_sha256":  "8bac8e7012fbcbb24a9313717b43e0f2a53831ffeadb3a03772218967b4bbf40",
     "implementation_sha256":  "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
     "additional_source_sha256":  {
                                      "source/core/ReIV.cpp":  "467089b5fa0651736597e461fbac77daa758cb07996f265122bb01442c1a1ecf",
@@ -28,12 +28,12 @@
                    "scope":  "Update slot29 only; no duplicate stateful comparison"
                },
     "baseline":  {
-                     "date":  "2026-12-31T14:28:20.8877500-06:00",
+                     "date":  "2026-12-31T15:39:26.4984112-06:00",
                      "passed":  true,
                      "forced_stop":  false,
                      "exit_code":  0,
                      "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-                     "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
+                     "asi_sha256":  "8bac8e7012fbcbb24a9313717b43e0f2a53831ffeadb3a03772218967b4bbf40",
                      "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
                      "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
                      "result":  {
@@ -43,20 +43,20 @@
                                     "calls":  64,
                                     "failures":  0,
                                     "exceptions":  0,
-                                    "ticks":  253,
-                                    "entity":  "0x066E9E60",
-                                    "matrix":  "0x07D023A0",
+                                    "ticks":  252,
+                                    "entity":  "0x065F4CE0",
+                                    "matrix":  "0x07C0D220",
                                     "position":  [
-                                                     -0.000699798518,
-                                                     -0.000993691268,
-                                                     -0.0100673139
+                                                     -0.000698537857,
+                                                     -0.000992882065,
+                                                     -0.010067407
                                                  ],
                                     "game_loaded":  true,
                                     "ingame_started":  false
                                 },
-                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-142743",
+                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-153848",
                      "console":  {
-                                     "console_window":  "0x004F0A82",
+                                     "console_window":  "0x0028061E",
                                      "visible":  true,
                                      "writable":  true,
                                      "always_enabled":  true
@@ -67,12 +67,12 @@
                                           "bank_pairs":  8320,
                                           "bank_failures":  0,
                                           "hooked":  true,
-                                          "hook_calls":  369614,
+                                          "hook_calls":  369759,
                                           "runtime_pairs":  4096,
                                           "runtime_failures":  0,
                                           "game_loaded":  true,
                                           "ingame_started":  true,
-                                          "script_ticks":  254
+                                          "script_ticks":  253
                                       },
                      "atStringHash_passed":  true
                  },

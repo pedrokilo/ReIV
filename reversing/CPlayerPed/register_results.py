@@ -57,6 +57,14 @@ def main():
     small = 'reversing/CPed/evidence/small-slots-validation.json'
     groups += [('CPed.h', small, [('ResetBlockE0Slot34', '005E1B70')]),
                ('CPed.h:own', small, [('DeletingSlot0', '004ACAC0'), ('ForwardSlot14', '004AC500'), ('CreateObject6CSlot47', '00047BB0'), ('ReturnOneSlot48', '0034BEB0'), ('ForwardFloatSlot60', '004AC150'), ('ForwardFloatSlot61', '004AC180'), ('ForwardFloatSlot62', '004AC1B0'), ('GetField1F0', '00047B30'), ('UpdateMembersSlot73', '004A3990'), ('GetGlobalSlot75', '00047C20'), ('GetAddressSlot76', '00047C30'), ('GetAddressSlot77', '00047C40')])]
+    # Large CPed slots: 29 is overridden by CPlayerPed; the others are inherited.
+    large = 'reversing/CPed/evidence/large-slots-validation.json'
+    groups += [('CPed.h', large, [('SetHeadingSlot3', '0049ED00'), ('AddToSectorsSlot5', '005E9E10'), ('ComputeRectSlot26', '005E06C0')]),
+               ('CPed.h:own', large, [('UpdateSlot29', '004AADC0')])]
+    # Slots 4, 35, 39 and 42, inherited. Their bank has two approved relaxations,
+    # so their catalog scope is the one stated by the evidence.
+    residue = 'reversing/CPed/evidence/residue-slots-validation.json'
+    groups += [('CPed.h', residue, [('AddToSectorsSlot4', '005E1960'), ('CreateEffectsSlot35', '004A3B30'), ('GetPositionSlot39', '004A5060'), ('CreateMembers7BCSlot42', '004A6780')])]
     owners = {'CPed.h': ('CPlayerPed', 'CPed'), 'CPed.h:own': ('CPed',)}
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)
@@ -102,7 +110,7 @@ def main():
                 locked=0, validated=1, type='S', entry_kind='isolated_reconstruction_comparison',
                 address_checked=1, runtime_checked=0, reconstruction_validated=1,
                 standalone=1, source=source, evidence=evidence_path,
-                scope='Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
+                scope=evidence['scope'] if evidence_path == residue else 'Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
             ))
             catalog[-1]['class'] = catalog[-1].pop('class_')
     if '--native' in sys.argv:

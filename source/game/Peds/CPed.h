@@ -113,6 +113,84 @@ struct PedSlotDependencies {
     void (*call009C31D0)(void*, void* target);
     std::uint8_t (*call007955D0)(void*);
     void (*call009EFB80)(void*, void* target, void* object, float);
+    // Slots 3, 5, 26 and 29. Sine and cosine are the CRT double functions.
+    double (*cos00D112E3)(void*, double);
+    double (*sin00D1112B)(void*, double);
+    void (*call00506C80)(void*, float* matrix, const float* vector, const void* other);
+    void (*call006A3960)(void*, void* target, std::uint32_t index, std::uint32_t argument);
+    void (*call00818110)(void*, std::int32_t x, std::int32_t y, std::int32_t priority, void* object);
+    void* (*call0096D520)(void*, void* pool);
+    const std::uint8_t* g016B7758; // address of the pool pointer of the single-link nodes
+    std::uint8_t* address011A7160; // 16x16 records of five list heads
+    std::uint8_t* address011A8568; // 120x120 records of three list heads
+    std::uint8_t* address011D2870; // 30x30 list heads
+    const std::uint32_t* g011DDF38;
+    const float* g011DC4E0; // three consecutive floats
+    void (*call00446970)(void*, void* object);
+    void (*call00AAF6F0)(void*, void* target);
+    void (*call00A5CF70)(void*, void* target);
+    void (*call00C28820)(void*, void* target);
+    void (*call009E6630)(void*, void* object);
+    void (*call0089EAB0)(void*, void* target, void* object);
+    void (*call009C4590)(void*, void* target);
+    void (*call00A49290)(void*, void* object);
+    void (*call00CFAEE0)(void*, void* object);
+    void (*call0089CE20)(void*, void* object);
+    void (*call009C4940)(void*, void* target);
+    void (*call0089FFB0)(void*, void* object);
+    void (*call009AC500)(void*, void* target, void* object);
+    void (*call0089D3A0)(void*, void* object, std::uint32_t);
+    std::uint32_t (*call00426850)(void*, void* target, std::uint32_t);
+    void (*call0089D6C0)(void*, void* object);
+    void (*call0089FE30)(void*, void* object);
+    void (*call008A0720)(void*, void* object);
+    void (*call008A74E0)(void*, void* object);
+    void (*call008A02D0)(void*, void* object);
+    void (*call008AACD0)(void*, void* object);
+    void (*call00972470)(void*, void* target, void* object);
+    void (*call00D0D21A)(void*);
+    void (*call009F70A0)(void*, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call0083B900)(void*, std::uint32_t);
+    void (*call008A2F00)(void*, void* object);
+    std::uint8_t (*call008A5700)(void*, void* object);
+    std::uint8_t (*call009E6BD0)(void*, void* object, std::uint32_t);
+    void (*call008AA480)(void*, void* object, std::uint32_t);
+    void (*call008A2CF0)(void*, void* object);
+    // Slots 4, 35, 39 and 42.
+    void (*call009E6D80)(void*, void* object);
+    void (*call009E0090)(void*, void* object, std::int32_t* innerMinimum, std::int32_t* outerMinimum,
+                         std::int32_t* innerMaximum, std::int32_t* outerMaximum);
+    const std::uint8_t* g01135BCC;
+    const std::uint32_t* g015349DC;
+    void* (*call00426AB0)(void*, void* object);
+    void* (*call007BDD80)(void*, std::uint32_t size, std::uint32_t argument);
+    std::uint32_t (*call004479A0)(void*, void* object);
+    std::uint32_t (*call00447A20)(void*, void* object);
+    std::uint8_t (*call009E2390)(void*, void* member);
+    // The stack arguments, first argument first: 10, 5, 14 and 10 dwords.
+    void* (*call007C2B00)(void*, void* created, const std::uint32_t* arguments);
+    void* (*call007C30E0)(void*, void* created, const std::uint32_t* arguments);
+    void* (*call007C2BF0)(void*, void* created, const std::uint32_t* arguments);
+    void* (*call007C2D50)(void*, void* created, const std::uint32_t* arguments);
+    void (*call00404E90)(void*, void* target);
+    const float* g00D79274;
+    const float* g00DCC5F8;
+    const void* (*call00447A60)(void*, void* object, std::uint32_t index);
+    const std::uint8_t* g01706658; // address of a pool pointer
+    const std::uint8_t* g01706660; // address of a pool pointer
+    const float* g00D50398;
+    const float* g00D85E58;
+    void* (*call00C70E60)(void*, void* target, std::uint32_t);
+    void (*call00686A20)(void*, void* target, std::uint32_t, std::uint32_t);
+    void (*call0089C350)(void*, void* object, void* target);
+    void* (*call004011D0)(void*, std::uint32_t size);
+    void* (*call006AC130)(void*, void* memory);
+    void* (*call0069AD80)(void*, void* memory, std::uint32_t);
+    void (*call006AC410)(void*, void* target, std::uint32_t, const float* vector);
+    void (*call0069ADF0)(void*, void* target, void* argument);
+    void* (*call00C72280)(void*, void* target, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call0089C370)(void*, void* object, void* target);
+    std::uint32_t (*call00C6E8E0)(void*, void* target, void* field, std::uint32_t, std::uint32_t, void* object, std::uint32_t);
 };
 
 // Reconstructed virtual slots of CPed (vtable 0x00D69844): those CPlayerPed
@@ -192,6 +270,24 @@ public:
     static std::uint32_t GetGlobalSlot75(const PedSlotDependencies& deps); // 0x00447C20
     static const void* GetAddressSlot76(const PedSlotDependencies& deps); // 0x00447C30
     static const void* GetAddressSlot77(const PedSlotDependencies& deps); // 0x00447C40
+    static void SetHeadingSlot3(void* object, const float& heading, const PedSlotDependencies& deps); // 0x0089ED00
+    static void AddToSectorsSlot5(void* object, const float* rect, const PedSlotDependencies& deps); // 0x009E9E10
+    static float* ComputeRectSlot26(void* object, float* rect, const PedSlotDependencies& deps); // 0x009E06C0
+    static std::uint8_t UpdateSlot29(void* object, const PedSlotDependencies& deps); // 0x008AADC0
+
+    // Inherited by CPlayerPed.
+    // 9E0090 receives the addresses of four local bounds of this code.
+    static void AddToSectorsSlot4(void* object, const PedSlotDependencies& deps); // 0x009E1960
+    // The fourth stack argument of the original is never read. Where the original
+    // passes a dword of which it only computed the low byte, the upper bytes
+    // here are zero. Always returns zero.
+    static std::uint32_t CreateEffectsSlot35(void* object, std::uint32_t mode, std::uint32_t second, std::uint32_t third,
+                                             const PedSlotDependencies& deps); // 0x008A3B30
+    // In the blended case the fourth component is undefined in the original
+    // (stack residue); here it is zero.
+    static float* GetPositionSlot39(void* object, float* output, const PedSlotDependencies& deps); // 0x008A5060
+    // 6AC410 receives the address of a local vector of this code.
+    static std::uint32_t CreateMembers7BCSlot42(void* object, const PedSlotDependencies& deps); // 0x008A6780
 };
 }
 

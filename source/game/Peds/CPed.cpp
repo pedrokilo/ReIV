@@ -1,8 +1,10 @@
 #include "game/Peds/CPed.h"
 #include "core/X87.h"
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <initializer_list>
+#include <emmintrin.h>
 #include <xmmintrin.h>
 
 // ======================================================================
@@ -664,4 +666,650 @@ void CPed::UpdateMembersSlot73(void* object, const PedSlotDependencies& deps) {
 std::uint32_t CPed::GetGlobalSlot75(const PedSlotDependencies& deps) { return *deps.g012308B0; }
 const void* CPed::GetAddressSlot76(const PedSlotDependencies& deps) { return deps.address00F21F10; }
 const void* CPed::GetAddressSlot77(const PedSlotDependencies& deps) { return deps.address00F21F20; }
+
+// Slots 3, 5, 26 and 29. SSE operand order follows the original, because it
+// selects the NaN that propagates.
+namespace {
+__m128 Constant(float value) { return _mm_set_ss(value); }
+// cos then sin of a heading, each through the CRT in double precision.
+void Trigonometry(const float& heading, float& cosine, float& sine, const PedSlotDependencies& deps) {
+    const __m128 raw = _mm_load_ss(&heading);
+    const double c = deps.cos00D112E3(deps.context, _mm_cvtsd_f64(_mm_cvtps_pd(raw)));
+    _mm_store_ss(&cosine, _mm_cvtsd_ss(_mm_setzero_ps(), _mm_set_sd(c)));
+    const double s = deps.sin00D1112B(deps.context, _mm_cvtsd_f64(_mm_cvtss_sd(_mm_setzero_pd(), raw)));
+    _mm_store_ss(&sine, _mm_cvtsd_ss(_mm_setzero_ps(), _mm_set_sd(s)));
+}
+// Rows 0..2 of a rotation around Z; the fourth column is never written.
+void WriteRotation(void* matrix, const float& cosine, const float& sine) {
+    const __m128 c = _mm_load_ss(&cosine), s = _mm_load_ss(&sine);
+    StoreScalar(matrix, 0x0, c);
+    StoreScalar(matrix, 0x8, _mm_setzero_ps());
+    StoreScalar(matrix, 0x4, s);
+    StoreScalar(matrix, 0x10, _mm_sub_ss(Constant(-0.0f), s));
+    StoreScalar(matrix, 0x14, c);
+    StoreScalar(matrix, 0x18, _mm_setzero_ps());
+    StoreScalar(matrix, 0x20, _mm_setzero_ps());
+    StoreScalar(matrix, 0x24, _mm_setzero_ps());
+    StoreScalar(matrix, 0x28, Constant(1.0f));
+}
+// 0x00441ED0, 0x005171A0 and 0x00535080: three components of four rows, each
+// through x87.
+void CopyRows(void* output, const void* input) {
+    for (std::uint32_t row = 0; row < 0x40; row += 0x10)
+        for (std::uint32_t at = row; at < row + 12; at += 4) {
+            const float value = core::x87::Load(FloatAt(input, at));
+            std::memcpy(static_cast<std::uint8_t*>(output) + at, &value, 4);
+        }
+}
+// 0x009E77F0: rotates the XY of `local` by position[3] and adds the position.
+void RotateByHeading(float* output, const void* position, const float* local, const PedSlotDependencies& deps) {
+    float c, s;
+    Trigonometry(FloatAt(position, 0xC), c, s, deps);
+    const __m128 x = _mm_sub_ss(_mm_mul_ss(Scalar(local, 0), _mm_load_ss(&c)),
+                                _mm_mul_ss(Scalar(local, 4), _mm_load_ss(&s)));
+    _mm_store_ss(output, _mm_add_ss(x, Scalar(position, 0)));
+    const __m128 y = _mm_add_ss(_mm_mul_ss(Scalar(local, 4), _mm_load_ss(&c)),
+                                _mm_mul_ss(Scalar(local, 0), _mm_load_ss(&s)));
+    _mm_store_ss(output + 1, _mm_add_ss(y, Scalar(position, 4)));
+    _mm_store_ss(output + 2, _mm_add_ss(Scalar(position, 8), Scalar(local, 8)));
+}
+// 0x005090F0: the object's matrix, or one built from position and heading
+// (0x009E9440).
+void CopyWorldMatrix(void* object, float* output, const PedSlotDependencies& deps) {
+    if (const std::uint8_t* const matrix = PointerAt(object, 0x20)) {
+        CopyRows(output, matrix);
+        return;
+    }
+    const auto* const position = static_cast<const std::uint8_t*>(object) + 0x10;
+    StoreScalar(output, 0x34, Scalar(position, 4));
+    const float x = core::x87::Load(FloatAt(position, 0));
+    std::memcpy(output + 12, &x, 4);
+    StoreScalar(output, 0x38, Scalar(position, 8));
+    const float w = core::x87::Load(FloatAt(position, 0xC));
+    std::memcpy(output + 15, &w, 4);
+    float c, s;
+    Trigonometry(FloatAt(position, 0xC), c, s, deps);
+    WriteRotation(output, c, s);
+}
+// Part of slot 3 shared by the object's matrix and the one of 0x009E7080:
+// replace the rotation of a copy and apply the optional adjustment of +0xA90.
+void BuildHeadingMatrix(void* object, float* matrix, const PedSlotDependencies& deps) {
+    float c, s;
+    Trigonometry(FloatAt(object, 0xAB0), c, s, deps);
+    using Query = const void*(__thiscall*)(void*);
+    void* source = PointerAt(object, 0xA90);
+    const Query query = VirtualEntry<Query>(source, 0x40);
+    WriteRotation(matrix, c, s);
+    if (!query(source)) return;
+    const float up[3] = { 0.0f, 0.0f, 1.0f };
+    source = PointerAt(object, 0xA90);
+    const void* const other = VirtualEntry<Query>(source, 0x40)(source);
+    deps.call00506C80(deps.context, matrix, up, other);
+}
+// Floor through the 2^23 rounding sequence of the original, then truncation.
+std::int32_t FloorToInt(__m128 value) {
+    const __m128 sign = _mm_and_ps(Constant(-0.0f), value);
+    const __m128 magic = _mm_or_ps(Constant(8388608.0f), sign);
+    __m128 rounded = _mm_sub_ss(_mm_add_ss(value, magic), magic);
+    const __m128 above = _mm_cmpnle_ss(_mm_sub_ss(rounded, value), sign);
+    rounded = _mm_sub_ss(rounded, _mm_and_ps(above, Constant(1.0f)));
+    return _mm_cvttss_si32(rounded);
+}
+std::int32_t ClampCell(std::int32_t value) {
+    const std::int32_t positive = value > 0 ? value : 0;
+    return positive < 0x77 ? positive : 0x77;
+}
+// Priority of slot 5 for objects of kind 1: highest world Z of two corners.
+std::int32_t SectorPriority(void* object, const PedSlotDependencies& deps) {
+    const std::int32_t index = static_cast<std::int16_t>(WordAt(object, 0x2E));
+    const auto* const info = static_cast<const std::uint8_t*>(deps.table015F73B0[index]);
+    float bounds[8];
+    std::memcpy(bounds, info + 0x20, sizeof bounds);
+    float matrix[16] = {};
+    CopyWorldMatrix(object, matrix, deps);
+    const __m128 m8 = _mm_load_ss(&matrix[2]), m18 = _mm_load_ss(&matrix[6]);
+    const __m128 m28 = _mm_load_ss(&matrix[10]), m38 = _mm_load_ss(&matrix[14]);
+    const __m128 xFirst = _mm_mul_ss(m8, Scalar(bounds, 0));
+    const __m128 xSecond = _mm_mul_ss(m8, Scalar(bounds, 0x10));
+    __m128 first = _mm_add_ss(_mm_mul_ss(m18, Scalar(bounds, 4)), xFirst);
+    first = _mm_add_ss(first, _mm_mul_ss(m28, Scalar(bounds, 8)));
+    __m128 second = _mm_add_ss(_mm_mul_ss(Scalar(bounds, 0x14), m18), xSecond);
+    second = _mm_add_ss(second, _mm_mul_ss(m28, Scalar(bounds, 0x18)));
+    first = _mm_add_ss(first, m38);
+    second = _mm_add_ss(second, m38);
+    if (!_mm_comigt_ss(first, second)) first = second;
+    const std::int32_t priority = _mm_cvttss_si32(first);
+    return priority < 0 ? 0 : priority;
+}
+void* AllocateNode(const std::uint8_t* pool, const PedSlotDependencies& deps) {
+    return deps.call0096D520(deps.context, Pointer(Field(pool, 0)));
+}
+// Node { object, next } pushed at the head of a list.
+void PushSector(void* object, std::uint8_t* head, const PedSlotDependencies& deps) {
+    void* const node = AllocateNode(deps.g016B7758, deps);
+    if (node) SetField(node, 0, Address(object));
+    SetField(node, 4, Field(head, 0));
+    SetField(head, 0, Address(node));
+}
+// Node { object, next, previous } pushed at the head of a list.
+void* LinkSector(void* object, std::uint8_t* head, const PedSlotDependencies& deps) {
+    void* const node = AllocateNode(reinterpret_cast<const std::uint8_t*>(deps.g016B775C), deps);
+    if (node) SetField(node, 0, Address(object));
+    SetField(node, 8, 0);
+    SetField(node, 4, Field(head, 0));
+    if (const std::uint32_t next = Field(head, 0)) SetField(Pointer(next), 8, Address(node));
+    SetField(head, 0, Address(node));
+    return node;
+}
+// Coarse grid of slot 5 (objects with bit 6 of +0x24).
+void AddToCoarseSectors(void* object, std::int32_t left, std::int32_t top, std::int32_t right, std::int32_t bottom,
+                        const PedSlotDependencies& deps) {
+    if (top > bottom) return;
+    std::uint8_t* row = deps.address011D2870 + static_cast<std::ptrdiff_t>(static_cast<std::int32_t>(
+        (static_cast<std::uint32_t>(top) * 30u + static_cast<std::uint32_t>(left)) * 4u));
+    std::int32_t rows = bottom - top + 1;
+    do {
+        if (left <= right) {
+            std::uint8_t* head = row;
+            std::int32_t columns = right - left + 1;
+            do {
+                PushSector(object, head, deps);
+                head += 4;
+            } while (--columns);
+        }
+        row += 0x78;
+    } while (--rows);
+}
+void AddToSector(void* object, std::int32_t x, std::int32_t y, std::int32_t priority,
+                 const PedSlotDependencies& deps) {
+    const std::uint32_t kind = ((Field(object, 0x28) >> 6) & 0xFu) - 1u;
+    const std::uint32_t small = ((static_cast<std::uint32_t>(y) & 15u) << 4) + (static_cast<std::uint32_t>(x) & 15u);
+    const std::uint32_t large = static_cast<std::uint32_t>(ClampCell(x) + 120 * ClampCell(y));
+    std::uint8_t* const fine = deps.address011A7160 + small * 20u;
+    std::uint8_t* const wide = deps.address011A8568 + large * 12u;
+    switch (kind) {
+    case 0:
+        if (!(ByteAt(object, 0x24) & 0x40u)) deps.call00818110(deps.context, x, y, priority, object);
+        PushSector(object, wide, deps);
+        break;
+    case 1: LinkSector(object, fine, deps); break;
+    case 2: LinkSector(object, fine + 4, deps); break;
+    case 3: LinkSector(object, fine + 8, deps); break;
+    case 4:
+    case 5: LinkSector(object, wide + 4, deps); break;
+    case 6: LinkSector(object, fine + 12, deps); break;
+    case 7: LinkSector(object, fine + 16, deps); break;
+    default: LinkSector(object, nullptr, deps); break; // the original faults here too
+    }
+}
+std::uint32_t PackSectors(std::int32_t left, std::int32_t top, std::int32_t right, std::int32_t bottom) {
+    const auto u = [](std::int32_t v) { return static_cast<std::uint32_t>(v); };
+    return (((u(top) << 11) - 0x1FF801u) & 0x3FF800u) | (((u(right) - u(left)) << 22) & 0x7C00000u) |
+           (((u(bottom) - u(top)) << 27) & 0xF8000000u) | ((u(left) - 0x400u) & 0x7FFu);
+}
+}
+
+void CPed::SetHeadingSlot3(void* object, const float& heading, const PedSlotDependencies& deps) {
+    const std::uint32_t current = Field(object, 0x38);
+    if (current && current == Field(object, 0x7C4)) return;
+    if (std::uint8_t* const own = PointerAt(object, 0x20)) {
+        float c, s;
+        Trigonometry(heading, c, s, deps);
+        WriteRotation(own, c, s);
+    } else {
+        StoreScalar(object, 0x1C, _mm_load_ss(&heading));
+    }
+    const std::uint8_t* const target = PointerAt(object, 0x38);
+    if (!target) return;
+    float matrix[16] = {};
+    CopyRows(matrix, target + 0x10);
+    const bool tilted = _mm_comigt_ss(Constant(1.0f), _mm_load_ss(&matrix[10])) != 0;
+    BuildHeadingMatrix(object, matrix, deps);
+    CopyRows(PointerAt(object, 0x38) + 0x10, matrix);
+    if (deps.call009E7080(deps.context, object)) {
+        const auto* const extra = static_cast<const std::uint8_t*>(deps.call009E7080(deps.context, object));
+        CopyRows(matrix, extra + 0xD0);
+        BuildHeadingMatrix(object, matrix, deps);
+        CopyRows(static_cast<std::uint8_t*>(deps.call009E7080(deps.context, object)) + 0xD0, matrix);
+    }
+    if (!tilted) return;
+    const std::uint16_t index = WordAt(PointerAt(object, 0x38), 8);
+    if (index != 0xFFFF) deps.call006A3960(deps.context, Pointer(*deps.g01666880), index, 0);
+}
+
+float* CPed::ComputeRectSlot26(void* object, float* rect, const PedSlotDependencies& deps) {
+    const std::int32_t index = static_cast<std::int16_t>(WordAt(object, 0x2E));
+    const auto* const info = static_cast<const std::uint8_t*>(deps.table015F73B0[index]);
+    using Query = const std::uint8_t*(__thiscall*)(void*);
+    const Query query = VirtualEntry<Query>(object, 0xA0);
+    // rect: minimum X, maximum Y, maximum X, minimum Y.
+    _mm_store_ss(rect + 0, Constant(1000000.0f));
+    _mm_store_ss(rect + 3, Constant(1000000.0f));
+    _mm_store_ss(rect + 2, Constant(-1000000.0f));
+    _mm_store_ss(rect + 1, Constant(-1000000.0f));
+    const std::uint8_t* source = query(object);
+    if (!source) source = PointerAt(object, 0x38);
+    float high[3], low[3];
+    if (source) {
+        std::memcpy(high, PointerAt(PointerAt(source, 4), 0xC) + 0x20, sizeof high);
+        std::memcpy(low, PointerAt(PointerAt(source, 4), 0xC) + 0x10, sizeof low);
+    } else {
+        std::memcpy(high, info + 0x20, sizeof high);
+        std::memcpy(low, info + 0x30, sizeof low);
+    }
+    const float corners[4][3] = {
+        { high[0], high[1], high[2] }, { low[0], low[1], low[2] },
+        { low[0], high[1], high[2] }, { high[0], low[1], low[2] }
+    };
+    for (unsigned i = 0; i < 4; ++i) {
+        const float* const c = corners[i];
+        float world[3];
+        if (const std::uint8_t* const m = PointerAt(object, 0x20)) {
+            __m128 x = _mm_add_ss(_mm_mul_ss(Scalar(m, 0x20), Scalar(c, 8)), _mm_mul_ss(Scalar(m, 0x10), Scalar(c, 4)));
+            x = _mm_add_ss(x, _mm_mul_ss(Scalar(m, 0x0), Scalar(c, 0)));
+            x = _mm_add_ss(x, Scalar(m, 0x30));
+            __m128 y = _mm_add_ss(_mm_mul_ss(Scalar(m, 0x24), Scalar(c, 8)), _mm_mul_ss(Scalar(m, 0x14), Scalar(c, 4)));
+            y = _mm_add_ss(y, _mm_mul_ss(Scalar(m, 0x4), Scalar(c, 0)));
+            y = _mm_add_ss(y, Scalar(m, 0x34));
+            _mm_store_ss(&world[0], x);
+            _mm_store_ss(&world[1], y);
+            // The first three corners also compute an unused Z, which can raise
+            // MXCSR flags.
+            if (i < 3) {
+                __m128 z = _mm_add_ss(_mm_mul_ss(Scalar(m, 0x28), Scalar(c, 8)), _mm_mul_ss(Scalar(m, 0x18), Scalar(c, 4)));
+                z = _mm_add_ss(z, _mm_mul_ss(Scalar(m, 0x8), Scalar(c, 0)));
+                volatile float unused;
+                unused = _mm_cvtss_f32(_mm_add_ss(z, Scalar(m, 0x38)));
+                (void)unused;
+            }
+        } else {
+            RotateByHeading(world, static_cast<const std::uint8_t*>(object) + 0x10, c, deps);
+        }
+        const __m128 x = _mm_load_ss(&world[0]), y = _mm_load_ss(&world[1]);
+        if (_mm_comigt_ss(_mm_load_ss(rect + 0), x)) _mm_store_ss(rect + 0, x);
+        if (_mm_comigt_ss(x, _mm_load_ss(rect + 2))) _mm_store_ss(rect + 2, x);
+        if (_mm_comigt_ss(_mm_load_ss(rect + 3), y)) _mm_store_ss(rect + 3, y);
+        if (_mm_comigt_ss(y, _mm_load_ss(rect + 1))) _mm_store_ss(rect + 1, y);
+    }
+    return rect;
+}
+
+void CPed::AddToSectorsSlot5(void* object, const float* rect, const PedSlotDependencies& deps) {
+    float input[4];
+    std::memcpy(input, rect, sizeof input);
+    __m128 minX = _mm_load_ss(&input[0]), maxY = _mm_load_ss(&input[1]);
+    __m128 maxX = _mm_load_ss(&input[2]), minY = _mm_load_ss(&input[3]);
+    const __m128 lowest = Constant(-3000.0f), highest = Constant(3000.0f);
+    if (_mm_comigt_ss(lowest, minX)) minX = lowest;
+    // COMISS followed by JB: an unordered value is left unchanged.
+    if (_mm_comige_ss(maxX, highest)) maxX = Constant(2999.0f);
+    if (_mm_comigt_ss(lowest, minY)) minY = lowest;
+    if (_mm_comige_ss(maxY, highest)) maxY = Constant(2999.0f);
+    if (ByteAt(object, 0x24) & 0x40u) {
+        const auto cell = [](__m128 v) {
+            return _mm_cvttss_si32(_mm_add_ss(_mm_mul_ss(v, Constant(0.005f)), Constant(15.0f)));
+        };
+        // In this grid rect[3] gives the first row and rect[1] the last one.
+        const std::int32_t top = cell(minY), right = cell(maxX), left = cell(minX), bottom = cell(maxY);
+        SetField(object, 4, PackSectors(left, top, right, bottom));
+        AddToCoarseSectors(object, left, top, right, bottom, deps);
+        return;
+    }
+    const auto scaled = [](__m128 v) { return _mm_add_ss(_mm_mul_ss(v, Constant(0.02f)), Constant(60.0f)); };
+    const __m128 x0 = scaled(minX), y0 = scaled(minY), y1 = scaled(maxY);
+    const std::int32_t left = FloorToInt(x0), top = FloorToInt(y0);
+    const std::int32_t right = FloorToInt(scaled(maxX)), bottom = FloorToInt(y1);
+    SetField(object, 4, PackSectors(left, top, right, bottom));
+    std::int32_t priority = 0;
+    if ((Field(object, 0x28) & 0x3C0u) == 0x40u) priority = SectorPriority(object, deps);
+    if (top > bottom) return;
+    for (std::int32_t y = top;; ++y) {
+        if (left <= right)
+            for (std::int32_t x = left;; ++x) {
+                AddToSector(object, x, y, priority, deps);
+                if (x >= right) break;
+            }
+        if (y >= bottom) break;
+    }
+}
+
+std::uint8_t CPed::UpdateSlot29(void* object, const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    using Notify = void(__thiscall*)(void*);
+    deps.call00446970(context, object);
+    if (void* const member = PointerAt(object, 0x22C)) {
+        using Attach = void(__thiscall*)(void*, void*);
+        VirtualEntry<Attach>(member, 4)(member, object);
+    }
+    deps.call00AAF6F0(context, bytes + 0x3D0);
+    deps.call00A5CF70(context, bytes + 0x580);
+    deps.call00C28820(context, bytes + 0xBC0);
+    if (Field(object, 0x68) != 0xFFFFFFFFu) return 1;
+    if (((ByteAt(object, 0x2C) + *deps.g011DDF38) & 0x1Fu) == 0) deps.call009E6630(context, object);
+    deps.call00C28820(context, object);
+    if ((ByteAt(object, 0x26C) & 1u) || (Field(object, 0x26C) & 6u)) {
+        const float z = core::x87::Load(FloatAt(PointerAt(object, 0x20), 0x38));
+        std::memcpy(bytes + 0xB28, &z, 4);
+    }
+    deps.call0089EAB0(context, bytes + 0x27C, object);
+    void* const animation = PointerAt(object, 0xA90);
+    VirtualEntry<Notify>(animation, 8)(animation);
+    deps.call009C4590(context, PointerAt(object, 0x224));
+    const std::uint32_t held = Field(object, 0x38);
+    if (held && held == Field(object, 0x7C4) && (ByteAt(object, 0x264) & 0x40u)) deps.call00A49290(context, object);
+    const __m128 limit = Constant(10.0f);
+    for (std::uint32_t offset = 0x230; offset <= 0x234; offset += 4) {
+        const __m128 timer = Scalar(object, offset);
+        if (_mm_comigt_ss(limit, timer)) StoreScalar(object, offset, _mm_add_ss(timer, _mm_load_ss(deps.g011DDE7C)));
+    }
+    deps.call00CFAEE0(context, object);
+    deps.call0089CE20(context, object);
+    deps.call009C4940(context, PointerAt(object, 0x224));
+    deps.call0089FFB0(context, object);
+    deps.call009AC500(context, bytes + 0x2B0, object);
+    deps.call0089D3A0(context, object, 0);
+    VirtualEntry<Notify>(object, 0x120)(object);
+    if (!deps.call00426850(context, PointerAt(object, 0x224) + 0x44, 0xFE)) deps.call0089D6C0(context, object);
+    deps.call0089FE30(context, object);
+    deps.call008A0720(context, object);
+    deps.call008A74E0(context, object);
+    deps.call008A02D0(context, object);
+    deps.call008AACD0(context, object);
+    deps.call00972470(context, PointerAt(object, 0x21C) + 0x110, object);
+
+    if (((Field(object, 0x260) & 0x100000u) || bytes[0xD43]) && !(bytes[0x26C] & 4u)) {
+        const std::uint8_t timer = bytes[0xD43];
+        if (timer) bytes[0xD43] = static_cast<std::uint8_t>(timer - 1);
+        if (!(*deps.g011DDF38 & 3u)) {
+            const std::uint8_t* const matrix = PointerAt(object, 0x20);
+            const __m128 y = _mm_sub_ss(Scalar(matrix, 0x34), _mm_load_ss(deps.g011DC4E0 + 1));
+            const __m128 z = _mm_sub_ss(Scalar(matrix, 0x38), _mm_load_ss(deps.g011DC4E0 + 2));
+            const __m128 x = _mm_sub_ss(Scalar(matrix, 0x30), _mm_load_ss(deps.g011DC4E0));
+            const __m128 squared = _mm_add_ss(_mm_add_ss(_mm_mul_ss(y, y), _mm_mul_ss(z, z)), _mm_mul_ss(x, x));
+            if (_mm_comigt_ss(Constant(2500.0f), squared)) {
+                deps.call00D0D21A(context);
+                deps.call00D0D21A(context);
+            }
+        }
+    }
+
+    // Each call of 0x009F70A0 reads +0x2E and then queries virtual +0xD0.
+    using Handle = std::uint32_t(__thiscall*)(void*);
+    const auto send = [&](std::uint32_t first, std::uint32_t second) {
+        const auto index = static_cast<std::uint32_t>(
+            static_cast<std::int32_t>(static_cast<std::int16_t>(WordAt(object, 0x2E))));
+        const std::uint32_t handle = VirtualEntry<Handle>(object, 0xD0)(object);
+        deps.call009F70A0(context, handle, first, second, index);
+    };
+    const std::uint32_t flags = Field(object, 0x26C);
+    if (flags & 4u) {
+        const std::uint32_t attached = Field(object, 0xB40);
+        if (!attached) SetField(object, 0x26C, flags & 0xFFFFFFFBu);
+        else if (bytes[0x219]) deps.call0083B900(context, attached);
+        else {
+            send(1, 0);
+            send(0, 1);
+        }
+    } else if (!bytes[0x219]) {
+        send(1, 1);
+        send(0, 0);
+    }
+
+    std::uint32_t state = Field(object, 0x270);
+    state = (state & 0xFFFFFCFFu) | ((state & 0x100u) * 2u);
+    state = (state & 0xFFFFF3FFu) | ((state & 0x400u) * 2u);
+    SetField(object, 0x270, state);
+    deps.call008A2F00(context, object);
+    if (deps.call008A5700(context, object) && !bytes[0x219] && !(Field(object, 0x264) & 0x20000u) &&
+        !((bytes[0x26C] & 4u) && Field(object, 0xB40)) &&
+        !deps.call00426850(context, PointerAt(object, 0x224) + 0x44, 0x2E2)) {
+        StoreScalar(object, 0xE50, _mm_add_ss(Scalar(object, 0xE50), _mm_load_ss(deps.g011DDE7C)));
+        if (!deps.call009E6BD0(context, object, 0) || _mm_comigt_ss(Scalar(object, 0xE50), Constant(5.0f)))
+            deps.call008AA480(context, object, 0);
+    }
+    const std::uint32_t current = Field(object, 0x38);
+    if (!(current && current == Field(object, 0x7C4)) && Field(object, 0xE14)) {
+        const __m128 remaining = _mm_sub_ss(Scalar(object, 0xE18), _mm_load_ss(deps.g011DDE7C));
+        StoreScalar(object, 0xE18, remaining);
+        if (_mm_comigt_ss(_mm_setzero_ps(), remaining)) SetField(object, 0xE14, 0);
+    }
+    if (bytes[0x118] & 1u) {
+        SetField(object, 0xE60, 0);
+    } else {
+        __m128 total = _mm_add_ss(_mm_load_ss(deps.g011DDE7C), Scalar(object, 0xE60));
+        const __m128 cap = Constant(60.0f);
+        if (!_mm_comigt_ss(cap, total)) total = cap;
+        StoreScalar(object, 0xE60, total);
+    }
+    deps.call008A2CF0(context, object);
+    if (!(bytes[0xF4] & 4u)) bytes[0x63] = 0xFF;
+    return 1;
+}
+// Slots 4, 35, 39 and 42.
+void CPed::AddToSectorsSlot4(void* object, const PedSlotDependencies& deps) {
+    if ((Field(object, 0x28) & 0x3C0u) == 0x40u) {
+        deps.call009E6D80(deps.context, object);
+        return;
+    }
+    std::int32_t innerMinimum = 0, outerMinimum = 0, innerMaximum = 0, outerMaximum = 0;
+    deps.call009E0090(deps.context, object, &innerMinimum, &outerMinimum, &innerMaximum, &outerMaximum);
+    std::int32_t outer = outerMinimum;
+    if (outer > outerMaximum) return;
+    do {
+        if (innerMinimum <= innerMaximum) {
+            std::int32_t inner = innerMinimum;
+            const std::uint32_t row = (static_cast<std::uint32_t>(outer) & 15u) << 4;
+            do {
+                std::uint8_t* const record =
+                    deps.address011A7160 + ((static_cast<std::uint32_t>(inner) & 15u) + row) * 20u;
+                std::uint8_t* head = nullptr; // the original faults when it stays null
+                switch ((Field(object, 0x28) >> 6) & 15u) {
+                case 2: head = record; break;
+                case 3: head = record + 4; break;
+                case 4: head = record + 8; break;
+                case 6: head = deps.address011A8568 + 4 +
+                            static_cast<std::uint32_t>(ClampCell(inner) + 120 * ClampCell(outer)) * 12u; break;
+                default: break;
+                }
+                void* const entry = deps.call0096D520(deps.context, Pointer(*deps.g01706E98));
+                void* node = nullptr;
+                if (entry) {
+                    void* const link = LinkSector(object, head, deps);
+                    SetField(entry, 4, Address(link));
+                    SetField(entry, 8, Address(record));
+                    SetField(entry, 0, Address(head));
+                    node = entry;
+                }
+                SetField(node, 0xC, 0);
+                SetField(node, 0x10, Field(object, 0x70));
+                if (const std::uint32_t next = Field(object, 0x70)) SetField(Pointer(next), 0xC, Address(node));
+                SetField(object, 0x70, Address(node));
+                ++inner;
+            } while (inner <= innerMaximum);
+        }
+        ++outer;
+    } while (outer <= outerMaximum);
+}
+
+std::uint32_t CPed::CreateEffectsSlot35(void* object, std::uint32_t mode, std::uint32_t second, std::uint32_t third,
+                                        const PedSlotDependencies& deps) {
+    void* const context = deps.context;
+    if (mode == 1 && *deps.g01135BCC) return 0;
+    const auto* const info = static_cast<const std::uint8_t*>(
+        deps.table015F73B0[static_cast<std::int16_t>(WordAt(object, 0x2E))]);
+    using Query = const std::uint8_t*(__thiscall*)(void*);
+    const auto query = [&] { return VirtualEntry<Query>(object, 0xD0)(object); };
+    const std::uint8_t flag = (query()[0x72] & 8u) ? 1 : (PointerAt(info, 0x128)[2] ? 0 : 1);
+    const auto* const bytes = static_cast<const std::uint8_t*>(object);
+    if (!(bytes[0x24] & 0x20u) || (bytes[0x29C] & 2u)) return 0;
+    const bool restricted = info[0x8C] != 0;
+    if (restricted && !(Field(Pointer(*deps.g015349DC), 0x8E8) & 0x1000000u)) return 0;
+    if (bytes[0x26C] & 4u) {
+        const std::uint8_t* const member = PointerAt(object, 0xB40);
+        if (member && Field(member, 0x6C) && bytes[0x219]) {
+            const std::uint8_t limit =
+                static_cast<const std::uint8_t*>(deps.call00426AB0(context, object))[0xFE8];
+            if (static_cast<std::uint8_t>(third) >= limit) third = (third & 0xFFFFFF00u) | limit;
+        }
+    }
+    const auto type = [&] {
+        return static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(WordAt(object, 0x2E))));
+    };
+    // +E1C unless 444370 returns true; the x87 load happens at the argument.
+    const auto intensity = [&](float& value) {
+        value = 0.0f;
+        if (!deps.call00444370(context)) _mm_store_ss(&value, Scalar(object, 0xE1C));
+    };
+    const auto bits = [](const float& value) {
+        const float loaded = core::x87::Load(value);
+        std::uint32_t result;
+        std::memcpy(&result, &loaded, 4);
+        return result;
+    };
+    const auto flags28 = [&] { return (Field(object, 0x28) >> 0x1C) & 0xFFFFFF01u; };
+    const bool direct = restricted && bytes[0x219];
+    std::uint32_t saved = 0;
+    if (direct) {
+        const void* const found = deps.call00426AB0(context, object);
+        const bool inUse = found && Field(deps.call00426AB0(context, object), 0x1354) == 2;
+        PointerAt(object, 0xEA8)[0x5C] = inUse ? 1 : 0;
+        float value;
+        intensity(value);
+        if (mode != 3 || static_cast<std::uint8_t>(third) > 0x61) {
+            void* const created = deps.call007BDD80(context, 0x3B0, 0);
+            void* result = nullptr;
+            if (created) {
+                const std::uint32_t byte5B = bytes[0x5B], kind = type(), intensityBits = bits(value);
+                const std::uint32_t r1 = deps.call004479A0(context, object);
+                const std::uint32_t r2 = deps.call00447A20(context, object);
+                const std::uint32_t arguments[] = { kind, Field(object, 0xEA8), r2, mode, third, byte5B, r1,
+                                                    second, intensityBits, 0 };
+                result = deps.call007C2B00(context, created, arguments);
+            }
+            deps.call00404E90(context, result);
+        }
+    } else {
+        saved = Field(PointerAt(object, 0x34), 4);
+        if (query()[0x72] & 0x10u) {
+            if (!mode) {
+                void* const created = deps.call007BDD80(context, 0x1C, mode);
+                void* result = nullptr;
+                if (created) {
+                    const std::uint32_t byte5B = bytes[0x5B];
+                    const std::uint32_t r2 = deps.call00447A20(context, object);
+                    const std::uint32_t arguments[] = { r2, mode, third, byte5B, second };
+                    result = deps.call007C30E0(context, created, arguments);
+                }
+                deps.call00404E90(context, result);
+            }
+        } else {
+            float value;
+            intensity(value);
+            const std::uint32_t member254 =
+                deps.call009E2390(context, static_cast<std::uint8_t*>(object) + 0x238) ? Field(object, 0x254) : 0;
+            void* const created = deps.call007BDD80(context, 0xA0, 0);
+            void* result = nullptr;
+            if (created) {
+                const std::uint32_t intensityBits = bits(value), byte5B = bytes[0x5B];
+                const std::uint32_t field21C = Field(object, 0x21C), kind = type(), packed = flags28();
+                const std::uint32_t r1 = deps.call004479A0(context, object);
+                const std::uint32_t r2 = deps.call00447A20(context, object);
+                const std::uint32_t arguments[] = { kind, field21C, r2, saved, mode, third, byte5B, r1, flag,
+                                                    second, 0, packed, intensityBits, member254 };
+                result = deps.call007C2BF0(context, created, arguments);
+            }
+            deps.call00404E90(context, result);
+        }
+    }
+    if ((query()[0x72] & 0x20u) || bytes[0x219]) {
+        void* const created = deps.call007BDD80(context, 0xC0, 0);
+        void* result = nullptr;
+        if (created) {
+            const std::uint32_t packed = flags28(), byte5B = bytes[0x5B];
+            const std::uint32_t field21C = Field(object, 0x21C), kind = type();
+            const std::uint32_t r1 = deps.call004479A0(context, object);
+            const std::uint32_t r2 = deps.call00447A20(context, object);
+            // Outside the direct case the upper bytes come from [[+34]+4].
+            const std::uint32_t mixed = (saved & 0xFFFFFF00u) | byte5B;
+            const std::uint32_t arguments[] = { kind, r2, field21C + 0x80u, mode, third, mixed, r1, flag,
+                                                second, packed };
+            result = deps.call007C2D50(context, created, arguments);
+        }
+        deps.call00404E90(context, result);
+    }
+    return 0;
+}
+
+float* CPed::GetPositionSlot39(void* object, float* output, const PedSlotDependencies& deps) {
+    const std::uint32_t current = Field(object, 0x38);
+    if (!(ByteAt(object, 0xF4) & 0x40u) && !(current && current == Field(object, 0x7C4))) {
+        const std::uint8_t* const matrix = PointerAt(object, 0x20);
+        const float x = core::x87::Load(FloatAt(matrix, 0x30));
+        const __m128 y = Scalar(matrix, 0x34), z = Scalar(matrix, 0x38);
+        std::memcpy(output, &x, 4);
+        _mm_store_ss(output + 1, y);
+        _mm_store_ss(output + 2, z);
+        const float w = core::x87::Load(FloatAt(matrix, 0x3C));
+        std::memcpy(output + 3, &w, 4);
+        return output;
+    }
+    using Index = std::uint32_t(__thiscall*)(const void*, std::uint32_t);
+    const auto part = [&](std::uint32_t which) {
+        const void* const info = deps.table015F73B0[static_cast<std::int16_t>(WordAt(object, 0x2E))];
+        const std::uint32_t index = VirtualEntry<Index>(info, 0x38)(info, which);
+        return static_cast<const std::uint8_t*>(deps.call00447A60(deps.context, object, index));
+    };
+    const std::uint8_t* matrix = part(6);
+    const __m128 x1 = Scalar(matrix, 0x30), y1 = Scalar(matrix, 0x34), z1 = Scalar(matrix, 0x38);
+    matrix = part(3);
+    const __m128 x2 = Scalar(matrix, 0x30), y2 = Scalar(matrix, 0x34), z2 = Scalar(matrix, 0x38);
+    const __m128 k3 = _mm_load_ss(deps.g00D79274), k6 = _mm_load_ss(deps.g00DCC5F8);
+    _mm_store_ss(output, _mm_add_ss(_mm_mul_ss(x1, k6), _mm_mul_ss(x2, k3)));
+    _mm_store_ss(output + 1, _mm_add_ss(_mm_mul_ss(y1, k6), _mm_mul_ss(y2, k3)));
+    _mm_store_ss(output + 2, _mm_add_ss(_mm_mul_ss(z1, k6), _mm_mul_ss(z2, k3)));
+    output[3] = 0.0f;
+    return output;
+}
+
+std::uint32_t CPed::CreateMembers7BCSlot42(void* object, const PedSlotDependencies& deps) {
+    void* const context = deps.context;
+    const std::int32_t index = static_cast<std::int16_t>(WordAt(object, 0x2E));
+    const std::uint32_t matrix = Field(object, 0x20);
+    const auto* const info = static_cast<const std::uint8_t*>(deps.table015F73B0[index]);
+    const auto allocate = [&](const std::uint8_t* pool) {
+        return deps.call0096D520(context, Pointer(Field(pool, 0)));
+    };
+    void* first = allocate(deps.g01706658);
+    if (first) first = deps.call00C70E60(context, first, 8);
+    deps.call00686A20(context, first, Field(info, 4), matrix);
+    deps.call00686AD0(context, first, 4, 1);
+    deps.call0089C350(context, object, first);
+    void* memory = deps.call004011D0(context, 0x380);
+    SetField(object, 0x7BC, Address(memory ? deps.call006AC130(context, memory) : nullptr));
+    memory = deps.call004011D0(context, 0x2C);
+    void* const second = memory ? deps.call0069AD80(context, memory, 0) : nullptr;
+    std::uint8_t* member = PointerAt(object, 0x7BC);
+    using Attach = void(__thiscall*)(void*, void*, void*);
+    VirtualEntry<Attach>(member, 4)(member, first, second);
+    float vector[4] = { 0.0f, 0.0f, 0.0f, 0.0f }; // the original computes three components
+    _mm_store_ss(vector + 1, _mm_load_ss(deps.g00D50398));
+    deps.call006AC410(context, PointerAt(object, 0x7BC), 0, vector);
+    deps.call0069ADF0(context, second, PointerAt(object, 0x7BC));
+    if (Field(info, 8)) {
+        void* other = allocate(deps.g01706660);
+        if (other) other = deps.call00C72280(context, other, 0xF, Field(info, 8), matrix, 0);
+        deps.call00686AD0(context, other, 4, 1);
+        SetField(other, 0x60, Field(other, 0x60) | 8u);
+        deps.call0089C370(context, object, other);
+        using Start = void(__thiscall*)(void*, std::uint32_t);
+        VirtualEntry<Start>(other, 0xA0)(other, 0);
+        SetField(object, 0x38, Field(object, 0x7C4));
+    } else {
+        SetField(object, 0x38, Field(object, 0x7C0));
+    }
+    StoreScalar(object, 0x120, _mm_load_ss(deps.g00D85E58));
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    return deps.call00C6E8E0(context, bytes + 0x124, bytes + 0x7D0, 0x15, 2, object, 0);
+}
 } }

@@ -1,7 +1,7 @@
 ﻿{
     "passed":  true,
     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
+    "asi_sha256":  "8bac8e7012fbcbb24a9313717b43e0f2a53831ffeadb3a03772218967b4bbf40",
     "implementation_sha256":  "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
     "probe_sha256":  "ab1dfbde5dc210a39d18058ea304aad3f8919014a4d927eda11f4850e3ed9563",
     "additional_source_sha256":  {
@@ -19,17 +19,17 @@
                    "extra_fields_scope":  "isolated-buffer-only",
                    "failures":  0,
                    "exceptions":  0,
-                   "player":  "0x066ABE70",
+                   "player":  "0x06DB3DF0",
                    "live_writes":  "same-value only",
                    "replacement_installed":  false
                },
     "baseline":  {
-                     "date":  "2026-12-31T14:27:42.8172406-06:00",
+                     "date":  "2026-12-31T15:38:47.4228502-06:00",
                      "passed":  true,
                      "forced_stop":  false,
                      "exit_code":  0,
                      "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-                     "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
+                     "asi_sha256":  "8bac8e7012fbcbb24a9313717b43e0f2a53831ffeadb3a03772218967b4bbf40",
                      "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
                      "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
                      "result":  {
@@ -39,20 +39,20 @@
                                     "calls":  64,
                                     "failures":  0,
                                     "exceptions":  0,
-                                    "ticks":  253,
-                                    "entity":  "0x066ABE70",
-                                    "matrix":  "0x07CC43F0",
+                                    "ticks":  252,
+                                    "entity":  "0x06DB3DF0",
+                                    "matrix":  "0x083CC3D0",
                                     "position":  [
-                                                     -0.000624023145,
-                                                     -0.000945957087,
-                                                     -0.0100731272
+                                                     -0.000699880242,
+                                                     -0.000993743655,
+                                                     -0.0100673083
                                                  ],
                                     "game_loaded":  true,
                                     "ingame_started":  false
                                 },
-                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-142704",
+                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-153808",
                      "console":  {
-                                     "console_window":  "0x004D0A82",
+                                     "console_window":  "0x006205C8",
                                      "visible":  true,
                                      "writable":  true,
                                      "always_enabled":  true
@@ -63,12 +63,12 @@
                                           "bank_pairs":  8320,
                                           "bank_failures":  0,
                                           "hooked":  true,
-                                          "hook_calls":  369751,
+                                          "hook_calls":  370898,
                                           "runtime_pairs":  4096,
                                           "runtime_failures":  0,
                                           "game_loaded":  true,
                                           "ingame_started":  true,
-                                          "script_ticks":  254
+                                          "script_ticks":  253
                                       },
                      "atStringHash_passed":  true
                  },
