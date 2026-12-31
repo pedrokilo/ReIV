@@ -13,7 +13,9 @@ Inventario estático del EXE canónico, generado el **6 de octubre de 2026**. Es
 | Destinos virtuales distintos | 9.892 |
 | Entradas de función detectadas por Ghidra | 28.035 |
 | Destinos virtuales adicionales que no figuran como entradas en Ghidra | 6.106 |
-| Direcciones de código distintas en el mapa combinado | 34.141 |
+| Entradas de función nombradas por IV-SDK.Net que no detectó Ghidra (candidatas, 31-12-2026) | 20 |
+| Candidatas estáticas de `ReIV.Tools gaps`, **sin validar** (619 fuertes, 9.149 medias, 1.680 débiles; 444 son thunks o código de excepciones) | 11.448 |
+| Direcciones de código distintas en el mapa combinado | 45.609 |
 | Declaraciones de clases/structs en los headers raíz de IV-SDK | 181 |
 | Declaraciones del SDK que coinciden por nombre con un tipo RTTI | 69 |
 | Referencias de dirección del SDK para 1.0.7.0 | 438 |
@@ -92,11 +94,13 @@ plugin_IV e IV-SDK.Net aportan nombres por dirección con el mismo criterio: `co
 | [sdk_virtual_methods.csv](sdk_virtual_methods.csv) | Wrappers virtuales explícitos del SDK, clase, índice y fuente |
 | [sdk_slot_crossrefs.csv](sdk_slot_crossrefs.csv) | Nombres candidatos por slot, criterio de coincidencia y procedencia |
 | [function_entries.csv](function_entries.csv) | Entradas de Ghidra en secciones ejecutables, sin equipararlas a funciones validadas |
-| [code_addresses.csv](code_addresses.csv) | Entradas de Ghidra y destinos virtuales adicionales, sin duplicar direcciones |
+| [code_addresses.csv](code_addresses.csv) | Entradas de Ghidra, destinos virtuales y candidatas (IV-SDK.Net y estáticas, con `strength` y `shape`), sin duplicar direcciones |
+| [CatalogGaps.md](CatalogGaps.md) | Cobertura de `.text` y candidatas estáticas ([CSV](discovered_functions.csv), [huecos](text_gaps.csv)) |
 | [sdk_classes.csv](sdk_classes.csv) | Declaraciones del SDK y sus coincidencias RTTI por nombre |
 | [sdk_addresses.csv](sdk_addresses.csv) | Direcciones del SDK, archivo y línea de origen |
 | [plugin_iv_patterns.csv](plugin_iv_patterns.csv) | Patrones `gpattern` de plugin_IV resueltos en el EXE, con número de coincidencias ([resumen](PluginIvPatterns.md)) |
 | [sdknet_addresses.csv](sdknet_addresses.csv) | Offsets nombrados de IV-SDK.Net para 1.0.7.0 (`1070.ini`) resueltos en el EXE |
+| [SdkNetInventory.md](SdkNetInventory.md) | Clases, `VALIDATE_SIZE`/`VALIDATE_OFFSET` de IV-SDK.Net ([clases](sdknet_classes.csv), [offsets](sdknet_offsets.csv)) y [clasificación de sus direcciones fuera del mapa](sdknet_unmapped_addresses.csv), con `tools/ReIV.Tools sdknet` |
 | [FunctionClassification.md](FunctionClassification.md) | Clasificación de funciones binarias por procedencia y estado de reversión ([CSV](function_classification.csv), `tools/ReIV.Tools`) |
 | [DependencyProvenance.md](DependencyProvenance.md) | Procedencia de las dependencias externas de los cuerpos de CPlayerPed ([CSV](dependency_provenance.csv)) |
 | [SdkCrossReference.md](SdkCrossReference.md) | Cruce de offsets de campos entre IV-SDK, plugin_IV e IV-SDK.Net y el layout observado de CPlayerPed || [historical_references.csv](historical_references.csv) | Direcciones del documento, línea, contexto y versión cuando aparece en esa misma línea |

@@ -261,6 +261,35 @@ def main():
         additional.append(dict(va=va,rva=hx(address-pe.base),name='virtual_entry_'+va[2:],
             sdk_names=';'.join(dict.fromkeys(sdk_index[va])),body_bytes='',section=pe.section(address)['name'],
             thunk='unknown',calling_convention='unknown',source='RTTI_vtable',status='vtable_target_candidate'))
+    # Entradas de función que IV-SDK.Net nombra y Ghidra no detectó (clasificadas por tools/ReIV.Tools sdknet).
+    sdknet=ROOT/'docs/MemoryMap/sdknet_unmapped_addresses.csv'
+    if sdknet.exists():
+        present={f['va'] for f in functions+additional}
+        # Límites y convención del análisis estático (SdkNetEntryAnalysis.md); sin esto se perderían al regenerar.
+        analysis={}
+        notes=ROOT/'docs/MemoryMap/sdknet_entry_analysis.csv'
+        if notes.exists():
+            with notes.open(encoding='utf-8-sig',newline='') as file: analysis={r['va']:r for r in csv.DictReader(file)}
+        with sdknet.open(encoding='utf-8-sig',newline='') as file:
+            for row in csv.DictReader(file):
+                va=row['va']
+                if row['category']!='entrada_candidata' or va in present: continue
+                additional.append(dict(va=va,rva=row['rva'],name='sdknet_entry_'+va[2:],
+                    sdk_names=';'.join(dict.fromkeys(sdk_index[va])),body_bytes='',section=pe.section(int(va,16))['name'],
+                    thunk='unknown',calling_convention='unknown',source='IVSDKNet_1070',status='sdknet_entry_candidate'))
+                additional[-1].update((k,v) for k,v in analysis.get(va,{}).items() if k!='va' and v)
+    # Candidatas del descenso recursivo (tools/ReIV.Tools gaps): sin validar; 'shape' separa thunks y fragmentos.
+    discovered=ROOT/'docs/MemoryMap/discovered_functions.csv'
+    if discovered.exists():
+        present={f['va'] for f in functions+additional}
+        with discovered.open(encoding='utf-8-sig',newline='') as file:
+            for row in csv.DictReader(file):
+                va=row['va']
+                if va in present: continue
+                if not pe.code(int(va,16)): raise ValueError('Candidata fuera de código: '+va)
+                present.add(va)
+                row['sdk_names']=';'.join(dict.fromkeys(sdk_index[va]))
+                additional.append(row)
     all_code=sorted(functions+additional,key=lambda f:int(f['va'],16))
     rtti_by_name=defaultdict(list)
     for cls in classes: rtti_by_name[cls['name']].append(cls)
@@ -274,7 +303,12 @@ def main():
         rtti_type_records=len(classes),rtti_unique_names=len({c['mangled'] for c in classes}),
         rtti_classes_with_vtables=sum(bool(c['vtables']) for c in classes),
         vtables=len(tables),virtual_slots=len(slots),ghidra_function_entries=len(functions),
-        unique_virtual_targets=len(virtual_owners),additional_virtual_targets=len(additional),
+        unique_virtual_targets=len(virtual_owners),
+        additional_virtual_targets=sum(f['source']=='RTTI_vtable' for f in additional),
+        sdknet_entry_candidates=sum(f['source']=='IVSDKNet_1070' for f in additional),
+        static_entry_candidates=sum(f['status']=='static_entry_candidate' for f in additional),
+        static_entry_strength=dict(Counter(f['strength'] for f in additional if f['status']=='static_entry_candidate')),
+        static_entry_shape=dict(Counter(f['shape'] for f in additional if f['status']=='static_entry_candidate')),
         code_address_entries=len(all_code),sdk_classes_matching_rtti=sum(bool(d['rtti_va']) for d in sdk_classes),
         sdk_declarations=len(sdk_classes),sdk_unique_declarations=len(declarations),sdk_address_references=len(sdk_addresses),
         historical_address_mentions=len(historical),historical_reference_sha256=reference_hash,
@@ -288,14 +322,14 @@ def main():
     write_csv(output/'sdk_virtual_methods.csv',sdk_virtual_methods,['owner','name','slot','file','line','status'])
     write_csv(output/'sdk_slot_crossrefs.csv',crossrefs,['owner','vtable_va','slot','function_va','function_rva','proposed_name','match_kind','file','line','source_owner','source_slot','source_vtable_va','status'])
     write_csv(output/'function_entries.csv',functions,['rva','va','name','sdk_names','body_bytes','section','thunk','calling_convention','source','status'])
-    write_csv(output/'code_addresses.csv',all_code,['rva','va','name','sdk_names','body_bytes','section','thunk','calling_convention','source','status'])
+    write_csv(output/'code_addresses.csv',all_code,['rva','va','name','sdk_names','body_bytes','section','thunk','calling_convention','source','status','strength','boundary_before','references','first_reference_va','shape'])
     write_csv(output/'sdk_classes.csv',sdk_classes,['name','kind','rtti_va','vtables','address_references','file','line','status'])
     write_csv(output/'sdk_addresses.csv',sdk_addresses,['name','owner','kind','rva','va','section','file','line','mapped','executable','status'])
     write_csv(output/'historical_references.csv',historical,['line','heading','literal','notation','version_explicit','candidate_va','candidate_rva','mapped','section','status','context'])
     (output/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     (output/'sections.json').write_text(json.dumps(pe.sections,indent=2)+'\n',encoding='utf-8')
     dataset=dict(summary=summary,sections=pe.sections,classes=classes,vtables=tables,slots=slots,
-        functions=all_code,sdk_classes=sdk_classes,sdk=sdk_addresses,historical=historical,crossrefs=crossrefs,
+        functions=[{k:v for k,v in f.items() if k not in ('boundary_before','references','first_reference_va')} for f in all_code],sdk_classes=sdk_classes,sdk=sdk_addresses,historical=historical,crossrefs=crossrefs,
         sheets={p.stem:{'markdown':'classes/'+p.name,'json':'classes/'+p.stem+'.json'} for p in sorted((output/'classes').glob('*.md'))})
     template=(ROOT/'reversing/MemoryMap/viewer.template.html').read_text(encoding='utf-8')
     packed=base64.b64encode(gzip.compress(json.dumps(dataset,ensure_ascii=False,separators=(',',':')).encode('utf-8'),mtime=0)).decode('ascii')

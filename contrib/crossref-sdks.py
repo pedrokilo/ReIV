@@ -1,4 +1,4 @@
-"""Cruza offsets de IV-SDK, plugin_IV (Plugin SDK) e IV-SDK-DotNet con PlayerPedLayout.h.
+"""Cruza offsets de IV-SDK, plugin_IV (Plugin SDK) e IV-SDK-DotNet con el layout observado de CPlayerPed.h.
 Salida: docs/MemoryMap/SdkCrossReference.md. Una coincidencia entre SDKs es una pista, no una prueba."""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -16,12 +16,13 @@ for sdk, d in SRC.items():
         if not f.exists(): continue
         for cls, name, off in rx.findall(f.read_text(encoding='utf-8', errors='replace')):
             if cls == c: data.setdefault((c, int(off, 16)), {})[sdk] = name
-layout = (root / 'source/game/Peds/PlayerPedLayout.h').read_text(encoding='utf-8')
-ours = {int(o, 16): n for n, o in re.findall(r'(\w+);\s*//\s*\+0x([0-9A-Fa-f]+)', layout)}
+header = (root / 'source/game/Peds/CPlayerPed.h').read_text(encoding='utf-8')
+layout = re.search(r'struct PlayerPedObservedStorage\s*\{(.*?)\n\s*\};', header, re.S).group(1)
+ours = {int(o, 16): n for n, o in re.findall(r'(\w+)(?:\[\d+\])?;\s*//\s*\+0x([0-9A-Fa-f]+)', layout)}
 
 out = ['# Cruce de SDKs: IV-SDK, plugin_IV e IV-SDK.Net', '',
        'Generado por `contrib/crossref-sdks.py`. Compara los `VALIDATE_OFFSET` de CEntity, CDynamicEntity, CPhysical y CPed. '
-       'Una coincidencia entre SDKs es una pista; **el ejecutable decide**. `PlayerPedLayout.h` aporta los offsets observados en cuerpos del EXE.', '']
+       'Una coincidencia entre SDKs es una pista; **el ejecutable decide**. `PlayerPedObservedStorage` de `CPlayerPed.h` aporta los offsets observados en cuerpos del EXE.', '']
 cnt = {s: sum(1 for v in data.values() if s in v) for s in SRC}
 out += ['## Cobertura', '', '| SDK | Offsets nombrados (4 clases) |', '| --- | ---: |'] + [f'| {s} | {n} |' for s, n in cnt.items()] + ['']
 conf = [(k, v) for k, v in sorted(data.items()) if len(set(v.values())) > 1]
@@ -34,7 +35,7 @@ out += ['', '## Offsets nombrados distinto entre SDKs', '', '| Clase | Offset | 
 for (c, o), v in conf:
     out.append(f'| {c} | 0x{o:X} | ' + ' | '.join(f'`{v[s]}`' if s in v else '' for s in SRC) + ' |')
 hit = sorted({o for (c, o) in data if o in ours})
-out += ['', '## Layout observado de CPlayerPed con nombre en algún SDK', '', f'{len(hit)} offsets de `PlayerPedLayout.h` tienen nombre en al menos un SDK.', '',
+out += ['', '## Layout observado de CPlayerPed con nombre en algún SDK', '', f'{len(hit)} offsets de `PlayerPedObservedStorage` (`CPlayerPed.h`) tienen nombre en al menos un SDK.', '',
         '| Offset | Layout observado | ' + ' | '.join(SRC) + ' |', '| ---: | --- | ' + ' | '.join('---' for _ in SRC) + ' |']
 for o in hit:
     names = {}
@@ -52,7 +53,7 @@ for r in _rows('sdk_addresses.csv'):
         _a[(r['owner'], r['name'].split('::')[-1])] = r['va'].lower()
 _b = {(r['owner'], r['name']): r['va'].lower() for r in _rows('sdknet_addresses.csv') if r['kind'] == 'function_or_code'}
 _c = {(r['owner'], r['name']): r['target_va'].lower() for r in _rows('plugin_iv_patterns.csv') if r['kind'] == 'function_start' and r['target_va']}
-_ghidra = {r['va'].lower() for r in _rows('code_addresses.csv')}
+_ghidra = {r['va'].lower() for r in _rows('code_addresses.csv') if r['source'] != 'IVSDKNet_1070' and r['status'] != 'static_entry_candidate'}
 out += ['', '## Acuerdo de direcciones de funciones', '',
         'Para cada par de referencias se comparan las funciones con el mismo propietario y nombre. Un desacuerdo no dice cuál es correcta: hay que decidirlo con el desensamblado.', '',
         '| Par | Nombres en común | Misma dirección | Distinta dirección |', '| --- | ---: | ---: | ---: |']

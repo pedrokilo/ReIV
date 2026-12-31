@@ -34,6 +34,9 @@
     <Compile Include="AuditReport.cs" />
     <Compile Include="SplitHeader.cs" />
     <Compile Include="StampEvidence.cs" />
+    <Compile Include="SdkNetReport.cs" />
+    <Compile Include="CatalogGapReport.cs" />
+    <Compile Include="DrawRectBank.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

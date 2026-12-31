@@ -14,7 +14,9 @@ try {
     $env:LIB = "${tool}/lib/x86;C:/Program Files (x86)/Windows Kits/10/Lib/${version}/ucrt/x86;C:/Program Files (x86)/Windows Kits/10/Lib/${version}/um/x86"
     $env:PATH = "${tool}/bin/Hostx64/x86;" + $env:PATH
     New-Item -ItemType Directory -Force build/player-state-check-obj | Out-Null
-    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /std:c++17 /O2 /EHsc /I source reversing/PlayerPedStateHelpers/check.cpp source/game/Peds/CPlayerPed.cpp /Febuild/player-state-check.exe /Fobuild/player-state-check-obj/
+    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /c /std:c++17 /O2 /arch:IA32 /I source source/core/X87.cpp /Fobuild/player-state-check-obj/X87.obj
+    if ($LASTEXITCODE -ne 0) { throw 'x87 helper compilation failed' }
+    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /std:c++17 /O2 /EHsc /I source reversing/PlayerPedStateHelpers/check.cpp source/game/Peds/CPlayerPed.cpp build/player-state-check-obj/X87.obj /Febuild/player-state-check.exe /Fobuild/player-state-check-obj/
     if ($LASTEXITCODE -ne 0) { throw 'Native comparison compilation failed' }
     $output = & build/player-state-check.exe
     if ($LASTEXITCODE -ne 0) { throw "Comparison failed: $output" }
@@ -26,7 +28,7 @@ try {
         failures = $result.failures
         scope = $result.scope
         in_game = $false
-        implementation_kind = 'C++ and MSVC x86 caller reconstruction with external dependencies'
+        implementation_kind = 'C++ reconstruction with external dependencies'
         comparisons_per_body = 24576
         source_defining_cpp_class_confirmed = $false
         exe_sha256 = $static.exe_sha256

@@ -10,24 +10,24 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Medida | Cantidad |
 | --- | ---: |
-| Headers | 4,053 |
+| Headers | 4,054 |
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
 | — escritos a mano con código | 2 |
-| — de solo datos o declaraciones (sin cuerpos de función) | 35 |
-| Archivos `.cpp` | 28 |
-| Headers con su `.cpp` | 27 |
-| Headers sin `.cpp` | 4,026 |
+| — de solo datos o declaraciones (sin cuerpos de función) | 36 |
+| Archivos `.cpp` | 31 |
+| Headers con su `.cpp` | 30 |
+| Headers sin `.cpp` | 4,024 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
 | `.cpp` sin `.h` | 1 |
 | Archivos con ensamblador (`__asm` o `naked`) | 3 |
-| Bloques `__asm` | 59 |
-| Funciones `naked` | 20 |
+| Bloques `__asm` | 32 |
+| Funciones `naked` | 11 |
 
 ## Headers sin `.cpp` por carpeta
 
 | Carpeta | Headers | De tipos RTTI | A mano o datos | Con `.cpp` | Sin `.cpp` | Con ensamblador |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `core` | 4 | 0 | 4 | 2 | 2 | 0 |
+| `core` | 5 | 0 | 5 | 3 | 2 | 0 |
 | `external` | 48 | 48 | 0 | 0 | 48 | 0 |
 | `game/Cutscene` | 1 | 1 | 0 | 0 | 1 | 0 |
 | `game/Objects` | 2 | 2 | 0 | 0 | 2 | 0 |
@@ -45,7 +45,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/modelinfo` | 7 | 7 | 0 | 0 | 7 | 0 |
 | `game/network` | 159 | 159 | 0 | 0 | 159 | 0 |
 | `game/physics` | 30 | 30 | 0 | 0 | 30 | 0 |
-| `game/renderer` | 137 | 137 | 0 | 0 | 137 | 0 |
+| `game/renderer` | 137 | 137 | 0 | 2 | 135 | 0 |
 | `game/scene` | 11 | 11 | 0 | 1 | 10 | 0 |
 | `game/script` | 5 | 5 | 0 | 0 | 5 | 0 |
 | `game/shaders` | 8 | 8 | 0 | 0 | 8 | 0 |
@@ -69,9 +69,10 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | Header | Líneas | Cuerpos en el header | `.cpp` | Ensamblador |
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16002 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16007 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
+| [source/core/X87.h](../source/core/X87.h) | 11 | 0 | sí | no |
 | [source/hooks/ARTComplexProbe.h](../source/hooks/ARTComplexProbe.h) | 49 | 0 | sí | no |
 | [source/hooks/ARTExtraProbe.h](../source/hooks/ARTExtraProbe.h) | 51 | 0 | sí | no |
 | [source/hooks/ARTFixtureProbe.h](../source/hooks/ARTFixtureProbe.h) | 67 | 0 | sí | no |
@@ -117,7 +118,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 
 | Archivo | Bloques `__asm` | Funciones `naked` |
 | --- | ---: | ---: |
-| [source/game/Peds/CPlayerPed.cpp](../source/game/Peds/CPlayerPed.cpp) | 40 | 17 |
+| [source/game/Peds/CPlayerPed.cpp](../source/game/Peds/CPlayerPed.cpp) | 13 | 8 |
 | [source/game/Peds/CPlayerPed.h](../source/game/Peds/CPlayerPed.h) | 3 | 3 |
 | [source/hooks/PlayerPedProbe.cpp](../source/hooks/PlayerPedProbe.cpp) | 16 | 0 |
 

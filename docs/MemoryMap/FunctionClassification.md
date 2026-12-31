@@ -10,60 +10,73 @@ Este documento es una **clasificación de funciones binarias** (*Binary Function
 
 - **Procedencia** (por el propietario RTTI del destino o, si solo hay nombre de referencia, por el espacio de nombres del nombre): GTA IV (juego), RAGE (motor), ART (NaturalMotion), NMutils, compartida entre varios orígenes o sin procedencia identificada. **No** distingue CRT, RenderWare-equivalente ni código generado: eso exige desensamblado y queda como *sin procedencia identificada*.
 - **Estado de reversión**, en este orden: **Completamente revertidas** (reconstruida y con prueba aprobada), **Parcialmente revertidas** (reconstruida sin prueba aprobada), **Sin revertir** (procedencia identificada, sin reconstrucción) y **Desconocido** (sin procedencia).
-- Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra y los destinos de vtables.
+- Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra, los destinos de vtables y el recorrido estático de `ReIV.Tools gaps`.
+- Las **candidatas estáticas** (`static_entry_candidate`) están **sin validar**. Las que son código generado (thunks y fragmentos o manejadores de excepciones) figuran en el CSV con `counted=0` y **no** entran en las tablas de estado y procedencia.
+
+## Origen de las entradas
+
+| Estado de la entrada | Fuerte | Media | Débil | Total | De ellas, no contadas |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ghidra_candidate` | — | — | — | 28,035 | 0 |
+| `static_entry_candidate` | 619 | 9,149 | 1,680 | 11,448 | 444 |
+| `vtable_target_candidate` | — | — | — | 6,106 | 0 |
+| `sdknet_entry_candidate` | — | — | — | 20 | 0 |
+| **Total** | | | | 45,609 | 444 |
+
+Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vacio` 241; `fragmento_eh` 46; `manejador_eh` 5.
 
 ## Resumen
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 43/34,141 · 0.13% |
-| Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/34,141 · 0.00% |
-| Sin revertir | `██████░░░░░░░░░░░░░░` | 10,131/34,141 · 29.67% |
-| Desconocido | `██████████████░░░░░░` | 23,967/34,141 · 70.20% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 51/45,165 · 0.11% |
+| Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,148/45,165 · 22.47% |
+| Desconocido | `███████████████░░░░░` | 34,966/45,165 · 77.42% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 40 | 0 | 5,493 | 0 | 5,533 |
-| RAGE (motor) | 1 | 0 | 4,032 | 0 | 4,033 |
+| GTA IV (juego) | 45 | 0 | 5,512 | 0 | 5,557 |
+| RAGE (motor) | 1 | 0 | 4,033 | 0 | 4,034 |
 | ART (NaturalMotion) | 0 | 0 | 187 | 0 | 187 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
-| Compartida entre varios origenes | 2 | 0 | 416 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 23,967 | 23,967 |
-| **Total** | 43 | 0 | 10,131 | 23,967 | 34,141 |
+| Compartida entre varios origenes | 5 | 0 | 413 | 0 | 418 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,966 | 34,966 |
+| **Total** | 51 | 0 | 10,148 | 34,966 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 23,967 |
-| RTTI/vtable, referencia o catalogo con propietario | 9,986 |
-| solo nombre de referencia (SDK) | 188 |
+| ninguna | 34,966 |
+| RTTI/vtable, referencia o catalogo con propietario | 9,990 |
+| solo nombre de referencia (SDK) | 209 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 43 entradas
+### Completamente revertidas · 51 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 43 |
+| `.text` | 51 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 10,131 entradas
+### Sin revertir · 10,148 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 10,131 |
+| `.text` | 10,148 |
 
-### Desconocido · 23,967 entradas
+### Desconocido · 34,966 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 23,967 |
+| `.text` | 34,966 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

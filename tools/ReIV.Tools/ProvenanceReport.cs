@@ -26,6 +26,10 @@ namespace ReIV.Tools
             public long Va;
             public string Section = "", Kind = "codigo", Provenance = Unknown, Basis = "ninguna", Status = "Desconocido";
             public int BodyBytes;
+            public string Source = "", Evidence = "", Strength = "";
+            public bool Candidate { get { return Evidence == "static_entry_candidate"; } }
+            /// <summary>Las candidatas estaticas que son codigo generado (thunks, fragmentos EH) no cuentan como funciones.</summary>
+            public bool Counted { get { return !Candidate || Kind == "codigo" || Kind == "retorno_vacio"; } }
             public List<string> Owners = new List<string>();
             public List<string> Names = new List<string>();
         }
@@ -97,7 +101,11 @@ namespace ReIV.Tools
             {
                 var e = Classify(Csv.Hex(r.Get("va")), owners, names, reconstructed, sections);
                 e.Section = r.Get("section");
-                e.Kind = r.Get("thunk") == "true" ? "thunk" : "codigo";
+                e.Source = r.Get("source");
+                e.Evidence = r.Get("status");
+                e.Strength = r.Get("strength");
+                var shape = r.Get("shape");
+                e.Kind = shape.Length > 0 && shape != "cuerpo" ? shape : r.Get("thunk") == "true" ? "thunk" : "codigo";
                 int bytes; int.TryParse(r.Get("body_bytes"), out bytes); e.BodyBytes = bytes;
                 entries[e.Va] = e;
             }
@@ -153,13 +161,15 @@ namespace ReIV.Tools
             var memory = Path.Combine(root, "docs", "MemoryMap");
             var ordered = entries.Values.OrderBy(e => e.Va).ToList();
             Csv.Write(Path.Combine(memory, "function_classification.csv"),
-                new[] { "va", "rva", "section", "kind", "body_bytes", "provenance", "basis", "status", "owners", "reference_names" },
+                new[] { "va", "rva", "section", "kind", "body_bytes", "provenance", "basis", "status", "owners", "reference_names", "source", "entry_status", "strength", "counted" },
                 ordered.Select(e => (IList<string>)new[]
                 {
                     "0x" + e.Va.ToString("x8"), "0x" + (e.Va - Repo.ImageBase).ToString("x8"), e.Section, e.Kind, e.BodyBytes.ToString(),
-                    e.Provenance, e.Basis, e.Status, Cap(e.Owners, 8), Cap(e.Names, 6)
+                    e.Provenance, e.Basis, e.Status, Cap(e.Owners, 8), Cap(e.Names, 6), e.Source, e.Evidence, e.Strength, e.Counted ? "1" : "0"
                 }));
 
+            var all = ordered;
+            ordered = all.Where(e => e.Counted).ToList();
             var provenances = new[] { "GTA IV (juego)", "RAGE (motor)", "ART (NaturalMotion)", "NMutils", Shared, Unknown };
             var sb = new StringBuilder();
             sb.AppendLine("# Clasificación de funciones binarias");
@@ -174,7 +184,19 @@ namespace ReIV.Tools
             sb.AppendLine();
             sb.AppendLine("- **Procedencia** (por el propietario RTTI del destino o, si solo hay nombre de referencia, por el espacio de nombres del nombre): GTA IV (juego), RAGE (motor), ART (NaturalMotion), NMutils, compartida entre varios orígenes o sin procedencia identificada. **No** distingue CRT, RenderWare-equivalente ni código generado: eso exige desensamblado y queda como *sin procedencia identificada*.");
             sb.AppendLine("- **Estado de reversión**, en este orden: **Completamente revertidas** (reconstruida y con prueba aprobada), **Parcialmente revertidas** (reconstruida sin prueba aprobada), **Sin revertir** (procedencia identificada, sin reconstrucción) y **Desconocido** (sin procedencia).");
-            sb.AppendLine("- Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra y los destinos de vtables.");
+            sb.AppendLine("- Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra, los destinos de vtables y el recorrido estático de `ReIV.Tools gaps`.");
+            sb.AppendLine("- Las **candidatas estáticas** (`static_entry_candidate`) están **sin validar**. Las que son código generado (thunks y fragmentos o manejadores de excepciones) figuran en el CSV con `counted=0` y **no** entran en las tablas de estado y procedencia.");
+            sb.AppendLine();
+            sb.AppendLine("## Origen de las entradas");
+            sb.AppendLine();
+            sb.AppendLine("| Estado de la entrada | Fuerte | Media | Débil | Total | De ellas, no contadas |");
+            sb.AppendLine("| --- | ---: | ---: | ---: | ---: | ---: |");
+            foreach (var g in all.GroupBy(e => e.Evidence).OrderByDescending(g => g.Count()))
+                sb.AppendLine("| `" + g.Key + "` | " + string.Join(" | ", new[] { "fuerte", "media", "debil" }.Select(s => g.First().Candidate ? g.Count(e => e.Strength == s).ToString("N0") : "—")) +
+                    " | " + g.Count().ToString("N0") + " | " + g.Count(e => !e.Counted).ToString("N0") + " |");
+            sb.AppendLine("| **Total** | | | | " + all.Count.ToString("N0") + " | " + all.Count(e => !e.Counted).ToString("N0") + " |");
+            sb.AppendLine();
+            sb.AppendLine("Formas de las candidatas estáticas: " + string.Join("; ", all.Where(e => e.Candidate).GroupBy(e => e.Kind).OrderByDescending(g => g.Count()).Select(g => "`" + g.Key + "` " + g.Count().ToString("N0"))) + ".");
             sb.AppendLine();
             sb.AppendLine("## Resumen");
             sb.AppendLine();
@@ -222,7 +244,7 @@ namespace ReIV.Tools
             sb.AppendLine("Detalle por dirección en [function_classification.csv](function_classification.csv).");
             sb.AppendLine();
             Repo.WriteText(Path.Combine(memory, "FunctionClassification.md"), sb.ToString());
-            Console.WriteLine("FunctionClassification: " + total.ToString("N0") + " entradas; " +
+            Console.WriteLine("FunctionClassification: " + all.Count.ToString("N0") + " entradas, " + total.ToString("N0") + " contadas; " +
                 string.Join("; ", StatusOrder.Select(s => s + " " + ordered.Count(e => e.Status == s))));
         }
 

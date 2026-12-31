@@ -115,10 +115,12 @@ namespace ReIV.Tools
             int uniqueTargets = hooks.Select(r => Csv.Hex(r.Get("rva"))).Distinct().Count();
 
             // Resultados de la clasificacion por procedencia (si ya se generaron).
-            int unidentified = 0, classifiedFunctions = 0;
+            int unidentified = 0, classifiedFunctions = 0, candidates = 0;
             foreach (var r in Csv.Read(Path.Combine(memory, "function_classification.csv")))
             {
+                if (r.Get("counted") == "0") continue;
                 classifiedFunctions++;
+                if (r.Get("entry_status") == "static_entry_candidate") candidates++;
                 if (r.Get("status") == "Desconocido") unidentified++;
             }
             int dependencyCount = Csv.Read(Path.Combine(memory, "dependency_provenance.csv")).Count;
@@ -151,7 +153,7 @@ namespace ReIV.Tools
             line("");
             line("| Dimensión | Estado actual | Qué hay que hacer |");
             line("| --- | --- | --- |");
-            line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas; " + N(unidentified) + " sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |");
+            line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas (" + N(candidates) + " candidatas estáticas sin validar); " + N(unidentified) + " sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |");
             line("| Dependencias de funciones originales eliminadas | " + N(dependencyCount) + " direcciones externas en los cuerpos de CPlayerPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |");
             int asmBlocks = 0, nakedFunctions = 0, asmFiles = 0;
             foreach (var r in Csv.Read(Path.Combine(root, "docs", "source_audit.csv")))

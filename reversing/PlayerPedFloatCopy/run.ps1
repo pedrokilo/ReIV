@@ -14,7 +14,9 @@ try {
     $env:LIB = "${tool}/lib/x86;C:/Program Files (x86)/Windows Kits/10/Lib/${version}/ucrt/x86;C:/Program Files (x86)/Windows Kits/10/Lib/${version}/um/x86"
     $env:PATH = "${tool}/bin/Hostx64/x86;" + $env:PATH
     New-Item -ItemType Directory -Force build/player-float-check-obj | Out-Null
-    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /std:c++17 /O2 /EHsc /I source reversing/PlayerPedFloatCopy/check.cpp source/game/Peds/CPlayerPed.cpp /Febuild/player-float-check.exe /Fobuild/player-float-check-obj/
+    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /c /std:c++17 /O2 /arch:IA32 /I source source/core/X87.cpp /Fobuild/player-float-check-obj/X87.obj
+    if ($LASTEXITCODE -ne 0) { throw 'x87 helper compilation failed' }
+    & (Join-Path $tool 'bin/Hostx64/x86/cl.exe') /nologo /std:c++17 /O2 /EHsc /I source reversing/PlayerPedFloatCopy/check.cpp source/game/Peds/CPlayerPed.cpp build/player-float-check-obj/X87.obj /Febuild/player-float-check.exe /Fobuild/player-float-check-obj/
     if ($LASTEXITCODE -ne 0) { throw 'Native comparison compilation failed' }
     $output = & build/player-float-check.exe
     if ($LASTEXITCODE -ne 0) { throw "Comparison failed: $output" }
@@ -26,7 +28,7 @@ try {
         failures = $result.failures
         scope = $result.scope
         in_game = $false
-        implementation_kind = 'MSVC x86 inline assembly reconstruction'
+        implementation_kind = 'C++ reconstruction with x87 loads compiled /arch:IA32'
         exe_sha256 = $static.exe_sha256
         implementation_sha256 = (Get-FileHash source/game/Peds/CPlayerPed.h -Algorithm SHA256).Hash.ToLower()
         test_sha256 = (Get-FileHash reversing/PlayerPedFloatCopy/check.cpp -Algorithm SHA256).Hash.ToLower()

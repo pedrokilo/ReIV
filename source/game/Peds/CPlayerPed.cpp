@@ -1,4 +1,5 @@
 #include "game/Peds/CPlayerPed.h"
+#include "core/X87.h"
 #include <cstdint>
 #include <cstring>
 #include <initializer_list>
@@ -7,35 +8,26 @@
 // FloatCopy
 // ======================================================================
 namespace reiv::game::player_detail {
-void CopyBlockEC0(void* object, const void* input) {
-    __asm {
-        mov ecx, object
-        mov eax, input
-        fld dword ptr [eax]
-        movss xmm0, dword ptr [eax + 4]
-        movss xmm1, dword ptr [eax + 8]
-        fstp dword ptr [ecx + 0EC0h]
-        movss dword ptr [ecx + 0EC4h], xmm0
-        movss dword ptr [ecx + 0EC8h], xmm1
-        fld dword ptr [eax + 12]
-        fstp dword ptr [ecx + 0ECCh]
-    }
+// The original order is observable when source and destination overlap: the
+// first three values are read before any store, the fourth after them. The first
+// and fourth go through x87 (signaling NaNs are quieted); the others are raw bits.
+static void CopyBlock(void* object, const void* input, std::uint32_t offset) {
+    auto* out = static_cast<std::uint8_t*>(object) + offset;
+    const auto* in = static_cast<const std::uint8_t*>(input);
+    const float first = core::x87::Load(*reinterpret_cast<const float*>(in));
+    std::uint32_t second, third;
+    std::memcpy(&second, in + 4, 4);
+    std::memcpy(&third, in + 8, 4);
+    std::memcpy(out, &first, 4);
+    std::memcpy(out + 4, &second, 4);
+    std::memcpy(out + 8, &third, 4);
+    const float fourth = core::x87::Load(*reinterpret_cast<const float*>(in + 12));
+    std::memcpy(out + 12, &fourth, 4);
 }
 
-void CopyBlockED0(void* object, const void* input) {
-    __asm {
-        mov ecx, object
-        mov eax, input
-        fld dword ptr [eax]
-        movss xmm0, dword ptr [eax + 4]
-        movss xmm1, dword ptr [eax + 8]
-        fstp dword ptr [ecx + 0ED0h]
-        movss dword ptr [ecx + 0ED4h], xmm0
-        movss dword ptr [ecx + 0ED8h], xmm1
-        fld dword ptr [eax + 12]
-        fstp dword ptr [ecx + 0EDCh]
-    }
-}
+void CopyBlockEC0(void* object, const void* input) { CopyBlock(object, input, 0xEC0); }
+
+void CopyBlockED0(void* object, const void* input) { CopyBlock(object, input, 0xED0); }
 }
 
 // ======================================================================
@@ -197,142 +189,49 @@ void PlayerPedCounter::UpdateSlot73(void* player, const PlayerPedCounterDependen
 // ProtectedValue
 // ======================================================================
 namespace reiv::game::player_detail {
-__declspec(naked) void* __fastcall WriteProtected(void* field, const ProtectedCallbacks* callbacks, float value) {
-    __asm {
-        movss xmm0, dword ptr [esp + 4]
-        push esi
-        movss dword ptr [esp + 8], xmm0
-        mov eax, dword ptr [esp + 8]
-        push eax
-        mov esi, ecx
-        mov ecx, dword ptr [esi]
-        push 0
-        push ecx
-        call dword ptr [edx]
-        mov eax, esi
-        pop esi
-        ret 4
-    }
+void* __fastcall WriteProtected(void* field, const ProtectedCallbacks* callbacks, float value) {
+    std::uint32_t bits;
+    std::memcpy(&bits, &value, 4);
+    callbacks->set(*static_cast<const std::uint32_t*>(field), 0, bits);
+    return field;
 }
 
-__declspec(naked) float __fastcall ReadProtected(void* field, const ProtectedCallbacks* callbacks) {
-    __asm {
-        push esi
-        mov esi, edx
-        push ecx
-        mov ecx, dword ptr [ecx]
-        fldz
-        lea eax, [esp]
-        fstp dword ptr [esp]
-        push eax
-        push 0
-        push ecx
-        call dword ptr [esi + 4]
-        fld dword ptr [esp]
-        pop ecx
-        pop esi
-        ret
-    }
+float __fastcall ReadProtected(void* field, const ProtectedCallbacks* callbacks) {
+    std::uint32_t bits = 0;
+    callbacks->get(*static_cast<const std::uint32_t*>(field), 0, &bits);
+    float value;
+    std::memcpy(&value, &bits, 4);
+    return core::x87::Load(value);
 }
 
-__declspec(naked) void __fastcall UpdateValueFlags(void* object, void*, float value) {
-    __asm {
-        movss xmm1, FlagThreshold50
-        movss xmm0, dword ptr [esp + 4]
-        comiss xmm1, xmm0
-        jbe flag50zero
-        mov eax, 1
-        jmp flag50done
-    flag50zero:
-        xor eax, eax
-    flag50done:
-        movss xmm1, FlagThreshold100
-        comiss xmm1, xmm0
-        mov byte ptr [ecx + 212h], al
-        jbe flag100zero
-        mov eax, 1
-        jmp flag100done
-    flag100zero:
-        xor eax, eax
-    flag100done:
-        xorps xmm1, xmm1
-        comiss xmm1, xmm0
-        mov byte ptr [ecx + 211h], al
-        jb flag0zero
-        mov eax, 1
-        mov byte ptr [ecx + 210h], al
-        movss dword ptr [ecx + 214h], xmm0
-        ret 4
-    flag0zero:
-        xor eax, eax
-        mov byte ptr [ecx + 210h], al
-        movss dword ptr [ecx + 214h], xmm0
-        ret 4
-    }
+void __fastcall UpdateValueFlags(void* object, void*, float value) {
+    auto* bytes = static_cast<std::uint8_t*>(object);
+    bytes[0x212] = FlagThreshold50 > value;
+    bytes[0x211] = FlagThreshold100 > value;
+    bytes[0x210] = 0.0f >= value;
+    std::memcpy(bytes + 0x214, &value, 4);
 }
 
-#define REIV_PLAYER_PROTECTED_SET_BODY(cleanup) \
-    __asm { fld dword ptr [esp + 4] } \
-    __asm { push esi } \
-    __asm { push edi } \
-    __asm { mov esi, ecx } \
-    __asm { mov edi, edx } \
-    __asm { push ecx } \
-    __asm { lea ecx, [esi + 0EACh] } \
-    __asm { mov edx, edi } \
-    __asm { fstp dword ptr [esp] } \
-    __asm { call WriteProtected } \
-    __asm { fld dword ptr [esp + 12] } \
-    __asm { push ecx } \
-    __asm { mov ecx, esi } \
-    __asm { fstp dword ptr [esp] } \
-    __asm { call UpdateValueFlags } \
-    __asm { pop edi } \
-    __asm { pop esi } \
-    __asm { ret cleanup }
-__declspec(naked) void __fastcall SetProtectedAndFlags(void* object, const ProtectedCallbacks* callbacks, float value) {
-    REIV_PLAYER_PROTECTED_SET_BODY(4)
+static void* ProtectedField(void* object) { return static_cast<std::uint8_t*>(object) + 0xEAC; }
+
+void __fastcall SetProtectedAndFlags(void* object, const ProtectedCallbacks* callbacks, float value) {
+    WriteProtected(ProtectedField(object), callbacks, core::x87::Load(value));
+    UpdateValueFlags(object, nullptr, core::x87::Load(value));
 }
 
-__declspec(naked) void __fastcall SetProtectedAndFlagsWithUnused(void* object, const ProtectedCallbacks* callbacks, float value, std::uint32_t unused) {
-    REIV_PLAYER_PROTECTED_SET_BODY(8)
-}
-#undef REIV_PLAYER_PROTECTED_SET_BODY
-
-__declspec(naked) void __fastcall AddProtectedAndFlags(void* object, const ProtectedCallbacks* callbacks, float value) {
-    __asm {
-        push esi
-        mov esi, ecx
-        push edi
-        push ebx
-        mov ebx, edx
-        lea edi, [esi + 0EACh]
-        mov ecx, edi
-        call ReadProtected
-        fadd dword ptr [esp + 16]
-        push ecx
-        mov ecx, edi
-        mov edx, ebx
-        fst dword ptr [esp + 20]
-        fstp dword ptr [esp]
-        call WriteProtected
-        fld dword ptr [esp + 16]
-        push ecx
-        mov ecx, esi
-        fstp dword ptr [esp]
-        call UpdateValueFlags
-        pop ebx
-        pop edi
-        pop esi
-        ret 4
-    }
+void __fastcall SetProtectedAndFlagsWithUnused(void* object, const ProtectedCallbacks* callbacks, float value, std::uint32_t) {
+    SetProtectedAndFlags(object, callbacks, value);
 }
 
-__declspec(naked) float __fastcall GetPlayerProtected(void* object, const ProtectedCallbacks* callbacks) {
-    __asm {
-        add ecx, 0EACh
-        jmp ReadProtected
-    }
+void __fastcall AddProtectedAndFlags(void* object, const ProtectedCallbacks* callbacks, float value) {
+    const float current = ReadProtected(ProtectedField(object), callbacks);
+    const float sum = core::x87::Add(current, value);
+    WriteProtected(ProtectedField(object), callbacks, sum);
+    UpdateValueFlags(object, nullptr, sum);
+}
+
+float __fastcall GetPlayerProtected(void* object, const ProtectedCallbacks* callbacks) {
+    return ReadProtected(ProtectedField(object), callbacks);
 }
 }
 
@@ -672,61 +571,27 @@ void ClearState3D8(void* player, const StateHelperDependencies& d) {
     *d.destinationF1D9D8 = bits;
 }
 
-__declspec(naked) void __fastcall StoreQuery7(void* player, const StateHelperDependencies* dependencies) {
-    __asm {
-        push esi
-        push edi
-        mov edi, edx
-        mov eax, dword ptr [ecx + 228h]
-        test eax, eax
-        jz query7null
-        lea esi, [eax + 60h]
-        jmp query7ready
-    query7null:
-        xor esi, esi
-    query7ready:
-        push 7
-        call dword ptr [edi + 8]
-        fstp dword ptr [esi + 3B4h]
-        add esp, 4
-        pop edi
-        pop esi
-        ret
-    }
+// Player info +0x60, or zero when the player has no info (the original then
+// faults on a low address).
+static std::uint32_t StateMember(const void* player) {
+    std::uint32_t info;
+    std::memcpy(&info, static_cast<const unsigned char*>(player) + 0x228, 4);
+    return info ? info + 0x60u : 0u;
 }
 
-__declspec(naked) void __fastcall StoreQuery8AndClearFlag(void* player, const StateHelperDependencies* dependencies) {
-    __asm {
-        push ebx
-        push esi
-        push edi
-        mov ebx, edx
-        mov edi, ecx
-        mov eax, dword ptr [edi + 228h]
-        test eax, eax
-        jz query8null
-        lea esi, [eax + 60h]
-        jmp query8ready
-    query8null:
-        xor esi, esi
-    query8ready:
-        push 8
-        call dword ptr [ebx + 8]
-        fstp dword ptr [esi + 3E0h]
-        mov eax, dword ptr [edi + 228h]
-        add esp, 4
-        test eax, eax
-        pop edi
-        pop esi
-        pop ebx
-        jz query8clearzero
-        and dword ptr [eax + 430h], 0FFFFFF7Fh
-        ret
-    query8clearzero:
-        xor eax, eax
-        and dword ptr [eax + 3D0h], 0FFFFFF7Fh
-        ret
-    }
+// The destination is latched before the callback. The callback result is stored
+// directly, with a single FSTP (checked in the generated code).
+void __fastcall StoreQuery7(void* player, const StateHelperDependencies* dependencies) {
+    auto* destination = reinterpret_cast<float*>(static_cast<std::uintptr_t>(StateMember(player) + 0x3B4u));
+    *destination = dependencies->query962B20(7);
+}
+
+// The flag destination is reloaded from player+228 after the callback.
+void __fastcall StoreQuery8AndClearFlag(void* player, const StateHelperDependencies* dependencies) {
+    auto* destination = reinterpret_cast<float*>(static_cast<std::uintptr_t>(StateMember(player) + 0x3E0u));
+    *destination = dependencies->query962B20(8);
+    auto* flags = reinterpret_cast<volatile std::uint32_t*>(static_cast<std::uintptr_t>(StateMember(player) + 0x3D0u));
+    *flags &= 0xFFFFFF7Fu;
 }
 }
 

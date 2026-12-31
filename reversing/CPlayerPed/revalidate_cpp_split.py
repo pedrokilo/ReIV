@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = 'ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c'
-SOURCES = ['source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp']
+SOURCES = ['source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp', 'source/core/X87.h', 'source/core/X87.cpp']
 CP = 'reversing/CPlayerPed/'
 # evidencia original -> (recuento esperado, [(check fuente, exe)])
 ITEMS = {
@@ -73,7 +73,7 @@ def main():
         items[evidence_path] = dict(comparisons=total, runs=runs, sources={s: sha(s) for s in SOURCES})
     out = dict(schema=2, passed=True, exe_sha256=CANONICAL,
                generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-               scope='Isolated Win32 banks rerun after merging the PlayerPed* modules into CPlayerPed.h/.cpp; same comparison counts as the original evidence. Not an in-game validation.',
+               scope='Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.',
                items=items)
     target = ROOT / 'reversing/CPlayerPed/evidence/cpp-split-revalidation.json'
     target.write_text(json.dumps(out, indent=2) + '\n', encoding='utf-8')

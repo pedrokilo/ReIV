@@ -1,11 +1,13 @@
 path,kind,folder,lines,has_pair,asm_blocks,naked_functions,inline_bodies
 source/core/DebugLog.cpp,cpp,core,96,1,0,0,0
 source/core/DebugLog.h,h-data,core,9,1,0,0,0
-source/core/HooksCatalog.h,h-data,core,16002,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16007,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
 source/core/ReIV.cpp,cpp,core,118,0,0,0,0
+source/core/X87.cpp,cpp,core,10,1,0,0,0
+source/core/X87.h,h-data,core,11,1,0,0,0
 source/external/ART/APILogger.h,h-rtti,external,39,0,0,0,0
 source/external/ART/ARTFeedbackInterface.h,h-rtti,external,44,0,0,0,0
 source/external/ART/AgentComponentsManager.h,h-rtti,external,40,0,0,0,0
@@ -86,7 +88,7 @@ source/game/Peds/CPedShelterAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStepAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStopAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedTriggerScriptAttractor.h,h-rtti,game/Peds,43,0,0,0,0
-source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1572,1,40,17,0
+source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1437,1,13,8,0
 source/game/Peds/CPlayerPed.h,h-rtti,game/Peds,2197,1,3,3,0
 source/game/Peds/PedIntelligence/CEntityScanner.h,h-rtti,game/Peds,39,0,0,0,0
 source/game/Peds/PedIntelligence/CEntitySeekPosCalculator.h,h-rtti,game/Peds,39,0,0,0,0
@@ -719,7 +721,8 @@ source/game/renderer/CSmashMan_ResetDrawBuckets.h,h-rtti,game/renderer,43,0,0,0,
 source/game/renderer/CSmashMan_SetDrawBuckets.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CAddModelInfoReferenceDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CAddTxdReferenceDC.h,h-rtti,game/renderer,43,0,0,0,0
-source/game/renderer/DrawLists/CBaseDC.h,h-rtti,game/renderer,45,0,0,0,0
+source/game/renderer/DrawLists/CBaseDC.cpp,cpp,game/renderer,53,1,0,0,0
+source/game/renderer/DrawLists/CBaseDC.h,h-rtti,game/renderer,65,1,0,0,0
 source/game/renderer/DrawLists/CClearRenderTargetDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CCreateRenderListGroupDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDataBlockDC.h,h-rtti,game/renderer,43,0,0,0,0
@@ -740,7 +743,8 @@ source/game/renderer/DrawLists/CDrawPtxEffectInst.h,h-rtti,game/renderer,43,0,0,
 source/game/renderer/DrawLists/CDrawRadarCircleDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawRadarMapSectionDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawRadioHudTextDC.h,h-rtti,game/renderer,44,0,0,0,0
-source/game/renderer/DrawLists/CDrawRectDC.h,h-rtti,game/renderer,44,0,0,0,0
+source/game/renderer/DrawLists/CDrawRectDC.cpp,cpp,game/renderer,60,1,0,0,0
+source/game/renderer/DrawLists/CDrawRectDC.h,h-rtti,game/renderer,74,1,0,0,0
 source/game/renderer/DrawLists/CDrawSLODPedDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawSkinnedEntityDC.h,h-rtti,game/renderer,43,0,0,0,0
 source/game/renderer/DrawLists/CDrawSpriteDC.h,h-rtti,game/renderer,44,0,0,0,0

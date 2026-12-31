@@ -4,7 +4,7 @@ $repoRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 & (Join-Path $repoRoot 'contrib/build-reiv.ps1')
 $asiHash=(Get-FileHash -LiteralPath (Join-Path $repoRoot 'bin/ReIV.asi') -Algorithm SHA256).Hash.ToLower()
 $sources=[ordered]@{}
-foreach($relative in @('source/core/ReIV.cpp','source/hooks/PlayerPedNativeProbe.h','source/game/Peds/CPlayerPed.h','reversing/CPlayerPed/CoffClone.h','reversing/CPlayerPed/NativeObserverBridge.h','reversing/CPlayerPed/NativeValidatedResolver.h','reversing/CPlayerPed/native-clone/templates.h','reversing/CPlayerPed/native-clone/native-validation.h')) {
+foreach($relative in @('source/core/ReIV.cpp','source/hooks/PlayerPedNativeProbe.h','source/game/Peds/CPlayerPed.h','source/game/Peds/CPlayerPed.cpp','source/core/X87.h','source/core/X87.cpp','reversing/CPlayerPed/CoffClone.h','reversing/CPlayerPed/NativeObserverBridge.h','reversing/CPlayerPed/NativeValidatedResolver.h','reversing/CPlayerPed/native-clone/templates.h','reversing/CPlayerPed/native-clone/native-validation.h')) {
     $sources[$relative]=(Get-FileHash -LiteralPath (Join-Path $repoRoot $relative) -Algorithm SHA256).Hash.ToLower()
 }
 $started=Get-Date

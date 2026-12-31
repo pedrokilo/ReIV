@@ -3,11 +3,41 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: CDrawRectDC
-// Layout, inheritance, signatures and behavior remain unverified.
+// Reconstructed: the six vtable slots and the constructor (isolated comparison in reversing/CDrawRectDC).
+// Other non-virtual or inline methods cannot be proven absent. Not installed in the game.
+// The RTTI/address tables below remain inventory.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
+#include "CBaseDC.h"
+
 namespace reiv { namespace game {
-class CDrawRectDC;
+
+// Field order as read by the original; names follow the IV SDK CRect.
+struct DrawRectBounds { float left, bottom, right, top; };
+
+struct DrawRectDependencies {
+    std::uint32_t baseVtable;          // original 0x00D50380
+    std::uint32_t vtable;              // original 0x00D55AB8
+    std::uint32_t* sequence;           // original 0x00F1023C
+    const float* emptyLow;             // original 0x00EBE030 (+1000000)
+    const float* emptyHigh;            // original 0x00EBE02C (-1000000)
+    void(__cdecl* release)(void*);     // 0x005B1C10
+    void(__cdecl* submit)(const DrawRectBounds*, const std::uint32_t*);  // 0x00853210
+};
+
+class CDrawRectDC : public CBaseDC {
+public:
+    // 0x007C1110. The previous m_header of the storage is an input. Returns this.
+    CDrawRectDC* Construct(const DrawRectBounds* rect, std::uint32_t color, const DrawRectDependencies& dependencies);
+    CDrawRectDC* DeletingDestructor(std::uint32_t flags, const DrawRectDependencies& dependencies);  // slot 0
+    void Draw(const DrawRectDependencies& dependencies);  // slot 1
+    static std::int32_t GetSize();        // slot 2
+    static std::int32_t GetSlot5Value();  // slot 5; meaning unknown
+
+    DrawRectBounds m_rect;   // +0x08
+    std::uint32_t m_color;   // +0x18
+};
+static_assert(sizeof(CDrawRectDC) == 0x1C, "CDrawRectDC size");
 } }
 
 namespace reiv { namespace memory_map { namespace type_efcfcd8c00c43963 {

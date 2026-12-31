@@ -31,8 +31,10 @@ The source preserves:
 - Original null-dependent low-memory fault paths; they are not executed in the
   valid-object fixture bank.
 
-The two query bodies use assembly to preserve ST0 without inserting a C++
-temporary store. The callback for 0x00962B20 remains an external dependency.
+The two query bodies are C++. Assigning the callback result straight to the
+destination compiles to a single FSTP with MSVC x86 /O2; that depends on code
+generation, so rerun the bank after changing the compiler or its options. The
+callback for 0x00962B20 remains an external dependency.
 No live hook is installed or global binding supplied by this module.
 
 Run `run.ps1` to verify the canonical EXE, compile MSVC Win32 and repeat tests.

@@ -1,9 +1,11 @@
 # CPlayerPed protected value operations
 
-`source/game/Peds/CPlayerPed.h` reconstructs four player bodies and
-three helper bodies with MSVC x86 assembly. The public operations take the real
-object pointer and an explicit `ProtectedCallbacks` dependency. Neither XLive
-ordinal is implemented or resolved by this header.
+`source/game/Peds/CPlayerPed.cpp` reconstructs four player bodies and three
+helper bodies in C++ (declarations in `CPlayerPed.h`). The x87 load and add that
+must match the original bit for bit live in `source/core/X87.cpp`, compiled with
+`/arch:IA32`. The public operations take the real object pointer and an explicit
+`ProtectedCallbacks` dependency. Neither XLive ordinal is implemented or
+resolved here.
 
 | Original VA | Operation |
 | --- | --- |

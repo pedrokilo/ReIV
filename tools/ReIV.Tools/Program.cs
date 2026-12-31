@@ -10,6 +10,9 @@ namespace ReIV.Tools
     ///   audit       audita source/: pares .h/.cpp y ensamblador en linea (docs/SourceAudit.md)
     ///   split       mueve los cuerpos de funciones libres de un header a su .cpp
     ///   stamp       vincula la evidencia de las sondas con los hashes de su .h y .cpp (tras repetir las pruebas)
+    ///   sdknet      inventaria IV-SDK.Net y clasifica sus direcciones fuera del mapa (argumento opcional: ruta del EXE)
+    ///   gaps        mide los huecos del catalogo y propone entradas de funcion nuevas (argumento opcional: ruta del EXE)
+    ///   drawrect    banco aislado de CDrawRectDC contra el EXE canonico y registro en el catalogo
     ///   all         ejecuta provenance y progress (por defecto)
     /// </summary>
     public static class Program
@@ -27,12 +30,20 @@ namespace ReIV.Tools
                     case "audit": AuditReport.Write(root); break;
                     case "split": return SplitHeader.Run(args);
                     case "stamp": return StampEvidence.Run(root);
+                    case "sdknet":
+                        SdkNetReport.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
+                        break;
+                    case "gaps":
+                        CatalogGapReport.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
+                        break;
+                    case "drawrect":
+                        return DrawRectBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
                     case "all":
                         ProvenanceReport.Write(root);
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|split|stamp]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|drawrect]");
                         return 2;
                 }
                 return 0;

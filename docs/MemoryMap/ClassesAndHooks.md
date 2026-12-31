@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 15,995 |
+| Entradas del catálogo de hooks | 16,000 |
 | Tipos con entradas asociadas | 3,103 |
 | Tipos sin entradas asociadas | 913 |
-| Entradas asociadas por nombre exacto | 15,994 |
+| Entradas asociadas por nombre exacto | 15,999 |
 | Entradas sin tipo RTTI asociado | 1 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -1601,13 +1601,17 @@ Header: [abrir archivo](../../source/game/renderer/DrawLists/CBaseDC.h). Bases r
 
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `ReturnStub_RVA_001FDCD0` | `0x005FDCD0` | `0x001FDCD0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
 | `NonDeletingMode_RVA_00022150` | `0x00422150` | `0x00022150` | `restricted_original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/DestructorModeProbe.h) · [Evidencia](../../reversing/ComplexValidation/destructors/evidence/runtime-summary.json) |
+| `Add` | `0x00404E90` | `0x00004E90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CBaseDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `OperatorNew` | `0x007BDD80` | `0x003BDD80` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CBaseDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `ReturnFalse` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CBaseDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
 
 Alcance de las pruebas:
 
-- `ReturnStub_RVA_001FDCD0`: 64 calls of complete return_al_zero machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
 - `NonDeletingMode_RVA_00022150`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; ONLY flags bit0 clear; writes vtable and returns this; freeing/TLS allocator branch statically excluded and NEVER called; does not validate deleting mode.
+- `Add`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `OperatorNew`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `ReturnFalse`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
 
 ### `CBaseModelInfo`
 
@@ -5317,15 +5321,21 @@ Header: [abrir archivo](../../source/game/renderer/DrawLists/CDrawRectDC.h). Bas
 
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `ReturnStub_RVA_001FDCD0` | `0x005FDCD0` | `0x001FDCD0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_004C3640` | `0x008C3640` | `0x004C3640` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00754E10` | `0x00B54E10` | `0x00754E10` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
+| `Construct` | `0x007C1110` | `0x003C1110` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `DeletingDestructor` | `0x007BF810` | `0x003BF810` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `Draw` | `0x007BF4A0` | `0x003BF4A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `GetSize` | `0x00B54E10` | `0x00754E10` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `GetSlot5Value` | `0x008C3640` | `0x004C3640` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
+| `ReturnFalse` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/renderer/DrawLists/CDrawRectDC.h) · [Evidencia](../../reversing/CDrawRectDC/native-summary.json) |
 
 Alcance de las pruebas:
 
-- `ReturnStub_RVA_001FDCD0`: 64 calls of complete return_al_zero machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_004C3640`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00754E10`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
+- `Construct`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `DeletingDestructor`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `Draw`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `GetSize`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `GetSlot5Value`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
+- `ReturnFalse`: Complete original bodies copied and compared with the C++ reconstruction: object and arena bytes, sequence counter, return values and dependency call arguments. Dependencies (delete, draw submit, arena reserve, size vtable slot) are fixtures. No in-game calls, not a native replacement..
 
 ### `CDrawSkinnedEntityDC`
 
@@ -69377,7 +69387,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CAtdVirtualBase` | [Header](../../source/game/templates/CAtdVirtualBase.h) | `0x00f34760`<br>`0x00b34760` | `0x00ec5c08` | `0x00d83f7c` | — | 0 / 0 / 0 |
 | `CAudioAttr` | [Header](../../source/game/audio/CAudioAttr.h) | `0x00f2c350`<br>`0x00b2c350` | `0x00ec3a94` | `0x00d7d1c4` | `C2dEffect` | 3 / 0 / 3 |
 | `CAutomobile` | [Header](../../source/game/Vehicles/CAutomobile.h) | `0x00f22224`<br>`0x00b22224` | `0x00ece054` | `0x00db3c3c` | `CVehicle;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 19 / 0 / 19 |
-| `CBaseDC` | [Header](../../source/game/renderer/DrawLists/CBaseDC.h) | `0x0108edf4`<br>`0x00c8edf4` | `0x00ed2908` | `0x00d50380` | — | 2 / 0 / 2 |
+| `CBaseDC` | [Header](../../source/game/renderer/DrawLists/CBaseDC.h) | `0x0108edf4`<br>`0x00c8edf4` | `0x00ed2908` | `0x00d50380` | — | 4 / 3 / 4 |
 | `CBaseModelInfo` | [Header](../../source/game/modelinfo/CBaseModelInfo.h) | `0x00f28050`<br>`0x00b28050` | `0x00ec379c` | `0x00d7cd04` | `CVirtualBase` | 3 / 0 / 3 |
 | `CBike` | [Header](../../source/game/Vehicles/CBike.h) | `0x00f3f200`<br>`0x00b3f200` | `0x00ece068` | `0x00db4064` | `CVehicle;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 22 / 0 / 22 |
 | `CBoat` | [Header](../../source/game/Vehicles/CBoat.h) | `0x00f423dc`<br>`0x00b423dc` | `0x00ed0610` | `0x00dca0e4` | `CVehicle;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 20 / 0 / 20 |
@@ -69589,7 +69599,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CDrawRadarCircleDC` | [Header](../../source/game/renderer/DrawLists/CDrawRadarCircleDC.h) | `0x00f107bc`<br>`0x00b107bc` | `0x00ebfce4` | `0x00d55a2c` | `CBaseDC` | 3 / 0 / 3 |
 | `CDrawRadarMapSectionDC` | [Header](../../source/game/renderer/DrawLists/CDrawRadarMapSectionDC.h) | `0x00f10770`<br>`0x00b10770` | `0x00ebfc4c` | `0x00d559f4` | `CBaseDC` | 3 / 0 / 3 |
 | `CDrawRadioHudTextDC` | [Header](../../source/game/renderer/DrawLists/CDrawRadioHudTextDC.h) | `0x00f10798`<br>`0x00b10798` | `0x00ebfc98` | `0x00d55a10` | `CBaseDC` | 3 / 0 / 3 |
-| `CDrawRectDC` | [Header](../../source/game/renderer/DrawLists/CDrawRectDC.h) | `0x00f10868`<br>`0x00b10868` | `0x00ebfe60` | `0x00d55ab8` | `CBaseDC` | 3 / 0 / 3 |
+| `CDrawRectDC` | [Header](../../source/game/renderer/DrawLists/CDrawRectDC.h) | `0x00f10868`<br>`0x00b10868` | `0x00ebfe60` | `0x00d55ab8` | `CBaseDC` | 6 / 6 / 6 |
 | `CDrawSkinnedEntityDC` | [Header](../../source/game/renderer/DrawLists/CDrawSkinnedEntityDC.h) | `0x00f10990`<br>`0x00b10990` | `0x00ec010c` | `0x00d55bb8` | `CBaseDC` | 3 / 0 / 3 |
 | `CDrawSLODPedDC` | [Header](../../source/game/renderer/DrawLists/CDrawSLODPedDC.h) | `0x00f109d8`<br>`0x00b109d8` | `0x00ec01a4` | `0x00d55bf0` | `CBaseDC` | 3 / 0 / 3 |
 | `CDrawSpriteDC` | [Header](../../source/game/renderer/DrawLists/CDrawSpriteDC.h) | `0x00f10800`<br>`0x00b10800` | `0x00ebfd7c` | `0x00d55a64` | `CBaseDC` | 3 / 0 / 3 |
@@ -73302,7 +73312,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `f756c059a17875debbacca5a942aafa0d9cc01c62a998f1bab6ef300879da931`.
+- `docs/hooks.csv`: `9952c9bdf84140214ebba320e71e1f477b557d38fc82e0486cf47f72d34940eb`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

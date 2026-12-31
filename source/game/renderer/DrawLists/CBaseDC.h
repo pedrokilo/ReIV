@@ -3,11 +3,31 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: CBaseDC
-// Layout, inheritance, signatures and behavior remain unverified.
+// Partial reconstruction: only the members CDrawRectDC needs (see reversing/CDrawRectDC).
+// Vtable slots 0, 1, 2 and 5 of CBaseDC itself are NOT reconstructed.
+// The other RTTI/address tables below remain unverified inventory.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace game {
-class CBaseDC;
+
+struct DrawCommandDependencies {
+    unsigned char* arena;  // original 0x010FAF88: buffers at +0, full flags at +8, index at +0x14, offset at +0x1C
+    void(__thiscall* reserve)(void* arena, std::uint32_t size, std::uint32_t argument);  // 0x007BDD50
+};
+
+// Raw 8-byte layout; the vtable is an explicit word so that bytes match the game.
+class CBaseDC {
+public:
+    // Slot 2 of the object's vtable is called twice to compute the padded size.
+    void Add();
+    // Slots 3 and 4 (shared body 0x005FDCD0).
+    static bool ReturnFalse();
+    static void* OperatorNew(std::uint32_t size, std::uint32_t argument, const DrawCommandDependencies& dependencies);
+
+    std::uint32_t m_vtable;  // +0x00
+    std::uint32_t m_header;  // +0x04: bits 0-13 sequence, bits 14-24 size in 16-byte units
+};
+static_assert(sizeof(CBaseDC) == 0x8, "CBaseDC size");
 } }
 
 namespace reiv { namespace memory_map { namespace type_97b698bc46b6612c {

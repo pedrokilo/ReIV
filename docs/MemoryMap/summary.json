@@ -10,7 +10,21 @@
   "ghidra_function_entries": 28035,
   "unique_virtual_targets": 9892,
   "additional_virtual_targets": 6106,
-  "code_address_entries": 34141,
+  "sdknet_entry_candidates": 20,
+  "static_entry_candidates": 11448,
+  "static_entry_strength": {
+    "media": 9149,
+    "debil": 1680,
+    "fuerte": 619
+  },
+  "static_entry_shape": {
+    "cuerpo": 10763,
+    "thunk": 393,
+    "manejador_eh": 5,
+    "fragmento_eh": 46,
+    "retorno_vacio": 241
+  },
+  "code_address_entries": 45609,
   "sdk_classes_matching_rtti": 69,
   "sdk_declarations": 181,
   "sdk_unique_declarations": 181,
