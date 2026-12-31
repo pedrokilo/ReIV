@@ -5,6 +5,8 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <!-- x64: ClassInventory carga capstone.dll de 64 bits. -->
+    <PlatformTarget>x64</PlatformTarget>
     <OutputType>Exe</OutputType>
     <RootNamespace>ReIV.Tools</RootNamespace>
     <AssemblyName>ReIV.Tools</AssemblyName>
@@ -36,6 +38,7 @@
     <Compile Include="StampEvidence.cs" />
     <Compile Include="SdkNetReport.cs" />
     <Compile Include="CatalogGapReport.cs" />
+    <Compile Include="ClassInventory.cs" />
     <Compile Include="DrawRectBank.cs" />
     <Compile Include="DrawListBank.cs" />
     <Compile Include="DrawSpriteBank.cs" />

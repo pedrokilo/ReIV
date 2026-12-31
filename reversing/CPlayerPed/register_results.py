@@ -52,7 +52,12 @@ def main():
         ('reversing/CPed/evidence/virtual-slots-validation.json', [('ForwardSlot13', '00047BA0'), ('RunDrawableCallsSlot16', '0049C520'), ('ForwardSlot17', '0049C5A0'), ('RefreshObject224Slot32', '0049D360'), ('ForwardSlot38', '004A3EC0'), ('ResetAndForwardSlot69', '004A9070'), ('DispatchRelatedSlot44', '004AAC30'), ('ForwardSlot72', '005BE780'), ('LookupIndex48Slot7', '005E0410'), ('ReleaseIndex48Slot8', '005E0440'), ('TransformSlot20', '005E05C0'), ('TransformAndHeightSlot23', '005E0610'), ('FilterArgumentSlot15', '005E69E0'), ('DetachObject1BCSlot68', '00648550'), ('NotifyObject38Slot43', '0049C100'), ('CollectRelatedSlot46', '0049C200'), ('CheckObject7C4Slot57', '0049EFE0'), ('CheckDistance7C4Slot45', '0049F050'), ('UpdateMember80Slot54', '004A3250'), ('PreUpdateSlot33', '004A3850'), ('TransformPointSlot21', '005E04D0'), ('CollectFromMembersSlot18', '005E18A0'), ('ReleaseList70Slot6', '005E1ED0'), ('SetMatrixSlot1', '00648EB0'), ('UpdateFlags118Slot64', '00649650')]),
     ]
     groups += [('CPed.h', evidence_path, methods) for evidence_path, methods in inherited]
-    owners = {'CPed.h': ('CPlayerPed', 'CPed')}
+    # Small CPed slots that CPlayerPed overrides: catalogued for CPed only. Slot 34
+    # is inherited, so it is catalogued for both owners.
+    small = 'reversing/CPed/evidence/small-slots-validation.json'
+    groups += [('CPed.h', small, [('ResetBlockE0Slot34', '005E1B70')]),
+               ('CPed.h:own', small, [('DeletingSlot0', '004ACAC0'), ('ForwardSlot14', '004AC500'), ('CreateObject6CSlot47', '00047BB0'), ('ReturnOneSlot48', '0034BEB0'), ('ForwardFloatSlot60', '004AC150'), ('ForwardFloatSlot61', '004AC180'), ('ForwardFloatSlot62', '004AC1B0'), ('GetField1F0', '00047B30'), ('UpdateMembersSlot73', '004A3990'), ('GetGlobalSlot75', '00047C20'), ('GetAddressSlot76', '00047C30'), ('GetAddressSlot77', '00047C40')])]
+    owners = {'CPed.h': ('CPlayerPed', 'CPed'), 'CPed.h:own': ('CPed',)}
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)
     if '--runtime' in sys.argv:
@@ -79,7 +84,7 @@ def main():
             assert all(any(int(entry['va'], 16) == int(rva, 16) + 0x400000 for entry in evidence['methods']) for _, rva in methods)
         else:
             assert evidence['passed'] and evidence['failures'] == 0
-        source = 'source/game/Peds/' + filename
+        source = 'source/game/Peds/' + filename.split(':')[0]
         expected = evidence.get('implementation_sha256')
         if expected is None:
             expected = evidence.get('hashes', evidence.get('source_sha256', {})).get(source)

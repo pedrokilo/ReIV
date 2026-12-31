@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,073 |
+| Entradas del catálogo de hooks | 16,083 |
 | Tipos con entradas asociadas | 3,103 |
 | Tipos sin entradas asociadas | 913 |
-| Entradas asociadas por nombre exacto | 16,072 |
+| Entradas asociadas por nombre exacto | 16,082 |
 | Entradas sin tipo RTTI asociado | 1 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -11097,10 +11097,6 @@ Header: [abrir archivo](../../source/game/Peds/CPed.h). Bases registradas: `CPhy
 
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `ReturnStub_RVA_00047C30` | `0x00447C30` | `0x00047C30` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00047C40` | `0x00447C40` | `0x00047C40` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_0034BEB0` | `0x0074BEB0` | `0x0034BEB0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `PendingFixture_RVA_00047B30` | `0x00447B30` | `0x00047B30` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GamePendingProbe.h) · [Evidencia](../../reversing/PendingAnalysis/game/evidence/runtime-summary.json) |
 | `ReturnFalseSlot9` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
 | `SetFlag24Bit5AndForward` | `0x0089E4B0` | `0x0049E4B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
 | `ForwardToObjects7C0` | `0x0089C560` | `0x0049C560` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
@@ -11146,13 +11142,22 @@ Header: [abrir archivo](../../source/game/Peds/CPed.h). Bases registradas: `CPhy
 | `ReleaseList70Slot6` | `0x009E1ED0` | `0x005E1ED0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 | `SetMatrixSlot1` | `0x00A48EB0` | `0x00648EB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 | `UpdateFlags118Slot64` | `0x00A49650` | `0x00649650` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ResetBlockE0Slot34` | `0x009E1B70` | `0x005E1B70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `DeletingSlot0` | `0x008ACAC0` | `0x004ACAC0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `ForwardSlot14` | `0x008AC500` | `0x004AC500` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `CreateObject6CSlot47` | `0x00447BB0` | `0x00047BB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `ReturnOneSlot48` | `0x0074BEB0` | `0x0034BEB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `ForwardFloatSlot60` | `0x008AC150` | `0x004AC150` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `ForwardFloatSlot61` | `0x008AC180` | `0x004AC180` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `ForwardFloatSlot62` | `0x008AC1B0` | `0x004AC1B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `GetField1F0` | `0x00447B30` | `0x00047B30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `UpdateMembersSlot73` | `0x008A3990` | `0x004A3990` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `GetGlobalSlot75` | `0x00447C20` | `0x00047C20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `GetAddressSlot76` | `0x00447C30` | `0x00047C30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
+| `GetAddressSlot77` | `0x00447C40` | `0x00047C40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
 
 Alcance de las pruebas:
 
-- `ReturnStub_RVA_00047C30`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00047C40`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_0034BEB0`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `PendingFixture_RVA_00047B30`: 64 isolated-storage calls; get_float; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction.
 - `ReturnFalseSlot9`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `SetFlag24Bit5AndForward`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `ForwardToObjects7C0`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
@@ -11198,6 +11203,19 @@ Alcance de las pruebas:
 - `ReleaseList70Slot6`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `SetMatrixSlot1`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `UpdateFlags118Slot64`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ResetBlockE0Slot34`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DeletingSlot0`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot14`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CreateObject6CSlot47`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReturnOneSlot48`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardFloatSlot60`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardFloatSlot61`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardFloatSlot62`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetField1F0`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `UpdateMembersSlot73`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetGlobalSlot75`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetAddressSlot76`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetAddressSlot77`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 
 ### `CPedAtmAttractor`
 
@@ -11866,6 +11884,7 @@ Header: [abrir archivo](../../source/game/Peds/CPlayerPed.h). Bases registradas:
 | `ReleaseList70Slot6` | `0x009E1ED0` | `0x005E1ED0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 | `SetMatrixSlot1` | `0x00A48EB0` | `0x00648EB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 | `UpdateFlags118Slot64` | `0x00A49650` | `0x00649650` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ResetBlockE0Slot34` | `0x009E1B70` | `0x005E1B70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/small-slots-validation.json) |
 
 Alcance de las pruebas:
 
@@ -11956,6 +11975,7 @@ Alcance de las pruebas:
 - `ReleaseList70Slot6`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `SetMatrixSlot1`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `UpdateFlags118Slot64`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ResetBlockE0Slot34`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 
 ### `CPlayerTauntEvent`
 
@@ -70034,7 +70054,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CParsePlayer` | [Header](../../source/game/network/Objects/CParsePlayer.h) | `0x010c01e4`<br>`0x00cc01e4` | `0x00efc95c` | `0x00eb68b8` | `CParsePed;CParsePhysical;CParseDynamicEntity;CParseEntity;CParseNetworkObject` | 2 / 0 / 2 |
 | `CParseVehicle` | [Header](../../source/game/network/Objects/CParseVehicle.h) | `0x010c01c8`<br>`0x00cc01c8` | `0x00efc904` | `0x00eb68ec` | `CParsePhysical;CParseDynamicEntity;CParseEntity;CParseNetworkObject` | 1 / 0 / 1 |
 | `CParticleAttr` | [Header](../../source/game/vfx/metadata/CParticleAttr.h) | `0x00f28034`<br>`0x00b28034` | `0x00ec3314` | `0x00d74634` | `C2dEffect` | 3 / 0 / 3 |
-| `CPed` | [Header](../../source/game/Peds/CPed.h) | `0x0108f53c`<br>`0x00c8f53c` | `0x00ec17a0` | `0x00d69844` | `CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 49 / 45 / 49 |
+| `CPed` | [Header](../../source/game/Peds/CPed.h) | `0x0108f53c`<br>`0x00c8f53c` | `0x00ec17a0` | `0x00d69844` | `CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 58 / 58 / 58 |
 | `CPedAtmAttractor` | [Header](../../source/game/Peds/CPedAtmAttractor.h) | `0x00f42a40`<br>`0x00b42a40` | `0x00ed0d48` | `0x00dccbb8` | `CPedAttractor` | 1 / 0 / 1 |
 | `CPedAttractor` | [Header](../../source/game/Peds/CPedAttractor.h) | `0x00f429f8`<br>`0x00b429f8` | `0x00ed0cb4` | `0x00dccb80` | — | 0 / 0 / 0 |
 | `CPedDamageResponse` | [Header](../../source/game/Peds/CPedDamageResponse.h) | `0x00f38354`<br>`0x00b38354` | `0x00eca330` | `0x00d92e88` | — | 0 / 0 / 0 |
@@ -70073,7 +70093,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CPhysical` | [Header](../../source/game/scene/CPhysical.h) | `0x0108f524`<br>`0x00c8f524` | `0x00ec7cac` | `0x00d89f2c` | `CDynamicEntity;CEntity;CVirtualBase` | 21 / 0 / 21 |
 | `CPlane` | [Header](../../source/game/Vehicles/CPlane.h) | `0x00f352f0`<br>`0x00b352f0` | `0x00ec6edc` | `0x00d86104` | `CAutomobile;CVehicle;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 21 / 0 / 21 |
 | `CPlayerInfoArrayHandler` | [Header](../../source/game/network/Arrays/CPlayerInfoArrayHandler.h) | `0x010bf674`<br>`0x00cbf674` | `0x00efb4ac` | `0x00eb5464` | `CNetworkArrayHandler` | 8 / 0 / 8 |
-| `CPlayerPed` | [Header](../../source/game/Peds/CPlayerPed.h) | `0x00f317bc`<br>`0x00b317bc` | `0x00ec58ac` | `0x00d819c4` | `CPed;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 87 / 87 / 87 |
+| `CPlayerPed` | [Header](../../source/game/Peds/CPlayerPed.h) | `0x00f317bc`<br>`0x00b317bc` | `0x00ec58ac` | `0x00d819c4` | `CPed;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 88 / 88 / 88 |
 | `CPlayerTauntEvent` | [Header](../../source/game/network/Events/CPlayerTauntEvent.h) | `0x010904e4`<br>`0x00c904e4` | `0x00ed5358` | `0x00ea0784` | `CNetworkEvent` | 7 / 0 / 7 |
 | `CPlayRandomAmbientsInfo` | [Header](../../source/game/task/Scenario/CPlayRandomAmbientsInfo.h) | `0x00f2cbc4`<br>`0x00b2cbc4` | `0x00ec4a60` | `0x00d7fbb4` | `CTaskInfoWithCloneTask;CTaskInfo` | 6 / 0 / 6 |
 | `CPlayStatBase` | [Header](../../source/game/Stats/CPlayStatBase.h) | `0x00f1ccc0`<br>`0x00b1ccc0` | `0x00ecdb78` | `0x00db071c` | — | 1 / 0 / 1 |
@@ -73458,7 +73478,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `9c13e07d3a3c468123bc1b7d5928f3b28a3fb81b3f124a7b950eb2a9606f44a5`.
+- `docs/hooks.csv`: `c8f03e13f5ab618cfc02de486075522e4519899874fd8a91a7f7165afe635008`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

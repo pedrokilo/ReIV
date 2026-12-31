@@ -14,6 +14,7 @@ namespace ReIV.Tools
     ///   gaps        mide los huecos del catalogo y propone entradas de funcion nuevas (argumento opcional: ruta del EXE)
     ///   drawrect    banco aislado de CDrawRectDC contra el EXE canonico y registro en el catalogo
     ///   drawsprite  banco aislado de CDrawSpriteDC contra el EXE canonico y registro en el catalogo
+    ///   inventory   inventario estatico de CPed/CPlayerPed (argumentos: ruta de capstone.dll x64 [EXE] [carpeta de salida])
     ///   all         ejecuta provenance y progress (por defecto)
     /// </summary>
     public static class Program
@@ -37,6 +38,14 @@ namespace ReIV.Tools
                     case "gaps":
                         CatalogGapReport.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
                         break;
+                    case "inventory":
+                        if (args.Length < 2)
+                        {
+                            Console.Error.WriteLine("Uso: ReIV.Tools inventory <capstone.dll x64> [GTAIV.exe] [salida]");
+                            return 2;
+                        }
+                        return ClassInventory.Run(root, args.Length > 2 ? args[2] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"),
+                            Path.GetFullPath(args[1]), args.Length > 3 ? args[3] : Path.Combine(root, "docs", "MemoryMap"));
                     case "drawrect":
                         return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawRectBank.Spec);
                     case "drawsprite":
@@ -46,7 +55,7 @@ namespace ReIV.Tools
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|drawrect|drawsprite]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|drawrect|drawsprite]");
                         return 2;
                 }
                 return 0;

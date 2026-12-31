@@ -4,6 +4,7 @@
 //
 // Compilacion independiente:
 //   csc /platform:x64 /define:CLASSINVENTORY_STANDALONE /r:System.Web.Extensions.dll ClassInventory.cs Csv.cs
+// Desde la herramienta: ReIV.Tools inventory <capstone.dll> [GTAIV.exe] [carpeta de salida]
 // Uso:
 //   ClassInventory.exe <raiz ReIV> <GTAIV.exe> <capstone.dll> [carpeta de salida]
 using System;

@@ -29,22 +29,22 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 99/45,165 · 0.22% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 112/45,165 · 0.25% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
-| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,100/45,165 · 22.36% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,087/45,165 · 22.33% |
 | Desconocido | `███████████████░░░░░` | 34,966/45,165 · 77.42% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 87 | 0 | 5,470 | 0 | 5,557 |
+| GTA IV (juego) | 99 | 0 | 5,458 | 0 | 5,557 |
 | RAGE (motor) | 1 | 0 | 4,033 | 0 | 4,034 |
 | ART (NaturalMotion) | 0 | 0 | 187 | 0 | 187 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
-| Compartida entre varios origenes | 11 | 0 | 407 | 0 | 418 |
+| Compartida entre varios origenes | 12 | 0 | 406 | 0 | 418 |
 | Sin procedencia identificada | 0 | 0 | 0 | 34,966 | 34,966 |
-| **Total** | 99 | 0 | 10,100 | 34,966 | 45,165 |
+| **Total** | 112 | 0 | 10,087 | 34,966 | 45,165 |
 
 ## Base de la clasificación
 
@@ -56,21 +56,21 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 ## Secciones por estado
 
-### Completamente revertidas · 99 entradas
+### Completamente revertidas · 112 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 99 |
+| `.text` | 112 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 10,100 entradas
+### Sin revertir · 10,087 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 10,100 |
+| `.text` | 10,087 |
 
 ### Desconocido · 34,966 entradas
 

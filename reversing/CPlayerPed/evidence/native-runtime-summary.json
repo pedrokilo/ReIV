@@ -1,7 +1,7 @@
 ﻿{
     "passed":  true,
     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256":  "14dd7633a6abcb870d86656cff874f17bf76676fb8cef7e720f96da0f7f18faf",
+    "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
     "implementation_sha256":  "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
     "additional_source_sha256":  {
                                      "source/core/ReIV.cpp":  "467089b5fa0651736597e461fbac77daa758cb07996f265122bb01442c1a1ecf",
@@ -28,12 +28,12 @@
                    "scope":  "Update slot29 only; no duplicate stateful comparison"
                },
     "baseline":  {
-                     "date":  "2026-12-31T14:10:30.9239302-06:00",
+                     "date":  "2026-12-31T14:28:20.8877500-06:00",
                      "passed":  true,
                      "forced_stop":  false,
                      "exit_code":  0,
                      "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-                     "asi_sha256":  "14dd7633a6abcb870d86656cff874f17bf76676fb8cef7e720f96da0f7f18faf",
+                     "asi_sha256":  "be7e816bd59a3720da54664a70dff6ca602bad217ba9b3a1b42f999a79f60043",
                      "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
                      "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
                      "result":  {
@@ -44,19 +44,19 @@
                                     "failures":  0,
                                     "exceptions":  0,
                                     "ticks":  253,
-                                    "entity":  "0x068A1E60",
-                                    "matrix":  "0x07EBA3A0",
+                                    "entity":  "0x066E9E60",
+                                    "matrix":  "0x07D023A0",
                                     "position":  [
-                                                     -0.000622900436,
-                                                     -0.000944333326,
-                                                     -0.0100729801
+                                                     -0.000699798518,
+                                                     -0.000993691268,
+                                                     -0.0100673139
                                                  ],
                                     "game_loaded":  true,
                                     "ingame_started":  false
                                 },
-                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-140952",
+                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-142743",
                      "console":  {
-                                     "console_window":  "0x0075064C",
+                                     "console_window":  "0x004F0A82",
                                      "visible":  true,
                                      "writable":  true,
                                      "always_enabled":  true
@@ -67,7 +67,7 @@
                                           "bank_pairs":  8320,
                                           "bank_failures":  0,
                                           "hooked":  true,
-                                          "hook_calls":  369392,
+                                          "hook_calls":  369614,
                                           "runtime_pairs":  4096,
                                           "runtime_failures":  0,
                                           "game_loaded":  true,

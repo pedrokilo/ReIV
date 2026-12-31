@@ -566,4 +566,102 @@ std::uint32_t CPed::UpdateFlags118Slot64(void* object, const PedSlotDependencies
     using Finish = std::uint32_t(__thiscall*)(void*);
     return VirtualEntry<Finish>(object, 0x11C)(object);
 }
+
+void* CPed::DeletingSlot0(void* object, std::uint32_t flags, const PedSlotDependencies& deps) {
+    deps.call008AC1E0(deps.context, object);
+    if (flags & 1u) deps.call00448300(deps.context, *deps.g018A82AC, object);
+    return object;
+}
+
+std::uint32_t CPed::ForwardSlot14(void* object, std::uint32_t argument, const PedSlotDependencies& deps) {
+    return deps.call008AAA80(deps.context, object, argument, 0xFFFFFFFFu, 1);
+}
+
+void CPed::ResetBlockE0Slot34(void* object, const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    std::uint8_t flags = bytes[0xF4];
+    bytes[0xF4] = static_cast<std::uint8_t>((flags & 0x9Fu) | ((flags & 0x20u) << 1));
+    const std::uint32_t y = deps.g018A8C60[1], z = deps.g018A8C60[2], x = deps.g018A8C60[0];
+    SetField(object, 0xE4, y);
+    SetField(object, 0xE0, x);
+    SetField(object, 0xE8, z);
+    SetField(object, 0xEC, deps.g018A8C60[3]);
+    bytes[0xF4] &= 0xEFu;
+    flags = bytes[0xF4];
+    SetField(object, 0xF0, 0);
+    const bool forced = (flags & 0x84u) != 0;
+    bytes[0xF4] = static_cast<std::uint8_t>(flags & 0x7Fu);
+
+    using Test = std::uint8_t(__thiscall*)(void*);
+    if (!forced) {
+        const std::uint32_t kind = (Field(object, 0x28) >> 6) & 0xFu;
+        if (kind != 3 && kind != 6 && !VirtualEntry<Test>(object, 0x24)(object) &&
+            !VirtualEntry<Test>(object, 0x28)(object) && !VirtualEntry<Test>(object, 0x2C)(object))
+            return;
+    }
+    if (deps.call007955D0(deps.context)) return;
+    using Query = std::uint8_t*(__thiscall*)(void*);
+    const std::uint8_t* source;
+    if (VirtualEntry<Query>(object, 0xA0)(object)) {
+        std::uint8_t* found = VirtualEntry<Query>(object, 0xA0)(object);
+        source = VirtualEntry<Query>(found, 0xE0)(found);
+    } else {
+        source = PointerAt(object, 0x100);
+    }
+    if (!source || !Field(object, 0x78) || !(bytes[0xF4] & 1u)) return;
+    std::uint32_t value = 0;
+    if (!VirtualEntry<Test>(object, 0x24)(object) && !VirtualEntry<Test>(object, 0x2C)(object) &&
+        !VirtualEntry<Test>(object, 0x28)(object))
+        std::memcpy(&value, deps.g011DDE7C, 4);
+    if (*deps.g010C7CD0) std::memcpy(&value, deps.g011DDE8C, 4);
+    const float amount = core::x87::Load(*reinterpret_cast<const float*>(&value));
+    deps.call009EFB80(deps.context, PointerAt(object, 0x78), object, amount);
+}
+
+std::uint32_t CPed::CreateObject6CSlot47(void* object, std::uint32_t first, std::uint32_t second, std::uint32_t third,
+                                         std::uint32_t fourth, std::uint32_t fifth, const PedSlotDependencies& deps) {
+    void* const factory = deps.call00439CB0(deps.context, *deps.g018A839C);
+    const std::uint32_t created =
+        factory ? deps.call00496EB0(deps.context, factory, object, 1, first, second, third, fourth) : 0;
+    SetField(object, 0x6C, created);
+    deps.call0049F330(deps.context, Pointer(created), fifth);
+    return Field(object, 0x6C);
+}
+
+std::uint32_t CPed::ReturnOneSlot48() { return 1; }
+
+std::uint32_t CPed::ForwardFloatSlot60(void* object, const float& value, const PedSlotDependencies& deps) {
+    deps.call00A47930(deps.context, object, core::x87::Load(value));
+    return deps.call0089E5A0(deps.context, object, core::x87::Load(value));
+}
+
+std::uint32_t CPed::ForwardFloatSlot61(void* object, const float& value, std::uint32_t argument,
+                                       const PedSlotDependencies& deps) {
+    deps.call00A47950(deps.context, object, core::x87::Load(value), argument);
+    return deps.call0089E5A0(deps.context, object, core::x87::Load(value));
+}
+
+std::uint32_t CPed::ForwardFloatSlot62(void* object, const float& value, const PedSlotDependencies& deps) {
+    deps.call00A47970(deps.context, object, core::x87::Load(value));
+    // The second call receives the result of virtual +0xFC rounded to single.
+    using Get = float(__thiscall*)(void*);
+    const float result = VirtualEntry<Get>(object, 0xFC)(object);
+    return deps.call0089E5A0(deps.context, object, result);
+}
+
+float CPed::GetField1F0(const void* object) { return core::x87::Load(FloatAt(object, 0x1F0)); }
+
+void CPed::UpdateMembersSlot73(void* object, const PedSlotDependencies& deps) {
+    if (deps.call00444370(deps.context)) return;
+    if (*deps.g010D0170 == 1) return;
+    if (*deps.g010E1984 != *deps.g00E3447C) return;
+    if (*deps.g00F0E4A0 == 0x12) return;
+    deps.call009C31D0(deps.context, PointerAt(object, 0x224));
+    std::uint8_t* const member = PointerAt(object, 0x228);
+    if (member && Address(member) + 0x60u) SetField(member, 0x6C, 0);
+}
+
+std::uint32_t CPed::GetGlobalSlot75(const PedSlotDependencies& deps) { return *deps.g012308B0; }
+const void* CPed::GetAddressSlot76(const PedSlotDependencies& deps) { return deps.address00F21F10; }
+const void* CPed::GetAddressSlot77(const PedSlotDependencies& deps) { return deps.address00F21F20; }
 } }

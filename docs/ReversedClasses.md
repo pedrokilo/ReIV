@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-12-31 20:11 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2026-12-31 20:28 UTC por `tools/ReIV.Tools`
 
 ## Objetivo y dimensiones de progreso
 
@@ -14,18 +14,18 @@ Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una
 | --- | --- | --- |
 | Clases completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/4,016 · 0.00% |
 | Clases parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 5/4,016 · 0.12% |
-| Funciones reconstruidas | `░░░░░░░░░░░░░░░░░░░░` | 148/16,073 · 0.92% |
-| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 148/148 · 100.00% |
-| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,073/16,073 · 100.00% |
+| Funciones reconstruidas | `░░░░░░░░░░░░░░░░░░░░` | 162/16,083 · 1.01% |
+| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 162/162 · 100.00% |
+| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,083/16,083 · 100.00% |
 
-Hay 16,073 entradas por propietario y RVA, correspondientes a 2,119 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
+Hay 16,083 entradas por propietario y RVA, correspondientes a 2,128 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
 
 ### Siguientes mediciones
 
 | Dimensión | Estado actual | Qué hay que hacer |
 | --- | --- | --- |
 | Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,966 sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |
-| Dependencias de funciones originales eliminadas | 223 direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
+| Dependencias de funciones originales eliminadas | 235 direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
 | Ensamblador en línea (objetivo: cero, todo en C++) | 1 archivos, 3 bloques `__asm` y 3 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
 | Inventario exhaustivo de métodos | 0 clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |
 
@@ -58,8 +58,8 @@ Orden alfabético para localizar clases. Revertidas / total cuenta destinos dist
 | [CBaseDC](../source/game/renderer/DrawLists/CBaseDC.h) | 3 / 5 | 2 | `██████░░░░` 60.00% | 3 | 0 | 📚 IV-SDK, IV-SDK.Net, plugin_IV |
 | [CDrawRectDC](../source/game/renderer/DrawLists/CDrawRectDC.h) | 6 / 6 | 0 | `██████████` 100.00% | 6 | 0 | 📚 IV-SDK, IV-SDK.Net |
 | [CDrawSpriteDC](../source/game/renderer/DrawLists/CDrawSpriteDC.h) | 6 / 6 | 0 | `██████████` 100.00% | 6 | 0 | 📚 IV-SDK, IV-SDK.Net |
-| [CPed](../source/game/Peds/CPed.h) | 45 / 81 | 36 | `██████░░░░` 55.56% | 45 | 0 | 📚 IV-SDK, IV-SDK.Net, plugin_IV |
-| [CPlayerPed](../source/game/Peds/CPlayerPed.h) | 87 / 101 | 14 | `█████████░` 86.14% | 87 | 0 |  |
+| [CPed](../source/game/Peds/CPed.h) | 58 / 81 | 23 | `███████░░░` 71.60% | 58 | 0 | 📚 IV-SDK, IV-SDK.Net, plugin_IV |
+| [CPlayerPed](../source/game/Peds/CPlayerPed.h) | 88 / 101 | 13 | `█████████░` 87.13% | 88 | 0 |  |
 
 <a id="sin-revertir"></a>
 ## 🔴 Sin revertir · 3,430 clases

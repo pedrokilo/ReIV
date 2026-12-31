@@ -10,7 +10,7 @@ The complete class is still pending. Vtable enumeration is exact within the cano
 - `9C0A70`: explicit pool/reference index, global13D9A38, RET0. Auxiliary cdecl helper.
 - `88F660`: receives embedded player+E7C from A606F3 and9B431A. This is a component dependency, not a player receiver. Callee body/contracts remain pending.
 
-The five newly adjudicated neighbor receivers are `9BE5F0`, `9BE790`, `9BEEF0`, `9BEF20`, `9BEF70`; their reconstruction is handled separately. The three StateHelpers neighbors already have source. The initial 18-candidate ledger has15 source bodies and3 excluded child attributions (`9C2680`, `9C2960`, `9C3090`, inherited CPed callers). Historical reconstructed:false entries are not a current absence-of-source claim.
+The five newly adjudicated neighbor receivers are `9BE5F0`, `9BE790`, `9BEEF0`, `9BEF20`, `9BEF70`; their reconstruction is handled separately. The three StateHelpers neighbors already have source. The initial 18-candidate ledger has15 source bodies and3 excluded attributions (`9C2680`, `9C2960`, `9C3090`: callers pass ECX = the pointer at ped `+0x224`, so they are not ped methods). Historical reconstructed:false entries are not a current absence-of-source claim.
 
 ## Outside-range search
 

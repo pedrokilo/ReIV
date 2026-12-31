@@ -91,10 +91,32 @@ struct PedSlotDependencies {
     void (*call0089E6B0)(void*, void* matrix);
     std::uint32_t (*call009EAF60)(void*, void* object, void* matrix, std::uint32_t, std::uint32_t);
     void (*call00A47AE0)(void*, void* object, std::uint32_t);
+    // Small slots and slot 34. Addresses returned or read by the bodies.
+    const std::uint32_t* g012308B0;
+    const void* address00F21F10;
+    const void* address00F21F20;
+    void* const* g018A82AC;
+    void* const* g018A839C;
+    const std::uint32_t* g018A8C60; // four consecutive dwords
+    const float* g011DDE7C;
+    const float* g011DDE8C;
+    std::uint32_t (*call008AAA80)(void*, void* object, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call008AC1E0)(void*, void* object);
+    void (*call00448300)(void*, void* pool, void* object);
+    void (*call00A47930)(void*, void* object, float);
+    void (*call00A47950)(void*, void* object, float, std::uint32_t);
+    void (*call00A47970)(void*, void* object, float);
+    std::uint32_t (*call0089E5A0)(void*, void* object, float);
+    void* (*call00439CB0)(void*, void* pool);
+    std::uint32_t (*call00496EB0)(void*, void* target, void* object, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call0049F330)(void*, void* target, std::uint32_t);
+    void (*call009C31D0)(void*, void* target);
+    std::uint8_t (*call007955D0)(void*);
+    void (*call009EFB80)(void*, void* target, void* object, float);
 };
 
-// Reconstructed virtual slots of CPed (vtable 0x00D69844) that CPlayerPed
-// (0x00D819C4) inherits unchanged. Operations on an existing object: no layout,
+// Reconstructed virtual slots of CPed (vtable 0x00D69844): those CPlayerPed
+// (0x00D819C4) inherits unchanged and, listed last, some that it overrides. Operations on an existing object: no layout,
 // inheritance or ownership is reconstructed, and no native ABI is provided.
 // Names describe offsets and callees, not gameplay meaning. The class that
 // originally declared each slot is not recovered.
@@ -153,6 +175,23 @@ public:
     // original; here they are zero.
     static std::uint32_t SetMatrixSlot1(void* object, const void* matrix, std::uint8_t skipNotify, std::uint32_t argument, const PedSlotDependencies& deps); // 0x00A48EB0
     static std::uint32_t UpdateFlags118Slot64(void* object, const PedSlotDependencies& deps); // 0x00A49650
+
+    // Slots that CPlayerPed overrides (only CPed reaches these bodies), except
+    // slot 34, which CPlayerPed inherits.
+    static void* DeletingSlot0(void* object, std::uint32_t flags, const PedSlotDependencies& deps); // 0x008ACAC0
+    static std::uint32_t ForwardSlot14(void* object, std::uint32_t argument, const PedSlotDependencies& deps); // 0x008AC500
+    static void ResetBlockE0Slot34(void* object, const PedSlotDependencies& deps); // 0x009E1B70
+    static std::uint32_t CreateObject6CSlot47(void* object, std::uint32_t first, std::uint32_t second, std::uint32_t third,
+                                              std::uint32_t fourth, std::uint32_t fifth, const PedSlotDependencies& deps); // 0x00447BB0
+    static std::uint32_t ReturnOneSlot48(); // 0x0074BEB0
+    static std::uint32_t ForwardFloatSlot60(void* object, const float& value, const PedSlotDependencies& deps); // 0x008AC150
+    static std::uint32_t ForwardFloatSlot61(void* object, const float& value, std::uint32_t argument, const PedSlotDependencies& deps); // 0x008AC180
+    static std::uint32_t ForwardFloatSlot62(void* object, const float& value, const PedSlotDependencies& deps); // 0x008AC1B0
+    static float GetField1F0(const void* object); // 0x00447B30, slot 63
+    static void UpdateMembersSlot73(void* object, const PedSlotDependencies& deps); // 0x008A3990
+    static std::uint32_t GetGlobalSlot75(const PedSlotDependencies& deps); // 0x00447C20
+    static const void* GetAddressSlot76(const PedSlotDependencies& deps); // 0x00447C30
+    static const void* GetAddressSlot77(const PedSlotDependencies& deps); // 0x00447C40
 };
 }
 
