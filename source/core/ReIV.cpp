@@ -26,6 +26,7 @@
 #include "../hooks/RageComplexProbe.h"
 #include "../hooks/PlayerPedProbe.h"
 #include "../hooks/PlayerPedNativeProbe.h"
+#include "../hooks/ReplacementStartup.h"
 // Fuentes que dependen del IV-SDK: se compilan en esta unidad.
 #include "../hooks/AtStringHashProbe.cpp"
 #include "../hooks/GetBoneMatrixProbe.cpp"
@@ -34,6 +35,7 @@
 
 namespace {
 #define Log(message) REIV_INFO("%s", message)
+void TickReplacements() { reiv::hooks::DumpReplacements(false); }
 void OnGameLoad() {
     Log("SDK gameLoadEvent received");
     hashprobe::gameLoaded = true;
@@ -105,6 +107,15 @@ void plugin::gameStartupEvent() {
     Log(hashprobe::Install() ? "atStringHash bank passed; replacement installed"
                             : "atStringHash validation or signature failed; inspect report");
     reiv::debug::Observe("atStringHash", hashprobe::original != nullptr, hashprobe::hooked);
+    // Sustituciones: solo si existe ReIV.hooks.ini (docs/Hooks.md). Van después de las
+    // sondas, así una entrada que otra ya haya escrito se rechaza por sus bytes.
+    if (reiv::original::Initialize()) {
+        HMODULE self = nullptr;
+        GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                           reinterpret_cast<LPCWSTR>(&TickReplacements), &self);
+        reiv::hooks::StartReplacements(self);
+        processScriptsEvent::Add(TickReplacements);
+    }
     REIV_DEBUG("Runtime catalog exported to ReIV-runtime-hooks.csv");
 }
 
@@ -112,6 +123,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID reserved) {
     if (reason == DLL_PROCESS_DETACH) {
         if (playernativeprobe::installed) playernativeprobe::Restore();
         hashprobe::Report("process_detach");
+        reiv::hooks::DumpReplacements(true);
         Log("ReIV process detach");
     }
     return SdkDllMain(module, reason, reserved);

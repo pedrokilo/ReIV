@@ -1,6 +1,6 @@
-# Métodos propios restantes llamados desde Update
+# Métodos propios llamados desde Update (análisis previo, ya reconstruidos)
 
-Este análisis agrega evidencia canónica de tres funciones confirmadas por llamadas directas desde `0x009C0B00`. No modifica fuentes ni ejecuta los métodos. Los bytes, instrucciones completas y tablas están en `evidence/remaining-update-methods.json`, producidos por `remaining_update_methods.py`.
+**Estado actual: las tres funciones están reconstruidas en C++** y comparadas contra el original ([ExtraUpdateReconstruction.md](ExtraUpdateReconstruction.md)). Lo que sigue se conserva como análisis previo a la reconstrucción; sus recomendaciones ya no son tareas pendientes. Evidencia canónica de tres funciones confirmadas por llamadas directas desde `0x009C0B00`: bytes, instrucciones completas y tablas en `evidence/remaining-update-methods.json`, producidos por `remaining_update_methods.py`.
 
 ## 0x009BEED0: limpieza del miembro +0xE74
 

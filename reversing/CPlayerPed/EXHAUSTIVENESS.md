@@ -1,16 +1,15 @@
-# CPlayerPed: inventory scope, 2026-10-10
+# CPlayerPed: alcance del inventario (31 de diciembre de 2026)
 
-The complete class is still pending. Vtable enumeration is exact within the canonical artifact: 82 slots and 77 unique targets, including 64 slots shared with CPed. It does not enumerate every nonvirtual method.
+La clase no está completa. La enumeración de la vtable es exacta para el binario canónico (82 slots, 77 destinos distintos, 64 compartidos con CPed) y los destinos conocidos están reconstruidos (101 de 101, [ReversedClasses.md](../../docs/ReversedClasses.md)). La enumeración no cubre todos los métodos no virtuales.
 
-## Concrete remaining work
+## Trabajo pendiente
 
-- `9BF250`: confirmed player receiver from `B91D70 CALL817F40; MOV ECX,EAX; JMP9BF250`. Full body is 114 bytes. Body reconstruction and validation remain pending in this snapshot.
-- `9BEE90`: four-argument auxiliary; do not assign player membership from nearby code.
-- `9BF360`: explicit entity parameter, RET4, no preserved incoming ECX. Auxiliary stdcall helper.
-- `9C0A70`: explicit pool/reference index, global13D9A38, RET0. Auxiliary cdecl helper.
-- `88F660`: receives embedded player+E7C from A606F3 and9B431A. This is a component dependency, not a player receiver. Callee body/contracts remain pending.
+- No virtuales sin adjudicar y candidatos: lista en [Pending.md](Pending.md) y recuento en [Inventory_CPed.md](../../docs/MemoryMap/Inventory_CPed.md).
+- `9BEE90`, `9BF360`, `9C0A70`: auxiliares (parámetro explícito o sin receptor); no se atribuyen al jugador por cercanía.
+- `88F660`: recibe el miembro embebido `+E7C` (desde `A606F3` y `9B431A`); es una dependencia de componente, sin reconstruir.
+- `Update`, `Adjust` e `InputSelection` siguen en ensamblador en `CPlayerPed.h`.
 
-The five newly adjudicated neighbor receivers are `9BE5F0`, `9BE790`, `9BEEF0`, `9BEF20`, `9BEF70`; their reconstruction is handled separately. The three StateHelpers neighbors already have source. The initial 18-candidate ledger has15 source bodies and3 excluded attributions (`9C2680`, `9C2960`, `9C3090`: callers pass ECX = the pointer at ped `+0x224`, so they are not ped methods). Historical reconstructed:false entries are not a current absence-of-source claim.
+Ya reconstruidos desde la versión anterior de esta nota: `9BF250` (`UpdateRelatedFlagsRaw`) y los receptores vecinos `9BE5F0`, `9BE790`, `9BEEF0`, `9BEF20`, `9BEF70`. `9C2680`, `9C2960` y `9C3090` se excluyen: sus llamadores pasan en ECX el puntero de `+0x224`. Las entradas históricas con `reconstructed:false` en la evidencia no indican que falte el código.
 
 ## Outside-range search
 

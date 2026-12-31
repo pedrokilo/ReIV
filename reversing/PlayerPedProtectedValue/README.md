@@ -50,3 +50,7 @@ exceptions, in-game calls, installed replacement hooks, or complete CPlayerPed
 reconstruction. Exact original stack cleanup (slot 61 RET 8) is accounted for by
 the original comparison call type; reconstructed internal helpers use a distinct
 explicit-dependency fastcall interface rather than pretending to be hook targets.
+
+## Sustituciones opcionales
+
+Aparte de este banco, `source/hooks/Replacement*` (motor de sustituciones, ver [Hooks.md](../../docs/Hooks.md)) registra sitios para las cuatro operaciones del jugador, sin modo Shadow; `ReplacementDeps.cpp` enlaza las dos dependencias XLive con los thunks del juego `0x00D30318` (5021) y `0x00D3031E` (5020). Nada se activa sin `ReIV.hooks.ini`, y los resultados de este banco no validan esos hooks dentro del juego.

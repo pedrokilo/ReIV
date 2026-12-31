@@ -46,19 +46,21 @@ Cada dirección, offset y evidencia deberá corresponder al binario identificado
 1. Conservar una copia original de `GTAIV.exe` fuera del repositorio y crear otra instalación para pruebas.
 2. Verificar versión y arquitectura; calcular el hash con `Get-FileHash .\GTAIV.exe -Algorithm SHA256`.
 3. Importar ese binario en Ghidra para análisis estático x86; usar x32dbg para comprobaciones dinámicas.
-4. Compilar con Visual Studio y herramientas C++ mediante `contrib/build-reiv.ps1`. La base actual usa MSBuild; la integración con CMake está pendiente.
+4. Compilar con Visual Studio y herramientas C++ mediante `contrib/build-reiv.ps1`. La base actual usa MSBuild (`cmake/ReIV.vcxproj`); la integración con CMake está pendiente.
 5. Elegir una clase pequeña y llevarla por todo el recorrido: identificación, C++, hook y comparación con el original.
 
 Las partidas y configuraciones personales se conservarán fuera de los bancos. Las sondas deberán respaldar y restaurar los archivos que sustituyan, registrar hashes y cerrar únicamente el proceso que ellas mismas abran.
 
 ## Estructura del repositorio
 
+La copia de pruebas actual está en `D:\GTA IV\Grand Theft Auto IV - copia` (ruta por defecto de `contrib/start-reiv.ps1`). Las rutas de OneDrive que aparecen en evidencias antiguas son históricas.
+
 Se conserva la distribución existente, incluidos los nombres de las carpetas de referencias:
 
 ```text
 ReIV/
-├── bin/                         Artefactos de ReIV previstos
-├── cmake/                       Soporte de compilación previsto
+├── bin/                         Binarios locales generados
+├── cmake/                       Proyecto MSBuild (ReIV.vcxproj)
 ├── contrib/
 │   ├── IV SDK/
 │   ├── IV SDK.Net/
@@ -66,7 +68,8 @@ ReIV/
 │   └── x64dbg/
 ├── docs/
 │   └── images/
-├── reversing/                   Bancos, direcciones y evidencias previstos
+├── reversing/                   Bancos, direcciones y evidencias
+├── tools/                       Herramientas en C# (ReIV.Tools)
 ├── source/                      Implementaciones propias, organizadas según la base del SDK
 │   ├── core/                    Entrada del ASI y eventos
 │   ├── rage/                    Funciones del motor RAGE
@@ -76,7 +79,7 @@ ReIV/
 └── README.md
 ```
 
-Las carpetas existentes se conservan. La base de compilación, fuente y documentación está en `cmake`, `source` y `reversing`; los binarios locales se generan en `bin`. Los catálogos se añadirán conforme se implementen.
+Las carpetas existentes se conservan. La base de compilación, fuente y documentación está en `cmake`, `source`, `reversing`, `tools` y `docs`; los binarios locales se generan en `bin`.
 
 ### Referencias y criterio de evidencia
 
@@ -88,11 +91,16 @@ LibertyRecomp, Xbox 360, otras versiones PC y EFLC podrán incorporarse posterio
 
 ### Estado del trabajo
 
-**Actualización del 10 de octubre de 2026:** el [catálogo de hooks](docs/hooks.csv) contiene 15.995 entradas por propietario y dirección, correspondientes a 2.078 destinos únicos. Las direcciones y llamadas comprobadas tienen alcances separados de la reconstrucción. [Progreso de clases](docs/ReversedClasses.md) y [correlación con el inventario](docs/MemoryMap/ClassesAndHooks.md) se generan desde las evidencias.
+**Estado a 31 de diciembre de 2026, según [docs/ReversedClasses.md](docs/ReversedClasses.md)** (generado; las cifras cambian, manda ese archivo):
 
-[CPlayerPed](reversing/CPlayerPed/README.md) tiene 42 operaciones reconstruidas con pruebas acotadas, incluidos sus 18 slots virtuales propios. Doce operaciones pasaron 768 comparaciones dentro del juego. La sustitución de `Update` pasó 64 llamadas naturales al cuerpo reconstruido, después de observar 32 originales; se restauró la vtable y el juego cerró normalmente. La consola permaneció visible. La clase sigue **parcialmente revertida**: su estructura nativa completa, herencia, inventario exhaustivo y todas las dependencias todavía no están reconstruidos. Los hashes identifican las fuentes y los ASI concretos probados; no certifican cualquier compilación posterior.
+- 189 entradas reconstruidas, de 16.110 en el [catálogo de hooks](docs/hooks.csv) (entradas por propietario y dirección; no es un inventario exhaustivo del EXE).
+- 0 clases completamente revertidas y 5 parcialmente: `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (72 de 81) y `CPlayerPed` (101 de 101 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. El inventario estático de `CPed`/`CPlayerPed` está en [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
+- Las 189 tienen prueba aprobada con su alcance explícito, en gran parte bancos aislados con dependencias simuladas. **Como sustitución dentro del juego solo se han probado `rage::atStringHash` y, de forma breve, `CPlayerPed::Update`.** Las [sustituciones por función](docs/Hooks.md) de `ReIV.asi` están todas apagadas por defecto y nunca se han probado jugando.
+- Las dependencias de funciones originales siguen sin eliminar ([procedencia](docs/MemoryMap/DependencyProvenance.md)); queda ensamblador en línea pendiente según la [auditoría](docs/SourceAudit.md).
 
-El catálogo registra 43 entradas reconstruidas: 42 de CPlayerPed y atStringHash. Los cuerpos con callbacks simulados y las llamadas al original conservan su alcance explícito; no acreditan independencia del EXE. Los runners y pendientes están en la documentación de cada banco.
+[CPlayerPed](reversing/CPlayerPed/README.md) conserva el detalle de sus primeras pruebas: doce operaciones pasaron 768 comparaciones dentro del juego y la sustitución de `Update` pasó 64 llamadas naturales al cuerpo reconstruido, después de observar 32 originales; se restauró la vtable y el juego cerró normalmente. Los hashes identifican las fuentes y los ASI concretos probados; no certifican cualquier compilación posterior.
+
+Más información: [correlación clases/hooks](docs/MemoryMap/ClassesAndHooks.md) y [clasificación de funciones](docs/MemoryMap/FunctionClassification.md).
 
 La tabla siguiente conserva el estado histórico de la primera entrega.
 
@@ -107,7 +115,9 @@ La tabla siguiente conserva el estado histórico de la primera entrega.
 | Funciones independientes del EXE | La implementación pura del hash es independiente; la sonda aún llama al original para comparar |
 | Standalone | Objetivo a largo plazo |
 
-No se publicarán porcentajes hasta definir y comprobar los denominadores del catálogo.
+[docs/functions.csv](docs/functions.csv) es el catálogo inicial y está desactualizado (solo `atStringHash` y `GetBoneMatrix`); la fuente vigente es [docs/hooks.csv](docs/hooks.csv).
+
+Los porcentajes de [ReversedClasses.md](docs/ReversedClasses.md) se calculan sobre el catálogo y el inventario de clases, no sobre el total de funciones del EXE.
 
 ### Dimensiones de progreso
 
@@ -154,13 +164,13 @@ La automatización detectará, entre otros casos, hooks activos fuera del catál
 
 - [x] Verificar `GTAIV.exe` 1.0.7.0 y registrar SHA-256.
 - [x] Importar el binario en Ghidra.
-- [ ] Seleccionar una clase pequeña y catalogar sus funciones.
-- [ ] Contrastar firmas y layouts con las referencias.
+- [x] Seleccionar una clase pequeña y catalogar sus funciones (`CDrawRectDC`: destinos conocidos; no es un inventario exhaustivo).
+- [x] Contrastar firmas y layouts con las referencias (`CDrawRectDC`: orden de campos leído del original, nombres de IV-SDK).
 - [x] Preparar una compilación C++ x86 reproducible.
-- [ ] Reconstruir, hookear y comparar la clase contra el original.
+- [ ] Reconstruir, hookear y comparar la clase contra el original (reconstruida y comparada en banco aislado; falta probarla como sustitución en el juego).
 - [x] Archivar evidencia y comprobar la restauración de la instalación de pruebas.
 
-El primer recorrido completo se hizo con una función libre de RAGE, `atStringHash`. La selección y reconstrucción de una clase completa siguen pendientes.
+El primer recorrido completo se hizo con una función libre de RAGE, `atStringHash`. El recorrido completo de una clase, con su sustitución en el juego, sigue pendiente.
 
 ## Créditos
 

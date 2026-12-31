@@ -2,7 +2,7 @@
   "schema": 2,
   "passed": true,
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "generated": "2026-12-31T21:36:10Z",
+  "generated": "2026-12-31T23:32:23Z",
   "scope": "Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp, CPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.",
   "items": {
     "reversing/CPlayerPed/evidence/destruction-validation.json": {
@@ -12,17 +12,17 @@
           "check": "reversing/CPlayerPed/check-destructor.cpp",
           "check_sha256": "2fe8b331e70b56e3b055e30827599afd122933569ce31f4ec30e6182f1a87df7",
           "exe": "check-destructor-CPlayerPed.exe",
-          "exe_sha256": "ddd2abccbce9ee6dcd84d24ac88361158b81a7183db2779ac1f540db96cc0a48",
+          "exe_sha256": "250676a238d46e70b3374b710aa380e00f3b465b90f84fe86bbf2b008f70ce3d",
           "comparisons": 256
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/control-validation.json": {
@@ -32,17 +32,17 @@
           "check": "reversing/CPlayerPed/check-control.cpp",
           "check_sha256": "5af4ce4f02bebe71434973be9519655655132e6dd88d3108709cad02eb83eddc",
           "exe": "check-control-CPlayerPed.exe",
-          "exe_sha256": "b7a7bf7b3aba9c2d65dd0d82278761c21cd6b84afe75a9066e25516c2bd6a163",
+          "exe_sha256": "38c2effe8e9485b49d6172111b5c245aabcba57d6292835777b751fa1affd71c",
           "comparisons": 512
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/counter-validation-summary.json": {
@@ -52,17 +52,17 @@
           "check": "reversing/CPlayerPed/counter-check.cpp",
           "check_sha256": "8827b9aaac99e9c6c67b358665afb751829656482f2d4f354bf28dca3220f05e",
           "exe": "counter-check-CPlayerPed.exe",
-          "exe_sha256": "aa1a4fbf21d7d143a004ca89b5bbe084230f0ad09a95d6512c8e67852ca76d29",
+          "exe_sha256": "eb9302214b67d028ffae513f19fe486090963add5e2025b7007637a25cc91614",
           "comparisons": 258048
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/PlayerPedProtectedValue/native-summary.json": {
@@ -72,17 +72,17 @@
           "check": "reversing/PlayerPedProtectedValue/check.cpp",
           "check_sha256": "30b5d3df0a534e0a19313f19b75fbbcabb3b60e67486ff54593f79c3471b975e",
           "exe": "check-PlayerPedProtectedValue.exe",
-          "exe_sha256": "6f60dc8e7145d08d0f959161e7bb639870246791a74a1960075ab4006557f6a3",
+          "exe_sha256": "51a95d2f74f82ce04b083bae3f8f082f27fa1a92acefaddf5f3a46972f085eae",
           "comparisons": 325248
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/constructor-validation-summary.json": {
@@ -92,17 +92,17 @@
           "check": "reversing/CPlayerPed/constructor-check.cpp",
           "check_sha256": "0dd2a9ac3f8dd3b07ed145ad766e1bb4b403daa3211dc3ecf3abc2e32f5eb631",
           "exe": "constructor-check-CPlayerPed.exe",
-          "exe_sha256": "fbc40c3a0bdb7de48f696edc7310d30a55c63f2df46a4cf0146c807505766c59",
+          "exe_sha256": "493a61b182d5a7ef89c58b520041ab2eda71f92aa6007a251c1262e55badc180",
           "comparisons": 49152
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/model-reset-validation.json": {
@@ -112,17 +112,17 @@
           "check": "reversing/CPlayerPed/check-model-reset.cpp",
           "check_sha256": "4fc31174c1f162f959107598b42926b0a37360eecd5cf3243efe66174a410a6b",
           "exe": "check-model-reset-CPlayerPed.exe",
-          "exe_sha256": "760ac6cc87ab85b331fcd9e8d9517deddfcf9f4591b6cfc7ff0716b41b97b8c1",
+          "exe_sha256": "2c4dcf4972ce1f23050eb0576ff6b26fea76d43766103d9b98e4d14382729aac",
           "comparisons": 10752
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/nonvirtual-validation-summary.json": {
@@ -132,24 +132,24 @@
           "check": "reversing/CPlayerPed/nonvirtual-check.cpp",
           "check_sha256": "1d4ecdcd747009f9cc947b5e870d3168657191aeb29b71922045e30f48c33dcb",
           "exe": "nonvirtual-check-CPlayerPed.exe",
-          "exe_sha256": "8ecbd68482e6d2c14fbcf0a00b1924322b1d4fd852c5655bd33211268b89f496",
+          "exe_sha256": "adb43d62e018d32a6198115bff0c1ef1a28bc24849eeb957e580d0c797b3cd8a",
           "comparisons": 16384
         },
         {
           "check": "reversing/CPlayerPed/initialization-check.cpp",
           "check_sha256": "f42ab7f475a685ce8b926a5e0b97de8aea37d2bb695d56bba10f26dae38ac433",
           "exe": "initialization-check-CPlayerPed.exe",
-          "exe_sha256": "b03a14e60b77175711c3d761959bd93cf5a90ed95df8de258b4037005401ca31",
+          "exe_sha256": "e5df250d4acebf3d3b36cba9c1ff3cd8bd38b56692c12b1b69c924ee9701174d",
           "comparisons": 41472
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/PlayerPedStateHelpers/native-summary.json": {
@@ -159,17 +159,17 @@
           "check": "reversing/PlayerPedStateHelpers/check.cpp",
           "check_sha256": "91e1257d90223555f418cfc9f264627ef14805d840661beb45bc13cf5412faf0",
           "exe": "check-PlayerPedStateHelpers.exe",
-          "exe_sha256": "3653f7d27eed0b814d2c3b2490b036825a2abd90f37291763dae11fc0b54ccf3",
+          "exe_sha256": "58eede804d20c1dd687a7de0348986c519e09fb2eb01a8634703a7b30027de25",
           "comparisons": 73728
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/reference-clear-validation.json": {
@@ -179,17 +179,17 @@
           "check": "reversing/CPlayerPed/check-reference-clear.cpp",
           "check_sha256": "30d6651c003dc04ab63ea4db44ca35464d96f9c6bce163be74903515c703c1b9",
           "exe": "check-reference-clear-CPlayerPed.exe",
-          "exe_sha256": "da15b106ac1a311d6b9482adbcbbb60ff2d02fd677f52789710da35d75c7a9c2",
+          "exe_sha256": "a0bb3daee6c41b0ff73d4b61416556ea6f4e8390a98e9756b14b2f1043486350",
           "comparisons": 512
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/receiver-helpers-validation.json": {
@@ -199,17 +199,17 @@
           "check": "reversing/CPlayerPed/check-receiver-helpers.cpp",
           "check_sha256": "525d99fa18864208d64599e3d32b09469f4191b4aad903921ef596d0885a1230",
           "exe": "check-receiver-helpers-CPlayerPed.exe",
-          "exe_sha256": "8a850c7045ec28ae6717464988ae43f2555e909c0ed0303bd0cb298767eba826",
+          "exe_sha256": "a8ae7969f653661f3ec4a59823548a43bee2d3a33345e51346c98585ca264d19",
           "comparisons": 38400
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/related-flags-validation.json": {
@@ -219,17 +219,17 @@
           "check": "reversing/CPlayerPed/check-related-flags.cpp",
           "check_sha256": "21013df7c4d8bb8649516f2bb34261a85157678e4e360c3b98e43a52d1c69058",
           "exe": "check-related-flags-CPlayerPed.exe",
-          "exe_sha256": "7d0f2fd082815762170f21a678f72c44f160f2e9dc30706fce81850875bd4ade",
+          "exe_sha256": "747dba315cac72f6af658d9e1f56fa070e8b112027f50a3a509361dea2028376",
           "comparisons": 4096
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/actions-validation.json": {
@@ -239,17 +239,17 @@
           "check": "reversing/CPlayerPed/check-actions.cpp",
           "check_sha256": "843e3340461383780ae49babf03984b2ea3a9e11e184d1c8189fd914e0818580",
           "exe": "check-actions-CPlayerPed.exe",
-          "exe_sha256": "a9568cb64a855ff6c54b76994e4963de1ed197301c2f00ac86f61c5b16e3ce0c",
+          "exe_sha256": "93b03abef7893a6633e2821cf517cd1bdcf09fcc14e27463842cbbf852fcf293",
           "comparisons": 42320
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/action-selection-validation.json": {
@@ -259,17 +259,17 @@
           "check": "reversing/CPlayerPed/check-action-selection.cpp",
           "check_sha256": "4883ac36fe54821f9042e10a563bb2e4f9a21693b92d0f50f7121e9b9bd71295",
           "exe": "check-action-selection-CPlayerPed.exe",
-          "exe_sha256": "02a623a20598f9361449c2bd3cd4e1629af97a9c0198ab60a86c7299886f2811",
+          "exe_sha256": "6daf07af96de12d14486547728434b7e106628afe016734f2a3860daedc59184",
           "comparisons": 168960
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       },
       "scope": "Accepted difference: stack addresses of Select locals (ECX of 009E9090/009E9340, argument 1 of 009C07A0, argument 3 of 009C03E0) are renamed by first appearance; pointed-to contents, call order, other arguments, memory, return and FP state are compared exactly."
     },
@@ -280,17 +280,17 @@
           "check": "reversing/CPlayerPed/accumulation-check.cpp",
           "check_sha256": "b8041f6f7de54695e0ef1d5ec56c9822329f51c8b5c3222a714e63a0ccb6ca2f",
           "exe": "accumulation-check-CPlayerPed.exe",
-          "exe_sha256": "85d75ddb34cde88dc3a3e73d31a51ff945e412cc3de21a18dc2ac1c59ae1eb69",
+          "exe_sha256": "a012b4e3acd2b0a78320f2cbd07a5f0371766f0c385b46fbf04a7d91f9435108",
           "comparisons": 204800
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/extra-fields-validation-summary.json": {
@@ -300,17 +300,17 @@
           "check": "reversing/CPlayerPed/extra-fields-check.cpp",
           "check_sha256": "10bbad9da9be81d9df206869977cb30ec15de39b89c499a25ecd8883ebe65fbd",
           "exe": "extra-fields-check-CPlayerPed.exe",
-          "exe_sha256": "2852dff307ad06382c8a0bf7d3af1c5d986023e05a208a5050b4b1a608509439",
+          "exe_sha256": "f9aa28b6b61bbaec994a2bf7eb317536647bd0aa8f1324e767f4cd625b37a35b",
           "comparisons": 409600
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/update-validation.json": {
@@ -320,17 +320,17 @@
           "check": "reversing/CPlayerPed/check-update.cpp",
           "check_sha256": "6a000fed476ba35123dc08692a9e0fa3e17024ca92ab26fc8066d9cc50d991e1",
           "exe": "check-upd-CPlayerPed.exe",
-          "exe_sha256": "2af9ad226ce8474ca7f0fecbc7098e3eb67c8e8a3013dbc82a0855d6fd9ef95c",
+          "exe_sha256": "3d587e3be528913319ad95de9d2e3d5c3355efbe99bc8adc112816c582463f58",
           "comparisons": 139920
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/value-adjustment-validation.json": {
@@ -340,17 +340,17 @@
           "check": "reversing/CPlayerPed/check-value-adjust.cpp",
           "check_sha256": "ece1af67dac4b4ea3d54f66dc3ed6a37cc03b2c8e2f4bd4a69e13668459fad49",
           "exe": "check-value-adjust-CPlayerPed.exe",
-          "exe_sha256": "ed902a68662a800a89879ae3dab20e2ef023359373bdcc46bce4c4a791feef07",
+          "exe_sha256": "d4d717810b9c258604d4ae792988d34060de1d948db0444ab17b1e751a17a266",
           "comparisons": 2457600
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/input-selection-validation.json": {
@@ -360,17 +360,17 @@
           "check": "reversing/CPlayerPed/check-input-select.cpp",
           "check_sha256": "d19d57c5c20d24d0ed50fa5af5fc50c104f4bf1c6088ed8b15d4909ae468152c",
           "exe": "check-input-select-CPlayerPed.exe",
-          "exe_sha256": "af9504aca7969eae4910151e20cb5189e527242db342c9f503e600a802675c8f",
+          "exe_sha256": "e9508a09289e79d97eaedbea4f1e3e6dae0a2e050a4bb6db3c16aca123fef5c0",
           "comparisons": 74448
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPlayerPed/evidence/inherited-slots-validation.json": {
@@ -380,17 +380,17 @@
           "check": "reversing/CPlayerPed/check-inherited-slots.cpp",
           "check_sha256": "bc70916a135a7dcc2a4f83c94db26769382ca7ae40d695e6213993ba55c6753d",
           "exe": "check-inherited-slots-CPlayerPed.exe",
-          "exe_sha256": "e7b4d912014f7ca25cc65158643b30f3b592fc0e8b95304e473d7a4e4094ee65",
+          "exe_sha256": "3b6810eccb498a3dbc5f6a68b664bf17b8b7d3f8347a6e05cc8ea47a10a1d46f",
           "comparisons": 1112448
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPed/evidence/virtual-slots-validation.json": {
@@ -400,17 +400,17 @@
           "check": "reversing/CPed/check-virtual-slots.cpp",
           "check_sha256": "a81ba5b95b00365bc9490595230f8f48932a9017639629f71efe20c1428b0490",
           "exe": "check-virtual-slots-CPed.exe",
-          "exe_sha256": "0a370d439c7742c9cda1186486b52a685e35bf2e821404c8388ac186308138b6",
+          "exe_sha256": "8c43d6fbaccdb17f714d08ed947aded7bab871b52675fc1d2466ac40c63ef5c5",
           "comparisons": 1053696
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPed/evidence/small-slots-validation.json": {
@@ -420,17 +420,17 @@
           "check": "reversing/CPed/check-small-slots.cpp",
           "check_sha256": "cb245afab07fc3e83b7f2443337ce2a7b1eb050efb097c18668465111180b729",
           "exe": "check-small-slots-CPed.exe",
-          "exe_sha256": "84cd68123bcd2b5c6b1e08f6e1e9cce9a3d7171de62d5aa81fb69146db3c1a46",
+          "exe_sha256": "ccf0bbbdd35910d7f812e9a506a7c511e03fafa2d2ed13a4f14afc695c6e0019",
           "comparisons": 368640
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPed/evidence/large-slots-validation.json": {
@@ -440,17 +440,17 @@
           "check": "reversing/CPed/check-large-slots.cpp",
           "check_sha256": "24b76ee49bef9d170e99b38022298c2432aea746282826e35354cb48154f5e65",
           "exe": "check-large-slots-CPed.exe",
-          "exe_sha256": "b4ea2253af36155e4d3e8de1f7b5fb83054f692059018243fb5ce7b5843e177c",
+          "exe_sha256": "5b4f2d1c58074d3cba3e723ada49036a62a27cc1d6c00c4ab0e3d775842f09f8",
           "comparisons": 208896
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     },
     "reversing/CPed/evidence/residue-slots-validation.json": {
@@ -460,19 +460,61 @@
           "check": "reversing/CPed/check-residue-slots.cpp",
           "check_sha256": "79d22a687166c462c376385f0553181982b939ffed0c5a628e374d274e637cab",
           "exe": "check-residue-slots-CPed.exe",
-          "exe_sha256": "29acebe14cdaf4336366aacd6deb18f39f325034a71f6446986328a5672581fe",
+          "exe_sha256": "fc207449032694bc5e79688a0b00e8325116c22e00948ac6d2118eb4d615b4e8",
           "comparisons": 319488
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       },
       "scope": "Two approved relaxations, only for CPed slots 4, 35, 39 and 42: (1) stack residue never computed by the original (slot 39 blended output+0x0C; upper 3 bytes of the byte-sized constructor arguments of slot 35) is not compared and must be zero in the rebuild; (2) the arguments of 9E0090 (slot 4) and 6AC410 (slot 42) that are addresses of locals are compared by content. Everything else exact."
+    },
+    "reversing/CPed/evidence/final-slots-validation.json": {
+      "comparisons": 393216,
+      "runs": [
+        {
+          "check": "reversing/CPed/check-final-slots.cpp",
+          "check_sha256": "527bc01ee3ad7b1ff6a86d80c8e2cd5cef5c40ebb1948449a329d7ffe192d425",
+          "exe": "check-final-slots-CPed.exe",
+          "exe_sha256": "c098d6332e9887113e3a6ce6db1a0569bf798b3b8738ec69b72dcf4383d6c8e8",
+          "comparisons": 393216
+        }
+      ],
+      "sources": {
+        "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
+        "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
+      },
+      "scope": "The same two approved relaxations, for CPed slots 27, 31, 65 and 70: (1) stack residue and register leftovers (the 3 high bytes of the 8A2980 flag in slot 65 are register residue, explicitly approved for 8A7D70) never computed by the original are not compared and must be zero in the rebuild; (2) caller locals passed by address are compared by content. Everything else exact."
+    },
+    "reversing/CPed/evidence/ground-slots-validation.json": {
+      "comparisons": 294912,
+      "runs": [
+        {
+          "check": "reversing/CPed/check-ground-slots.cpp",
+          "check_sha256": "7b212b9b86936ca41f9f873b53a148a3ffaee8e148ae96d661dfb893263fff53",
+          "exe": "check-ground-slots-CPed.exe",
+          "exe_sha256": "01d2c15cc6fb1eaac0ca86967d9c00409f355ac8d672db06899b5d06f5f628f7",
+          "comparisons": 294912
+        }
+      ],
+      "sources": {
+        "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
+        "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
+      },
+      "scope": "The same two approved relaxations, for CPed slots 51 and 58: (1) stack residue never computed by the original is not compared and must be zero in the rebuild; (2) caller locals passed by address are compared by content. Everything else exact."
     },
     "reversing/PlayerPedFloatCopy/native-summary.json": {
       "comparisons": 62976,
@@ -481,17 +523,17 @@
           "check": "reversing/PlayerPedFloatCopy/check.cpp",
           "check_sha256": "656637c787c4e33a77dbd808c731709a6a712aee2556c1998a4fe8b38e5a4515",
           "exe": "check-PlayerPedFloatCopy.exe",
-          "exe_sha256": "777f947e27192784bbbe4a842ea222ae6bd371164e9de3f9fa493d2f0948b88e",
+          "exe_sha256": "6a69482152c1494ead5073a50ebfe4f2034a507fe60f48761a8d47546b8fef5d",
           "comparisons": 62976
         }
       ],
       "sources": {
         "source/game/Peds/CPlayerPed.h": "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
         "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-        "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
-        "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
-        "source/game/Peds/CPed.h": "f086345af70e6beaf63acb0dd304423fb74d298bb3e0a4a5a126302210354e8f",
-        "source/game/Peds/CPed.cpp": "28a25aa32b5eb755c78e8d457703c7c104c5d47058ba75eb92c84993144a8c10"
+        "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+        "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+        "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+        "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
       }
     }
   }

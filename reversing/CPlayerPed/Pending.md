@@ -1,19 +1,6 @@
 # CPlayerPed: funciones pendientes
 
-Referencia: GTAIV.exe 1.0.7.0, SHA-256 `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c` (verificado en la copia de pruebas). Cuenta actual: **95 de 101 destinos conocidos; 6 pendientes** (todos grandes). CPed: **66 de 81**; como destinos de su vtable le faltan esos mismos 6. El inventario no es exhaustivo.
-
-## Slots de la vtable `0x00D819C4` pendientes
-
-Los 6 son **heredados**: CPed (vtable del RTTI) apunta a la misma dirección en el mismo slot. Ninguno es un método propio de CPlayerPed; se cuentan para la clase porque están en su tabla. "Desde" es la primera clase de la cadena RTTI con ese destino (no prueba la clase que lo declara). El tamaño es el recorrido de flujo con capstone, sin tablas de datos. Los nombres de IV-SDK son candidatos por número de slot, no validados.
-
-| Lote | VA | Slots | Bytes | Desde | Nombre SDK candidato | Dependencias |
-| ---: | --- | --- | ---: | --- | --- | --- |
-| 4 | `8A15E0` | 58 | 2664 | CPed | — | `89E930`, `8A09E0`, `9E6580`, `8A13B0`, `69A800`, `9E86F0` (+10); 7 indirectas; 23 globales |
-| 4 | `8A7D70` | 65 | 1481 | CPed | — | `89BF80`, `D0CDB8`, `89EA80`, `5B1C30`, `8A7890`, `8A28B0` (+20); 11 indirectas; 11 globales |
-| 4 | `8A8340` | 51 | 2429 | CPed | — | `9E14A0`, `9DFED0`, `A4BCF0`, `5171A0`, `959A20`, `89C390` (+5); 4 indirectas; 36 globales |
-| 4 | `8A8CC0` | 31 | 880 | CPed | — | `9C4DF0`, `923A20`, `924D90`, `8A6910`, `89C390`, `9E6580` (+12); 9 indirectas; 2 globales |
-| 4 | `8AC540` | 70 | 1160 | CPed | — | `A4A890`, `8AB200`, `462F90`, `8AAC50`, `9EA460`, `9E9440` (+12); 3 indirectas; 6 globales |
-| 4 | `9E0BD0` | 27 | 1469 | CDynamicEntity | — | `9E9440`; 1 indirectas; 5 globales |
+Referencia: GTAIV.exe 1.0.7.0, SHA-256 `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c` (verificado en la copia de pruebas). Cuenta actual: **101 de 101 destinos conocidos de CPlayerPed** y **CPed 72 de 81** según [ReversedClasses.md](../../docs/ReversedClasses.md). Los 72 son todos los destinos distintos del inventario de CPed y cubren sus 81 slots; la diferencia de 9 son slots que comparten cuerpo ([detalle](../CPed/README.md)). Ninguna de las dos clases se declara completa: faltan los no virtuales ([Inventory_CPed.md](../../docs/MemoryMap/Inventory_CPed.md)).
 
 ## Plan de lotes
 
@@ -24,29 +11,34 @@ Los 6 son **heredados**: CPed (vtable del RTTI) apunta a la misma dirección en 
 5. Cuerpos grandes: inventario de campos y globales propio para cada uno.
    - **Hecho** (4, con relajaciones aprobadas): `9E1960` (slot 4), `8A3B30` (35), `8A5060` (39) y `8A6780` (42).
    - **Hecho** (4): `89ED00` (slot 3), `9E9E10` (slot 5), `9E06C0` (slot 26) y `8AADC0` (slot 29, que CPlayerPed redefine; solo cuenta para CPed). [check-large-slots.cpp](../CPed/check-large-slots.cpp), `../CPed/evidence/large-slots-validation.json`: 208.896 comparaciones, sin ignorar ni normalizar nada.
+   - **Hecho** (4, con relajaciones aprobadas): `9E0BD0` (slot 27), `8A8CC0` (31), `8A7D70` (65) y `8AC540` (70).
+   - **Hecho** (2, con relajaciones aprobadas): `8A8340` (slot 51) y `8A15E0` (slot 58).
 
-## Estado de los 6 restantes
+## Slots 51 y 58
 
-| VA | Slot | Estado |
-| --- | ---: | --- |
-| `9E0BD0` | 27 | Sin coincidencia estricta: ver abajo. |
-| `8A15E0` | 58 | No intentado. |
-| `8A7D70` | 65 | No intentado. |
-| `8A8340` | 51 | No intentado. |
-| `8A8CC0` | 31 | No intentado. |
-| `8AC540` | 70 | No intentado. |
+`8A8340` y `8A15E0`, con las dos relajaciones aprobadas para todas las restantes. [check-ground-slots.cpp](../CPed/check-ground-slots.cpp), `../CPed/evidence/ground-slots-validation.json`: 294.912 comparaciones, con mutaciones detectadas.
 
-Los cinco no intentados pasan direcciones de variables locales a sus dependencias. Para validarlos sin relajación hay que ejecutar esas dependencias como código original en ambos lados (como `0x506C80` en el slot 3) si son autocontenidas; si no lo son, haría falta aprobar que se compare el contenido apuntado en lugar de la dirección. No se ha determinado cuál de los dos casos es cada uno.
+1. **Bytes que el original nunca calcula** (no se comparan; la reconstrucción entrega cero y se comprueba): cuartas componentes de vectores locales que reciben sus dependencias.
+2. **Variables locales pasadas por dirección**: se compara el contenido.
 
-## Sin coincidencia estricta posible con el banco actual
+No están probados dentro del juego. Se pueden sustituir o no por separado: [docs/Hooks.md](../../docs/Hooks.md).
 
-Requieren que se apruebe una relajación concreta; no se han registrado.
+## Slots 27, 31, 65 y 70: las dos relajaciones aprobadas
 
-- `9E0BD0` (slot 27): escribe en `salida+0x0C` y `salida+0x1C` los valores de `[esp+0x1C]` y `[esp+0x2C]`, que la función nunca inicializa (residuo de pila). Relajación necesaria: no comparar esos dos dwords. Por lectura estática; no hay código ni banco.
+`9E0BD0`, `8A8CC0`, `8A7D70` y `8AC540`, con las dos relajaciones que el usuario aprobó para todas las funciones restantes. [check-final-slots.cpp](../CPed/check-final-slots.cpp), `../CPed/evidence/final-slots-validation.json`: 393.216 comparaciones, con mutaciones detectadas. `5BE050`, `513430` y los auxiliares de buffer `5D3xxx` se ejecutan como código original en ambos lados.
+
+1. **Bytes que el original nunca calcula**: no se comparan; la reconstrucción entrega cero (se comprueba).
+   - Slot 27: `salida+0x0C` y `salida+0x1C`.
+   - Slot 31: cuarto float del vector que reciben `924D90` y la virtual `+0x08`.
+   - Slot 70: cuarta columna de la matriz que recibe la virtual `+0x04` y cuarto float del vector que recibe `A47750`.
+   - Slot 65: 3 bytes altos del indicador que recibe `8A2980` (resto de registro, no de pila; el usuario aprobó expresamente no compararlos, solo en `8A7D70`) y, solo si el argumento de fotograma no es cero, del dword que recibe `89D3A0`.
+2. **Variables locales pasadas por dirección**: se compara el contenido. Vectores y matriz anteriores y el buffer de `0xCC4` bytes que recibe `5D36C0` (slot 65), entero.
+
+No están probados dentro del juego. Su enlace nativo está en los hooks ([docs/Hooks.md](../../docs/Hooks.md)).
 
 ## Slots 4, 35, 39 y 42: dos relajaciones aprobadas
 
-Aprobadas por el usuario solo para estos cuatro (`9E1960`, `8A3B30`, `8A5060`, `8A6780`); ningún otro banco cambia. [check-residue-slots.cpp](../CPed/check-residue-slots.cpp), `../CPed/evidence/residue-slots-validation.json`: 319.488 comparaciones.
+Aprobadas primero para estos cuatro (`9E1960`, `8A3B30`, `8A5060`, `8A6780`) y después para todas las funciones restantes. [check-residue-slots.cpp](../CPed/check-residue-slots.cpp), `../CPed/evidence/residue-slots-validation.json`: 319.488 comparaciones.
 
 1. **Residuo de pila que el original nunca calcula**: no se compara; la reconstrucción debe entregar cero en esos bytes (se comprueba).
    - Slot 39, solo en la rama que mezcla dos posiciones: `salida+0x0C` (4 bytes).
@@ -55,7 +47,7 @@ Aprobadas por el usuario solo para estos cuatro (`9E1960`, `8A3B30`, `8A5060`, `
    - Slot 4: los cuatro dwords apuntados por los argumentos de `9E0090`.
    - Slot 42: los tres floats del vector que recibe `6AC410` (la reconstrucción pone cero en un cuarto que el original no calcula y no se compara).
 
-Todo lo demás (memoria, llamadas y argumentos, retorno, estado x87 y MXCSR) se compara exacto. No están probados dentro del juego ni tienen ABI nativa. El slot 35 no lee su cuarto argumento.
+Todo lo demás (memoria, llamadas y argumentos, retorno, estado x87 y MXCSR) se compara exacto. No están probados dentro del juego. El slot 35 no lee su cuarto argumento.
 
 ## Lo que no cubre el banco del lote 5
 
@@ -71,7 +63,7 @@ Diferencias no comparables o no reproducidas respecto al original:
 
 - Slots 1 y 54: la cuarta componente de la matriz o vector local es residuo de pila indefinido en el original; aquí es cero y el banco no la compara.
 - Slots 1, 15 y 54: el callee recibe la dirección de una copia local; el banco compara su contenido, no la dirección.
-- Ningún cuerpo de estos lotes está probado dentro del juego ni tiene ABI nativa.
+- Ningún cuerpo de estos lotes está probado dentro del juego. Los enlaces nativos están en los hooks ([docs/Hooks.md](../../docs/Hooks.md)), apagados por defecto.
 
 ## No virtuales cercanos sin atribución demostrada (fuera de la cuenta de 101)
 

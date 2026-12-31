@@ -5,9 +5,11 @@ La plantilla parte de IV-SDK: sus headers describen clases del juego y RAGE, `Sc
 ```text
 source/
 ├── core/
-│   └── ReIV.cpp                  Entrada del ASI y eventos de inicio
+│   ├── ReIV.cpp                  Entrada del ASI y eventos de inicio
+│   ├── DebugLog, OriginalCall    Consola y llamadas al EXE canónico
+│   └── Hooks, X87                Infraestructura de reemplazos y apoyo de coma flotante
 ├── rage/
-│   ├── AtStringHash.h            Primera función reconstruida del motor
+│   ├── AtStringHash.h/.cpp       Primera función reconstruida del motor
 │   ├── base/src/                 Módulos base: atl, rline, grcore, physics, etc.
 │   ├── suite/src/                snet, fragment, crmotiontree, rmptfx, etc.
 │   ├── framework/src/            Módulos de framework presentes en el inventario
@@ -16,14 +18,17 @@ source/
 │   ├── task/                    Tareas: Movement, Combat, Vehicle, etc.
 │   ├── network/                 Objects, Arrays, Events, General, etc.
 │   ├── camera/                  Cámaras y viewports
-│   ├── Peds/                    Peds, inteligencia y movimiento
+│   ├── Peds/                    Peds (CPed y CPlayerPed reconstruidos en parte)
 │   ├── Vehicles/                Vehículos
 │   ├── scene/                   Entidades, portales y mundo
-│   └── ...                      Audio, animación, renderer, eventos, etc.
+│   ├── renderer/DrawLists/      CBaseDC, CDrawRectDC y CDrawSpriteDC reconstruidos en parte
+│   └── ...                      Audio, animación, eventos, etc.
+├── external/                    Tipos ART y NMutils
 ├── Scripting/                   Futuras reconstrucciones de scripting
 └── hooks/
-    ├── AtStringHashProbe.h       Banco, trampoline y conexión del hook
-    └── AtStringHashSignature.h   Identificación del original canónico
+    ├── *Probe.h/.cpp             Bancos integrados y sus conexiones
+    ├── *Bindings.h               Tablas de direcciones
+    └── Replacement*              Sustituciones por función (docs/Hooks.md): apagadas, sin probar jugando
 ```
 
 `Scripting` se conserva en Git mediante `.gitkeep`. Las clases y natives de referencia del SDK permanecen en `contrib/IV SDK/IV-SDK-main/include`; la infraestructura de terceros sigue en su carpeta `injector`. Se añaden a `source` implementaciones propias conforme se identifiquen y reconstruyan.
@@ -38,7 +43,7 @@ El [índice de archivos](class-files.csv) relaciona el nombre RTTI exacto con su
 
 Los 2.745 headers RTTI de `rage` siguen los módulos de `E:/Original/gta5/src/dev_ng/rage`, conservando las capas `base/src`, `suite/src`, `framework/src` y `script/src`. Se usa el directorio de un header de referencia cuando su nombre coincide de forma única; los demás se asignan por familia del tipo. El [mapa de carpetas RAGE](../reversing/MemoryMap/rage-folders.csv) documenta esa clasificación y permite regenerar las mismas rutas. La organización no equivale a confirmar el módulo original de GTA IV. `rage/AtStringHash.h`, que ya contiene una función reconstruida, conserva su ruta y sus includes actuales.
 
-Los tipos simples tienen una declaración adelantada dentro de `reiv::game`, `reiv::rage`, `reiv::ART` o `reiv::NMutils`. Las declaraciones de tipos anidados y plantillas quedan pendientes: el CSV no define sus propietarios ni parámetros. Los datos están en un espacio de nombres único bajo `reiv::memory_map`; no se añaden campos, métodos, cuerpos ni hooks ejecutables sin evidencia. Los headers requieren C++17. Sus metadatos no ejecutan llamadas ni instalan hooks, incluso al incluirlos.
+Los tipos simples tienen una declaración adelantada dentro de `reiv::game`, `reiv::rage`, `reiv::ART` o `reiv::NMutils`. Las declaraciones de tipos anidados y plantillas quedan pendientes: el CSV no define sus propietarios ni parámetros. Los datos están en un espacio de nombres único bajo `reiv::memory_map`; no se añaden campos, métodos, cuerpos ni hooks ejecutables sin evidencia (las clases reconstruidas en parte amplían su header con código propio; progreso en [ReversedClasses.md](../docs/ReversedClasses.md)). Los headers requieren C++17. Sus metadatos no ejecutan llamadas ni instalan hooks, incluso al incluirlos.
 
 Cada uno de los 4.016 headers contiene un bloque generado con `pending_hook_count` y `pending_hooks`, usando `core/PendingHook.h`. Hay 45.564 registros asociados: 45.503 slots virtuales, 55 referencias de funciones SDK y seis callbacks de excepciones MSVC, repartidos entre 3.435 tipos. Los otros 581 conservan el bloque con recuento cero. Se guardan VA/RVA, tabla, slot, nombres candidatos y procedencia, siempre con `enabled=false` y `reconstructed=false`. No se generan wrappers de firma desconocida. El [índice pending_hooks.csv](../docs/MemoryMap/pending_hooks.csv) enlaza los registros con sus archivos; [PendingHooks.md](../docs/MemoryMap/PendingHooks.md) detalla los cruces exactos, las referencias sin propietario y los límites de validación.
 
@@ -56,4 +61,4 @@ La capa `core/OriginalCall.h/.cpp` resuelve RVA para el EXE canónico con compro
 
 Como en ReSA, cada clase o módulo con código tiene su `.h` (declaraciones) y su `.cpp` (cuerpos) en la misma carpeta. Los tipos RTTI generados no tienen código y no necesitan `.cpp` hasta que se reconstruyen. Los headers de solo datos (`HooksCatalog.h`, `PendingHook.h`, tablas `*Bindings.h`) no llevan cuerpos de función. Excepciones: `core/ReIV.cpp` es el punto de entrada y las sondas que usan el IV-SDK se compilan dentro de esa unidad. Estado actual en [SourceAudit.md](../docs/SourceAudit.md), generado con `tools/ReIV.Tools audit`; `ReIV.Tools split <header>` mueve los cuerpos de un header a su `.cpp`.
 
-**Objetivo de lenguaje:** todo `source/` debe estar escrito en C++ y no en ensamblador. Hoy queda un archivo con ensamblador en línea (`game/Peds/CPlayerPed.h`), pendiente de migrar; la lista exacta está en [SourceAudit.md](../docs/SourceAudit.md).
+**Objetivo de lenguaje:** todo `source/` debe estar escrito en C++ y no en ensamblador. A 31 de diciembre de 2026, según [SourceAudit.md](../docs/SourceAudit.md), queda un archivo con ensamblador en línea (`game/Peds/CPlayerPed.h`), pendiente de migrar.

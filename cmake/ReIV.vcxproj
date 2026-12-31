@@ -61,17 +61,25 @@
       <AdditionalDependencies>SHLWAPI.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
+  <!-- Las reconstrucciones y sus hooks se compilan optimizados, como en los bancos: sin
+       optimizar, las banderas x87 difieren de las de la original (docs/Hooks.md). -->
   <ItemGroup>
     <ClCompile Include="..\source\core\ReIV.cpp" />
     <ClCompile Include="..\source\core\OriginalCall.cpp" />
     <ClCompile Include="..\source\core\DebugLog.cpp" />
+    <ClCompile Include="..\source\core\Hooks.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDeps.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetours.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementStartup.cpp" />
     <ClCompile Include="..\source\core\X87.cpp"><EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet></ClCompile>
     <ClCompile Include="..\source\game\scene\CDynamicEntity.cpp" />
-    <ClCompile Include="..\source\game\Peds\CPed.cpp" />
-    <ClCompile Include="..\source\game\Peds\CPlayerPed.cpp" />
-    <ClCompile Include="..\source\game\renderer\DrawLists\CBaseDC.cpp" />
-    <ClCompile Include="..\source\game\renderer\DrawLists\CDrawRectDC.cpp" />
-    <ClCompile Include="..\source\game\renderer\DrawLists\CDrawSpriteDC.cpp" />
+    <ClCompile Include="..\source\game\Peds\CPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\Peds\CPlayerPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\renderer\DrawLists\CBaseDC.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\renderer\DrawLists\CDrawRectDC.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\renderer\DrawLists\CDrawSpriteDC.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\hooks\ARTComplexProbe.cpp" />
     <ClCompile Include="..\source\hooks\ARTExtraProbe.cpp" />
     <ClCompile Include="..\source\hooks\ARTFixtureProbe.cpp" />
@@ -90,7 +98,7 @@
     <ClCompile Include="..\source\hooks\RageFixtureProbe.cpp" />
     <ClCompile Include="..\source\hooks\RageStubsProbe.cpp" />
     <ClCompile Include="..\source\hooks\RageWriteProbe.cpp" />
-    <ClCompile Include="..\source\rage\AtStringHash.cpp" />
+    <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

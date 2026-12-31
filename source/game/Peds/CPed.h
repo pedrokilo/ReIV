@@ -191,6 +191,138 @@ struct PedSlotDependencies {
     void* (*call00C72280)(void*, void* target, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
     void (*call0089C370)(void*, void* object, void* target);
     std::uint32_t (*call00C6E8E0)(void*, void* target, void* field, std::uint32_t, std::uint32_t, void* object, std::uint32_t);
+    // Slots 27, 31 and 70.
+    const float* g0108A350;
+    const float* g0108A354;
+    const float* g0108A358;
+    const std::uint32_t* g00EBE060; // sign-clearing mask
+    const float* g00EBDED0;
+    const float* g00EBDEE4;
+    const float* g00EBDFF0;
+    const float* g00EBDFFC;
+    std::uint8_t* address0110A890;
+    void (*call009C4DF0)(void*, void* target, std::uint32_t);
+    void (*call00923A20)(void*);
+    void (*call00924D90)(void*, const float* vector);
+    void (*call0089C390)(void*, void* object, std::uint32_t, std::uint32_t);
+    void (*call009E1F70)(void*, void* object);
+    void (*call00A47660)(void*, void* object);
+    void (*call009E1190)(void*, void* object);
+    void (*call00688F70)(void*, void* target, std::uint32_t);
+    void (*call006A4470)(void*, void* target, std::uint32_t index, float value, std::uint32_t argument);
+    void (*call007C8C00)(void*, void* manager, void* object);
+    void (*call00A4A890)(void*, void* object);
+    void (*call008AB200)(void*, void* object);
+    std::uint8_t (*call00462F90)(void*);
+    void (*call009EA460)(void*, void* object);
+    double (*atan200D123AC)(void*, double y, double x);
+    float (*call00A4E400)(void*, float angle);
+    void (*call005BE050)(void*, float* matrix, const void* quaternion);
+    void (*call00513430)(void*, float* matrix, const float* other);
+    void (*call00A47750)(void*, void* object, const float* vector);
+    // Slot 65. The five 0x005D3xxx buffer helpers work on a caller local of 0xCC4 bytes.
+    const std::uint32_t* g012308BC;
+    const void* const* g00F40494;
+    const void* const* g00F4049C;
+    const void* const* g00F404A0;
+    const void* const* g00F404A4;
+    const float* g00D6982C;
+    const float* g00D694DC;
+    const std::uint32_t* g00EBE02C; // raw bits of a float
+    const void* address00D694E4; // strings of the module, passed by address
+    const void* address00D694F0;
+    const void* address00D694FC;
+    const void* address00D69504;
+    void (*call0089BF80)(void*, void* member, void* object);
+    void* (*call0089EA80)(void*, void* target);
+    std::uint32_t (*call005B1C30)(void*, const void* text, std::uint32_t seed);
+    void (*call008A7890)(void*, void* object);
+    void (*call008A28B0)(void*, void* object);
+    std::uint8_t (*call009C2960)(void*, void* target, float step);
+    std::uint8_t (*call00497360)(void*, void* target);
+    std::uint8_t (*query0089D3A0)(void*, void* object, std::uint32_t argument);
+    const void* (*call00A4B940)(void*, void* object, std::uint32_t);
+    void (*call005D3060)(void*, void* buffer);
+    void (*call005D3260)(void*, void* buffer, const void* name, const void* text);
+    void (*call005D34D0)(void*, void* buffer, const void* name, float x, float y, float z);
+    void* (*call009E86F0)(void*, void* object);
+    void (*call005D32F0)(void*, void* buffer, const void* name, float value);
+    void (*call005D36C0)(void*, void* target, const void* name, void* buffer);
+    void (*call005D3090)(void*, void* buffer);
+    void (*call005D3390)(void*, void* buffer, const void* name, std::uint32_t value);
+    void (*call00C72BD0)(void*, void* field, float step);
+    void (*call008A23C0)(void*, void* object);
+    void (*call008A2980)(void*, void* object, float step, std::uint32_t lastFrame);
+    void (*call0089D270)(void*, void* object, float step);
+    void (*call005D3740)(void*, void* target, std::uint32_t value);
+    std::uint8_t (*call004967C0)(void*, const void* vector);
+    // Slots 51 and 58.
+    const std::uint8_t* g015BFF22;
+    const std::uint8_t* g00F22034;
+    const std::uint8_t* g00F36DF8;
+    const std::uint8_t* g0122F8BD;
+    const float* g0122F888;
+    const float* g0122E204;
+    const float* g0122E200;
+    const float* g00DAFA18;
+    const float* g00EBE0D8;
+    const float* g00EBE344;
+    const float* g00EBE4C0;
+    const float* g00DCE034;
+    const float* g00EBDFA4;
+    const float* g00F22024;
+    const float* g00F22028;
+    const float* g00F2202C;
+    const float* g00F22030;
+    const std::uint32_t* g00F22284;
+    // Module statics of slot 51: 0x01230160..0x012301A7 (four lazily built vectors,
+    // their guard bits at +0x40 and a minimum at +0x44).
+    std::uint32_t* address01230160;
+    const float* g00EBDED4;
+    const float* g00EBE35C;
+    const float* g00EBE00C;
+    const std::uint32_t* g00F21EDC;
+    const std::uint32_t* g0122F8C4;
+    const float* g00DCEA38;
+    const float* g00DCB2A4;
+    const float* g00DCC5FC;
+    const float* g00D57060;
+    const float* g00F21EE0;
+    const float* g00F21ED4;
+    const float* g00D69824;
+    const float* g00F21ECC;
+    const float* g00F21ED0;
+    const float* g00EBE65C;
+    const float* g00F21D2C;
+    const void* address00425360; // element constructor given to 0x00401020
+    void (*call009E14A0)(void*, void* object);
+    void (*call009DFED0)(void*, void* object);
+    void (*call00A4BCF0)(void*, void* target, void* object);
+    void (*call00959A20)(void*, void* member);
+    void (*call008A4D00)(void*, void* object, float* matrix, std::uint32_t id);
+    // The floats of this call travel as their raw bits.
+    void (*call008C60E0)(void*, std::uint32_t, std::uint32_t, std::uint32_t, const float* first, const float* second,
+                         const float* third, const float* fourth, std::uint32_t value, std::uint32_t, std::uint32_t,
+                         std::uint32_t width, std::uint32_t height, std::uint32_t depth, std::uint32_t, std::uint32_t,
+                         std::uint32_t);
+    void (*call0089E930)(void*, void* object, const float* position, std::uint32_t, std::uint32_t);
+    void (*call008A09E0)(void*, void* object);
+    void (*call00401020)(void*, void* buffer, std::uint32_t size, std::uint32_t count, const void* constructor);
+    std::uint8_t (*call008A13B0)(void*, const float* position, float* minimum, float* maximum, float radius, float step,
+                                 float length, float* normal, std::uint32_t* result);
+    const float* (*call0069A800)(void*);
+    void (*call00A47C30)(void*, void* object, float* vector);
+    void (*call00534930)(void*, void* segment, const float* first, const float* second);
+    std::int32_t (*call006A6FC0)(void*, void* world, const void* segment, void* entries, std::uint32_t, std::uint32_t,
+                                 std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    std::int32_t (*call006A71C0)(void*, void* world, const float* first, const float* second, float, void* entries,
+                                 std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t,
+                                 std::uint32_t);
+    void* (*call00A72220)(void*, std::uint32_t handle);
+    std::uint8_t (*call004E0460)(void*, void* target);
+    void* (*call00426800)(void*, void* target);
+    void (*call00AAE360)(void*, void* member, std::uint32_t, void* target, std::uint32_t);
+    void (*call009E6550)(void*, void* target, void* field);
 };
 
 // Reconstructed virtual slots of CPed (vtable 0x00D69844): those CPlayerPed
@@ -288,6 +420,26 @@ public:
     static float* GetPositionSlot39(void* object, float* output, const PedSlotDependencies& deps); // 0x008A5060
     // 6AC410 receives the address of a local vector of this code.
     static std::uint32_t CreateMembers7BCSlot42(void* object, const PedSlotDependencies& deps); // 0x008A6780
+    // 8 floats: minimum then maximum corner of the world bounding box. The two fourth
+    // components are stack residue in the original; here they are zero.
+    static float* ComputeBoundingBoxSlot27(void* object, float* output, const PedSlotDependencies& deps); // 0x009E0BD0
+    // The fourth component of the vector handed to the callees is zero here.
+    static void ResetAtPositionSlot31(void* object, const float* position, std::uint8_t keepTarget,
+                                      const PedSlotDependencies& deps); // 0x008A8CC0
+    // The fourth column of the matrix and fourth component of the vector handed
+    // to the callees are zero here; the original never computes them.
+    static void UpdateAttachmentSlot70(void* object, const PedSlotDependencies& deps); // 0x008AC540
+    // Returns the original EAX: 0 on the early exit, 1 otherwise. The upper bytes of
+    // the flags given to 0x0089D3A0 and 0x008A2980 that the original never
+    // computes are zero here.
+    static std::uint32_t ProcessSlot65(void* object, float step, std::uint8_t skipWhenAttached,
+                                       std::uint32_t frame, const PedSlotDependencies& deps); // 0x008A7D70
+    // Slot 51. Fourth components of the local vectors handed to 0x008C60E0 are
+    // stack residue in the original; here they are zero.
+    static void UpdateEffectsSlot51(void* object, const PedSlotDependencies& deps); // 0x008A8340
+    // Slot 58. The argument points to a matrix; fourth components of local vectors
+    // handed to callees are zero here.
+    static void UpdateGroundSlot58(void* object, const float* matrix, const PedSlotDependencies& deps); // 0x008A15E0
 };
 }
 

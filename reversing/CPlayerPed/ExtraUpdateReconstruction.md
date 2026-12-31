@@ -5,12 +5,14 @@ Los cuerpos canónicos enumerados en `remaining-update-methods.json` se reconstr
 | VA | Archivo | Comparaciones | Alcance |
 |---|---|---:|---|
 | `0x009BEED0` | `CPlayerPed.h` | 512 | C++ propio, 27 bytes, un callback |
-| `0x009BFD80` | `CPlayerPed.h` | 2.457.600 | ASM propio, 332 bytes, tres callbacks y seis globals |
-| `0x009BE7D0` | `CPlayerPed.h` | 74.448 | ASM propio, 1652 bytes, 19 callbacks, dos globals y dos tablas de cuatro entradas |
+| `0x009BFD80` | `CPlayerPed.h` | 2.457.600 | C++ propio, 332 bytes, tres callbacks y seis globals |
+| `0x009BE7D0` | `CPlayerPed.h` | 74.448 | C++ propio, 1652 bytes, 19 callbacks, dos globals y dos tablas de cuatro entradas |
 
 Todas las comparaciones terminaron sin diferencias. `record_extra_methods.py` ejecuta los tres bancos y registra hashes de fuente, test, binario y bytes parcheados, además de los límites, en los archivos `*-validation.json` correspondientes.
 
 La limpieza `9BEED0` conserva la dirección del miembro `+0xE74` y escribe cero después de la dependencia, aunque esta haya cambiado el miembro. El banco compara todo el objeto de 4096 bytes y la traza con el valor observado antes del callback.
+
+Las descripciones siguientes de `9BFD80` y `9BE7D0` corresponden a su primera versión en ensamblador; hoy ambas son C++ ([SourceAudit.md](../../docs/SourceAudit.md)) y sus bancos se repiten en `evidence/cpp-split-revalidation.json`.
 
 La operación `9BFD80` conserva las instrucciones SSE, `UCOMISS/LAHF/TEST AH,44h/JNP`, los tests `COMISS`, y la comparación x87 `FCOMIP` del límite que retorna `962B20` en ST0. Se compara AL, estado x87/MXCSR, tres buffers completos y la traza con 48 configuraciones flotantes, 128 conjuntos de gates, cuatro DWORDs de argumento y diez patrones para el campo y entrada. Los callbacks cambian el puntero del bloque durante consultas y durante el retorno x87 para verificar la selección del bloque anterior o actual según la instrucción original. Las excepciones se mantienen enmascaradas; las fallas por puntero nulo no se probaron en este banco.
 

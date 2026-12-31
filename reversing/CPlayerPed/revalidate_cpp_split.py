@@ -44,6 +44,8 @@ ITEMS = {
     'reversing/CPed/evidence/small-slots-validation.json': (368640, [('reversing/CPed/check-small-slots.cpp', 'check-small-slots-CPed')]),
     'reversing/CPed/evidence/large-slots-validation.json': (208896, [('reversing/CPed/check-large-slots.cpp', 'check-large-slots-CPed')]),
     'reversing/CPed/evidence/residue-slots-validation.json': (319488, [('reversing/CPed/check-residue-slots.cpp', 'check-residue-slots-CPed')]),
+    'reversing/CPed/evidence/final-slots-validation.json': (393216, [('reversing/CPed/check-final-slots.cpp', 'check-final-slots-CPed')]),
+    'reversing/CPed/evidence/ground-slots-validation.json': (294912, [('reversing/CPed/check-ground-slots.cpp', 'check-ground-slots-CPed')]),
     'reversing/PlayerPedFloatCopy/native-summary.json': (62976, [('reversing/PlayerPedFloatCopy/check.cpp', 'check-PlayerPedFloatCopy')]),
 }
 
@@ -51,6 +53,8 @@ ITEMS = {
 ITEM_SCOPES = {
     CP + 'evidence/action-selection-validation.json': 'Accepted difference: stack addresses of Select locals (ECX of 009E9090/009E9340, argument 1 of 009C07A0, argument 3 of 009C03E0) are renamed by first appearance; pointed-to contents, call order, other arguments, memory, return and FP state are compared exactly.',
     'reversing/CPed/evidence/residue-slots-validation.json': 'Two approved relaxations, only for CPed slots 4, 35, 39 and 42: (1) stack residue never computed by the original (slot 39 blended output+0x0C; upper 3 bytes of the byte-sized constructor arguments of slot 35) is not compared and must be zero in the rebuild; (2) the arguments of 9E0090 (slot 4) and 6AC410 (slot 42) that are addresses of locals are compared by content. Everything else exact.',
+    'reversing/CPed/evidence/final-slots-validation.json': 'The same two approved relaxations, for CPed slots 27, 31, 65 and 70: (1) stack residue and register leftovers (the 3 high bytes of the 8A2980 flag in slot 65 are register residue, explicitly approved for 8A7D70) never computed by the original are not compared and must be zero in the rebuild; (2) caller locals passed by address are compared by content. Everything else exact.',
+    'reversing/CPed/evidence/ground-slots-validation.json': 'The same two approved relaxations, for CPed slots 51 and 58: (1) stack residue never computed by the original is not compared and must be zero in the rebuild; (2) caller locals passed by address are compared by content. Everything else exact.',
 }
 
 

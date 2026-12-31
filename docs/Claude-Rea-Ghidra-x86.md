@@ -38,9 +38,9 @@ Node: `C:\Program Files\nodejs\node.exe` (24.16.0 durante la prueba).
 
 JDK: `C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot`.
 
-Registro original: `C:\Users\pedro\OneDrive\Desktop\GTA IV\ReIV\docs\ReaGhidra.md`.
+Registro original: `D:\GTA IV\ReIV\docs\ReaGhidra.md`.
 
-Resumen guardado en el repositorio: `C:\Users\pedro\OneDrive\Desktop\GTA IV\ReIV\reversing\AtStringHash\evidence\rea-ghidra-verification.json`.
+Resumen guardado en el repositorio: `D:\GTA IV\ReIV\reversing\AtStringHash\evidence\rea-ghidra-verification.json`.
 
 El respaldo `config.toml.before-rea-x86` contiene la configuración anterior de Codex. Para el traspaso basta con el fragmento REA de esta guía; no es necesario compartir el archivo de configuración completo.
 
@@ -162,7 +162,7 @@ IDA permanece sin configurar y Hopper no es un proveedor compatible en este Wind
 
 ## 9. Prompt para Claude
 
-Lee `C:\Users\pedro\OneDrive\Desktop\GTA IV\ReIV\docs\Claude-Rea-Ghidra-x86.md` y los scripts locales que enumera. Quiero que adaptes y configures REA Agents con Ghidra para analizar mi `gta_sa.exe`/`gtasa.exe` de 32 bits en Windows, con el mismo flujo que ya se verificó para GTA IV. Trabaja sobre la instalación existente de `C:\Users\pedro\Tools\ReIV-analysis` y conserva el soporte validado de GTA IV.
+Lee `D:\GTA IV\ReIV\docs\Claude-Rea-Ghidra-x86.md` y los scripts locales que enumera. Quiero que adaptes y configures REA Agents con Ghidra para analizar mi `gta_sa.exe`/`gtasa.exe` de 32 bits en Windows, con el mismo flujo que ya se verificó para GTA IV. Trabaja sobre la instalación existente de `C:\Users\pedro\Tools\ReIV-analysis` y conserva el soporte validado de GTA IV.
 
 Localiza mi ejecutable desde el proyecto o la instalación con que estés trabajando; si no puedes identificarlo inequívocamente, pide su ruta. Comprueba arquitectura, versión disponible y SHA-256; admite esa copia de GTA SA por su hash además del GTA IV existente. Actualiza el parche reproducible y el paquete instalado, el perfil de evidencia y las limitaciones. Preserva los controles nativos, los lectores NIO ya probados, los respaldos y las demás configuraciones.
 

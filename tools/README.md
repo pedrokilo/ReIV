@@ -16,6 +16,9 @@ bin\tools\ReIV.Tools.exe sdknet     # opcional: ruta del EXE canónico
 bin\tools\ReIV.Tools.exe gaps       # opcional: ruta del EXE canónico
 bin\tools\ReIV.Tools.exe drawrect   # banco aislado de CDrawRectDC; después, generate.py y all
 bin\tools\ReIV.Tools.exe drawsprite # banco aislado de CDrawSpriteDC; después, generate.py y all
+bin\tools\ReIV.Tools.exe split <header>
+bin\tools\ReIV.Tools.exe stamp      # sólo tras repetir las pruebas de las sondas
+bin\tools\ReIV.Tools.exe inventory <capstone.dll x64> [GTAIV.exe] [salida]
 ```
 
 | Comando | Genera |
@@ -25,5 +28,9 @@ bin\tools\ReIV.Tools.exe drawsprite # banco aislado de CDrawSpriteDC; después, 
 | `audit` | [SourceAudit.md](../docs/SourceAudit.md) y `source_audit.csv`: audita `source/` — pares `.h`/`.cpp` por carpeta (como en ReSA) y uso de ensamblador en línea. |
 | `sdknet` | [SdkNetInventory.md](../docs/MemoryMap/SdkNetInventory.md), `sdknet_classes.csv`, `sdknet_offsets.csv` y `sdknet_unmapped_addresses.csv`. Las entradas candidatas pasan a `code_addresses.csv` al regenerar con `contrib/build-memory-map.py`. |
 | `gaps` | [CatalogGaps.md](../docs/MemoryMap/CatalogGaps.md), `discovered_functions.csv` y `text_gaps.csv`: mide la cobertura de `.text` y propone entradas de función **sin validar** por análisis estático (sólo lee el EXE). `contrib/build-memory-map.py` las incorpora al mapa con estado `static_entry_candidate`; `gaps` las excluye de su base, así que repetirlo da el mismo resultado. Después: regenerar el mapa y ejecutar `all`. |
+| `split` | Mueve los cuerpos de funciones libres de un header a su `.cpp`. |
+| `stamp` | Vincula la evidencia de las sondas con los hashes actuales de su `.h` y `.cpp`; no ejecuta pruebas. |
+| `inventory` | Inventario estático de CPed/CPlayerPed (por defecto en `docs/MemoryMap`). |
+| `drawrect`, `drawsprite` | Bancos aislados de [CDrawRectDC](../reversing/CDrawRectDC/README.md) y [CDrawSpriteDC](../reversing/CDrawSpriteDC/README.md). |
 
 Ejecutar siempre después de `python reversing/HookRegistry/generate.py`, que produce `docs/hooks.csv`. Una clase solo cuenta como completamente revertida si figura en `reversing/HookRegistry/exhaustive-classes.txt` (inventario exhaustivo acreditado) y todo lo conocido está reconstruido.

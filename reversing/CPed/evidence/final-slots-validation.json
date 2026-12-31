@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 393216,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 4 complete original bodies of CPed vtable slots 27, 31, 65 and 70 (all inherited by CPlayerPed) against CPed.cpp; deterministic stubs for external callees, synthetic objects and globals; full arena, call trace, return value (slots 27 and 65), x87 status and MXCSR under varied FP environments. 0x5BE050, 0x513430 and the 0x5D3xxx buffer helpers run as original code on both sides. Two approved relaxations: (1) bytes the original never computes are not compared and the rebuild must supply zero: slot 27 output+0x0C and +0x1C; slot 31 fourth float of the vector passed to 924D90 and virtual +0x08; slot 70 fourth column of the matrix passed to virtual +0x04 and fourth float of the vector passed to A47750; slot 65 upper 3 bytes of the flags passed to 8A2980 (register residue, not stack; explicitly approved by the user for 8A7D70) and, only when the frame argument is not zero, of the dword passed to 89D3A0. (2) caller locals passed by address are compared by content, not address: the vectors and matrix above and the 0xCC4-byte buffer passed to 5D36C0 (slot 65). Nothing else is ignored or normalized. No native ABI, no gameplay validation.",
+  "mutations_detected": [
+    "slot box mask",
+    "slot box unmatrixed order",
+    "slot box residue",
+    "slot 31 kind",
+    "slot 31 distance",
+    "slot 31 flags",
+    "slot 31 compare",
+    "slot 31 residue",
+    "slot 31 order",
+    "slot 70 kinds",
+    "slot 70 bone",
+    "slot 70 pz order",
+    "slot 70 limit",
+    "slot 70 wrap",
+    "slot 70 upper bytes",
+    "slot 70 residue",
+    "slot 70 far",
+    "slot 65 early",
+    "slot 65 kind",
+    "slot 65 hash",
+    "slot 65 member",
+    "slot 65 answer",
+    "slot 65 text",
+    "slot 65 vector",
+    "slot 65 frame",
+    "slot 65 count",
+    "slot 65 distance",
+    "slot 65 copy",
+    "slot 65 flags"
+  ],
+  "implementation_sha256": "a1174789f05ef3f1992ff73951b2fc3d1cd0abd34e70d9457f124866a62b9fe8",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "a1174789f05ef3f1992ff73951b2fc3d1cd0abd34e70d9457f124866a62b9fe8",
+    "source/game/Peds/CPed.cpp": "f73e03f6661ed0c87ca856628e8eba2a061829866d993030f4e837834213b964",
+    "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
+    "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
+    "reversing/CPed/check-final-slots.cpp": "3090ec38c43ccfad1e2d592ce1dd8be1bc4e9a0eacd1ae1c4ebf1fd2262a5790",
+    "reversing/CPed/final-fixture.h": "1dd6cf40e7ecfd2b76cac62241900209e16a41169c296101f12dbff3249a4903"
+  },
+  "bodies": {
+    "S27": {
+      "va": "0x9e0bd0",
+      "size": 1469,
+      "cases": 98304
+    },
+    "S31": {
+      "va": "0x8a8cc0",
+      "size": 880,
+      "cases": 98304
+    },
+    "S65": {
+      "va": "0x8a7d70",
+      "size": 1481,
+      "cases": 98304
+    },
+    "S70": {
+      "va": "0x8ac540",
+      "size": 1160,
+      "cases": 98304
+    }
+  },
+  "additional_source_sha256": {
+    "source/game/Peds/CPed.h": "a1174789f05ef3f1992ff73951b2fc3d1cd0abd34e70d9457f124866a62b9fe8",
+    "source/game/Peds/CPed.cpp": "f73e03f6661ed0c87ca856628e8eba2a061829866d993030f4e837834213b964"
+  }
+}

@@ -1,0 +1,90 @@
+# Bancos de las sustituciones (docs/Hooks.md). No lanza el juego ni toca su carpeta.
+#  1. check-engine: instala cada sitio sobre las secciones de GTAIV.exe cargadas aparte.
+#  2. hooked-*: cada banco diferencial existente, con la reconstrucción llamada a través
+#     de su hook; y una mutación de enlaces por banco, que debe fallar.
+param([string]$GameExe = 'D:\GTA IV\Grand Theft Auto IV - copia\GTAIV.exe')
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+Set-Location $repoRoot
+$canonical = 'ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c'
+if ((Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash.ToLower() -ne $canonical) { throw 'EXE distinto del canónico' }
+foreach ($fixture in 'drawrect-fixture.h', 'drawsprite-fixture.h', 'player-protected-fixture.h', 'player-state-fixture.h') {
+    if (!(Test-Path "build/$fixture")) { throw "Falta build/$fixture (lo genera el banco de su clase)" }
+}
+$vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+$tool = (Get-ChildItem "$vs/VC/Tools/MSVC" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$root = 'C:/Program Files (x86)/Windows Kits/10'
+$sdk = (Get-ChildItem "$root/Include" -Directory | Sort-Object Name -Descending | Select-Object -First 1).Name
+$env:INCLUDE = "$tool/include;$root/Include/$sdk/ucrt;$root/Include/$sdk/shared;$root/Include/$sdk/um"
+$env:LIB = "$tool/lib/x86;$root/Lib/$sdk/ucrt/x86;$root/Lib/$sdk/um/x86"
+$env:PATH = "$tool/bin/Hostx64/x86;$env:PATH"
+
+$out = 'build/checks/hooks'
+New-Item -ItemType Directory -Force "$out/obj" | Out-Null
+$sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
+    'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp', 'source/game/Peds/CPed.cpp',
+    'source/game/Peds/CPlayerPed.cpp', 'source/game/renderer/DrawLists/CBaseDC.cpp',
+    'source/game/renderer/DrawLists/CDrawRectDC.cpp', 'source/game/renderer/DrawLists/CDrawSpriteDC.cpp',
+    'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp')
+# Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
+cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
+if ($LASTEXITCODE) { throw 'X87' }
+$log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /W3 /I source $sources "/Fo$out/obj/" 2>&1
+if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compilan las sustituciones' }
+$objects = Get-ChildItem "$out/obj/*.obj" | ForEach-Object FullName
+
+function Build($name, $source) {
+    $log = cl /nologo /std:c++17 /O2 /MT /EHsc /I source /I reversing/CPlayerPed /I reversing/CPed $source $objects "/Fe$out/$name.exe" "/Fo$out/$name.obj" 2>&1
+    if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw "No compila $name" }
+}
+
+$report = [ordered]@{ exe_sha256 = $canonical; engine = $null; banks = [ordered]@{}; mutations = [ordered]@{} }
+Build 'check-engine' 'reversing/Hooks/check-engine.cpp'
+$output = & "$out/check-engine.exe" $GameExe
+if ($LASTEXITCODE) { $output; throw 'check-engine falló' }
+$report.engine = @($output | Select-Object -Last 2)
+
+# banco = mutación que debe detectar (dependencia:sustituta), o vacío.
+$banks = [ordered]@{
+    virtual = '1666884:1666880'; small = ''; large = ''; residue = 'D50398:D85E58'; final = 'D694E4:D694F0'
+    ground = ''; inherited = '9E6AF0:9E6B00'; destructor = '1548F88:18A82AC'; control = ''; counter = ''
+    constructor = '447610:89E5A0'; nonvirtual = ''; initialization = ''; modelreset = '8A92C0:8A07E0'
+    referenceclear = ''; relatedflags = ''; accumulation = 'D81948:D81950'; extrafields = ''
+    statehelpers = 'D50398:F1D9D8'; protected = ''; receivers = ''; drawrect = 'F1023C:EBE030'
+    drawsprite = '852540:852570'
+}
+$used = @{}
+$failed = @()
+New-Item -ItemType Directory -Force build | Out-Null
+foreach ($bank in $banks.Keys) {
+    Build "hooked-$bank" "reversing/Hooks/hooked-$bank.cpp"
+    $env:REIV_MUTATE = $null
+    $output = & "$out/hooked-$bank.exe"
+    $code = $LASTEXITCODE
+    $output | Where-Object { $_ -like 'USED *' } | ForEach-Object { $used[$_.Substring(5)] = $true }
+    $summary = @($output | Where-Object { $_ -match 'PASS|passed|FAIL' } | Select-Object -Last 1)
+    $report.banks[$bank] = @{ exit = $code; summary = "$summary" }
+    "{0,-15} exit={1} {2}" -f $bank, $code, "$summary"
+    if ($code) { $failed += $bank }
+    if ($banks[$bank]) {
+        $env:REIV_MUTATE = $banks[$bank]
+        & "$out/hooked-$bank.exe" *> $null
+        $code = $LASTEXITCODE
+        $env:REIV_MUTATE = $null
+        $report.mutations[$bank] = @{ mutation = $banks[$bank]; detected = [bool]$code }
+        "{0,-15} mutación {1} detectada={2}" -f $bank, $banks[$bank], [bool]$code
+        if (!$code) { $failed += "$bank (mutación)" }
+    }
+}
+$report.sites_exercised_through_hooks = @($used.Keys | Sort-Object)
+$report.passed = $failed.Count -eq 0
+$sourceHashes = [ordered]@{}
+foreach ($file in @($sources) + 'source/core/Hooks.h', 'source/hooks/Replacements.h', 'source/core/X87.cpp') {
+    $sourceHashes[$file] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
+}
+$report.source_sha256 = $sourceHashes
+New-Item -ItemType Directory -Force "$PSScriptRoot/evidence" | Out-Null
+$report | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$PSScriptRoot/evidence/hooks-validation.json" -Encoding utf8
+"sitios ejecutados a través de su hook en los bancos diferenciales: $($used.Count)"
+if ($failed) { throw "Fallos: $($failed -join ', ')" }
+'PASS'

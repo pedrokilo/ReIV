@@ -1,6 +1,6 @@
 # Detached native observer API
 
-No hook or VEH is installed by these artifacts. ReIV.cpp, existing probes and reconstructed caller headers were not modified. Native game validation remains pending.
+No hook or VEH is installed by these artifacts. ReIV.cpp, existing probes and reconstructed caller headers were not modified. This describes the API as first delivered; the Update replacement was later smoke-tested in game by `run-native.ps1` (`evidence/native-runtime-summary.json`).
 
 Include `native-clone/native-validation.h`, `native-clone/templates.h` and `NativeObserverBridge.h`. Keep a `reiv::player_native::ValidatedResolver` and `reiv::player_clone::CoffClone` alive for the entire observer lifetime. Run `ValidateCurrentGame(resolver,error)` before creating the clone. A context-free callback adapter forwards `(Kind,VA)` to `resolver.Resolve`. Create the Update clone with `UpdateBody`; `Entry()` is exposed only after successful patching and RX/RO publication.
 

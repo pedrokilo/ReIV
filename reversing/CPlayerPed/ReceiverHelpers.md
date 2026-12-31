@@ -2,7 +2,7 @@
 
 Las cinco funciones adicionales tienen receptor jugador confirmado por los callers en `evidence/neighbor-receiver-adjudication.json`, corroborados por `rea-neighbor-caller-proof.json`. Esto demuestra qué objeto reciben; no recupera la declaración C++ original ni su clase propietaria.
 
-`CPlayerPed.h` contiene los cuerpos íntegros transcritos en MSVC x86 ASM:
+`CPlayerPed.h` contiene los cuerpos íntegros en C++ (la primera versión fue una transcripción en ensamblador):
 
 | VA | API aislada propuesta | Tamaño | Contrato propio |
 | --- | --- | --- | --- |

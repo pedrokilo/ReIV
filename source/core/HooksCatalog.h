@@ -16101,5 +16101,17 @@ inline constexpr CatalogEntry catalog[] = {
     {"CPed", "CreateEffectsSlot35", 0x004A3B30u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/residue-slots-validation.json"},
     {"CPed", "GetPositionSlot39", 0x004A5060u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/residue-slots-validation.json"},
     {"CPed", "CreateMembers7BCSlot42", 0x004A6780u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/residue-slots-validation.json"},
+    {"CPlayerPed", "ComputeBoundingBoxSlot27", 0x005E0BD0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPlayerPed", "ResetAtPositionSlot31", 0x004A8CC0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPlayerPed", "ProcessSlot65", 0x004A7D70u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPlayerPed", "UpdateAttachmentSlot70", 0x004AC540u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPed", "ComputeBoundingBoxSlot27", 0x005E0BD0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPed", "ResetAtPositionSlot31", 0x004A8CC0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPed", "ProcessSlot65", 0x004A7D70u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPed", "UpdateAttachmentSlot70", 0x004AC540u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/final-slots-validation.json"},
+    {"CPlayerPed", "UpdateEffectsSlot51", 0x004A8340u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/ground-slots-validation.json"},
+    {"CPlayerPed", "UpdateGroundSlot58", 0x004A15E0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/ground-slots-validation.json"},
+    {"CPed", "UpdateEffectsSlot51", 0x004A8340u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/ground-slots-validation.json"},
+    {"CPed", "UpdateGroundSlot58", 0x004A15E0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/ground-slots-validation.json"},
 };
 }

@@ -1,6 +1,6 @@
 # Native binding of compiled reconstructed player bodies
 
-This design does not install hooks. The separate loader and banks now execute relocated compiled-source clones in isolated Win32 fixtures; live validation remains pending. The extraction tool reads **compiled reconstructed source**, not GTAIV function bytes. `evidence/native-binding-design.json` contains the complete section bytes, source/object hashes, relocation operands and two synthetic address-patching checks per body.
+This design does not install hooks. The separate loader and banks now execute relocated compiled-source clones in isolated Win32 fixtures; live validation covers only Update (see the last section). The extraction tool reads **compiled reconstructed source**, not GTAIV function bytes. `evidence/native-binding-design.json` contains the complete section bytes, source/object hashes, relocation operands and two synthetic address-patching checks per body.
 
 | Body | Compiled COMDAT bytes | DIR32 operands |
 |---|---:|---:|

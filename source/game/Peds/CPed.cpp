@@ -713,14 +713,8 @@ void RotateByHeading(float* output, const void* position, const float* local, co
     _mm_store_ss(output + 1, _mm_add_ss(y, Scalar(position, 4)));
     _mm_store_ss(output + 2, _mm_add_ss(Scalar(position, 8), Scalar(local, 8)));
 }
-// 0x005090F0: the object's matrix, or one built from position and heading
-// (0x009E9440).
-void CopyWorldMatrix(void* object, float* output, const PedSlotDependencies& deps) {
-    if (const std::uint8_t* const matrix = PointerAt(object, 0x20)) {
-        CopyRows(output, matrix);
-        return;
-    }
-    const auto* const position = static_cast<const std::uint8_t*>(object) + 0x10;
+// 0x009E9440: a matrix from a position and a heading.
+void PositionMatrix(const std::uint8_t* position, float* output, const PedSlotDependencies& deps) {
     StoreScalar(output, 0x34, Scalar(position, 4));
     const float x = core::x87::Load(FloatAt(position, 0));
     std::memcpy(output + 12, &x, 4);
@@ -730,6 +724,15 @@ void CopyWorldMatrix(void* object, float* output, const PedSlotDependencies& dep
     float c, s;
     Trigonometry(FloatAt(position, 0xC), c, s, deps);
     WriteRotation(output, c, s);
+}
+// 0x005090F0: the object's matrix, or one built from position and heading
+// (0x009E9440).
+void CopyWorldMatrix(void* object, float* output, const PedSlotDependencies& deps) {
+    if (const std::uint8_t* const matrix = PointerAt(object, 0x20)) {
+        CopyRows(output, matrix);
+        return;
+    }
+    PositionMatrix(static_cast<const std::uint8_t*>(object) + 0x10, output, deps);
 }
 // Part of slot 3 shared by the object's matrix and the one of 0x009E7080:
 // replace the rotation of a copy and apply the optional adjustment of +0xA90.
@@ -1311,5 +1314,908 @@ std::uint32_t CPed::CreateMembers7BCSlot42(void* object, const PedSlotDependenci
     StoreScalar(object, 0x120, _mm_load_ss(deps.g00D85E58));
     auto* const bytes = static_cast<std::uint8_t*>(object);
     return deps.call00C6E8E0(context, bytes + 0x124, bytes + 0x7D0, 0x15, 2, object, 0);
+}
+
+float* CPed::ComputeBoundingBoxSlot27(void* object, float* output, const PedSlotDependencies& deps) {
+    using Query = const std::uint8_t*(__thiscall*)(void*);
+    const std::uint8_t* source = VirtualEntry<Query>(object, 0xA0)(object);
+    if (!source) source = PointerAt(object, 0x38);
+    const std::uint8_t* bounds;
+    std::uint32_t low;
+    if (source) {
+        bounds = PointerAt(PointerAt(source, 4), 0xC);
+        low = 0x10;
+    } else {
+        const std::int32_t index = static_cast<std::int16_t>(WordAt(object, 0x2E));
+        bounds = static_cast<const std::uint8_t*>(deps.table015F73B0[index]);
+        low = 0x30;
+    }
+    const __m128 lowX = Scalar(bounds, low), lowY = Scalar(bounds, low + 4), lowZ = Scalar(bounds, low + 8);
+    const __m128 highX = Scalar(bounds, 0x20), highY = Scalar(bounds, 0x24), highZ = Scalar(bounds, 0x28);
+    const auto mul = [](__m128 a, __m128 b) { return _mm_mul_ss(a, b); };
+    const auto add = [](__m128 a, __m128 b) { return _mm_add_ss(a, b); };
+    const auto magnitude = [&](__m128 value) {
+        return _mm_and_ps(value, _mm_load_ss(reinterpret_cast<const float*>(deps.g00EBE060)));
+    };
+    // World centre and half extents. The operand order of every operation is the
+    // original one and differs between the two paths.
+    __m128 centre[3], extent[3];
+    if (const std::uint8_t* const matrix = PointerAt(object, 0x20)) {
+        const auto m = [&](std::uint32_t offset) { return Scalar(matrix, offset); };
+        const __m128 cx = mul(add(lowX, highX), Scalar(deps.g0108A350, 0));
+        const __m128 cy = mul(add(lowY, highY), Scalar(deps.g0108A354, 0));
+        const __m128 hy = mul(_mm_sub_ss(lowY, highY), Scalar(deps.g0108A354, 0));
+        const __m128 hz = mul(_mm_sub_ss(lowZ, highZ), Scalar(deps.g0108A358, 0));
+        const __m128 cz = mul(add(lowZ, highZ), Scalar(deps.g0108A358, 0));
+        const __m128 hx = mul(_mm_sub_ss(lowX, highX), Scalar(deps.g0108A350, 0));
+        centre[0] = add(add(add(mul(cz, m(0x20)), mul(m(0x10), cy)), mul(m(0x0), cx)), m(0x30));
+        centre[1] = add(add(add(mul(m(0x24), cz), mul(m(0x14), cy)), mul(m(0x4), cx)), m(0x34));
+        centre[2] = add(add(add(mul(m(0x28), cz), mul(m(0x18), cy)), mul(m(0x8), cx)), m(0x38));
+        extent[0] = add(add(mul(magnitude(m(0x0)), hx), mul(magnitude(m(0x8)), hz)), mul(magnitude(m(0x4)), hy));
+        extent[1] = add(add(mul(magnitude(m(0x18)), hz), mul(magnitude(m(0x14)), hy)), mul(magnitude(m(0x10)), hx));
+        extent[2] = add(add(mul(magnitude(m(0x28)), hz), mul(magnitude(m(0x24)), hy)), mul(magnitude(m(0x20)), hx));
+    } else {
+        float local[16] = {};
+        PositionMatrix(static_cast<const std::uint8_t*>(object) + 0x10, local, deps);
+        const auto m = [&](std::uint32_t offset) { return Scalar(local, offset); };
+        const __m128 cz = mul(add(lowZ, highZ), Scalar(deps.g0108A358, 0));
+        const __m128 cx = mul(add(lowX, highX), Scalar(deps.g0108A350, 0));
+        const __m128 cy = mul(add(lowY, highY), Scalar(deps.g0108A354, 0));
+        const __m128 hy = mul(_mm_sub_ss(lowY, highY), Scalar(deps.g0108A354, 0));
+        const __m128 hz = mul(_mm_sub_ss(lowZ, highZ), Scalar(deps.g0108A358, 0));
+        const __m128 hx = mul(_mm_sub_ss(lowX, highX), Scalar(deps.g0108A350, 0));
+        centre[0] = add(add(add(mul(m(0x0), cx), mul(m(0x20), cz)), mul(m(0x10), cy)), m(0x30));
+        centre[1] = add(add(add(mul(m(0x24), cz), mul(m(0x14), cy)), mul(m(0x4), cx)), m(0x34));
+        centre[2] = add(add(add(mul(m(0x28), cz), mul(m(0x18), cy)), mul(m(0x8), cx)), m(0x38));
+        extent[0] = add(add(mul(magnitude(m(0x8)), hz), mul(magnitude(m(0x4)), hy)), mul(magnitude(m(0x0)), hx));
+        extent[1] = add(add(mul(hz, magnitude(m(0x18))), mul(hy, magnitude(m(0x14)))), mul(magnitude(m(0x10)), hx));
+        extent[2] = add(add(mul(hz, magnitude(m(0x28))), mul(hy, magnitude(m(0x24)))), mul(hx, magnitude(m(0x20))));
+    }
+    SetField(output, 0xC, 0); // never computed by the original
+    for (unsigned i = 0; i < 3; ++i) {
+        _mm_store_ss(output + i, _mm_sub_ss(centre[i], extent[i]));
+        _mm_store_ss(output + 4 + i, add(centre[i], extent[i]));
+    }
+    SetField(output, 0x1C, 0); // never computed by the original
+    return output;
+}
+
+void CPed::ResetAtPositionSlot31(void* object, const float* position, std::uint8_t keepTarget,
+                                 const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    float vector[4] = {}; // the original copies three components
+    std::memcpy(vector, position, 12);
+    const std::uint32_t current = Field(object, 0x38);
+    const bool wasHeld = current && current == Field(object, 0x7C4);
+    if (!keepTarget && ByteAt(object, 0x219)) {
+        if (void* const task = PointerAt(PointerAt(object, 0x224), 0x54)) {
+            using Kind = std::uint32_t(__thiscall*)(void*);
+            if (VirtualEntry<Kind>(task, 0xC)(task) != 3) {
+                const std::uint8_t* const related = PointerAt(object, 0x6C);
+                if (!related || !ByteAt(related, 0xE)) deps.call009C4DF0(context, PointerAt(object, 0x224), 1);
+            }
+        }
+    }
+    if (ByteAt(object, 0x219)) {
+        const std::uint8_t* const matrix = PointerAt(object, 0x20);
+        const __m128 z = _mm_sub_ss(Scalar(vector, 8), Scalar(matrix, 0x38));
+        const __m128 y = _mm_sub_ss(Scalar(vector, 4), Scalar(matrix, 0x34));
+        const __m128 x = _mm_sub_ss(Scalar(vector, 0), Scalar(matrix, 0x30));
+        const __m128 distance = _mm_add_ss(_mm_add_ss(_mm_mul_ss(z, z), _mm_mul_ss(y, y)), _mm_mul_ss(x, x));
+        if (_mm_comigt_ss(distance, Scalar(deps.g00D5A154, 0))) {
+            deps.call00923A20(context);
+            deps.call00924D90(context, vector);
+        }
+        SetField(object, 0xBF0, Field(object, 0xBF0) | 0xCu);
+    }
+    const std::uint32_t held = Field(object, 0x38);
+    if (held && held == Field(object, 0x7C4)) deps.call008A6910(context, object, 1, 1, 1);
+    if (wasHeld) {
+        *PointerAt(object, 0x78) &= 0xFD;
+        deps.call0089C390(context, object, 1, 0);
+    }
+    if (void* const attached = PointerAt(object, 0x16C)) {
+        deps.call009E6580(context, attached, bytes + 0x16C);
+        SetField(object, 0x16C, 0);
+    }
+    SetField(object, 0x26C, Field(object, 0x26C) & ~1u);
+    for (std::uint32_t offset : { 0xAE8u, 0xAE4u, 0xAE0u, 0xAF8u, 0xAF4u, 0xAF0u, 0xB08u, 0xB04u, 0xB00u })
+        SetField(object, offset, 0);
+    using Move = void(__thiscall*)(void*, const float*, std::uint32_t, std::uint32_t);
+    VirtualEntry<Move>(object, 8)(object, vector, 1, 0);
+    const float heading = core::x87::Load(FloatAt(object, 0xAB0));
+    using Turn = void(__thiscall*)(void*, float);
+    VirtualEntry<Turn>(object, 0xC)(object, heading);
+    deps.call009E1F70(context, object);
+    using Notify = void(__thiscall*)(void*, std::uint32_t);
+    VirtualEntry<Notify>(object, 0xB4)(object, 1);
+    const std::uint8_t* const vehicle = PointerAt(object, 0x38);
+    bytes[0xBE] = 1;
+    if (vehicle) {
+        const std::uint16_t index = WordAt(vehicle, 8);
+        if (index != 0xFFFF) {
+            const std::uint8_t* const table = PointerAt(Pointer(*deps.g01666880), 0x70);
+            if ((Field(table, index * 8u + 4) & 3u) == 1u) deps.call00A47660(context, object);
+        }
+    }
+    const auto entry = [&] { return static_cast<std::uint8_t*>(deps.call009E7080(context, object)); };
+    if (entry()) {
+        const std::uint8_t* matrix = PointerAt(object, 0x20);
+        std::uint8_t* found = entry();
+        CopyRows(found + 0xD0, matrix);
+        matrix = PointerAt(object, 0x20);
+        found = entry();
+        deps.call005D35A0(context, found, matrix);
+        using Call = void(__thiscall*)(void*);
+        found = entry();
+        VirtualEntry<Call>(found, 0xC)(found);
+        if (Field(entry(), 0x18)) deps.call0069AE50(context, PointerAt(entry(), 0x18), 0);
+    }
+    if (std::uint8_t* other = PointerAt(object, 0x7C4)) {
+        const std::uint32_t state = Field(object, 0x7C8);
+        if (WordAt(other, 8) != 0xFFFF && state != 6 && state != 3) {
+            using Place = void(__thiscall*)(void*, void*);
+            VirtualEntry<Place>(other, 0x10)(other, other + 0x10);
+            const std::uint8_t* const matrix = PointerAt(object, 0x20);
+            CopyRows(PointerAt(object, 0x7C4) + 0x10, matrix);
+            other = PointerAt(object, 0x7C4);
+            VirtualEntry<Place>(other, 0x10)(other, other + 0x10);
+            deps.call009E1190(context, object);
+            using Call = void(__thiscall*)(void*);
+            other = PointerAt(object, 0x7C4);
+            VirtualEntry<Call>(other, 0xBC)(other);
+            other = PointerAt(object, 0x7C4);
+            VirtualEntry<Call>(other, 0xBC)(other);
+            std::uint8_t* const model = PointerAt(PointerAt(PointerAt(object, 0x7C4), 4), 0xC);
+            const __m128 before = Scalar(model, 8);
+            float saved;
+            _mm_store_ss(&saved, before);
+            deps.call00688F70(context, model, 1);
+            const bool same = (_mm_movemask_ps(_mm_cmpeq_ss(_mm_load_ss(&saved), Scalar(model, 8))) & 1) != 0;
+            const std::uint16_t index = WordAt(PointerAt(object, 0x7C4), 8);
+            if (same)
+                deps.call006A3960(context, Pointer(*deps.g01666880), index, 0);
+            else
+                deps.call006A4470(context, Pointer(*deps.g01666880), index, core::x87::Load(saved), 0);
+        }
+    }
+    SetField(object, 0x118, Field(object, 0x118) & 0xFFF7FFFFu);
+    deps.call007C8C00(context, deps.address0110A890, object);
+}
+
+void CPed::UpdateAttachmentSlot70(void* object, const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    const std::uint16_t state = WordAt(object, 0x1E2);
+    const unsigned kind = state & 0xFu;
+    if (kind != 5 && kind != 6) {
+        if (kind >= 8 && kind <= 10)
+            deps.call008AB200(context, object);
+        else
+            deps.call00A4A890(context, object);
+        return;
+    }
+    using Detach = void(__thiscall*)(void*, std::uint32_t);
+    if (!Field(object, 0x1BC)) {
+        VirtualEntry<Detach>(object, 0x114)(object, 1);
+        return;
+    }
+    if ((state & 0x800u) && ByteAt(object, 0x211)) {
+        VirtualEntry<Detach>(object, 0x114)(object, 3);
+        return;
+    }
+    const std::uint32_t held = Field(object, 0x38);
+    if (held && held == Field(object, 0x7C4) && deps.call00462F90(context)) deps.call008AAC50(context, object);
+    std::uint8_t* const target = PointerAt(object, 0x1BC);
+    if (!Field(target, 0x20)) {
+        deps.call009EA460(context, target);
+        float* const created = reinterpret_cast<float*>(PointerAt(target, 0x20));
+        PositionMatrix(target + 0x10, created, deps);
+    }
+    float frame[16] = {}; // 0x00441ED0 copies three columns
+    CopyRows(frame, PointerAt(target, 0x20));
+    std::int16_t bone;
+    std::memcpy(&bone, bytes + 0x1E0, 2);
+    if (bone > 0) {
+        std::uint8_t* const parent = PointerAt(object, 0x1BC);
+        const std::uint32_t type = (Field(parent, 0x28) >> 6) & 0xFu;
+        if (type > 1 && type < 5 && deps.call00447A20(context, parent)) {
+            std::memcpy(&bone, bytes + 0x1E0, 2);
+            const void* const matrix = deps.call00447A60(context, PointerAt(object, 0x1BC),
+                static_cast<std::uint32_t>(static_cast<std::int32_t>(bone)));
+            CopyRows(frame, matrix);
+        }
+    }
+    {
+        // Attachment offset (+0x1C0) through the frame; x, y and z in that order.
+        const __m128 x = Scalar(object, 0x1C0), z = Scalar(object, 0x1C8), y = Scalar(object, 0x1C4);
+        const auto f = [&](unsigned i) { return _mm_load_ss(frame + i); };
+        const __m128 px = _mm_add_ss(_mm_add_ss(_mm_mul_ss(f(8), z), _mm_mul_ss(f(0), x)), _mm_mul_ss(y, f(4)));
+        const __m128 py = _mm_add_ss(_mm_add_ss(_mm_mul_ss(f(9), z), _mm_mul_ss(f(1), x)), _mm_mul_ss(y, f(5)));
+        const __m128 pz = _mm_add_ss(_mm_add_ss(_mm_mul_ss(f(10), z), _mm_mul_ss(f(6), y)), _mm_mul_ss(f(2), x));
+        const __m128 wx = _mm_add_ss(f(12), px);
+        const __m128 wy = _mm_add_ss(f(13), py);
+        const __m128 wz = _mm_add_ss(f(14), pz);
+        _mm_store_ss(frame + 13, wy);
+        _mm_store_ss(frame + 14, wz);
+        _mm_store_ss(frame + 12, wx);
+    }
+    const __m128 negativeZero = Scalar(deps.g00EBDED0, 0);
+    const __m128 side = _mm_sub_ss(negativeZero, _mm_load_ss(frame + 4));
+    const double arc = deps.atan200D123AC(context, _mm_cvtsd_f64(_mm_cvtps_pd(side)),
+                                          _mm_cvtsd_f64(_mm_cvtps_pd(_mm_load_ss(frame + 5))));
+    const __m128 heading = _mm_cvtsd_ss(_mm_setzero_ps(), _mm_set_sd(arc));
+    float wanted;
+    _mm_store_ss(&wanted, _mm_add_ss(Scalar(object, 0xD58), heading));
+    float headingValue;
+    _mm_store_ss(&headingValue, heading);
+    const float goal = deps.call00A4E400(context, core::x87::Load(wanted));
+    const float current = deps.call00A4E400(context, core::x87::Load(FloatAt(object, 0xAB0)));
+    std::memcpy(bytes + 0xAB0, &current, 4);
+    const __m128 target32 = _mm_load_ss(&goal);
+    __m128 difference = _mm_sub_ss(_mm_load_ss(&current), target32);
+    if (_mm_comigt_ss(difference, Scalar(deps.g00EBDFF0, 0)))
+        difference = _mm_sub_ss(difference, Scalar(deps.g00EBDEE4, 0));
+    else if (_mm_comigt_ss(Scalar(deps.g00EBDFFC, 0), difference))
+        difference = _mm_add_ss(difference, Scalar(deps.g00EBDEE4, 0));
+    const __m128 limit = Scalar(object, 0xD5C);
+    if (_mm_comigt_ss(difference, limit))
+        StoreScalar(object, 0xAB0, _mm_add_ss(limit, target32));
+    else if (_mm_comigt_ss(_mm_sub_ss(Scalar(deps.g00EBDED0, 0), limit), difference))
+        StoreScalar(object, 0xAB0, _mm_sub_ss(target32, limit));
+    const float turned = deps.call00A4E400(context, core::x87::Load(FloatAt(object, 0xAB0)));
+    std::memcpy(bytes + 0xAB0, &turned, 4);
+    float delta;
+    _mm_store_ss(&delta, _mm_sub_ss(_mm_load_ss(&turned), _mm_load_ss(&headingValue)));
+    float c, s;
+    Trigonometry(delta, c, s, deps);
+    float placement[16] = {}; // the fourth column is never computed
+    _mm_store_ss(placement + 0, _mm_load_ss(&c));
+    _mm_store_ss(placement + 1, _mm_load_ss(&s));
+    _mm_store_ss(placement + 4, _mm_sub_ss(Scalar(deps.g00EBDED0, 0), _mm_load_ss(&s)));
+    _mm_store_ss(placement + 5, _mm_load_ss(&c));
+    _mm_store_ss(placement + 10, Scalar(deps.g00D50398, 0));
+    if ((ByteAt(object, 0x1E2) & 0xFu) == 6) deps.call005BE050(context, placement, bytes + 0x1D0);
+    deps.call00513430(context, placement, frame);
+    bool far = false;
+    if (const std::uint8_t* const other = PointerAt(object, 0x7C4)) {
+        const __m128 z = _mm_sub_ss(_mm_load_ss(placement + 14), Scalar(other, 0x48));
+        const __m128 y = _mm_sub_ss(_mm_load_ss(placement + 13), Scalar(other, 0x44));
+        const __m128 x = _mm_sub_ss(_mm_load_ss(placement + 12), Scalar(other, 0x40));
+        const __m128 distance = _mm_add_ss(_mm_add_ss(_mm_mul_ss(z, z), _mm_mul_ss(y, y)), _mm_mul_ss(x, x));
+        far = _mm_comigt_ss(distance, Scalar(deps.g00D5A154, 0)) != 0;
+    }
+    // The argument's upper three bytes are those of the first normalised angle.
+    std::uint32_t argument;
+    std::memcpy(&argument, &goal, 4);
+    argument = (argument & 0xFFFFFF00u) | (far ? 1u : 0u);
+    using Place = void(__thiscall*)(void*, const float*, std::uint32_t, std::uint32_t);
+    VirtualEntry<Place>(object, 4)(object, placement, 0, argument);
+    if (!far) deps.call0089C2C0(context, object, 0);
+    deps.call009E1F70(context, object);
+    SetField(object, 0x26C, Field(object, 0x26C) | 1u);
+    const float still[4] = {}; // the original computes three components
+    deps.call00A47750(context, object, still);
+}
+
+std::uint32_t CPed::ProcessSlot65(void* object, float step, std::uint8_t skipWhenAttached, std::uint32_t frame,
+                                  const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    deps.call0089BF80(context, bytes + 0x27C, object);
+    if ((ByteAt(object, 0x26C) & 1u) && Field(object, 0xAC0) && skipWhenAttached) return 0;
+    // The dword later given to 0x0089D3A0. On a later frame the original never
+    // writes its upper three bytes.
+    std::uint32_t answer = 0;
+    if (!frame) {
+        bool matched = false, sameModel = false;
+        std::uint8_t* info = nullptr;
+        if (void* const owner = PointerAt(object, 0x224))
+            info = static_cast<std::uint8_t*>(deps.call0089EA80(context, owner));
+        const std::uint32_t first = deps.call005B1C30(context, deps.address00D694E4, 0);
+        const std::uint32_t second = deps.call005B1C30(context, deps.address00D694F0, 0);
+        answer = second;
+        if (info) {
+            using Kind = std::uint32_t(__thiscall*)(void*);
+            if (VirtualEntry<Kind>(info, 0xC)(info) == 0x191) {
+                const std::uint32_t name = deps.call005B1C30(context, info + 0x80, 0);
+                if (name == first) {
+                    matched = true;
+                } else if (name == second) {
+                    std::int16_t index;
+                    std::memcpy(&index, bytes + 0x2E, 2);
+                    sameModel = static_cast<std::uint32_t>(static_cast<std::int32_t>(index)) == *deps.g012308BC;
+                }
+            }
+        }
+        deps.call008A7890(context, object);
+        using Query = std::uint8_t*(__thiscall*)(void*);
+        const auto source = [&] { return VirtualEntry<Query>(object, 0xA0)(object); };
+        const auto member = [](std::uint8_t* from) { return VirtualEntry<Query>(from, 0xE0)(from); };
+        if (sameModel && Field(object, 0x20) && source()) {
+            if (member(source())) {
+                const std::uint32_t current = Field(member(source()), 8);
+                if (current != Field(object, 0x20)) {
+                    std::uint8_t* const found = source();
+                    const std::uint32_t matrix = Field(object, 0x20);
+                    SetField(member(found), 8, matrix);
+                }
+            }
+        }
+        if (!matched && !sameModel) deps.call008A28B0(context, object);
+    }
+    answer &= 0xFFFFFF00u;
+    if (Field(object, 0x29C) & 0x2000u)
+        answer |= deps.call009C2960(context, PointerAt(object, 0x224), core::x87::Load(step));
+    if (void* const related = PointerAt(object, 0x6C)) {
+        if (deps.call00497360(context, related)) {
+            for (std::uint32_t offset : { 0xAA8u, 0xAA4u, 0xAA0u, 0x284u }) SetField(object, offset, 0);
+        }
+    }
+    if (deps.query0089D3A0(context, object, answer)) return 1;
+    const std::uint32_t held = Field(object, 0x38);
+    if (held && held == Field(object, 0x7C4)) {
+        using State = std::int32_t(__thiscall*)(void*);
+        std::uint8_t* vehicle = PointerAt(object, 0x7C4);
+        if (VirtualEntry<State>(vehicle, 0x50)(vehicle) != -1) {
+            std::uint8_t* const record = PointerAt(object, 0x2DC);
+            if (record && (ByteAt(record, 0x24) & 1u) && Field(record, 0x38)) {
+                alignas(16) std::uint8_t event[0xCC4];
+                deps.call005D3060(context, event);
+                const void* const text = deps.call00A4B940(context, object, 0x4D0);
+                const void* const textName = *deps.g00F4049C;
+                std::uint8_t* const current = PointerAt(object, 0x2DC);
+                deps.call005D3260(context, event, textName, text);
+                const std::uint8_t* const matrix = PointerAt(current, 0x20);
+                const std::uint8_t* const position = matrix ? matrix + 0x30 : current + 0x10;
+                const void* const positionName = *deps.g00F404A0;
+                const float z = core::x87::Load(FloatAt(position, 8));
+                const float y = core::x87::Load(FloatAt(position, 4));
+                const float x = core::x87::Load(FloatAt(position, 0));
+                deps.call005D34D0(context, event, positionName, x, y, z);
+                auto* const provider = static_cast<std::uint8_t*>(deps.call009E86F0(context, current));
+                using Value = float(__thiscall*)(void*);
+                const float value = VirtualEntry<Value>(provider, 0x24)(provider);
+                deps.call005D32F0(context, event, *deps.g00F404A4, value);
+                const void* const eventName = *deps.g00F40494;
+                deps.call005D36C0(context, PointerAt(object, 0x7C4), eventName, event);
+                deps.call005D3090(context, event);
+            }
+        }
+        std::uint8_t* const field = PointerAt(object, 0x7C4) + 0x2A0;
+        if (Field(field, 0)) deps.call00C72BD0(context, field, core::x87::Load(step));
+    }
+    deps.call008A23C0(context, object);
+    const std::uint32_t lastFrame = frame == *deps.g00F36DFC - 1u ? 1u : 0u;
+    deps.call008A2980(context, object, core::x87::Load(step), lastFrame);
+    deps.call0089D270(context, object, core::x87::Load(step));
+    SetField(object, 0x2A0, Field(object, 0x2A0) & 0xFFFFEFFFu);
+    if (Field(object, 0x7C8) == 3) {
+        std::uint8_t* vehicle = PointerAt(object, 0x7C4);
+        const std::uint16_t index = WordAt(vehicle, 8);
+        const auto* const store = Pointer(*deps.g01666880);
+        if (index < WordAt(store, 0x26) && !(ByteAt(PointerAt(store, 0x70), index * 8u + 4) & 3u)) {
+            using State = std::int32_t(__thiscall*)(void*);
+            if (VirtualEntry<State>(vehicle, 0x50)(vehicle) != -1) {
+                vehicle = PointerAt(object, 0x7C4);
+                deps.call005D3740(context, vehicle, deps.call00447A20(context, object));
+                alignas(16) std::uint8_t event[0xCC4];
+                deps.call005D3060(context, event);
+                deps.call005D3390(context, event, deps.address00D694FC, 1);
+                deps.call005D36C0(context, PointerAt(object, 0x7C4), deps.address00D69504, event);
+                deps.call005D3090(context, event);
+            }
+        }
+    }
+    const std::uint32_t flags = Field(object, 0x26C);
+    if ((flags & 1u) && (flags & 2u) && !(flags & 0x2000u) &&
+        _mm_comigt_ss(Scalar(object, 0xAD8), Scalar(deps.g00D6982C, 0))) {
+        std::uint8_t* const last = bytes + 0xAE0;
+        const std::uint8_t* const next = bytes + 0xAD0;
+        if (deps.call004967C0(context, last)) {
+            CopyBlock(object, next, 0xAE0);
+            CopyBlock(object, next, 0xAF0);
+        } else {
+            const __m128 z = _mm_sub_ss(Scalar(next, 8), Scalar(last, 8));
+            const __m128 y = _mm_sub_ss(Scalar(next, 4), Scalar(last, 4));
+            const __m128 x = _mm_sub_ss(Scalar(next, 0), Scalar(last, 0));
+            const __m128 distance = _mm_add_ss(_mm_add_ss(_mm_mul_ss(z, z), _mm_mul_ss(y, y)), _mm_mul_ss(x, x));
+            if (_mm_comigt_ss(distance, Scalar(deps.g00D694DC, 0))) {
+                CopyBlock(object, last, 0xAF0);
+                CopyBlock(object, next, 0xAE0);
+            }
+        }
+    } else {
+        for (std::uint32_t offset : { 0xAE8u, 0xAE4u, 0xAE0u, 0xAF8u, 0xAF4u, 0xAF0u }) SetField(object, offset, 0);
+    }
+    void* const attached = PointerAt(object, 0xAC0);
+    const std::uint32_t reset = *deps.g00EBE02C;
+    SetField(object, 0xB20, reset);
+    SetField(object, 0xAD8, reset);
+    if (attached) {
+        deps.call009E6580(context, attached, bytes + 0xAC0);
+        SetField(object, 0xAC0, 0);
+    }
+    SetField(object, 0x26C, Field(object, 0x26C) & ~2u);
+    return 1;
+}
+
+namespace {
+__m128 One(const float* value) { return _mm_load_ss(value); }
+float Single(__m128 value) { return _mm_cvtss_f32(value); }
+__m128 Mul(__m128 a, __m128 b) { return _mm_mul_ss(a, b); }
+__m128 Plus(__m128 a, __m128 b) { return _mm_add_ss(a, b); }
+__m128 Minus(__m128 a, __m128 b) { return _mm_sub_ss(a, b); }
+// A pool slot is in use unless its index is inside the pool and its flags lack
+// both low bits, as the two inline tests of slot 51 do.
+bool SlotTested(const void* target, const PedSlotDependencies& deps) {
+    const std::uint16_t index = WordAt(target, 8);
+    if (index == 0xFFFF) return false;
+    const std::uint8_t* const pool = Pointer(*deps.g01666880);
+    if (static_cast<std::int32_t>(index) >= static_cast<std::int32_t>(WordAt(pool, 0x26))) return true;
+    return (PointerAt(pool, 0x70)[index * 8 + 4] & 3) != 0;
+}
+// matrix * point, with the operand order of the original.
+void Transform(const float* m, const float* v, float* out) {
+    out[0] = Single(Plus(Plus(Plus(Mul(One(m + 0), One(v)), Mul(One(m + 8), One(v + 2))), Mul(One(m + 4), One(v + 1))),
+                         One(m + 12)));
+    out[1] = Single(Plus(Plus(Plus(Mul(One(m + 1), One(v)), Mul(One(m + 9), One(v + 2))), Mul(One(m + 5), One(v + 1))),
+                         One(m + 13)));
+    out[2] = Single(Plus(Plus(Plus(Mul(One(m + 2), One(v)), Mul(One(m + 10), One(v + 2))), Mul(One(m + 6), One(v + 1))),
+                         One(m + 14)));
+}
+void CopyWords(void* to, const void* from, unsigned words) { std::memcpy(to, from, words * 4); }
+}
+
+void CPed::UpdateEffectsSlot51(void* object, const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    deps.call009E14A0(context, object);
+    if (!*deps.g015BFF22) deps.call009DFED0(context, object);
+    deps.call00A4BCF0(context, PointerAt(object, 0x34), object);
+    if (std::uint8_t* const vehicle = PointerAt(object, 0x7C4)) {
+        if (SlotTested(vehicle, deps)) {
+            if (!(Field(object, 0x29C) & 0x4000000u)) {
+                using Notify = void(__thiscall*)(void*, void*);
+                VirtualEntry<Notify>(vehicle, 0x10)(vehicle, vehicle + 0x10);
+                SetField(object, 0x29C, Field(object, 0x29C) | 0x4000000u);
+            }
+            void* const matrix = PointerAt(object, 0x20);
+            deps.call005171A0(context, PointerAt(object, 0x7C4), matrix);
+        }
+    }
+    std::uint8_t* const member = bytes + 0xBC0;
+    deps.call00959A20(context, member);
+    using Method = void(__thiscall*)(void*);
+    VirtualEntry<Method>(member, 8)(member);
+    if (ByteAt(object, 0xF4) & 0x20) {
+        std::uint8_t* const vehicle = PointerAt(object, 0x7C4);
+        if (vehicle && SlotTested(vehicle, deps)) {
+            VirtualEntry<Method>(vehicle, 0xBC)(vehicle);
+            if (Field(object, 0x7C8) == 1) {
+                std::uint8_t* const again = PointerAt(object, 0x7C4);
+                VirtualEntry<Method>(again, 0xBC)(again);
+                deps.call0089C390(context, object, 2, 1);
+            }
+            std::uint8_t* const part = PointerAt(PointerAt(PointerAt(object, 0x7C4), 4), 0xC);
+            float before;
+            CopyWords(&before, part + 8, 1);
+            deps.call00688F70(context, part, 1);
+            const bool unchanged = before == FloatAt(part, 8); // ordered equality
+            const std::uint16_t index = WordAt(PointerAt(object, 0x7C4), 8);
+            if (unchanged)
+                deps.call006A3960(context, Pointer(*deps.g01666880), index, 0);
+            else
+                deps.call006A4470(context, Pointer(*deps.g01666880), index, core::x87::Load(before), 0);
+        }
+    }
+    std::int16_t model;
+    std::memcpy(&model, bytes + 0x2E, 2);
+    const auto* const info = static_cast<const std::uint8_t*>(deps.table015F73B0[model]);
+    if (!info[0x8C] && *deps.g00F22034 != 1) return;
+
+    const std::uint8_t* const position = PointerAt(object, 0x20) + 0x30;
+    const __m128 dy = Minus(Scalar(position, 4), One(deps.g011DC4E0 + 1));
+    const __m128 dx = Minus(Scalar(position, 0), One(deps.g011DC4E0));
+    const __m128 dz = Minus(Scalar(position, 8), One(deps.g011DC4E0 + 2));
+    const __m128 squared = Plus(Plus(Mul(dy, dy), Mul(dx, dx)), Mul(dz, dz));
+    const __m128 nearDistance = One(deps.g0122E204);
+    const __m128 range = Minus(One(deps.g0122F888), nearDistance);
+    __m128 t = _mm_div_ss(Minus(_mm_sqrt_ss(squared), nearDistance), range);
+    const __m128 one = One(deps.g00D50398);
+    if (_mm_comigt_ss(_mm_setzero_ps(), t)) t = _mm_setzero_ps();
+    else if (Single(t) > Single(one)) t = one;
+    __m128 strength = Mul(Minus(one, t), One(deps.g0122E200));
+    std::uint32_t* const statics = deps.address01230160;
+    const __m128 minimum = One(reinterpret_cast<const float*>(statics + 17));
+    if (!(Single(strength) > Single(minimum))) strength = minimum;
+    const float limit = *deps.g00DAFA18;
+    if (!(Single(strength) >= limit)) return;
+    const float amount = Single(strength);
+
+    std::uint32_t flags = statics[16];
+    const __m128 limitBits = One(deps.g00DAFA18), offsetY = One(deps.g00EBE0D8);
+    const auto put = [&](unsigned word, __m128 value) {
+        const float single = Single(value);
+        std::memcpy(statics + word, &single, 4);
+    };
+    if (!(flags & 1)) {
+        const __m128 z = One(deps.g00EBE344);
+        flags |= 1;
+        statics[16] = flags;
+        put(12, limitBits); put(13, offsetY); put(14, z);
+    }
+    if (!(flags & 2)) {
+        flags |= 2;
+        put(8, limitBits);
+        const __m128 z = One(deps.g00EBE4C0);
+        statics[16] = flags;
+        put(9, offsetY); put(10, z);
+    }
+    const __m128 sideX = One(deps.g00DCE034), sideY = One(deps.g00EBDFA4);
+    if (!(flags & 4)) {
+        flags |= 4;
+        statics[16] = flags;
+        put(4, sideX); put(5, sideY); put(6, _mm_setzero_ps());
+    }
+    if (!(flags & 8)) {
+        flags |= 8;
+        statics[16] = flags;
+        put(0, sideX); put(1, sideY); put(2, _mm_setzero_ps());
+    }
+    // Local vectors; the fourth components stay zero.
+    float inFirst[4] = {}, inSecond[4] = {}, inThird[4] = {}, inFourth[4] = {};
+    CopyWords(inFirst, statics + 12, 3);
+    CopyWords(inSecond, statics + 8, 3);
+    CopyWords(inThird, statics + 4, 3);
+    CopyWords(inFourth, statics + 0, 3);
+
+    alignas(16) float matrix[16] = {};
+    alignas(16) float first[4] = {}, second[4] = {}, third[4] = {}, fourth[4] = {};
+    deps.call008A4D00(context, object, matrix, 0x1A4);
+    Transform(matrix, inFirst, first);
+    deps.call008A4D00(context, object, matrix, 0x1A9);
+    Transform(matrix, inSecond, second);
+    deps.call008A4D00(context, object, matrix, 0x1A5);
+    Transform(matrix, inThird, third);
+    deps.call008A4D00(context, object, matrix, 0x4B0);
+    const float* const m = matrix;
+    const __m128 px = Plus(Plus(Plus(Mul(One(m + 0), One(inFourth)), Mul(One(m + 8), One(inFourth + 2))),
+                                Mul(One(m + 4), One(inFourth + 1))), One(m + 12));
+    const __m128 pySum = Plus(Plus(Mul(One(m + 1), One(inFourth)), Mul(One(m + 9), One(inFourth + 2))),
+                              Mul(One(m + 5), One(inFourth + 1)));
+    const __m128 pzSum = Plus(Mul(One(m + 2), One(inFourth)), Mul(One(m + 10), One(inFourth + 2)));
+    const __m128 gapY = Minus(One(third + 1), One(first + 1));
+    const __m128 gapZ = Minus(One(third + 2), One(first + 2));
+    const __m128 py = Plus(pySum, One(m + 13));
+    const __m128 pz = Plus(Plus(pzSum, Mul(One(m + 6), One(inFourth + 1))), One(m + 14));
+    const __m128 squareZ = Mul(gapZ, gapZ);
+    const __m128 sumZy = Plus(squareZ, Mul(gapY, gapY));
+    const __m128 gapX = Minus(One(third), One(first));
+    const __m128 keep = One(deps.g00F22030);
+    const __m128 rest = Minus(One(deps.g00D50398), keep);
+    const __m128 scaledX = Mul(rest, One(third));
+    const __m128 gap = Plus(sumZy, Mul(gapX, gapX));
+    const __m128 length = Plus(Mul(_mm_sqrt_ss(gap), One(deps.g00F2202C)), One(deps.g00F22028));
+    const __m128 scaledY = Mul(One(third + 1), rest);
+    const __m128 scaledZ = Mul(One(third + 2), rest);
+    alignas(16) float middle[4] = {}, other[4] = {};
+    middle[1] = Single(Plus(Mul(One(first + 1), keep), scaledY));
+    middle[2] = Single(Plus(Mul(One(first + 2), keep), scaledZ));
+    middle[0] = Single(Plus(Mul(One(first), keep), scaledX));
+    fourth[0] = Single(px);
+    fourth[1] = Single(py);
+    fourth[2] = Single(pz);
+    other[0] = Single(Plus(Mul(One(second), keep), Mul(rest, px)));
+    other[1] = Single(Plus(Mul(One(second + 1), keep), Mul(py, rest)));
+    other[2] = Single(Plus(Mul(One(second + 2), keep), Mul(pz, rest)));
+    const float size = Single(length);
+
+    alignas(16) float zero[4] = {};
+    const auto draw = [&](const float* start, const float* end, const float* point) {
+        float product;
+        core::x87::MultiplyInto(*deps.g00F22024, *deps.g00F22028, product);
+        std::uint32_t height;
+        CopyWords(&height, &product, 1); // the original never reloads the product
+        const std::uint32_t handle = *deps.g00F22284;
+        zero[0] = zero[1] = zero[2] = 0.0f;
+        const float scaled = Single(Mul(One(deps.g00F22024), _mm_load_ss(&size)));
+        const float loaded = core::x87::Load(amount);
+        std::uint32_t value, width;
+        CopyWords(&value, &loaded, 1);
+        CopyWords(&width, &scaled, 1);
+        deps.call008C60E0(context, 0, 3, 0, start, end, point, zero, value, 0xFFFFFFFFu, handle, width,
+                          height, height, 0xFFFFFFFFu, 0xFFFFFFFFu, 0);
+    };
+    draw(first, third, middle);
+    draw(second, fourth, other);
+}
+
+namespace {
+// Collision result entry of 0x006A6FC0/0x006A71C0: 0x60 bytes.
+struct Hits { alignas(16) std::uint8_t bytes[16 * 0x60]; };
+// Index chosen by the original's loop, or -1. The first zero handle ends it;
+// 'closest' minimises +0x40,
+// otherwise +0x18 is maximised. Only live, flagged entries count.
+std::int32_t Choose(const Hits& hits, std::int32_t count, bool closest, const PedSlotDependencies& deps) {
+    std::int32_t best = -1;
+    for (std::int32_t i = 0; i < count; ++i) {
+        const std::uint8_t* const entry = hits.bytes + i * 0x60;
+        const std::uint32_t handle = Field(entry, 0);
+        if (!handle) break; // the first empty entry ends the scan
+        const auto* const target = static_cast<const std::uint8_t*>(deps.call00A72220(deps.context, handle));
+        if (!target || !(target[0x24] & 1)) continue;
+        if (best >= 0) {
+            const std::uint8_t* const held = hits.bytes + best * 0x60;
+            const bool better = closest ? _mm_comigt_ss(Scalar(held, 0x40), Scalar(entry, 0x40)) != 0
+                                        : _mm_comigt_ss(Scalar(entry, 0x18), Scalar(held, 0x18)) != 0;
+            if (!better) continue;
+        }
+        best = i;
+    }
+    return best;
+}
+}
+
+namespace {
+// The x87 comparison "product > *upper" (FLD upper; FCOMI) without touching the
+// status condition codes: invalid on a NaN operand, and the effects of loading
+// upper.
+bool ExceedsX87(double product, const float* upper) {
+    std::uint32_t bits;
+    std::memcpy(&bits, upper, 4);
+    const float loaded = core::x87::Load(*upper);
+    std::uint64_t wide;
+    std::memcpy(&wide, &product, 8);
+    const bool nanProduct = (wide & 0x7FFFFFFFFFFFFFFFull) > 0x7FF0000000000000ull;
+    if (nanProduct || (bits & 0x7FFFFFFFu) > 0x7F800000u) {
+        static const std::uint32_t signaling = 0x7F800001u;
+        float ignored = core::x87::Load(reinterpret_cast<const float&>(signaling)); // raises invalid
+        static_cast<void>(ignored);
+        return false;
+    }
+    // Ordered compare on sign-magnitude keys of the double forms (no flags).
+    std::uint32_t loadedBits;
+    std::memcpy(&loadedBits, &loaded, 4);
+    const std::uint64_t exponent = (loadedBits >> 23) & 0xFF, mantissa = loadedBits & 0x7FFFFF;
+    std::uint64_t other = static_cast<std::uint64_t>(loadedBits >> 31) << 63;
+    if (exponent == 0xFF) other |= 0x7FF0000000000000ull;
+    else if (exponent) other |= ((exponent + 896) << 52) | (mantissa << 29);
+    else if (mantissa) {
+        std::uint64_t m = mantissa, e = 897;
+        while (!(m & 0x800000)) { m <<= 1; --e; }
+        other |= (e << 52) | ((m & 0x7FFFFF) << 29);
+    }
+    const auto key = [](std::uint64_t value) {
+        const std::int64_t magnitude = static_cast<std::int64_t>(value & 0x7FFFFFFFFFFFFFFFull);
+        return value >> 63 ? -magnitude : magnitude;
+    };
+    return key(wide) > key(other);
+}
+}
+
+void CPed::UpdateGroundSlot58(void* object, const float* matrix, const PedSlotDependencies& deps) {
+    auto* const bytes = static_cast<std::uint8_t*>(object);
+    void* const context = deps.context;
+    if (Field(object, 0x29C) & 0x20000000u) return;
+    if (*deps.g00F36DF8) {
+        const std::uint32_t held = Field(object, 0x38);
+        if (!held || held != Field(object, 0x7C4)) {
+            if (ByteAt(object, 0x26C) & 1u) SetField(object, 0x26C, (Field(object, 0x26C) & ~1u) | 2u);
+            const __m128 drop = Minus(Scalar(object, 0xB20), _mm_load_ss(matrix + 14));
+            const bool moved = _mm_comigt_ss(drop, One(deps.g00EBDED4)) != 0 ||
+                               (((Field(object, 0x26C) >> 1) & 1u) && _mm_comigt_ss(drop, One(deps.g00EBE35C)) != 0);
+            if (!moved) {
+                StoreScalar(object, 0xB24, One(deps.g00EBE00C));
+                return;
+            }
+            SetField(object, 0x26C, Field(object, 0x26C) | 1u);
+            const bool locked = ByteAt(object, 0xD00) != 0;
+            StoreScalar(object, 0xB24, drop);
+            if (locked) return;
+            const std::uint8_t alpha = ByteAt(object, 0x298);
+            if (!alpha) return;
+            const std::uint8_t* const source = PointerAt(object, 0x20);
+            const __m128 z = Scalar(source, 0x38);
+            float point[4] = {};
+            CopyWords(&point[0], source + 0x30, 1);
+            CopyWords(&point[1], source + 0x34, 1);
+            const __m128 one = One(deps.g00D50398);
+            __m128 weight = Mul(_mm_cvtsi32_ss(_mm_setzero_ps(), alpha), One(deps.g00DCE034));
+            if (_mm_comigt_ss(weight, one)) weight = one;
+            const __m128 raised = Mul(Plus(Scalar(object, 0xAD8), one), weight);
+            point[2] = Single(Plus(raised, Mul(Minus(one, weight), z)));
+            deps.call0089E930(context, object, point, 0, 0);
+            return;
+        }
+    }
+    {
+        std::uint8_t* const member = PointerAt(object, 0xA90);
+        using Ask = std::uint8_t(__thiscall*)(void*);
+        if ((VirtualEntry<Ask>(member, 0x18)(member) && *deps.g00F21EDC) || *deps.g0122F8C4) {
+            deps.call008A09E0(context, object);
+            return;
+        }
+    }
+    std::uint8_t* const reference = bytes + 0xAC0;
+    if (void* const held = PointerAt(object, 0xAC0)) {
+        deps.call009E6580(context, held, reference);
+        SetField(object, 0xAC0, 0);
+    }
+    if (ByteAt(object, 0x26C) & 1u) SetField(object, 0x26C, (Field(object, 0x26C) & ~1u) | 2u);
+    const std::uint8_t* const related = PointerAt(object, 0x6C);
+    const bool flagged = related && related[0xE];
+    if (static_cast<std::int32_t>(Field(object, 0x7C8)) > 3) return;
+    if (WordAt(PointerAt(object, 0x38), 8) == 0xFFFF) return;
+    if (!flagged && (!(ByteAt(object, 0x24) & 1) || (ByteAt(object, 0x26C) & 4))) return;
+    if (Field(object, 0x29C) & 0x20000000u) return;
+    if ((Field(PointerAt(object, 0xA90), 0x50) >> 6) & 1u) {
+        SetField(object, 0x26C, Field(object, 0x26C) | 1u);
+        return;
+    }
+    __m128 reach = Mul(One(deps.g011DDE7C), One(deps.g00DCEA38));
+    const __m128 least = One(deps.g00DCB2A4);
+    if (_mm_comigt_ss(least, reach)) reach = least;
+    const bool airborne = ((Field(object, 0x26C) >> 1) & 1u) != 0;
+    const __m128 one = One(deps.g00D50398);
+    float length = *deps.g00D50398;
+    if (airborne) length = Single(Plus(Mul(Mul(reach, One(deps.g00DCC5FC)), least), one));
+
+    std::uint32_t surface = 0, material = 0;
+    void* found = nullptr;
+    float height = 0.0f;
+    alignas(16) float normal[4] = {};
+
+    if (*deps.g0122F8BD) {
+        const float loaded = core::x87::Load(length);
+        float highest = 0.0f;
+        const float step = core::x87::Load(*deps.g00D57060);
+        const float radius = core::x87::Load(*deps.g00F21EE0);
+        const std::uint8_t hit = deps.call008A13B0(context, matrix + 12, &height, &highest, radius, step, loaded, normal,
+                                                   &surface);
+        height = highest;
+        if (!hit) return;
+        std::uint8_t* const member = PointerAt(object, 0xA90);
+        using Ask = std::uint8_t(__thiscall*)(void*);
+        if (!VirtualEntry<Ask>(member, 0x20)(member)) return;
+    } else {
+        Hits near;
+        deps.call00401020(context, near.bytes, 0x60, 0x10, deps.address00425360);
+        float start[4] = {}, end[4] = {};
+        CopyWords(start, matrix + 12, 3);
+        CopyWords(end, matrix + 12, 2);
+        end[2] = Single(Minus(_mm_load_ss(matrix + 14), _mm_load_ss(&length)));
+        alignas(16) float segment[8] = {};
+        deps.call00534930(context, segment, start, end);
+        const std::uint32_t target = Field(object, 0x38);
+        const std::int32_t count = deps.call006A6FC0(context, Pointer(*deps.g01666880), segment, near.bytes, target, 0xAE,
+                                                     0xFFFFFFFFu, 7, 0x10, 0);
+        const std::int32_t best = Choose(near, count, true, deps);
+        Hits far;
+        Hits* chosen = &near;
+        std::int32_t index = best;
+        if (best < 0) {
+            if (!((Field(object, 0x26C) >> 1) & 1u)) return;
+            deps.call00401020(context, far.bytes, 0x60, 0x10, deps.address00425360);
+            const __m128 margin = One(deps.g00F21D2C);
+            float low[4] = {}, high[4] = {};
+            CopyWords(low, matrix + 12, 2);
+            CopyWords(high, matrix + 12, 2);
+            low[2] = Single(Minus(_mm_load_ss(matrix + 14), margin));
+            const __m128 rest = Minus(_mm_load_ss(&length), margin);
+            high[2] = Single(Minus(_mm_load_ss(matrix + 14), rest));
+            alignas(16) float unused[8] = {};
+            deps.call00534930(context, unused, low, high);
+            const float offset = core::x87::Load(*deps.g00F21D2C);
+            const std::uint32_t again = Field(object, 0x38);
+            const std::int32_t total = deps.call006A71C0(context, Pointer(*deps.g01666880), low, high, offset, far.bytes,
+                                                         again, 0xAE, 0xFFFFFFFFu, 7, 1, 0x10, 0);
+            index = Choose(far, total, false, deps);
+            if (index < 0) return;
+            chosen = &far;
+        }
+        const std::uint8_t* const entry = chosen->bytes + index * 0x60;
+        if (const std::uint32_t handle = Field(entry, 0)) {
+            if (deps.call00A72220(context, handle)) {
+                void* const target = deps.call00A72220(context, Field(entry, 0));
+                if (deps.call004E0460(context, target)) {
+                    void* const again = deps.call00A72220(context, Field(entry, 0));
+                    if (deps.call00426800(context, again) == object) return;
+                }
+            }
+        }
+        CopyWords(&height, entry + 0x18, 1);
+        surface = Field(entry, 0x48);
+        material = WordAt(entry, 0x52);
+        CopyWords(normal, entry + 0x20, 4);
+        found = deps.call00A72220(context, Field(entry, 0));
+        std::uint8_t* const member = PointerAt(object, 0xA90);
+        using Ask = std::uint8_t(__thiscall*)(void*);
+        if (!VirtualEntry<Ask>(member, 0x20)(member)) return;
+    }
+
+    SetField(object, 0x26C, Field(object, 0x26C) | 1u);
+    float contact;
+    {
+        const __m128 below = Minus(_mm_load_ss(matrix + 14), One(deps.g00D50398));
+        __m128 lift = One(deps.g00DCC5FC);
+        const __m128 gap = Minus(_mm_load_ss(&height), below);
+        __m128 rate = One(deps.g00F21ED4);
+        lift = _mm_div_ss(lift, rate);
+        rate = Mul(rate, One(deps.g00D69824));
+        contact = Single(Mul(Plus(gap, lift), rate));
+    }
+    float velocity[3];
+    CopyWords(velocity, deps.call0069A800(context), 3);
+    {
+        std::uint8_t* const part = PointerAt(PointerAt(object, 0x38), 4);
+        using Real = double(__thiscall*)(void*);
+        float scale;
+        core::x87::NarrowInto(VirtualEntry<Real>(part, 0x38)(part), scale);
+        // The first component keeps the scale as destination, the others the value.
+        velocity[0] = Single(Mul(_mm_load_ss(&scale), _mm_load_ss(&velocity[0])));
+        velocity[1] = Single(Mul(_mm_load_ss(&velocity[1]), _mm_load_ss(&scale)));
+        velocity[2] = Single(Mul(_mm_load_ss(&velocity[2]), _mm_load_ss(&scale)));
+        void* const provider = deps.call009E86F0(context, object);
+        float weight;
+        core::x87::NarrowInto(VirtualEntry<Real>(provider, 0x24)(provider), weight);
+        const __m128 factor = Mul(_mm_load_ss(&contact), One(deps.g00EBDED4));
+        const __m128 mass = _mm_load_ss(&weight);
+        alignas(16) float force[4] = {};
+        force[0] = Single(Mul(Mul(factor, _mm_load_ss(&velocity[0])), mass));
+        force[1] = Single(Mul(Mul(_mm_load_ss(&velocity[1]), factor), mass));
+        force[2] = Single(Mul(Mul(_mm_load_ss(&velocity[2]), factor), mass));
+        deps.call00A47C30(context, object, force);
+        using Speed = const float*(__thiscall*)(void*, const float*);
+        const float* const speed = VirtualEntry<Speed>(object, 0xEC)(object, force);
+        __m128 dot = Plus(Mul(_mm_load_ss(speed + 2), _mm_load_ss(normal + 2)),
+                          Mul(_mm_load_ss(speed + 1), _mm_load_ss(normal + 1)));
+        dot = Plus(dot, Mul(_mm_load_ss(speed), _mm_load_ss(normal)));
+        dot = Mul(dot, One(_mm_comigt_ss(_mm_setzero_ps(), dot) ? deps.g00F21ECC : deps.g00F21ED0));
+        float bounded = Single(dot);
+        std::uint8_t* const next = PointerAt(PointerAt(object, 0x38), 4);
+        const double answer = VirtualEntry<Real>(next, 0x38)(next);
+        // FLD upper and FCOMI against the unrounded product, then FST.
+        const double product = core::x87::MultiplyWide(answer, bounded);
+        core::x87::NarrowInto(product, bounded);
+        if (ExceedsX87(product, deps.g00DCEA38))
+            bounded = *deps.g00DCEA38;
+        else if (_mm_comigt_ss(One(deps.g00EBE65C), _mm_load_ss(&bounded)))
+            bounded = *deps.g00EBE65C;
+        void* const other = deps.call009E86F0(context, object);
+        const double measured = VirtualEntry<Real>(other, 0x24)(other);
+        float single, vertical;
+        core::x87::NarrowInto(measured, single);
+        core::x87::NarrowInto(core::x87::MultiplyWide(measured, bounded), vertical);
+        alignas(16) float push[4] = {};
+        push[0] = push[1] = Single(Mul(_mm_load_ss(&single), One(deps.g00DECD60)));
+        push[2] = vertical;
+        deps.call00A47C30(context, object, push);
+    }
+    // Position, then the found height, then the normal.
+    const float x = core::x87::Load(matrix[12]);
+    std::uint32_t y, z;
+    CopyWords(&y, matrix + 13, 1);
+    CopyWords(&z, matrix + 14, 1);
+    std::memcpy(bytes + 0xAD0, &x, 4);
+    SetField(object, 0xAD4, y);
+    SetField(object, 0xAD8, z);
+    const float w = core::x87::Load(matrix[15]);
+    std::memcpy(bytes + 0xADC, &w, 4);
+    std::memcpy(bytes + 0xAD8, &height, 4);
+    alignas(16) float target[4] = {};
+    CopyWords(target, matrix + 12, 2);
+    std::memcpy(bytes + 0xB10, normal, 16);
+    const bool locked = ByteAt(object, 0xD00) != 0;
+    target[2] = Single(Plus(Scalar(object, 0xAD8), One(deps.g00D50398)));
+    if (!locked) deps.call0089E930(context, object, target, 0, 0);
+    SetField(object, 0x14C, surface);
+    deps.call00AAE360(context, bytes + 0x3D0, surface, found, material);
+    if (!found) return;
+    if (!deps.call004E0460(context, found)) return;
+    if (void* const previous = PointerAt(object, 0xAC0)) deps.call009E6580(context, previous, reference);
+    SetField(object, 0xAC0, Address(found));
+    deps.call009E6550(context, found, reference);
 }
 } }

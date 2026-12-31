@@ -4,7 +4,7 @@ La vtable conocida contiene **82 slots** y **77 destinos distintos**. Frente a C
 
 Se recuperó pseudocódigo previo para 71 slots. Se incluye íntegro en `evidence/method-inventory.json`; las entradas restantes conservan sus bytes iniciales para localizar sus cuerpos completos. El pseudocódigo y las primeras 48 posiciones de bytes no constituyen una reconstrucción validada.
 
-Estado actual: los cuerpos de los 18 slots diferentes están reconstruidos y tienen pruebas acotadas; los complejos conservan dependencias explícitas. También hay cuerpos propios no virtuales reconstruidos. Ver `README.md` y los summaries de cada banco para su alcance. La tabla siguiente conserva el estado inicial del descubrimiento, no el estado actual de validación.
+Estado actual (31 de diciembre de 2026): 101 de 101 destinos conocidos reconstruidos, incluidos los heredados de CPed, con pruebas acotadas; los complejos conservan dependencias explícitas. La clase no está completa (no virtuales pendientes). Ver [README.md](README.md). La tabla siguiente conserva el estado inicial del descubrimiento, no el estado actual de validación.
 
 | Slot | Dirección | Dependencias directas candidatas | Estado de inventario |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ La rutina `9BF5F0` tiene evidencia adicional: el caller `A4FB50` pregunta por el
 
 Se reconstruyeron `9BE5D0`, `9BEE70` y `9BE4C0` con contratos de dependencia explícitos en CPlayerPed.h. Pasaron 57.856 comparaciones aisladas de cuerpos originales completos. Inicialización respeta el destino capturado antes de crear el handle, relee el puntero después de callbacks y conserva cálculo modular de receptores indexados y máscaras de bits. Las APIs se exponen en CPlayerPed.h y su declaración persistente. Esto no supone prueba dentro del juego.
 
-El inventario completo sigue pendiente: 64 slots compartidos con CPed requieren reconstrucción heredada; la cadena RTTI CPed→CPhysical→CDynamicEntity→CEntity→CVirtualBase no define por sí sola una herencia C++ segura. Faltan enumerar métodos no virtuales fuera del rango examinado, recuperar identidades/firmas de todos los callbacks y resolver nombres y tipos de campos. La evidencia SDK incluye headers vacíos de CPlayerPed y VALIDATE_SIZE F00, mientras el SDK también asigna F00 a CPed: esas declaraciones no prueban un layout completo. La ruta de asignación y la capa de almacenamiento se documentan aparte con la evidencia canónica; no se inventa sizeof ni padding para cerrar esta clase.
+El inventario completo sigue pendiente. Los cuerpos compartidos con CPed ya están reconstruidos en `CPed.h/.cpp`; la cadena RTTI CPed→CPhysical→CDynamicEntity→CEntity→CVirtualBase no define por sí sola una herencia C++ segura. Faltan enumerar métodos no virtuales fuera del rango examinado, recuperar identidades/firmas de todos los callbacks y resolver nombres y tipos de campos. La evidencia SDK incluye headers vacíos de CPlayerPed y VALIDATE_SIZE F00, mientras el SDK también asigna F00 a CPed: esas declaraciones no prueban un layout completo. La ruta de asignación y la capa de almacenamiento se documentan aparte con la evidencia canónica; no se inventa sizeof ni padding para cerrar esta clase.
 
 Detalles: nonvirtual-candidates.json, nonvirtual-player-receiver-proof.json, nonvirtual-type-query-guard.json y nonvirtual-validation-summary.json. `inventory_exhaustive` permanece false.
 

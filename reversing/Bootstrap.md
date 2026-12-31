@@ -1,6 +1,6 @@
 # Primera base de ReIV
 
-La primera compilación usa IV-SDK directamente desde `contrib/IV SDK/IV-SDK-main`, sin modificar sus fuentes. El proyecto MSBuild está en `cmake/ReIV.vcxproj`; requiere Visual Studio con C++ y toolset v145. CMake todavía no está implementado.
+La primera compilación usa IV-SDK directamente desde `contrib/IV SDK/IV-SDK-main`, sin modificar sus fuentes. El proyecto MSBuild está en `cmake/ReIV.vcxproj`; requiere Visual Studio con C++ y toolset v145. CMake todavía no está implementado. Las sustituciones por función (Off/Shadow/Replace) se configuran con `ReIV.hooks.ini` junto al ASI; sin ese archivo no se instala ninguna de ellas ([Hooks.md](../docs/Hooks.md)).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\contrib\build-reiv.ps1

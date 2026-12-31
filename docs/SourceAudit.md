@@ -10,15 +10,15 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Medida | Cantidad |
 | --- | ---: |
-| Headers | 4,054 |
+| Headers | 4,057 |
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
-| — escritos a mano con código | 2 |
-| — de solo datos o declaraciones (sin cuerpos de función) | 36 |
-| Archivos `.cpp` | 33 |
-| Headers con su `.cpp` | 32 |
-| Headers sin `.cpp` | 4,022 |
+| — escritos a mano con código | 3 |
+| — de solo datos o declaraciones (sin cuerpos de función) | 38 |
+| Archivos `.cpp` | 39 |
+| Headers con su `.cpp` | 34 |
+| Headers sin `.cpp` | 4,023 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
-| `.cpp` sin `.h` | 1 |
+| `.cpp` sin `.h` | 5 |
 | Archivos con ensamblador (`__asm` o `naked`) | 1 |
 | Bloques `__asm` | 3 |
 | Funciones `naked` | 3 |
@@ -27,7 +27,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Carpeta | Headers | De tipos RTTI | A mano o datos | Con `.cpp` | Sin `.cpp` | Con ensamblador |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `core` | 5 | 0 | 5 | 3 | 2 | 0 |
+| `core` | 6 | 0 | 6 | 4 | 2 | 0 |
 | `external` | 48 | 48 | 0 | 0 | 48 | 0 |
 | `game/Cutscene` | 1 | 1 | 0 | 0 | 1 | 0 |
 | `game/Objects` | 2 | 2 | 0 | 0 | 2 | 0 |
@@ -55,7 +55,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/templates` | 3 | 3 | 0 | 0 | 3 | 0 |
 | `game/vfx` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/weapons` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `hooks` | 32 | 0 | 32 | 22 | 10 | 0 |
+| `hooks` | 34 | 0 | 34 | 23 | 11 | 0 |
 | `rage` | 1 | 0 | 1 | 1 | 0 | 0 |
 | `rage/base` | 2527 | 2527 | 0 | 0 | 2527 | 0 |
 | `rage/framework` | 4 | 4 | 0 | 0 | 4 | 0 |
@@ -69,10 +69,11 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | Header | Líneas | Cuerpos en el header | `.cpp` | Ensamblador |
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16105 | 0 | no | no |
+| [source/core/Hooks.h](../source/core/Hooks.h) | 101 | 6 | sí | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16117 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
-| [source/core/X87.h](../source/core/X87.h) | 20 | 0 | sí | no |
+| [source/core/X87.h](../source/core/X87.h) | 28 | 0 | sí | no |
 | [source/hooks/ARTComplexProbe.h](../source/hooks/ARTComplexProbe.h) | 49 | 0 | sí | no |
 | [source/hooks/ARTExtraProbe.h](../source/hooks/ARTExtraProbe.h) | 51 | 0 | sí | no |
 | [source/hooks/ARTFixtureProbe.h](../source/hooks/ARTFixtureProbe.h) | 67 | 0 | sí | no |
@@ -105,6 +106,8 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/hooks/RageStubBindings.h](../source/hooks/RageStubBindings.h) | 2387 | 0 | no | no |
 | [source/hooks/RageStubsProbe.h](../source/hooks/RageStubsProbe.h) | 20 | 0 | sí | no |
 | [source/hooks/RageWriteProbe.h](../source/hooks/RageWriteProbe.h) | 32 | 0 | sí | no |
+| [source/hooks/ReplacementStartup.h](../source/hooks/ReplacementStartup.h) | 10 | 0 | sí | no |
+| [source/hooks/Replacements.h](../source/hooks/Replacements.h) | 38 | 0 | no | no |
 | [source/rage/AtStringHash.h](../source/rage/AtStringHash.h) | 7 | 0 | sí | no |
 
 ## Excepciones documentadas
@@ -123,4 +126,8 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 ## `.cpp` sin `.h`
 
 - [source/core/ReIV.cpp](../source/core/ReIV.cpp)
+- [source/hooks/ReplacementDeps.cpp](../source/hooks/ReplacementDeps.cpp)
+- [source/hooks/ReplacementDepsPed.cpp](../source/hooks/ReplacementDepsPed.cpp)
+- [source/hooks/ReplacementDetours.cpp](../source/hooks/ReplacementDetours.cpp)
+- [source/hooks/ReplacementDetoursPed.cpp](../source/hooks/ReplacementDetoursPed.cpp)
 

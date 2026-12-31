@@ -17,4 +17,12 @@ float Multiply(const float& left, const float& right);
 // FILD value, FMUL left, FMUL right on ST0, converted to a truncated integer;
 // returns the low 32 bits.
 std::uint32_t TruncatedProduct(std::uint32_t value, const float& left, const float& right);
+// FLD left, FMUL right, FSTP straight to stored: a denormal product is never
+// loaded back, which would raise the x87 denormal flag.
+void MultiplyInto(const float& left, const float& right, float& stored);
+// ST0 value returned by a callee times a single, under the current precision
+// control, returned in ST0. A product of two singles is exact in a double.
+double MultiplyWide(double left, const float& right);
+// FSTP of an ST0 value to a single, under the current rounding control.
+void NarrowInto(double value, float& stored);
 }

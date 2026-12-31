@@ -1,0 +1,117 @@
+# Sustituciones por función (hooks)
+
+Cada función reconstruida se puede sustituir en el juego por separado, al estilo
+del `RH_ScopedInstall` de ReSA. **Nada se activa por sí solo**: sin el archivo de
+configuración, `ReIV.asi` no escribe un solo byte del juego por esta vía.
+
+## Estados
+
+| Estado | Qué hace |
+|---|---|
+| `off` (por defecto) | No se instala nada; se ejecuta la original. |
+| `shadow` | Se ejecutan la nuestra y la original con las mismas entradas y se comparan. El juego usa lo de la original. |
+| `replace` | Se ejecuta la nuestra. |
+
+## Configuración
+
+Crear `ReIV.hooks.ini` junto a `ReIV.asi`. Una línea por grupo (clase) o por
+función; la línea individual manda sobre la de grupo, en cualquier orden.
+
+```ini
+; todo CPed sustituido, salvo una ranura en sombra y otra apagada
+CPed=replace
+CPed.GetField7C4=shadow
+CPed.ProcessSlot65=off
+rage.atStringHash=shadow
+```
+
+Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage`.
+Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
+`CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
+`CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
+`CDrawSpriteDC` es `CDrawRectDC.DeletingDestructor`; el `return false` común es
+`CPed.ReturnFalseSlot9`.
+
+La configuración se lee una vez, al arrancar. Para cambiarla hay que reiniciar el
+juego; para quitarlo todo, borrar el archivo.
+
+## Registro
+
+`ReIV.hooks.log`, junto a la ASI:
+
+- al arrancar, cada sitio instalado, o el motivo por el que se quedó en `off`, y
+  las líneas de configuración que no se reconocieron;
+- cada diez segundos (si cambió algo) y al salir, por cada sitio instalado:
+  llamadas, comparaciones y diferencias;
+- las primeras cinco diferencias de cada función, con el desplazamiento y los dos
+  valores.
+
+## Cobertura
+
+126 direcciones registradas:
+
+| | Sitios |
+|---|---|
+| Instalables en `replace` | 121 |
+| De ellos, admiten `shadow` | 36 |
+| No instalables | 5 |
+
+**Shadow** solo se ofrece donde la original no llama a nada, así que se sabe todo
+lo que escribe: las que solo leen se ejecutan dos veces sobre el estado real; las
+que escriben, la nuestra trabaja sobre una copia (del objeto y, donde toca, del
+global) y después se comparan. Ningún efecto se aplica dos veces. Las demás llaman
+a otras funciones del juego: ejecutarlas dos veces duplicaría sus efectos, así que
+pedir `shadow` las deja en `off` y lo anota.
+
+**No instalables** (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
+`SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`): sus cuerpos
+usan variables propias como copia por valor de globales del juego. Enlazarlas
+exige reescribirlas para que reciban punteros.
+
+## Cómo se valida
+
+```powershell
+pwsh reversing/Hooks/run.ps1
+```
+
+Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.json`.
+
+- `check-engine`: carga las secciones de `GTAIV.exe` en memoria propia e instala
+  cada sitio sobre esa copia. Comprueba que `off` no toca nada, que `replace` y
+  `shadow` solo escriben el salto, el trampolín, la restauración exacta y el
+  rechazo de bytes distintos. En los 36 sitios con `shadow` ejecuta además los tres
+  estados y mete un impostor en el trampolín: `replace` no debe cambiar y `shadow`
+  debe verlo.
+- `hooked-*`: los bancos diferenciales que ya existían, sin cambiarlos, con la
+  reconstrucción llamada a través de su hook (salto, detour y enlaces a las
+  direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
+  repiten con un enlace cambiado a propósito y deben fallar.
+
+De los 121 instalables, 119 se ejecutan a través de su hook en alguno de los dos
+bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
+comprobación de estructura: los bancos entran por `DestroyDeleting` y
+`UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.
+
+## Límites
+
+- **Nada de esto se ha probado jugando.** Los bancos demuestran que cada hook
+  enruta bien y que la reconstrucción coincide con la original en los casos
+  generados, no que el juego funcione con ellos puestos.
+- Se comparan los resultados que la original define. Registros que la original deja
+  con restos (por ejemplo `EAX` en funciones sin valor de retorno) no se imitan.
+- Las diferencias aceptadas de CPed (bytes que la original nunca calcula, locales
+  comparados por contenido y los 3 bytes de registro de `8A7D70`) valen también en
+  `replace`.
+- En `shadow`, si otro hilo cambia el objeto entre las dos ejecuciones puede
+  aparecer una diferencia que no es de la reconstrucción.
+- El salto se escribe al arrancar sin suspender hilos.
+- Las reconstrucciones y los hooks se compilan optimizados. Sin optimizar, el
+  compilador deja en la palabra de estado x87 banderas que la original no deja.
+- Solo 1.0.7.0 con el SHA-256 canónico; además, cada sitio verifica sus bytes de
+  entrada. Si otra modificación ya escribió ahí, ese sitio se queda en `off`.
+
+## Añadir una función
+
+En `source/hooks/`: el enlace de sus dependencias en `ReplacementDeps*.cpp` y su
+sitio (bytes de entrada) y detour en `ReplacementDetours*.cpp`. Después, `run.ps1`;
+`check-engine` falla si un sitio con `shadow` no tiene prueba de comportamiento.

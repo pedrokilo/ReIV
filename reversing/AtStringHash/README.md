@@ -55,3 +55,7 @@ powershell -ExecutionPolicy Bypass -File .\reversing\AtStringHash\run.ps1
 El runner verifica el hash del EXE y usa exclusivamente `GTAIV.exe`. Respalda ASI, símbolos, configuración y logs; habilita temporalmente el inicio directo a partida con rutas separadas para partidas y ajustes. Un marcador de prueba permite solicitar un cierre normal tras 20 segundos de procesamiento de scripts. El timeout de 120 segundos se registra como terminación forzada y hace fallar el caso. Los archivos preexistentes se restauran al terminar.
 
 El ASI de uso normal también incluye el banco inicial y el hook, pero no solicita el cierre automático si el marcador está ausente. Los hooks generales de eventos de IV-SDK siguen activos.
+
+## Estado actual de las fuentes
+
+`AtStringHash` y `AtStringHashProbe` están separados en pares `.h`/`.cpp`; los resultados anteriores son históricos, de las fechas indicadas. El motor de sustituciones ([Hooks.md](../../docs/Hooks.md)) registra además un sitio `rage.atStringHash`, apagado salvo que lo pida `ReIV.hooks.ini`; `ReIV.cpp` instala primero el hook de la sonda descrito aquí, por lo que ese sitio encontraría la entrada ya modificada.

@@ -4,7 +4,7 @@ Scope: every pending reference in all 14 headers recursively below `source/game/
 
 `ExportAnimation.java` exports disassembly and pseudocode of each distinct target from the existing canonical Ghidra project with `-noanalysis -readOnly`. The original analysis database is not modified. `entry-bytes.json` comes directly from canonical PE file section mappings. Assembly establishes the tested machine-level calling conventions; descriptive names are not recovered original symbols.
 
-The generic pure-stub bank covers constant-return and no-op bodies. `source/hooks/AnimationFixtureProbe.h` separately covers seven nontrivial destinations with 64 calls each. Every call validates the canonical host and 16 entry bytes first and uses synthetic stack storage. Failures stop that target immediately; no replacement hook is installed.
+The generic pure-stub bank covers constant-return and no-op bodies. `source/hooks/AnimationFixtureProbe.h`/`.cpp` separately covers seven nontrivial destinations with 64 calls each. Every call validates the canonical host and 16 entry bytes first and uses synthetic stack storage. Failures stop that target immediately; no replacement hook is installed.
 
 | Preferred VA | Exact controlled behavior | ABI |
 |---|---|---|

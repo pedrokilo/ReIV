@@ -9,3 +9,5 @@ Los candidatos de `fixture-scope.json` tienen un cuerpo completo reconocido por 
 El banco usa memoria aislada de 4.096 bytes y 64 valores distintos por destino. Comprueba el valor devuelto y todos los bytes del objeto frente al resultado esperado. Sus resultados solo acreditan esa operación y esos argumentos; no acreditan el tamaño ni la vida útil de objetos reales de cada clase, ni una identidad semántica inferida del nombre del propietario.
 
 `run.ps1` guarda el reporte, registro y hashes de la ejecución en `evidence`. El resultado efectivo debe consultarse en `runtime-summary.json`: generar los candidatos no demuestra que la prueba haya pasado. Las entradas complejas permanecen deshabilitadas y conservan una razón explícita de investigación pendiente.
+
+**Aviso al regenerar:** `prepare_probe.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.

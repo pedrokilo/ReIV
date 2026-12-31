@@ -47,3 +47,7 @@ and callback mutations that switch the player-info pointer and flags.
 The bank uses copied complete original bodies with controlled dependencies.
 It does not validate the original query implementation, unmasked floating
 exceptions, live gameplay effects, or complete CPlayerPed reconstruction.
+
+## Optional replacement sites
+
+The statement above about hooks and bindings applies to this module and its bank. Separately, `source/hooks/Replacement*` (see [Hooks.md](../../docs/Hooks.md)) registers a site for each of the three bodies, with Shadow support only for ClearState3D8. Nothing is active without `ReIV.hooks.ini`, and this bank does not validate those hooks in game.

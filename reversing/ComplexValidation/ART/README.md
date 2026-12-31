@@ -44,3 +44,5 @@ Pseudocódigo observado en `0x005E35C0`: `if (!(this[232] & 4)) store_float(this
 Los slices del inventario previo terminan al primer RET observado; no se consideran prueba de CFG completo. Solo los quince cuerpos del fixture se han examinado hasta un retorno final, con todos sus saltos locales incluidos. El análisis estático restante no acredita llamadas.
 
 Reproducción: `python reversing/ComplexValidation/ART/prepare.py`, `python reversing/ComplexValidation/ART/analyze_remaining.py`; el runner `run.ps1` usa el EXE canónico y restaura archivos/marcadores anteriores.
+
+**Aviso al regenerar:** `prepare.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.

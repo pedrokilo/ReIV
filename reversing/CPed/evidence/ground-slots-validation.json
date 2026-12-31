@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 294912,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: complete original bodies of CPed vtable slots 51 and 58 (both inherited by CPlayerPed) against CPed.cpp; deterministic stubs for every external callee, synthetic objects and globals; full arena, call trace, x87 status and MXCSR under varied FP environments. Only the two relaxations approved for the remaining functions: (1) stack residue never computed by the original (fourth floats of local vectors passed to 8C60E0, 534930, 89E930, A47C30 and virtual +0xEC) is not compared and must be zero in the rebuild; (2) caller locals passed by address are compared by content. No native ABI, no gameplay validation.",
+  "mutations_detected": [
+    "slot 51 pool flags",
+    "slot 51 transform order",
+    "slot 51 clamp",
+    "slot 51 statics",
+    "slot 51 residue",
+    "slot 51 draw order",
+    "slot 58 break",
+    "slot 58 closest",
+    "slot 58 velocity order",
+    "slot 58 upper",
+    "slot 58 limit",
+    "slot 58 residue"
+  ],
+  "implementation_sha256": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+    "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6",
+    "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+    "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+    "reversing/CPed/check-ground-slots.cpp": "7b212b9b86936ca41f9f873b53a148a3ffaee8e148ae96d661dfb893263fff53",
+    "reversing/CPed/ground-fixture.h": "069643bfa7695010ec1eabc51e53b4853888360e29516f677711423f5790b636"
+  },
+  "bodies": {
+    "S51": {
+      "va": "0x8a8340",
+      "size": 2429,
+      "cases": 98304
+    },
+    "S58": {
+      "va": "0x8a15e0",
+      "size": 2664,
+      "cases": 196608
+    }
+  },
+  "additional_source_sha256": {
+    "source/game/Peds/CPed.h": "615c67634d6162af4c45bacf8ec3b3072346445886c967e634760fc774ca1a3b",
+    "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6"
+  }
+}

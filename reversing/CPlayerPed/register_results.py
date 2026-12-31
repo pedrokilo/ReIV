@@ -65,6 +65,12 @@ def main():
     # so their catalog scope is the one stated by the evidence.
     residue = 'reversing/CPed/evidence/residue-slots-validation.json'
     groups += [('CPed.h', residue, [('AddToSectorsSlot4', '005E1960'), ('CreateEffectsSlot35', '004A3B30'), ('GetPositionSlot39', '004A5060'), ('CreateMembers7BCSlot42', '004A6780')])]
+    # Slots 27, 31, 65 and 70, inherited; same two approved relaxations.
+    final = 'reversing/CPed/evidence/final-slots-validation.json'
+    groups += [('CPed.h', final, [('ComputeBoundingBoxSlot27', '005E0BD0'), ('ResetAtPositionSlot31', '004A8CC0'), ('ProcessSlot65', '004A7D70'), ('UpdateAttachmentSlot70', '004AC540')])]
+    # Slots 51 and 58, inherited; same two approved relaxations.
+    ground = 'reversing/CPed/evidence/ground-slots-validation.json'
+    groups += [('CPed.h', ground, [('UpdateEffectsSlot51', '004A8340'), ('UpdateGroundSlot58', '004A15E0')])]
     owners = {'CPed.h': ('CPlayerPed', 'CPed'), 'CPed.h:own': ('CPed',)}
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)
@@ -110,7 +116,7 @@ def main():
                 locked=0, validated=1, type='S', entry_kind='isolated_reconstruction_comparison',
                 address_checked=1, runtime_checked=0, reconstruction_validated=1,
                 standalone=1, source=source, evidence=evidence_path,
-                scope=evidence['scope'] if evidence_path == residue else 'Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
+                scope=evidence['scope'] if evidence_path in (residue, final, ground) else 'Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
             ))
             catalog[-1]['class'] = catalog[-1].pop('class_')
     if '--native' in sys.argv:

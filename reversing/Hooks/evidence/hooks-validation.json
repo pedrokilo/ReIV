@@ -1,0 +1,276 @@
+{
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "engine": [
+    "sites=126 installable=121 shadow=36 blocked=5",
+    "PASS checks=13938 hooked_calls=144000 failures=0"
+  ],
+  "banks": {
+    "virtual": {
+      "exit": 0,
+      "summary": "PASS comparisons=1053696 bodies=25 failures=0"
+    },
+    "small": {
+      "exit": 0,
+      "summary": "PASS comparisons=368640 bodies=13 failures=0"
+    },
+    "large": {
+      "exit": 0,
+      "summary": "PASS comparisons=208896 bodies=4 failures=0"
+    },
+    "residue": {
+      "exit": 0,
+      "summary": "PASS comparisons=319488 bodies=4 failures=0"
+    },
+    "final": {
+      "exit": 0,
+      "summary": "PASS comparisons=393216 bodies=4 failures=0"
+    },
+    "ground": {
+      "exit": 0,
+      "summary": "PASS comparisons=294912 bodies=2 failures=0"
+    },
+    "inherited": {
+      "exit": 0,
+      "summary": "PASS comparisons=1112448 bodies=20 failures=0"
+    },
+    "destructor": {
+      "exit": 0,
+      "summary": "PASS comparisons=256 failures=0 null_member_access_violation=matched dependencies=deterministic_stubs"
+    },
+    "control": {
+      "exit": 0,
+      "summary": "PASS comparisons=512 failures=0 dependencies=deterministic_stubs"
+    },
+    "counter": {
+      "exit": 0,
+      "summary": "passed 258048 complete-body comparisons with callback traces"
+    },
+    "constructor": {
+      "exit": 0,
+      "summary": "passed 49152 constructor comparisons including buffers globals callbacks FPU"
+    },
+    "nonvirtual": {
+      "exit": 0,
+      "summary": "passed 16384 nonvirtual original-body comparisons"
+    },
+    "initialization": {
+      "exit": 0,
+      "summary": "passed 41472 initialization original-body comparisons"
+    },
+    "modelreset": {
+      "exit": 0,
+      "summary": "PASS comparisons=10752 failures=0 globals_trace_buffers_fp_state_matched=1"
+    },
+    "referenceclear": {
+      "exit": 0,
+      "summary": "PASS comparisons=512 failures=0 full_buffer_and_ordered_callback_matched=1"
+    },
+    "relatedflags": {
+      "exit": 0,
+      "summary": "PASS comparisons=4096 failures=0 raw_eax_full_buffers_trace_wrap_reloads_virtual_dispatch_fp_matched=1"
+    },
+    "accumulation": {
+      "exit": 0,
+      "summary": "passed 204800 accumulation body comparisons including full buffers and MXCSR"
+    },
+    "extrafields": {
+      "exit": 0,
+      "summary": "passed 409600 extra-field body comparisons including full buffers and MXCSR"
+    },
+    "statehelpers": {
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":73728,\"failures\":0,\"scope\":\"three canonical complete caller bodies; controlled query callback, latched destination and receiver mutation, raw global bits, float edge patterns, PC/RC/DAZ/FTZ, full three buffers and FP state; no in-game calls\"}"
+    },
+    "protected": {
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":325248,\"failures\":0,\"comparisons_per_body\":46464,\"scope\":\"seven canonical bodies with patched explicit dependencies; mocked xlive callbacks; complete object and callback log, x87/MXCSR, float edge cases and rounding; no in-game calls\"}"
+    },
+    "receivers": {
+      "exit": 0,
+      "summary": "PASS comparisons=38400 per_method=7680 failures=0 full_buffers_trace_return_fp_matched=1"
+    },
+    "drawrect": {
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":413056,\"failures\":0,\"per_method\":[200000,8192,4096,256,256,256,100000,100000]}"
+    },
+    "drawsprite": {
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":274496,\"failures\":0,\"per_method\":[200000,8192,65536,256,256,256]}"
+    }
+  },
+  "mutations": {
+    "virtual": {
+      "detected": true,
+      "mutation": "1666884:1666880"
+    },
+    "residue": {
+      "detected": true,
+      "mutation": "D50398:D85E58"
+    },
+    "final": {
+      "detected": true,
+      "mutation": "D694E4:D694F0"
+    },
+    "inherited": {
+      "detected": true,
+      "mutation": "9E6AF0:9E6B00"
+    },
+    "destructor": {
+      "detected": true,
+      "mutation": "1548F88:18A82AC"
+    },
+    "constructor": {
+      "detected": true,
+      "mutation": "447610:89E5A0"
+    },
+    "modelreset": {
+      "detected": true,
+      "mutation": "8A92C0:8A07E0"
+    },
+    "accumulation": {
+      "detected": true,
+      "mutation": "D81948:D81950"
+    },
+    "statehelpers": {
+      "detected": true,
+      "mutation": "D50398:F1D9D8"
+    },
+    "drawrect": {
+      "detected": true,
+      "mutation": "F1023C:EBE030"
+    },
+    "drawsprite": {
+      "detected": true,
+      "mutation": "852540:852570"
+    }
+  },
+  "sites_exercised_through_hooks": [
+    "CBaseDC.Add",
+    "CBaseDC.OperatorNew",
+    "CDrawRectDC.Construct",
+    "CDrawRectDC.DeletingDestructor",
+    "CDrawRectDC.Draw",
+    "CDrawRectDC.GetSize",
+    "CDrawRectDC.GetSlot5Value",
+    "CDrawSpriteDC.Construct",
+    "CDrawSpriteDC.Draw",
+    "CDrawSpriteDC.GetSize",
+    "CDrawSpriteDC.GetSlot5Value",
+    "CPed.AddToSectorsSlot4",
+    "CPed.AddToSectorsSlot5",
+    "CPed.CheckDistance7C4Slot45",
+    "CPed.CheckObject7C4Slot57",
+    "CPed.CollectFromMembersSlot18",
+    "CPed.CollectRelatedSlot46",
+    "CPed.ComputeBoundingBoxSlot27",
+    "CPed.ComputeRectSlot26",
+    "CPed.CopyBlock200",
+    "CPed.CreateEffectsSlot35",
+    "CPed.CreateMembers7BCSlot42",
+    "CPed.CreateObject6CSlot47",
+    "CPed.DeletingSlot0",
+    "CPed.DetachObject1BCSlot68",
+    "CPed.DispatchByByte6C",
+    "CPed.DispatchRelatedSlot44",
+    "CPed.EmptySlot37",
+    "CPed.EmptySlot49",
+    "CPed.FilterArgumentSlot15",
+    "CPed.ForwardFloatSlot60",
+    "CPed.ForwardFloatSlot61",
+    "CPed.ForwardFloatSlot62",
+    "CPed.ForwardSlot13",
+    "CPed.ForwardSlot14",
+    "CPed.ForwardSlot17",
+    "CPed.ForwardSlot38",
+    "CPed.ForwardSlot72",
+    "CPed.ForwardToObjects7C0",
+    "CPed.GetAddressSlot76",
+    "CPed.GetAddressSlot77",
+    "CPed.GetField1F0",
+    "CPed.GetField21C",
+    "CPed.GetField7BC",
+    "CPed.GetField7C4",
+    "CPed.GetGlobalSlot75",
+    "CPed.GetHeightWithOffsetFC",
+    "CPed.GetInvertedBit3Field118",
+    "CPed.GetMatrixRow10",
+    "CPed.GetMatrixRow20",
+    "CPed.GetPositionSlot39",
+    "CPed.GetVectorSlot59",
+    "CPed.LookupIndex48Slot7",
+    "CPed.NotifyObject38Slot43",
+    "CPed.PreUpdateSlot33",
+    "CPed.ProcessSlot65",
+    "CPed.RefreshObject224Slot32",
+    "CPed.ReleaseIndex48Slot8",
+    "CPed.ReleaseList70Slot6",
+    "CPed.ResetAndForwardSlot69",
+    "CPed.ResetAtPositionSlot31",
+    "CPed.ResetBlockE0Slot34",
+    "CPed.ReturnFalseSlot30",
+    "CPed.ReturnFalseSlot9",
+    "CPed.ReturnOneSlot48",
+    "CPed.ReturnOneSlot66",
+    "CPed.ReturnTrueSlot28",
+    "CPed.RunDrawableCallsSlot16",
+    "CPed.SetFlag24Bit5AndForward",
+    "CPed.SetHeadingSlot3",
+    "CPed.SetMatrixSlot1",
+    "CPed.SetVectorSlot2",
+    "CPed.SyncFlagsFromObjectB40",
+    "CPed.TransformAndHeightSlot23",
+    "CPed.TransformPointSlot21",
+    "CPed.TransformSlot20",
+    "CPed.UpdateAttachmentSlot70",
+    "CPed.UpdateEffectsSlot51",
+    "CPed.UpdateFlags118Slot64",
+    "CPed.UpdateGroundSlot58",
+    "CPed.UpdateMember80Slot54",
+    "CPed.UpdateMembersSlot73",
+    "CPed.UpdateSlot29",
+    "CPlayerPed.AddProtectedAndFlags",
+    "CPlayerPed.AdvanceFieldEE0",
+    "CPlayerPed.ApplyModel",
+    "CPlayerPed.CallBlockIfPlayerFlags",
+    "CPlayerPed.ClearReferenceE74",
+    "CPlayerPed.ClearState3D8",
+    "CPlayerPed.Construct",
+    "CPlayerPed.CreateControl",
+    "CPlayerPed.DestroyDeleting",
+    "CPlayerPed.DispatchPairFirstRaw",
+    "CPlayerPed.DispatchPairSecondRaw",
+    "CPlayerPed.DispatchRelatedRaw",
+    "CPlayerPed.GetPlayerProtected",
+    "CPlayerPed.InitializeRelations",
+    "CPlayerPed.ResetFieldEEC",
+    "CPlayerPed.ResetModelState",
+    "CPlayerPed.ResolveIfPlayerFlags",
+    "CPlayerPed.SetProtectedAndFlags",
+    "CPlayerPed.SetProtectedAndFlagsWithUnused",
+    "CPlayerPed.StoreQuery7",
+    "CPlayerPed.StoreQuery8AndClearFlag",
+    "CPlayerPed.TestActionAllowed",
+    "CPlayerPed.TestEitherPredicate",
+    "CPlayerPed.TestFieldEE4",
+    "CPlayerPed.UpdateRelatedFlagsRaw",
+    "CPlayerPed.UpdateSlot73"
+  ],
+  "passed": true,
+  "source_sha256": {
+    "source/core/Hooks.cpp": "ab043f003733f7f44ee22b485c553c3217098f75de2561b5a755469beb9994f1",
+    "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
+    "source/hooks/ReplacementDepsPed.cpp": "8ff5c3f34cebbc493c7d709fa37241e00c2aaeefc4223af6674359f79af03fb5",
+    "source/hooks/ReplacementDetours.cpp": "e6d82263971c1237332a0981feeb6103417f27c5c4a4000240f1cb2c1d46b7ba",
+    "source/hooks/ReplacementDetoursPed.cpp": "ad55d3b72d53cd37b946ee047846a634e512c63ce7afe4a2571e5f7cb6bc684b",
+    "source/game/Peds/CPed.cpp": "4beb5229b2d52e68659d029bc83ecfe715d3646946353a74b5a4c57e1af1ebf6",
+    "source/game/Peds/CPlayerPed.cpp": "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
+    "source/game/renderer/DrawLists/CBaseDC.cpp": "9595957557ada5b9e4e5146fcd3a8dd76aaf3c22b24a4d1bdd38e8c8081789a7",
+    "source/game/renderer/DrawLists/CDrawRectDC.cpp": "799b78825855aaca150be709eb0895012a6833b66b4a581b95cf1602ce6b9e00",
+    "source/game/renderer/DrawLists/CDrawSpriteDC.cpp": "47ad457c69d9c7993d6302181d1168397591154f8c558c250343db137f67d92f",
+    "source/rage/AtStringHash.cpp": "ecc7b113ae4b1544636cb4d73ad752d66b07475e04f8ccf3cbf3b321ee26f711",
+    "source/hooks/ReplacementStartup.cpp": "44c1860bdfa77baca2d27815516ef689e8e5d3925ac31731bc93422273d6e98c",
+    "source/core/Hooks.h": "c55af4cbe3625b1791fd8246295e557265c9c535a380c71a556f6d14232d022a",
+    "source/hooks/Replacements.h": "8b5d80864dd91ec24405d22d8566d5ede6bc2411a458fd2df692e4cc54b20428",
+    "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39"
+  }
+}

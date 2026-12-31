@@ -9,3 +9,5 @@ Cada candidato conserva los bytes completos desde la entrada hasta `RET`. Los re
 `gamecomplex::Initialize()` y `Tick()` coordinan ambos bancos. El marcador único es `ReIV.game-complex-test`. `run.ps1` captura los dos reportes y verifica 64 muestras por destino, sin fallos ni excepciones, además del resultado de la prueba principal del juego. La expectativa son 6.272 llamadas aisladas; únicamente los reportes de ejecución confirman el resultado.
 
 El éxito de estos bancos acredita las operaciones descritas y los argumentos probados. Las funciones no están reconstruidas, no se instalan reemplazos y siguen sin demostrarse tamaños y vida útil de objetos reales para cada propietario que comparte la dirección.
+
+**Aviso al regenerar:** `prepare.py`/`prepare_scalar.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.
