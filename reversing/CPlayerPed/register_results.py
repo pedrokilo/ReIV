@@ -43,8 +43,16 @@ def main():
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/related-flags-validation.json', [('UpdateRelatedFlagsRaw', '005BF250')]),
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/actions-validation.json', [('ActInRangeIsolated', '005C1F90')]),
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/actions-validation.json', [('RequestActionIsolated', '005C2180')]),
-        ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/inherited-slots-validation.json', [('ReturnFalseSlot9', '001FDCD0'), ('SetFlag24Bit5AndForward', '0049E4B0'), ('ForwardToObjects7C0', '0049C560'), ('GetHeightWithOffsetFC', '005E0490'), ('GetMatrixRow20', '005E0660'), ('GetMatrixRow10', '005E0690'), ('ReturnTrueSlot28', '00307920'), ('ReturnFalseSlot30', '00047970'), ('EmptySlot37', '00150FF0'), ('GetField7C4', '00047C10'), ('GetField7BC', '00047C00'), ('EmptySlot49', '00149100'), ('GetField21C', '00047B90'), ('DispatchByByte6C', '004AC520'), ('GetInvertedBit3Field118', '00047B20'), ('SetVectorSlot2', '00648E40'), ('GetVectorSlot59', '006477F0'), ('ReturnOneSlot66', '00047B40'), ('CopyBlock200', '00047B50'), ('SyncFlagsFromObjectB40', '0049DCE0')]),
     ]
+    # CPed vtable slots that CPlayerPed inherits unchanged. Each is catalogued for
+    # both owners: it is a CPed body and a destination of the CPlayerPed table.
+    # Each class counts a destination once; the global entry count is per owner and RVA.
+    inherited = [
+        ('reversing/CPlayerPed/evidence/inherited-slots-validation.json', [('ReturnFalseSlot9', '001FDCD0'), ('SetFlag24Bit5AndForward', '0049E4B0'), ('ForwardToObjects7C0', '0049C560'), ('GetHeightWithOffsetFC', '005E0490'), ('GetMatrixRow20', '005E0660'), ('GetMatrixRow10', '005E0690'), ('ReturnTrueSlot28', '00307920'), ('ReturnFalseSlot30', '00047970'), ('EmptySlot37', '00150FF0'), ('GetField7C4', '00047C10'), ('GetField7BC', '00047C00'), ('EmptySlot49', '00149100'), ('GetField21C', '00047B90'), ('DispatchByByte6C', '004AC520'), ('GetInvertedBit3Field118', '00047B20'), ('SetVectorSlot2', '00648E40'), ('GetVectorSlot59', '006477F0'), ('ReturnOneSlot66', '00047B40'), ('CopyBlock200', '00047B50'), ('SyncFlagsFromObjectB40', '0049DCE0')]),
+        ('reversing/CPed/evidence/virtual-slots-validation.json', [('ForwardSlot13', '00047BA0'), ('RunDrawableCallsSlot16', '0049C520'), ('ForwardSlot17', '0049C5A0'), ('RefreshObject224Slot32', '0049D360'), ('ForwardSlot38', '004A3EC0'), ('ResetAndForwardSlot69', '004A9070'), ('DispatchRelatedSlot44', '004AAC30'), ('ForwardSlot72', '005BE780'), ('LookupIndex48Slot7', '005E0410'), ('ReleaseIndex48Slot8', '005E0440'), ('TransformSlot20', '005E05C0'), ('TransformAndHeightSlot23', '005E0610'), ('FilterArgumentSlot15', '005E69E0'), ('DetachObject1BCSlot68', '00648550'), ('NotifyObject38Slot43', '0049C100'), ('CollectRelatedSlot46', '0049C200'), ('CheckObject7C4Slot57', '0049EFE0'), ('CheckDistance7C4Slot45', '0049F050'), ('UpdateMember80Slot54', '004A3250'), ('PreUpdateSlot33', '004A3850'), ('TransformPointSlot21', '005E04D0'), ('CollectFromMembersSlot18', '005E18A0'), ('ReleaseList70Slot6', '005E1ED0'), ('SetMatrixSlot1', '00648EB0'), ('UpdateFlags118Slot64', '00649650')]),
+    ]
+    groups += [('CPed.h', evidence_path, methods) for evidence_path, methods in inherited]
+    owners = {'CPed.h': ('CPlayerPed', 'CPed')}
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)
     if '--runtime' in sys.argv:
@@ -82,10 +90,10 @@ def main():
             exe_hash = read(fixture_path)['exe_sha256']
         assert exe_hash == CANONICAL
         # Evidence is immutable input: source matching must not rewrite prior results.
-        for name, rva in methods:
-            catalog = [row for row in catalog if not (row['class'] == 'CPlayerPed' and row['rva'].lower() == ('0x'+rva).lower())]
+        for owner, (name, rva) in ((o, m) for o in owners.get(filename, ('CPlayerPed',)) for m in methods):
+            catalog = [row for row in catalog if not (row['class'] == owner and row['rva'].lower() == ('0x'+rva).lower())]
             catalog.append(dict(
-                class_='CPlayerPed', fn_name=name, rva='0x'+rva, reversed=1,
+                class_=owner, fn_name=name, rva='0x'+rva, reversed=1,
                 locked=0, validated=1, type='S', entry_kind='isolated_reconstruction_comparison',
                 address_checked=1, runtime_checked=0, reconstruction_validated=1,
                 standalone=1, source=source, evidence=evidence_path,

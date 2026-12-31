@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 1053696,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 25 complete original bodies of CPed vtable slots inherited by CPlayerPed, against CPed.cpp. Synthetic objects and globals, deterministic stubs for every external callee (some change the objects to check re-reads); full arena, call trace, return value (ST0 as 80 bits), x87 status and MXCSR under varied FP environments (three per data scenario). Not compared: addresses of stack locals passed to callees (their contents are), and the undefined fourth components of the vectors and matrix built on the stack by slots 54 and 1. No native ABI, no gameplay validation.",
+  "implementation_sha256": "56b82877d6fc1e639ebad4c480456796d19a11eeef1c70c55eac7305b50b5e40",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "56b82877d6fc1e639ebad4c480456796d19a11eeef1c70c55eac7305b50b5e40",
+    "source/game/Peds/CPed.cpp": "de1bbd5a5eec5a5995e2764ed732da4a70730853b42fabbc82d47ac2af468d09",
+    "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
+    "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
+    "reversing/CPed/check-virtual-slots.cpp": "a81ba5b95b00365bc9490595230f8f48932a9017639629f71efe20c1428b0490",
+    "reversing/CPed/slot-fixture.h": "f9c076ad70820d043f87418507cc31e62704b7c657ef795180acadde4f3c8003"
+  },
+  "bodies": {
+    "S13": {
+      "va": "0x447ba0",
+      "size": 10,
+      "cases": 768
+    },
+    "S16": {
+      "va": "0x89c520",
+      "size": 61,
+      "cases": 3072
+    },
+    "S17": {
+      "va": "0x89c5a0",
+      "size": 5,
+      "cases": 768
+    },
+    "S32": {
+      "va": "0x89d360",
+      "size": 57,
+      "cases": 3072
+    },
+    "S38": {
+      "va": "0x8a3ec0",
+      "size": 8,
+      "cases": 768
+    },
+    "S69": {
+      "va": "0x8a9070",
+      "size": 116,
+      "cases": 12288
+    },
+    "S44": {
+      "va": "0x8aac30",
+      "size": 32,
+      "cases": 3072
+    },
+    "S72": {
+      "va": "0x9be780",
+      "size": 5,
+      "cases": 768
+    },
+    "S7": {
+      "va": "0x9e0410",
+      "size": 47,
+      "cases": 6144
+    },
+    "S8": {
+      "va": "0x9e0440",
+      "size": 67,
+      "cases": 6144
+    },
+    "S20": {
+      "va": "0x9e05c0",
+      "size": 79,
+      "cases": 6144
+    },
+    "S23": {
+      "va": "0x9e0610",
+      "size": 71,
+      "cases": 6144
+    },
+    "S21": {
+      "va": "0x9e04d0",
+      "size": 228,
+      "cases": 196608
+    },
+    "S15": {
+      "va": "0x9e69e0",
+      "size": 39,
+      "cases": 3072
+    },
+    "S68": {
+      "va": "0xa48550",
+      "size": 80,
+      "cases": 6144
+    },
+    "S43": {
+      "va": "0x89c100",
+      "size": 255,
+      "cases": 49152
+    },
+    "S46": {
+      "va": "0x89c200",
+      "size": 186,
+      "cases": 98304
+    },
+    "S57": {
+      "va": "0x89efe0",
+      "size": 106,
+      "cases": 49152
+    },
+    "S45": {
+      "va": "0x89f050",
+      "size": 237,
+      "cases": 196608
+    },
+    "S54": {
+      "va": "0x8a3250",
+      "size": 320,
+      "cases": 98304
+    },
+    "S33": {
+      "va": "0x8a3850",
+      "size": 315,
+      "cases": 196608
+    },
+    "S18": {
+      "va": "0x9e18a0",
+      "size": 94,
+      "cases": 12288
+    },
+    "S6": {
+      "va": "0x9e1ed0",
+      "size": 145,
+      "cases": 24576
+    },
+    "S1": {
+      "va": "0xa48eb0",
+      "size": 229,
+      "cases": 24576
+    },
+    "S64": {
+      "va": "0xa49650",
+      "size": 130,
+      "cases": 49152
+    }
+  },
+  "additional_source_sha256":  {
+    "source/game/Peds/CPed.h":  "56b82877d6fc1e639ebad4c480456796d19a11eeef1c70c55eac7305b50b5e40",
+    "source/game/Peds/CPed.cpp":  "de1bbd5a5eec5a5995e2764ed732da4a70730853b42fabbc82d47ac2af468d09"
+  }
+}

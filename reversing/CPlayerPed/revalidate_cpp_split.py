@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = 'ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c'
-SOURCES = ['source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp', 'source/core/X87.h', 'source/core/X87.cpp']
+SOURCES = ['source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp', 'source/core/X87.h', 'source/core/X87.cpp',
+           'source/game/Peds/CPed.h', 'source/game/Peds/CPed.cpp']
 CP = 'reversing/CPlayerPed/'
 # evidencia original -> (recuento esperado, [(check fuente, exe)])
 ITEMS = {
@@ -39,6 +40,7 @@ ITEMS = {
     CP + 'evidence/value-adjustment-validation.json': (2457600, [(CP + 'check-value-adjust.cpp', 'check-value-adjust-CPlayerPed')]),
     CP + 'evidence/input-selection-validation.json': (74448, [(CP + 'check-input-select.cpp', 'check-input-select-CPlayerPed')]),
     CP + 'evidence/inherited-slots-validation.json': (1112448, [(CP + 'check-inherited-slots.cpp', 'check-inherited-slots-CPlayerPed')]),
+    'reversing/CPed/evidence/virtual-slots-validation.json': (1053696, [('reversing/CPed/check-virtual-slots.cpp', 'check-virtual-slots-CPed')]),
     'reversing/PlayerPedFloatCopy/native-summary.json': (62976, [('reversing/PlayerPedFloatCopy/check.cpp', 'check-PlayerPedFloatCopy')]),
 }
 
@@ -81,7 +83,7 @@ def main():
             items[evidence_path]['scope'] = ITEM_SCOPES[evidence_path]
     out = dict(schema=2, passed=True, exe_sha256=CANONICAL,
                generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-               scope='Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.',
+               scope='Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp, CPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.',
                items=items)
     target = ROOT / 'reversing/CPlayerPed/evidence/cpp-split-revalidation.json'
     target.write_text(json.dumps(out, indent=2) + '\n', encoding='utf-8')

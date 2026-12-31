@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,013 |
+| Entradas del catálogo de hooks | 16,073 |
 | Tipos con entradas asociadas | 3,103 |
 | Tipos sin entradas asociadas | 913 |
-| Entradas asociadas por nombre exacto | 16,012 |
+| Entradas asociadas por nombre exacto | 16,072 |
 | Entradas sin tipo RTTI asociado | 1 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -11099,35 +11099,105 @@ Header: [abrir archivo](../../source/game/Peds/CPed.h). Bases registradas: `CPhy
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_00047C30` | `0x00447C30` | `0x00047C30` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
 | `ReturnStub_RVA_00047C40` | `0x00447C40` | `0x00047C40` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00149100` | `0x00549100` | `0x00149100` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_001FDCD0` | `0x005FDCD0` | `0x001FDCD0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00307920` | `0x00707920` | `0x00307920` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
 | `ReturnStub_RVA_0034BEB0` | `0x0074BEB0` | `0x0034BEB0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameStubsProbe.h) · [Evidencia](../../reversing/GameValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00047970` | `0x00447970` | `0x00047970` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/ExtraStubsProbe.h) · [Evidencia](../../reversing/ExtraStubValidation/evidence/runtime-summary.json) |
-| `ReturnStub_RVA_00150FF0` | `0x00550FF0` | `0x00150FF0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/ExtraStubsProbe.h) · [Evidencia](../../reversing/ExtraStubValidation/evidence/runtime-summary.json) |
 | `PendingFixture_RVA_00047B30` | `0x00447B30` | `0x00047B30` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GamePendingProbe.h) · [Evidencia](../../reversing/PendingAnalysis/game/evidence/runtime-summary.json) |
-| `PendingFixture_RVA_00047B90` | `0x00447B90` | `0x00047B90` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GamePendingProbe.h) · [Evidencia](../../reversing/PendingAnalysis/game/evidence/runtime-summary.json) |
-| `PendingFixture_RVA_00047C00` | `0x00447C00` | `0x00047C00` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GamePendingProbe.h) · [Evidencia](../../reversing/PendingAnalysis/game/evidence/runtime-summary.json) |
-| `PendingFixture_RVA_00047C10` | `0x00447C10` | `0x00047C10` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GamePendingProbe.h) · [Evidencia](../../reversing/PendingAnalysis/game/evidence/runtime-summary.json) |
-| `ComplexFixture_RVA_00047B20` | `0x00447B20` | `0x00047B20` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameComplexProbe.h) · [Evidencia](../../reversing/ComplexValidation/game/evidence/runtime-summary.json) |
-| `ComplexFixture_RVA_00047B40` | `0x00447B40` | `0x00047B40` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/GameComplexScalarProbe.h) · [Evidencia](../../reversing/ComplexValidation/game/evidence/scalar-runtime-summary.json) |
+| `ReturnFalseSlot9` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SetFlag24Bit5AndForward` | `0x0089E4B0` | `0x0049E4B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ForwardToObjects7C0` | `0x0089C560` | `0x0049C560` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetHeightWithOffsetFC` | `0x009E0490` | `0x005E0490` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetMatrixRow20` | `0x009E0660` | `0x005E0660` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetMatrixRow10` | `0x009E0690` | `0x005E0690` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnTrueSlot28` | `0x00707920` | `0x00307920` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnFalseSlot30` | `0x00447970` | `0x00047970` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `EmptySlot37` | `0x00550FF0` | `0x00150FF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField7C4` | `0x00447C10` | `0x00047C10` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField7BC` | `0x00447C00` | `0x00047C00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `EmptySlot49` | `0x00549100` | `0x00149100` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField21C` | `0x00447B90` | `0x00047B90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `DispatchByByte6C` | `0x008AC520` | `0x004AC520` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetInvertedBit3Field118` | `0x00447B20` | `0x00047B20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SetVectorSlot2` | `0x00A48E40` | `0x00648E40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetVectorSlot59` | `0x00A477F0` | `0x006477F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnOneSlot66` | `0x00447B40` | `0x00047B40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `CopyBlock200` | `0x00447B50` | `0x00047B50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SyncFlagsFromObjectB40` | `0x0089DCE0` | `0x0049DCE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ForwardSlot13` | `0x00447BA0` | `0x00047BA0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `RunDrawableCallsSlot16` | `0x0089C520` | `0x0049C520` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot17` | `0x0089C5A0` | `0x0049C5A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `RefreshObject224Slot32` | `0x0089D360` | `0x0049D360` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot38` | `0x008A3EC0` | `0x004A3EC0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ResetAndForwardSlot69` | `0x008A9070` | `0x004A9070` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `DispatchRelatedSlot44` | `0x008AAC30` | `0x004AAC30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot72` | `0x009BE780` | `0x005BE780` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `LookupIndex48Slot7` | `0x009E0410` | `0x005E0410` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ReleaseIndex48Slot8` | `0x009E0440` | `0x005E0440` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformSlot20` | `0x009E05C0` | `0x005E05C0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformAndHeightSlot23` | `0x009E0610` | `0x005E0610` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `FilterArgumentSlot15` | `0x009E69E0` | `0x005E69E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `DetachObject1BCSlot68` | `0x00A48550` | `0x00648550` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `NotifyObject38Slot43` | `0x0089C100` | `0x0049C100` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CollectRelatedSlot46` | `0x0089C200` | `0x0049C200` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CheckObject7C4Slot57` | `0x0089EFE0` | `0x0049EFE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CheckDistance7C4Slot45` | `0x0089F050` | `0x0049F050` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `UpdateMember80Slot54` | `0x008A3250` | `0x004A3250` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `PreUpdateSlot33` | `0x008A3850` | `0x004A3850` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformPointSlot21` | `0x009E04D0` | `0x005E04D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CollectFromMembersSlot18` | `0x009E18A0` | `0x005E18A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ReleaseList70Slot6` | `0x009E1ED0` | `0x005E1ED0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `SetMatrixSlot1` | `0x00A48EB0` | `0x00648EB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `UpdateFlags118Slot64` | `0x00A49650` | `0x00649650` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_00047C30`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_00047C40`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00149100`: 64 calls of complete return_only machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_001FDCD0`: 64 calls of complete return_al_zero machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00307920`: 64 calls of complete return_al_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_0034BEB0`: 64 calls of complete return_eax_constant machine-code body; return mask checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00047970`: 64 calls; complete XOR AL,AL/RET 12 body; three synthetic arguments discarded; low-byte zero checked; no class ABI or gameplay semantics established; inferred descriptive name.
-- `ReturnStub_RVA_00150FF0`: 64 calls; complete RET 4 body; one explicit synthetic stack argument discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `PendingFixture_RVA_00047B30`: 64 isolated-storage calls; get_float; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction.
-- `PendingFixture_RVA_00047B90`: 64 isolated-storage calls; get_u32; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction.
-- `PendingFixture_RVA_00047C00`: 64 isolated-storage calls; get_u32; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction.
-- `PendingFixture_RVA_00047C10`: 64 isolated-storage calls; get_u32; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction.
-- `ComplexFixture_RVA_00047B20`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; comparison/bit/scalar bodies only; EDX/high return not established.
-- `ComplexFixture_RVA_00047B40`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; comparison/bit/scalar bodies only; EDX/high return not established.
+- `ReturnFalseSlot9`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `SetFlag24Bit5AndForward`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardToObjects7C0`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetHeightWithOffsetFC`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetMatrixRow20`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetMatrixRow10`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReturnTrueSlot28`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReturnFalseSlot30`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `EmptySlot37`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetField7C4`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetField7BC`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `EmptySlot49`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetField21C`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DispatchByByte6C`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetInvertedBit3Field118`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `SetVectorSlot2`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `GetVectorSlot59`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReturnOneSlot66`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CopyBlock200`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `SyncFlagsFromObjectB40`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot13`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `RunDrawableCallsSlot16`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot17`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `RefreshObject224Slot32`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot38`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ResetAndForwardSlot69`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DispatchRelatedSlot44`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot72`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `LookupIndex48Slot7`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReleaseIndex48Slot8`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformSlot20`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformAndHeightSlot23`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `FilterArgumentSlot15`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DetachObject1BCSlot68`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `NotifyObject38Slot43`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CollectRelatedSlot46`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CheckObject7C4Slot57`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CheckDistance7C4Slot45`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `UpdateMember80Slot54`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `PreUpdateSlot33`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformPointSlot21`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CollectFromMembersSlot18`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReleaseList70Slot6`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `SetMatrixSlot1`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `UpdateFlags118Slot64`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 
 ### `CPedAtmAttractor`
 
@@ -11751,26 +11821,51 @@ Header: [abrir archivo](../../source/game/Peds/CPlayerPed.h). Bases registradas:
 | `UpdateRelatedFlagsRaw` | `0x009BF250` | `0x005BF250` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/related-flags-validation.json) |
 | `ActInRangeIsolated` | `0x009C1F90` | `0x005C1F90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/actions-validation.json) |
 | `RequestActionIsolated` | `0x009C2180` | `0x005C2180` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/actions-validation.json) |
-| `ReturnFalseSlot9` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `SetFlag24Bit5AndForward` | `0x0089E4B0` | `0x0049E4B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `ForwardToObjects7C0` | `0x0089C560` | `0x0049C560` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetHeightWithOffsetFC` | `0x009E0490` | `0x005E0490` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetMatrixRow20` | `0x009E0660` | `0x005E0660` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetMatrixRow10` | `0x009E0690` | `0x005E0690` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `ReturnTrueSlot28` | `0x00707920` | `0x00307920` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `ReturnFalseSlot30` | `0x00447970` | `0x00047970` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `EmptySlot37` | `0x00550FF0` | `0x00150FF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetField7C4` | `0x00447C10` | `0x00047C10` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetField7BC` | `0x00447C00` | `0x00047C00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `EmptySlot49` | `0x00549100` | `0x00149100` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetField21C` | `0x00447B90` | `0x00047B90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `DispatchByByte6C` | `0x008AC520` | `0x004AC520` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetInvertedBit3Field118` | `0x00447B20` | `0x00047B20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `SetVectorSlot2` | `0x00A48E40` | `0x00648E40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `GetVectorSlot59` | `0x00A477F0` | `0x006477F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `ReturnOneSlot66` | `0x00447B40` | `0x00047B40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `CopyBlock200` | `0x00447B50` | `0x00047B50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
-| `SyncFlagsFromObjectB40` | `0x0089DCE0` | `0x0049DCE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnFalseSlot9` | `0x005FDCD0` | `0x001FDCD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SetFlag24Bit5AndForward` | `0x0089E4B0` | `0x0049E4B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ForwardToObjects7C0` | `0x0089C560` | `0x0049C560` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetHeightWithOffsetFC` | `0x009E0490` | `0x005E0490` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetMatrixRow20` | `0x009E0660` | `0x005E0660` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetMatrixRow10` | `0x009E0690` | `0x005E0690` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnTrueSlot28` | `0x00707920` | `0x00307920` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnFalseSlot30` | `0x00447970` | `0x00047970` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `EmptySlot37` | `0x00550FF0` | `0x00150FF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField7C4` | `0x00447C10` | `0x00047C10` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField7BC` | `0x00447C00` | `0x00047C00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `EmptySlot49` | `0x00549100` | `0x00149100` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetField21C` | `0x00447B90` | `0x00047B90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `DispatchByByte6C` | `0x008AC520` | `0x004AC520` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetInvertedBit3Field118` | `0x00447B20` | `0x00047B20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SetVectorSlot2` | `0x00A48E40` | `0x00648E40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `GetVectorSlot59` | `0x00A477F0` | `0x006477F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ReturnOneSlot66` | `0x00447B40` | `0x00047B40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `CopyBlock200` | `0x00447B50` | `0x00047B50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `SyncFlagsFromObjectB40` | `0x0089DCE0` | `0x0049DCE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/inherited-slots-validation.json) |
+| `ForwardSlot13` | `0x00447BA0` | `0x00047BA0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `RunDrawableCallsSlot16` | `0x0089C520` | `0x0049C520` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot17` | `0x0089C5A0` | `0x0049C5A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `RefreshObject224Slot32` | `0x0089D360` | `0x0049D360` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot38` | `0x008A3EC0` | `0x004A3EC0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ResetAndForwardSlot69` | `0x008A9070` | `0x004A9070` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `DispatchRelatedSlot44` | `0x008AAC30` | `0x004AAC30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ForwardSlot72` | `0x009BE780` | `0x005BE780` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `LookupIndex48Slot7` | `0x009E0410` | `0x005E0410` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ReleaseIndex48Slot8` | `0x009E0440` | `0x005E0440` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformSlot20` | `0x009E05C0` | `0x005E05C0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformAndHeightSlot23` | `0x009E0610` | `0x005E0610` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `FilterArgumentSlot15` | `0x009E69E0` | `0x005E69E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `DetachObject1BCSlot68` | `0x00A48550` | `0x00648550` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `NotifyObject38Slot43` | `0x0089C100` | `0x0049C100` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CollectRelatedSlot46` | `0x0089C200` | `0x0049C200` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CheckObject7C4Slot57` | `0x0089EFE0` | `0x0049EFE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CheckDistance7C4Slot45` | `0x0089F050` | `0x0049F050` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `UpdateMember80Slot54` | `0x008A3250` | `0x004A3250` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `PreUpdateSlot33` | `0x008A3850` | `0x004A3850` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `TransformPointSlot21` | `0x009E04D0` | `0x005E04D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `CollectFromMembersSlot18` | `0x009E18A0` | `0x005E18A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `ReleaseList70Slot6` | `0x009E1ED0` | `0x005E1ED0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `SetMatrixSlot1` | `0x00A48EB0` | `0x00648EB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
+| `UpdateFlags118Slot64` | `0x00A49650` | `0x00649650` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPed.h) · [Evidencia](../../reversing/CPed/evidence/virtual-slots-validation.json) |
 
 Alcance de las pruebas:
 
@@ -11836,6 +11931,31 @@ Alcance de las pruebas:
 - `ReturnOneSlot66`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `CopyBlock200`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `SyncFlagsFromObjectB40`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot13`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `RunDrawableCallsSlot16`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot17`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `RefreshObject224Slot32`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot38`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ResetAndForwardSlot69`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DispatchRelatedSlot44`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ForwardSlot72`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `LookupIndex48Slot7`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReleaseIndex48Slot8`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformSlot20`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformAndHeightSlot23`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `FilterArgumentSlot15`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `DetachObject1BCSlot68`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `NotifyObject38Slot43`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CollectRelatedSlot46`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CheckObject7C4Slot57`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CheckDistance7C4Slot45`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `UpdateMember80Slot54`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `PreUpdateSlot33`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `TransformPointSlot21`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `CollectFromMembersSlot18`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `ReleaseList70Slot6`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `SetMatrixSlot1`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
+- `UpdateFlags118Slot64`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 
 ### `CPlayerTauntEvent`
 
@@ -69914,7 +70034,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CParsePlayer` | [Header](../../source/game/network/Objects/CParsePlayer.h) | `0x010c01e4`<br>`0x00cc01e4` | `0x00efc95c` | `0x00eb68b8` | `CParsePed;CParsePhysical;CParseDynamicEntity;CParseEntity;CParseNetworkObject` | 2 / 0 / 2 |
 | `CParseVehicle` | [Header](../../source/game/network/Objects/CParseVehicle.h) | `0x010c01c8`<br>`0x00cc01c8` | `0x00efc904` | `0x00eb68ec` | `CParsePhysical;CParseDynamicEntity;CParseEntity;CParseNetworkObject` | 1 / 0 / 1 |
 | `CParticleAttr` | [Header](../../source/game/vfx/metadata/CParticleAttr.h) | `0x00f28034`<br>`0x00b28034` | `0x00ec3314` | `0x00d74634` | `C2dEffect` | 3 / 0 / 3 |
-| `CPed` | [Header](../../source/game/Peds/CPed.h) | `0x0108f53c`<br>`0x00c8f53c` | `0x00ec17a0` | `0x00d69844` | `CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 14 / 0 / 14 |
+| `CPed` | [Header](../../source/game/Peds/CPed.h) | `0x0108f53c`<br>`0x00c8f53c` | `0x00ec17a0` | `0x00d69844` | `CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 49 / 45 / 49 |
 | `CPedAtmAttractor` | [Header](../../source/game/Peds/CPedAtmAttractor.h) | `0x00f42a40`<br>`0x00b42a40` | `0x00ed0d48` | `0x00dccbb8` | `CPedAttractor` | 1 / 0 / 1 |
 | `CPedAttractor` | [Header](../../source/game/Peds/CPedAttractor.h) | `0x00f429f8`<br>`0x00b429f8` | `0x00ed0cb4` | `0x00dccb80` | — | 0 / 0 / 0 |
 | `CPedDamageResponse` | [Header](../../source/game/Peds/CPedDamageResponse.h) | `0x00f38354`<br>`0x00b38354` | `0x00eca330` | `0x00d92e88` | — | 0 / 0 / 0 |
@@ -69953,7 +70073,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CPhysical` | [Header](../../source/game/scene/CPhysical.h) | `0x0108f524`<br>`0x00c8f524` | `0x00ec7cac` | `0x00d89f2c` | `CDynamicEntity;CEntity;CVirtualBase` | 21 / 0 / 21 |
 | `CPlane` | [Header](../../source/game/Vehicles/CPlane.h) | `0x00f352f0`<br>`0x00b352f0` | `0x00ec6edc` | `0x00d86104` | `CAutomobile;CVehicle;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 21 / 0 / 21 |
 | `CPlayerInfoArrayHandler` | [Header](../../source/game/network/Arrays/CPlayerInfoArrayHandler.h) | `0x010bf674`<br>`0x00cbf674` | `0x00efb4ac` | `0x00eb5464` | `CNetworkArrayHandler` | 8 / 0 / 8 |
-| `CPlayerPed` | [Header](../../source/game/Peds/CPlayerPed.h) | `0x00f317bc`<br>`0x00b317bc` | `0x00ec58ac` | `0x00d819c4` | `CPed;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 62 / 62 / 62 |
+| `CPlayerPed` | [Header](../../source/game/Peds/CPlayerPed.h) | `0x00f317bc`<br>`0x00b317bc` | `0x00ec58ac` | `0x00d819c4` | `CPed;CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 87 / 87 / 87 |
 | `CPlayerTauntEvent` | [Header](../../source/game/network/Events/CPlayerTauntEvent.h) | `0x010904e4`<br>`0x00c904e4` | `0x00ed5358` | `0x00ea0784` | `CNetworkEvent` | 7 / 0 / 7 |
 | `CPlayRandomAmbientsInfo` | [Header](../../source/game/task/Scenario/CPlayRandomAmbientsInfo.h) | `0x00f2cbc4`<br>`0x00b2cbc4` | `0x00ec4a60` | `0x00d7fbb4` | `CTaskInfoWithCloneTask;CTaskInfo` | 6 / 0 / 6 |
 | `CPlayStatBase` | [Header](../../source/game/Stats/CPlayStatBase.h) | `0x00f1ccc0`<br>`0x00b1ccc0` | `0x00ecdb78` | `0x00db071c` | — | 1 / 0 / 1 |
@@ -73338,7 +73458,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `a15e9ff1500ac0eb1534397416994babbee8165c59298367eb2c0a9dd4bfaea5`.
+- `docs/hooks.csv`: `9c13e07d3a3c468123bc1b7d5928f3b28a3fb81b3f124a7b950eb2a9606f44a5`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

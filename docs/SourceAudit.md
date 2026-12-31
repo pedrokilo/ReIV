@@ -14,9 +14,9 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
 | — escritos a mano con código | 2 |
 | — de solo datos o declaraciones (sin cuerpos de función) | 36 |
-| Archivos `.cpp` | 32 |
-| Headers con su `.cpp` | 31 |
-| Headers sin `.cpp` | 4,023 |
+| Archivos `.cpp` | 33 |
+| Headers con su `.cpp` | 32 |
+| Headers sin `.cpp` | 4,022 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
 | `.cpp` sin `.h` | 1 |
 | Archivos con ensamblador (`__asm` o `naked`) | 1 |
@@ -32,7 +32,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/Cutscene` | 1 | 1 | 0 | 0 | 1 | 0 |
 | `game/Objects` | 2 | 2 | 0 | 0 | 2 | 0 |
 | `game/PedGroup` | 8 | 8 | 0 | 0 | 8 | 0 |
-| `game/Peds` | 37 | 37 | 0 | 1 | 36 | 1 |
+| `game/Peds` | 37 | 37 | 0 | 2 | 35 | 1 |
 | `game/Stats` | 7 | 7 | 0 | 0 | 7 | 0 |
 | `game/Vehicles` | 10 | 10 | 0 | 0 | 10 | 0 |
 | `game/animation` | 14 | 14 | 0 | 0 | 14 | 0 |
@@ -69,7 +69,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | Header | Líneas | Cuerpos en el header | `.cpp` | Ensamblador |
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16020 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16080 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
 | [source/core/X87.h](../source/core/X87.h) | 20 | 0 | sí | no |

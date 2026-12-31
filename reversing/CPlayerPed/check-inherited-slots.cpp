@@ -1,5 +1,5 @@
 // Isolated bank: complete original bodies of CPlayerPed slots shared with CPed
-// against CPlayerPed.cpp. External callees are deterministic stubs.
+// against CPed.cpp. External callees are deterministic stubs.
 #include <windows.h>
 #include <xmmintrin.h>
 #include <cstdint>
@@ -7,11 +7,11 @@
 #include <cstring>
 #include <string>
 #include <vector>
-#include "game/Peds/CPlayerPed.h"
+#include "game/Peds/CPed.h"
 #include "inherited-fixture.h"
 
-using reiv::game::CPlayerPed;
-using Deps = reiv::game::PlayerPedInheritedDependencies;
+using reiv::game::CPed;
+using Deps = reiv::game::PedSlotDependencies;
 
 // One arena holds every synthetic object, so snapshots cover all of them.
 static unsigned char arena[0x5000];
@@ -59,7 +59,14 @@ static std::uint32_t __cdecl Call008AAC50(void*, void* self) { Log(0x008AAC50, s
 static std::uint32_t __cdecl Call00A476B0(void*, void* self) { Log(0x00A476B0, self, 0); return 0x476B0000u + mutation; }
 static const void* __cdecl Call009E6AF0(void*, void* self) { Log(0x009E6AF0, self, 0); return rel3 + 0x20; }
 static const void* __cdecl Call009E6B00(void*, void* self) { Log(0x009E6B00, self, 0); return rel3 + 0x30; }
-static const Deps deps = { nullptr, Call00A4AF20, Call009E7080, Call008AAC50, Call00A476B0, Call009E6AF0, Call009E6B00, typeTable };
+static Deps MakeDeps() {
+    Deps d = {};
+    d.table015F73B0 = typeTable;
+    d.call00A4AF20 = Call00A4AF20; d.call009E7080 = Call009E7080; d.call008AAC50 = Call008AAC50;
+    d.call00A476B0 = Call00A476B0; d.call009E6AF0 = Call009E6AF0; d.call009E6B00 = Call009E6B00;
+    return d;
+}
+static const Deps deps = MakeDeps();
 
 // thiscall views of the same stubs for the original bytes (no context argument).
 static void __fastcall O00A4AF20(void* s, void*) { Call00A4AF20(nullptr, s); }
@@ -126,7 +133,7 @@ static void OriginalSt0(const void* fn, void* self, unsigned char* st0) {
 }
 static void RebuiltSt0(void* self, unsigned char* st0) {
     const Deps* d = &deps;
-    float (*fn)(void*, const Deps&) = CPlayerPed::GetHeightWithOffsetFC;
+    float (*fn)(void*, const Deps&) = CPed::GetHeightWithOffsetFC;
     __asm { push d
             push self
             call fn
@@ -199,24 +206,24 @@ int main() {
 
     // Constant bodies. Only the register width defined by each original is compared.
     const auto none = [](unsigned) {};
-    Run("F9", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj) & 0xFF; }, [](Result& r) { r.value = CPlayerPed::ReturnFalseSlot9(); });
-    Run("T28", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj) & 0xFF; }, [](Result& r) { r.value = CPlayerPed::ReturnTrueSlot28(); });
-    Run("F30", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<std::uint32_t(__thiscall*)(void*, int, int, int)>(c)(obj, 1, 2, 3) & 0xFF; }, [](Result& r) { r.value = CPlayerPed::ReturnFalseSlot30(); });
-    Run("O66", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<std::uint32_t(__thiscall*)(void*, int, int)>(c)(obj, 1, 2); }, [](Result& r) { r.value = CPlayerPed::ReturnOneSlot66(); });
-    Run("E37", 4, none, [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*, int)>(c)(obj, 7); }, [](Result&) { CPlayerPed::EmptySlot37(); });
-    Run("E49", 4, none, [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*)>(c)(obj); }, [](Result&) { CPlayerPed::EmptySlot49(); });
+    Run("F9", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj) & 0xFF; }, [](Result& r) { r.value = CPed::ReturnFalseSlot9(); });
+    Run("T28", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj) & 0xFF; }, [](Result& r) { r.value = CPed::ReturnTrueSlot28(); });
+    Run("F30", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<std::uint32_t(__thiscall*)(void*, int, int, int)>(c)(obj, 1, 2, 3) & 0xFF; }, [](Result& r) { r.value = CPed::ReturnFalseSlot30(); });
+    Run("O66", 4, none, [](P c, Result& r) { r.value = reinterpret_cast<std::uint32_t(__thiscall*)(void*, int, int)>(c)(obj, 1, 2); }, [](Result& r) { r.value = CPed::ReturnOneSlot66(); });
+    Run("E37", 4, none, [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*, int)>(c)(obj, 7); }, [](Result&) { CPed::EmptySlot37(); });
+    Run("E49", 4, none, [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*)>(c)(obj); }, [](Result&) { CPed::EmptySlot49(); });
 
     // Plain field reads.
     const auto field = [](unsigned offset) { return [offset](unsigned s) { W(obj, offset, patterns[s % 16] ^ (s * 0x01010101u)); }; };
-    Run("G40", 64, field(0x7C4), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPlayerPed::GetField7C4(obj); });
-    Run("G41", 64, field(0x7BC), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPlayerPed::GetField7BC(obj); });
-    Run("G52", 64, field(0x21C), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPlayerPed::GetField21C(obj); });
-    Run("G56", 64, field(0x118), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPlayerPed::GetInvertedBit3Field118(obj); });
+    Run("G40", 64, field(0x7C4), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPed::GetField7C4(obj); });
+    Run("G41", 64, field(0x7BC), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPed::GetField7BC(obj); });
+    Run("G52", 64, field(0x21C), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPed::GetField21C(obj); });
+    Run("G56", 64, field(0x118), [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); }, [](Result& r) { r.value = CPed::GetInvertedBit3Field118(obj); });
 
     // Vector copy to +0x200, every overlap from -20 to +20 bytes.
     Run("C67", 16 * 41, [](unsigned s) { for (unsigned i = 0; i < 4; ++i) W(obj, 0x200 + s / 16 - 20 + i * 4, patterns[(s % 16 + i * 3) % 16]); },
         [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*, const void*)>(c)(obj, obj + 0x200 + scenario / 16 - 20); },
-        [](Result&) { CPlayerPed::CopyBlock200(obj, obj + 0x200 + scenario / 16 - 20); });
+        [](Result&) { CPed::CopyBlock200(obj, obj + 0x200 + scenario / 16 - 20); });
 
     // Slot 2. Matrix pointer: none, separate, or aliasing the object so that the
     // copy lands on +0x20 (re-read before the notification) or on +0x10.
@@ -237,7 +244,7 @@ int main() {
     };
     Run("V2", 4 * 16 * 9 * 4, vectorSetup,
         [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*, const void*, std::uint32_t, std::uint32_t)>(c)(obj, input, skip, 0x12345678u + scenario); },
-        [](Result&) { CPlayerPed::SetVectorSlot2(obj, input, static_cast<std::uint8_t>(skip), 0x12345678u + scenario); });
+        [](Result&) { CPed::SetVectorSlot2(obj, input, static_cast<std::uint8_t>(skip), 0x12345678u + scenario); });
 
     // Slot 59. Source null or present; output separate or overlapping the source.
     static unsigned char* output;
@@ -250,7 +257,7 @@ int main() {
     };
     Run("V59", 4 * 16 * 8, velocitySetup,
         [](P c, Result& r) { r.value = reinterpret_cast<This1>(c)(obj, U(output)); },
-        [](Result& r) { r.value = U(CPlayerPed::GetVectorSlot59(obj, output, deps)); });
+        [](Result& r) { r.value = U(CPed::GetVectorSlot59(obj, output, deps)); });
 
     // Slot 71. Includes a source aliasing the object so that the first store feeds the second load.
     const auto syncSetup = [](unsigned s) {
@@ -263,7 +270,7 @@ int main() {
     };
     Run("S71", 2560, syncSetup,
         [](P c, Result&) { reinterpret_cast<void(__thiscall*)(void*)>(c)(obj); },
-        [](Result&) { CPlayerPed::SyncFlagsFromObjectB40(obj, deps); });
+        [](Result&) { CPed::SyncFlagsFromObjectB40(obj, deps); });
 
     // Slot 12. Four children re-read after each callback, which may replace them.
     static std::uint32_t argument;
@@ -278,7 +285,7 @@ int main() {
     };
     Run("S12", 81 * 8 * 10, forwardSetup,
         [](P c, Result&) { reinterpret_cast<This1>(c)(obj, argument); },
-        [](Result&) { CPlayerPed::SetFlag24Bit5AndForward(obj, argument); });
+        [](Result&) { CPed::SetFlag24Bit5AndForward(obj, argument); });
 
     // Slot 19.
     Run("S19", 9 * 4 * 4, [](unsigned s) {
@@ -287,7 +294,7 @@ int main() {
             mutation = (s / 9) % 4; argument = patterns[s / 36];
         },
         [](P c, Result&) { reinterpret_cast<This1>(c)(obj, argument); },
-        [](Result&) { CPlayerPed::ForwardToObjects7C0(obj, argument); });
+        [](Result&) { CPed::ForwardToObjects7C0(obj, argument); });
 
     // Slots 22, 24 and 25: source from virtual +0xA0, from +0x38, or the type table.
     const auto matrixSetup = [](unsigned s) {
@@ -308,10 +315,10 @@ int main() {
         [](Result& r) { RebuiltSt0(obj, r.extended); });
     Run("S24", 512, matrixSetup,
         [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); },
-        [](Result& r) { r.value = U(CPlayerPed::GetMatrixRow20(obj, deps)); });
+        [](Result& r) { r.value = U(CPed::GetMatrixRow20(obj, deps)); });
     Run("S25", 512, matrixSetup,
         [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); },
-        [](Result& r) { r.value = U(CPlayerPed::GetMatrixRow10(obj, deps)); });
+        [](Result& r) { r.value = U(CPed::GetMatrixRow10(obj, deps)); });
 
     // Slot 55: tail transfer selected by the pointer at +0x6C and its byte +0xE.
     Run("D55", 4 * 256, [](unsigned s) {
@@ -319,7 +326,7 @@ int main() {
             rel[0xE] = static_cast<unsigned char>(s >> 2); mutation = (s >> 1) & 1;
         },
         [](P c, Result& r) { r.value = reinterpret_cast<This0>(c)(obj); },
-        [](Result& r) { r.value = CPlayerPed::DispatchByByte6C(obj, deps); });
+        [](Result& r) { r.value = CPed::DispatchByByte6C(obj, deps); });
 
     for (const auto& c : counts) std::printf("body %s cases=%llu\n", c.first.c_str(), c.second);
     std::printf("%s comparisons=%llu bodies=%u failures=%llu\n", failures ? "FAIL" : "PASS", comparisons, static_cast<unsigned>(counts.size()), failures);

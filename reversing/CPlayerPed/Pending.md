@@ -1,38 +1,13 @@
 # CPlayerPed: funciones pendientes
 
-Referencia: GTAIV.exe 1.0.7.0, SHA-256 `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c` (verificado en la copia de pruebas). Cuenta actual: **62 de 101 destinos conocidos; 39 pendientes**. El inventario no es exhaustivo.
+Referencia: GTAIV.exe 1.0.7.0, SHA-256 `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c` (verificado en la copia de pruebas). Cuenta actual: **87 de 101 destinos conocidos; 14 pendientes** (todos grandes). CPed: **45 de 81**; sus otros pendientes no son solo estos 14. El inventario no es exhaustivo.
 
 ## Slots de la vtable `0x00D819C4` pendientes
 
-Los 39 son **heredados**: CPed (vtable del RTTI) apunta a la misma dirección en el mismo slot. Ninguno es un método propio de CPlayerPed; se cuentan para la clase porque están en su tabla. "Desde" es la primera clase de la cadena RTTI con ese destino (no prueba la clase que lo declara). El tamaño es el recorrido de flujo con capstone, sin tablas de datos. Los nombres de IV-SDK son candidatos por número de slot, no validados.
+Los 14 son **heredados**: CPed (vtable del RTTI) apunta a la misma dirección en el mismo slot. Ninguno es un método propio de CPlayerPed; se cuentan para la clase porque están en su tabla. "Desde" es la primera clase de la cadena RTTI con ese destino (no prueba la clase que lo declara). El tamaño es el recorrido de flujo con capstone, sin tablas de datos. Los nombres de IV-SDK son candidatos por número de slot, no validados.
 
 | Lote | VA | Slots | Bytes | Desde | Nombre SDK candidato | Dependencias |
 | ---: | --- | --- | ---: | --- | --- | --- |
-| 2 | `447BA0` | 13 | 10 | CPed | — | `8A33F0` |
-| 2 | `89C520` | 16 | 61 | CPed | — | `9E7CF0`, `9E3110`, `8DB8B0` |
-| 2 | `89C5A0` | 17 | 5 | CPed | — | `9E6A80` |
-| 2 | `89D360` | 32 | 57 | CPed | — | `AA7D70`, `AA7E00`, `AA7DA0` |
-| 2 | `8A3EC0` | 38 | 8 | CPed | — | `89D8F0` |
-| 2 | `8A9070` | 69 | 116 | CPed | — | `8A4730`, `A4A320`, `686AD0` |
-| 2 | `8AAC30` | 44 | 32 | CPed | — | `8A6910`, `A486E0` |
-| 2 | `9BE780` | 72 | 5 | CPed | — | `8A08A0` |
-| 2 | `9E0410` | 7 | 47 | CDynamicEntity | — | `A4C560`, `A40220`; 2 globales |
-| 2 | `9E0440` | 8 | 67 | CDynamicEntity | — | `A4C560`, `A41600`; 1 globales |
-| 2 | `9E05C0` | 20 | 79 | CDynamicEntity | — | `7D6880`, `9E8390`; 1 indirectas |
-| 2 | `9E0610` | 23 | 71 | CDynamicEntity | — | `7D6880`, `9E8490`; 1 indirectas |
-| 2 | `9E69E0` | 15 | 39 | CEntity | — | `98AA80`; 1 indirectas |
-| 2 | `A48550` | 68 | 80 | CPhysical | — | `89E0E0`, `9E6580` |
-| 3 | `89C100` | 43 | 255 | CPed | — | `5171A0`, `9E7080`, `69C760`, `5D35A0`, `69AE50`, `699F90` (+1); 5 indirectas; 1 globales |
-| 3 | `89C200` | 46 | 186 | CPed | — | `9E7140`; 1 indirectas |
-| 3 | `89EFE0` | 57 | 106 | CPed | — | `A48A40`, `89C2C0`; 2 globales |
-| 3 | `89F050` | 45 | 237 | CPed | — | `A48770`, `89C2C0`; 1 globales |
-| 3 | `8A3250` | 54 | 320 | CPed | — | `89C890`, `A4B8D0`, `4D9100`; 5 indirectas |
-| 3 | `8A3850` | 33 | 315 | CPed | — | `444370`, `A66860`, `9C3090`, `9C2680`, `9DFF40`, `952250`; 4 indirectas; 7 globales |
-| 3 | `9E04D0` | 21 | 228 | CDynamicEntity | — | `9E8280`; 1 indirectas |
-| 3 | `9E18A0` | 18 | 94 | CDynamicEntity | — | `9E6A10`, `53BDA0`, `9EBE30`, `59A640`, `CBA1F0` |
-| 3 | `9E1ED0` | 6 | 145 | CDynamicEntity | — | `C79660`, `9EA680`; 2 globales |
-| 3 | `A48EB0` | 1 | 229 | CPhysical | CEntity::Teleport | `89BA00`, `89E6B0`, `9EAF60`; 1 indirectas; 1 globales |
-| 3 | `A49650` | 64 | 130 | CPhysical | — | `9E7080`, `A47AE0`; 1 indirectas |
 | 4 | `89ED00` | 3 | 724 | CPed | — | `D112E3`, `D1112B`, `441ED0`, `506C80`, `5171A0`, `9E7080` (+2); 4 indirectas; 3 globales |
 | 4 | `8A15E0` | 58 | 2664 | CPed | — | `89E930`, `8A09E0`, `9E6580`, `8A13B0`, `69A800`, `9E86F0` (+10); 7 indirectas; 23 globales |
 | 4 | `8A3B30` | 35 | 907 | CPed | CEntity::PreRender | `426AB0`, `444370`, `7BDD80`, `4479A0`, `447A20`, `7C2B00` (+5); 3 indirectas; 3 globales |
@@ -51,9 +26,19 @@ Los 39 son **heredados**: CPed (vtable del RTTI) apunta a la misma dirección en
 ## Plan de lotes
 
 1. **Hecho** (20): cuerpos pequeños o autocontenidos; `check-inherited-slots.cpp`, `evidence/inherited-slots-validation.json`.
-2. Reenvíos y cuerpos cortos con dependencias directas (14). Cada dependencia se declara como callback y el banco la sustituye. Verificar antes la limpieza de pila y el retorno de cada callee.
-3. Cuerpos medianos (11): varias dependencias o llamadas virtuales; fixtures de objetos relacionados.
+2. **Hecho** (14): reenvíos y cuerpos cortos.
+3. **Hecho** (11): cuerpos medianos. Lotes 2 y 3: [check-virtual-slots.cpp](../CPed/check-virtual-slots.cpp), `../CPed/evidence/virtual-slots-validation.json`.
 4. Cuerpos grandes (14): inventario de campos y globales propio para cada uno; uno o dos por tanda.
+
+## Dónde están los cuerpos heredados
+
+Los 45 están en `source/game/Peds/CPed.h/.cpp` (clase `CPed`, dependencias en `PedSlotDependencies`). El catálogo registra cada uno para los dos propietarios, `CPed` y `CPlayerPed`: cada clase cuenta el destino una vez y el total global de destinos únicos no lo duplica (el total de entradas es por propietario y RVA).
+
+Diferencias no comparables o no reproducidas respecto al original:
+
+- Slots 1 y 54: la cuarta componente de la matriz o vector local es residuo de pila indefinido en el original; aquí es cero y el banco no la compara.
+- Slots 1, 15 y 54: el callee recibe la dirección de una copia local; el banco compara su contenido, no la dirección.
+- Ningún cuerpo de estos lotes está probado dentro del juego ni tiene ABI nativa.
 
 ## No virtuales cercanos sin atribución demostrada (fuera de la cuenta de 101)
 

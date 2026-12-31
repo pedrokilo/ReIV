@@ -1,0 +1,646 @@
+class,va,rva,status,category,slots,declared_in,bytes,ret_n,uses_ecx,max_this_offset,direct_callers,sdk_names,evidence
+CPed,0x00426800,0x00026800,probable,no_virtual,,,22,0,si,0x1E2,56,,ECX = puntero del ped: this de 0x8A5830; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x00426850,0x00026850,rechazado,no_virtual,,,188,4,si,0x18,173,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa en ECX el puntero guardado en this+0x268"
+CPed,0x00426A30,0x00026A30,confirmado,no_virtual,,,57,0,si,0x26C,5,,ECX = puntero del ped: getter en 0x9F8860; accede a campos hasta +0x26C (mas alla de CPhysical)
+CPed,0x00426A90,0x00026A90,probable,no_virtual,,,24,0,si,0x7C4,34,,ECX = puntero del ped: this de 0x89D3A0; accede a campos hasta +0x7C4 (mas alla de CPhysical); cadena indirecta
+CPed,0x00426AB0,0x00026AB0,confirmado,no_virtual,,,19,0,si,0xB40,57,IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle,ECX = puntero del ped: this de 0x8A3B30 getter en 0x8F5400; accede a campos hasta +0xB40 (mas alla de CPhysical)
+CPed,0x004389D0,0x000389D0,confirmado,no_virtual,,,17,0,si,0x228,110,,ECX = puntero del ped: getter en 0x456E70 this de 0x89FFB0 this de 0x9BF1E0 this de 0x9BF250 (+3); accede a campos hasta +0x228 (mas alla de CPhysical)
+CPed,0x00444410,0x00044410,confirmado,no_virtual,,,43,0,si,0xA84,38,,ECX = puntero del ped: this de 0x446970 getter en 0xAFA680; accede a campos hasta +0xA84 (mas alla de CPhysical)
+CPed,0x00446970,0x00046970,confirmado,no_virtual,,,400,0,si,0x7A8,3,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0x7A8 (mas alla de CPhysical)
+CPed,0x00447290,0x00047290,rechazado,no_virtual,,,45,0,si,0x0,13,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0xB98"
+CPed,0x004475C0,0x000475C0,rechazado,no_virtual,,,42,0,si,0x0,4,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0xB94"
+CPed,0x004475F0,0x000475F0,rechazado,no_virtual,,,23,0,si,0x0,19,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0xB98"
+CPed,0x00447610,0x00047610,rechazado,no_virtual,,,36,4,si,0x0,9,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1CF0 le pasa this+0xEAC"
+CPed,0x00447640,0x00047640,rechazado,no_virtual,,,25,0,si,0x0,29,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1D50 le pasa this+0xEAC"
+CPed,0x00447970,0x00047970,confirmado,virtual_heredado,30,CEntity,5,12,no,,0,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 59 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00447980,0x00047980,rechazado,no_virtual,,,31,0,si,0x20,106,,recibe this del ped (getter en 0x9E1360) pero tambien recibe this de 0x9EA540 (tabla de CBuilding); probable metodo de una clase base o compartido
+CPed,0x004479A0,0x000479A0,rechazado,no_virtual,,,120,0,si,0x28,15,,recibe this del ped (this de 0x8A3B30) pero tambien recibe this de 0x9EA540 (tabla de CBuilding); probable metodo de una clase base o compartido
+CPed,0x00447A20,0x00047A20,rechazado,no_virtual,,,50,0,si,0x100,58,,recibe this del ped (this de 0x8A3B30 this de 0x8A7D70) pero tambien recibe this de 0x8E5170 (tabla de CObject); probable metodo de una clase base o compartido
+CPed,0x00447A60,0x00047A60,rechazado,no_virtual,,,116,4,si,0x100,227,,recibe this del ped (this de 0x8A2F00 this de 0x8A5060) pero tambien recibe this de 0x8BAD50 (tabla de CHeli); probable metodo de una clase base o compartido
+CPed,0x00447AE0,0x00047AE0,rechazado,no_virtual,,,57,0,si,0x100,81,,recibe this del ped (this de 0x8A2F00 this de 0x8A4AB0 this de 0x8A63A0) pero tambien recibe this de 0x8E5170 (tabla de CObject); probable metodo de una clase base o compartido
+CPed,0x00447B20,0x00047B20,confirmado,virtual_heredado,56,CPhysical,15,0,si,0x118,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 2 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00447B30,0x00047B30,confirmado,virtual_heredado,63,CPhysical,7,0,si,0x1F0,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00447B40,0x00047B40,confirmado,virtual_heredado,66,CPhysical,8,8,no,,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00447B50,0x00047B50,confirmado,virtual_heredado,67,CPhysical,50,4,si,0x20C,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00447B90,0x00047B90,confirmado,virtual_redefinido,52 53,CPed,7,0,si,0x21C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x00447BA0,0x00047BA0,confirmado,virtual_redefinido,13,CPed,10,0,si,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x00447BB0,0x00047BB0,confirmado,virtual_redefinido,47,CPed,74,20,si,0x6C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x00447C00,0x00047C00,confirmado,virtual_redefinido,41,CPed,7,0,si,0x7BC,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x00447C10,0x00047C10,confirmado,virtual_redefinido,40,CPed,7,0,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x00447C20,0x00047C20,confirmado,virtual_nuevo,75,CPed,6,0,no,,0,,slot en la vtable RTTI 0xD69844; slot nuevo
+CPed,0x00447C30,0x00047C30,confirmado,virtual_nuevo,76,CPed,6,0,no,,0,,slot en la vtable RTTI 0xD69844; slot nuevo
+CPed,0x00447C40,0x00047C40,confirmado,virtual_nuevo,77,CPed,6,0,no,,0,,slot en la vtable RTTI 0xD69844; slot nuevo
+CPed,0x00454450,0x00054450,probable,no_virtual,,,27,0,si,0x219,136,,ECX = puntero del ped: this de 0x89D3A0 this de 0x8A71D0; accede a campos hasta +0x219 (mas alla de CPhysical); cadena indirecta
+CPed,0x004967C0,0x000967C0,rechazado,no_virtual,,,50,0,si,0x8,13,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa this+0xAE0"
+CPed,0x00497360,0x00097360,rechazado,no_virtual,,,56,0,si,0x814,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0x6C"
+CPed,0x004D9100,0x000D9100,rechazado,no_virtual,,,222,4,si,0x100,85,IV-SDK.Net:CDynamicEntity::GetBoneMatrix2;IV-SDK:CDynamicEntity::GetBoneMatrix2,recibe this del ped (this de 0x8A3250) pero tambien recibe this de 0x8E0640 (tabla de CCutsceneObject); probable metodo de una clase base o compartido
+CPed,0x005171A0,0x001171A0,rechazado,no_virtual,,,78,4,si,0x48,25,,"metodo de un componente u objeto apuntado, no del ped: 0x89ED00 le pasa en ECX el puntero guardado en this+0x38"
+CPed,0x00549100,0x00149100,confirmado,virtual_heredado,49 50,CEntity,1,0,no,,50,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 289 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00550FF0,0x00150FF0,confirmado,virtual_heredado,37 78 79 80,CEntity,3,4,no,,14,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 585 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x005D36C0,0x001D36C0,rechazado,no_virtual,,,113,8,si,0xA0,90,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0x7C4"
+CPed,0x005D3740,0x001D3740,rechazado,no_virtual,,,735,4,si,0xA0,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0x7C4"
+CPed,0x005FDCD0,0x001FDCD0,confirmado,virtual_heredado,9 10 11 36 74,CEntity,3,0,no,,4,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 593 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00686AD0,0x00286AD0,rechazado,no_virtual,,,32,8,si,0xA,54,,"metodo de un componente u objeto apuntado, no del ped: 0x8A9070 le pasa en ECX el puntero guardado en this+0x7C0"
+CPed,0x006AC410,0x002AC410,rechazado,no_virtual,,,194,8,si,0x2C4,8,,"metodo de un componente u objeto apuntado, no del ped: 0x8A6780 le pasa en ECX el puntero guardado en this+0x7BC"
+CPed,0x00707920,0x00307920,probable,virtual_redefinido,28,CPed,3,0,no,,2,,slot en la vtable RTTI 0xD69844; difiere de CPhysical; direccion compartida con 260 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x0074BEB0,0x0034BEB0,probable,virtual_redefinido,48,CPed,6,0,no,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical; direccion compartida con 24 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x0079F1D0,0x0039F1D0,candidato,libre_o_estatica_con_ped,,,185,0,no,,1,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x007C8C00,0x003C8C00,candidato,libre_o_estatica_con_ped,,,54,4,no,,4,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x00803420,0x00403420,probable,no_virtual,,,56,0,si,0x208,18,,ECX = puntero del ped: getter en 0x8795B0; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x00803E10,0x00403E10,candidato,sin_this,,,44,0,no,,2,plugin_IV:CPed::IsPedDead,no usa ECX de entrada (no es metodo de instancia); el SDK la atribuye a CPed
+CPed,0x008173C0,0x004173C0,candidato,libre_o_estatica_con_ped,,,67,0,no,,75,IV-SDK.Net:CWorld::Remove;IV-SDK:CWorld::Remove,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x0083B900,0x0043B900,rechazado,no_virtual,,,49,0,no,,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa en ECX el puntero guardado en this+0xB40"
+CPed,0x00878A00,0x00478A00,rechazado,no_virtual,,,57,0,si,0x56C,22,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1910 le pasa en ECX el puntero guardado en this+0x228"
+CPed,0x0089B460,0x0049B460,rechazado,sin_this,,,785,16,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089B780,0x0049B780,rechazado,sin_this,,,639,8,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089BA00,0x0049BA00,candidato,no_virtual,,,347,4,si,0x28,16,,cercania de direcciones y usa ECX; sin receptor probado; 16 llamadas directas con ECX sin identificar
+CPed,0x0089BB60,0x0049BB60,candidato,no_virtual,,,37,0,si,0x8,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BB90,0x0049BB90,rechazado,sin_this,,,23,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089BBB0,0x0049BBB0,rechazado,no_virtual,,,10,4,si,0x8,4,,"es slot de tablas ajenas (audPlaceableTracker, 1 en total)"
+CPed,0x0089BBC0,0x0049BBC0,rechazado,no_virtual,,,36,4,si,0x0,0,,"es slot de tablas ajenas (audPlaceableTracker, 1 en total)"
+CPed,0x0089BBF0,0x0049BBF0,rechazado,no_virtual,,,20,4,si,0x24,0,,"es slot de tablas ajenas (CAnimatedBuilding, 16 en total)"
+CPed,0x0089BC10,0x0049BC10,rechazado,no_virtual,,,139,4,si,0x20,0,,"es slot de tablas ajenas (CAnimatedBuilding, 7 en total)"
+CPed,0x0089BCA0,0x0049BCA0,candidato,no_virtual,,,29,0,si,0x20,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x0089BCC0,0x0049BCC0,rechazado,sin_this,,,58,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089BD00,0x0049BD00,rechazado,sin_this,,,58,0,no,,5,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089BD40,0x0049BD40,rechazado,sin_this,,,26,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089BD60,0x0049BD60,candidato,no_virtual,,,41,0,si,0x18,12,,cercania de direcciones y usa ECX; sin receptor probado; 12 llamadas directas con ECX sin identificar
+CPed,0x0089BD90,0x0049BD90,candidato,no_virtual,,,21,0,si,0x50,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BDB0,0x0049BDB0,candidato,no_virtual,,,19,4,si,0x0,9,,cercania de direcciones y usa ECX; sin receptor probado; 9 llamadas directas con ECX sin identificar
+CPed,0x0089BDD0,0x0049BDD0,candidato,no_virtual,,,57,4,si,0x0,15,,cercania de direcciones y usa ECX; sin receptor probado; 15 llamadas directas con ECX sin identificar
+CPed,0x0089BE10,0x0049BE10,rechazado,no_virtual,,,6,0,no,,0,,"es slot de tablas ajenas (CTaskSimpleMoveDoNothing, 2 en total)"
+CPed,0x0089BE20,0x0049BE20,rechazado,no_virtual,,,116,4,si,0x20,0,,"es slot de tablas ajenas (CTaskSimpleMoveDoNothing, 1 en total)"
+CPed,0x0089BEA0,0x0049BEA0,candidato,no_virtual,,,42,0,si,0xE4,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPed,0x0089BED0,0x0049BED0,candidato,no_virtual,,,23,4,si,0x8,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BEF0,0x0049BEF0,candidato,no_virtual,,,52,4,si,0xC,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BF30,0x0049BF30,candidato,no_virtual,,,78,4,si,0x24,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BF80,0x0049BF80,rechazado,no_virtual,,,17,4,si,0x24,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa this+0x27C"
+CPed,0x0089BFA0,0x0049BFA0,candidato,no_virtual,,,10,4,si,0x20,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089BFB0,0x0049BFB0,rechazado,no_virtual,,,30,4,si,,0,,"es slot de tablas ajenas (audSpeechAudioEntity, 1 en total)"
+CPed,0x0089BFF0,0x0049BFF0,rechazado,sin_this,,,50,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089C030,0x0049C030,rechazado,sin_this,,,10,,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089C040,0x0049C040,rechazado,sin_this,,,157,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089C0E0,0x0049C0E0,confirmado,no_virtual,,,13,4,si,0xA71,1,,ECX = puntero del ped: getter en 0xB5E840; accede a campos hasta +0xA71 (mas alla de CPhysical)
+CPed,0x0089C0F0,0x0049C0F0,confirmado,no_virtual,,,7,0,si,0xA71,1,,ECX = puntero del ped: getter en 0xB5E870; accede a campos hasta +0xA71 (mas alla de CPhysical)
+CPed,0x0089C100,0x0049C100,confirmado,virtual_redefinido,43,CPed,255,0,si,0x38,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089C200,0x0049C200,confirmado,virtual_redefinido,46,CPed,186,16,si,0xD6C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089C2C0,0x0049C2C0,confirmado,no_virtual,,,143,4,si,0x7C4,4,,ECX = puntero del ped: this de 0x89EFE0 this de 0x89F050 this de 0x8AB200 this de 0x8AC540; accede a campos hasta +0x7C4 (mas alla de CPhysical)
+CPed,0x0089C350,0x0049C350,confirmado,no_virtual,,,31,4,si,0x7C0,1,,ECX = puntero del ped: this de 0x8A6780; accede a campos hasta +0x7C0 (mas alla de CPhysical)
+CPed,0x0089C370,0x0049C370,confirmado,no_virtual,,,31,4,si,0x7C4,1,,ECX = puntero del ped: this de 0x8A6780; accede a campos hasta +0x7C4 (mas alla de CPhysical)
+CPed,0x0089C390,0x0049C390,confirmado,no_virtual,,,25,8,si,0x7CC,9,,ECX = puntero del ped: this de 0x8A8340 this de 0x8A8CC0; accede a campos hasta +0x7CC (mas alla de CPhysical)
+CPed,0x0089C3B0,0x0049C3B0,probable,no_virtual,,,166,0,si,0x224,2,,ECX = puntero del ped: this de 0x89C460; accede a campos hasta +0x224 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089C460,0x0049C460,probable,no_virtual,,,191,0,si,0xA70,2,,ECX = puntero del ped: this de 0x8AAA80; accede a campos hasta +0xA70 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089C520,0x0049C520,confirmado,virtual_redefinido,16,CPed,61,0,si,0x21C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089C560,0x0049C560,confirmado,virtual_redefinido,19,CPed,59,4,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089C5A0,0x0049C5A0,confirmado,virtual_redefinido,17,CPed,5,,si,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089C5B0,0x0049C5B0,rechazado,sin_this,,,36,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089C5DC,0x0049C5DC,candidato,no_virtual,,,79,,si,0x0,0,,cercania de direcciones y usa ECX; sin receptor probado; sin llamadas directas
+CPed,0x0089C630,0x0049C630,rechazado,sin_this,,,333,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089C780,0x0049C780,probable,no_virtual,,,19,0,si,0xA90,115,,ECX = puntero del ped: this de 0x89CA40 this de 0x89CC30 this de 0x89F9C0 this de 0x89FE30 (+1); accede a campos hasta +0xA90 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089C7A0,0x0049C7A0,candidato,no_virtual,,,105,0,si,0xB90,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB90 compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x0089C810,0x0049C810,candidato,no_virtual,,,70,0,si,0x78,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089C870,0x0049C870,candidato,no_virtual,,,21,0,si,0x78,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x0089C890,0x0049C890,probable,no_virtual,,,21,0,si,0x78,2,,ECX = puntero del ped: this de 0x8A3250; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x0089C8B0,0x0049C8B0,probable,no_virtual,,,13,4,si,0xB8C,5,,ECX = puntero del ped: this de 0x9BF660; accede a campos hasta +0xB8C (mas alla de CPhysical); cadena indirecta
+CPed,0x0089C8C0,0x0049C8C0,probable,no_virtual,,,52,0,si,0xBA4,12,,ECX = puntero del ped: this de 0x8AAA80; accede a campos hasta +0xBA4 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089C900,0x0049C900,candidato,no_virtual,,,118,4,si,0xD30,5,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD30 compatibles; 5 llamadas directas con ECX sin identificar
+CPed,0x0089C980,0x0049C980,confirmado,no_virtual,,,80,0,si,0xD34,4,,ECX = puntero del ped: this de 0x8AC1E0; accede a campos hasta +0xD34 (mas alla de CPhysical)
+CPed,0x0089C9D0,0x0049C9D0,candidato,no_virtual,,,108,4,si,0xD34,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD34 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089CA40,0x0049CA40,probable,no_virtual,,,488,4,si,0xB90,2,,ECX = puntero del ped: this de 0x8A74E0; accede a campos hasta +0xB90 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089CC30,0x0049CC30,probable,no_virtual,,,341,0,si,0xB90,1,,ECX = puntero del ped: this de 0x8A71D0; accede a campos hasta +0xB90 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089CD90,0x0049CD90,probable,no_virtual,,,134,16,si,0xBAC,4,,ECX = puntero del ped: this de 0x8A02D0 this de 0x8A74E0; accede a campos hasta +0xBAC (mas alla de CPhysical); cadena indirecta
+CPed,0x0089CE20,0x0049CE20,confirmado,no_virtual,,,11,0,si,0xBB0,1,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xBB0 (mas alla de CPhysical)
+CPed,0x0089CE30,0x0049CE30,candidato,no_virtual,,,208,4,si,0xBAC,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xBAC compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x0089CF00,0x0049CF00,candidato,no_virtual,,,122,4,si,0xBAC,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xBAC compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x0089CF80,0x0049CF80,candidato,no_virtual,,,30,0,si,0xA90,6,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA90 compatibles; 6 llamadas directas con ECX sin identificar
+CPed,0x0089CFA0,0x0049CFA0,candidato,no_virtual,,,23,4,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089CFC0,0x0049CFC0,candidato,no_virtual,,,17,0,si,0x0,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPed,0x0089CFE0,0x0049CFE0,candidato,no_virtual,,,27,4,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089D000,0x0049D000,candidato,no_virtual,,,17,0,si,0x0,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPed,0x0089D020,0x0049D020,candidato,no_virtual,,,11,,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089D030,0x0049D030,candidato,no_virtual,,,11,,si,0xA90,22,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA90 compatibles; 22 llamadas directas con ECX sin identificar
+CPed,0x0089D040,0x0049D040,confirmado,no_virtual,,,35,4,si,0xA7C,1,,ECX = puntero del ped: this de 0xBC8870; accede a campos hasta +0xA7C (mas alla de CPhysical)
+CPed,0x0089D070,0x0049D070,candidato,no_virtual,,,97,0,si,0xA7C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA7C compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089D0E0,0x0049D0E0,candidato,no_virtual,,,7,0,si,0xA74,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA74 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089D0F0,0x0049D0F0,confirmado,no_virtual,,,17,4,si,0xAB0,31,,ECX = puntero del ped: this de 0xBC8870; accede a campos hasta +0xAB0 (mas alla de CPhysical)
+CPed,0x0089D110,0x0049D110,confirmado,no_virtual,,,17,4,si,0xAB4,53,,ECX = puntero del ped: this de 0xBC8870; accede a campos hasta +0xAB4 (mas alla de CPhysical)
+CPed,0x0089D130,0x0049D130,candidato,no_virtual,,,71,4,si,0xAB4,25,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xAB4 compatibles; 25 llamadas directas con ECX sin identificar
+CPed,0x0089D180,0x0049D180,candidato,no_virtual,,,7,0,si,0xAB8,3,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xAB8 compatibles; 3 llamadas directas con ECX sin identificar
+CPed,0x0089D190,0x0049D190,candidato,no_virtual,,,17,0,si,0xA90,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA90 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089D1B0,0x0049D1B0,probable,no_virtual,,,13,,si,0xA90,13,,ECX = puntero del ped: this de 0x8A08A0; accede a campos hasta +0xA90 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089D1C0,0x0049D1C0,candidato,no_virtual,,,60,4,si,0x78,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPed,0x0089D200,0x0049D200,candidato,no_virtual,,,87,0,si,0x78,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089D260,0x0049D260,candidato,no_virtual,,,15,0,si,0x78,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPed,0x0089D270,0x0049D270,confirmado,no_virtual,,,225,4,si,0xA90,1,,ECX = puntero del ped: this de 0x8A7D70; accede a campos hasta +0xA90 (mas alla de CPhysical)
+CPed,0x0089D360,0x0049D360,confirmado,virtual_redefinido,32,CPed,57,,si,0x224,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089D3A0,0x0049D3A0,confirmado,no_virtual,,,544,4,si,0xAC0,3,,ECX = puntero del ped: this de 0x8A7D70 this de 0x8AADC0; accede a campos hasta +0xAC0 (mas alla de CPhysical)
+CPed,0x0089D5C0,0x0049D5C0,candidato,no_virtual,,,128,8,si,0x270,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x270 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089D640,0x0049D640,probable,no_virtual,,,115,0,si,0xA84,1,,ECX = puntero del ped: this de 0x89D6C0; accede a campos hasta +0xA84 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089D6C0,0x0049D6C0,probable,no_virtual,,,251,0,si,0x78,2,,ECX = puntero del ped: this de 0x8AADC0; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x0089D7C0,0x0049D7C0,candidato,no_virtual,,,122,4,si,0xAB0,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xAB0 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089D840,0x0049D840,candidato,no_virtual,,,99,4,si,0x224,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x224 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089D8B0,0x0049D8B0,candidato,no_virtual,,,19,0,si,0xE20,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE20 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089D8D0,0x0049D8D0,candidato,no_virtual,,,17,0,si,0xAB8,16,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xAB8 compatibles; 16 llamadas directas con ECX sin identificar
+CPed,0x0089D8F0,0x0049D8F0,confirmado,no_virtual,,,92,4,si,0xB40,3,,ECX = puntero del ped: this de 0x8A3EC0; accede a campos hasta +0xB40 (mas alla de CPhysical)
+CPed,0x0089D950,0x0049D950,candidato,no_virtual,,,99,24,si,0xD5C,16,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD5C compatibles; 16 llamadas directas con ECX sin identificar
+CPed,0x0089D9C0,0x0049D9C0,candidato,no_virtual,,,89,16,si,0xD5C,6,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD5C compatibles; 6 llamadas directas con ECX sin identificar
+CPed,0x0089DA20,0x0049DA20,candidato,no_virtual,,,216,16,si,0xD64,11,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD64 compatibles; 11 llamadas directas con ECX sin identificar
+CPed,0x0089DB00,0x0049DB00,candidato,no_virtual,,,52,4,si,0x2E,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPed,0x0089DB40,0x0049DB40,candidato,no_virtual,,,295,0,si,0xBC0,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xBC0 compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x0089DC70,0x0049DC70,confirmado,no_virtual,,,58,0,si,0xD88,60,,ECX = puntero del ped: this de 0x8A92C0 this de 0x8AC1E0; accede a campos hasta +0xD88 (mas alla de CPhysical)
+CPed,0x0089DCB0,0x0049DCB0,candidato,no_virtual,,,34,4,si,0xB38,7,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB38 compatibles; 7 llamadas directas con ECX sin identificar
+CPed,0x0089DCE0,0x0049DCE0,confirmado,virtual_redefinido,71,CPed,63,0,si,0xB40,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089DD20,0x0049DD20,rechazado,sin_this,,,84,4,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089DD80,0x0049DD80,rechazado,sin_this,,,10,0,no,,131,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089DD90,0x0049DD90,candidato,no_virtual,,,244,4,si,0xB40,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB40 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089DE90,0x0049DE90,candidato,no_virtual,,,31,0,si,0x21C,24,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x21C compatibles; 24 llamadas directas con ECX sin identificar
+CPed,0x0089DEB0,0x0049DEB0,candidato,no_virtual,,,22,4,si,0x8,10,,cercania de direcciones y usa ECX; sin receptor probado; 10 llamadas directas con ECX sin identificar
+CPed,0x0089DED0,0x0049DED0,rechazado,sin_this,,,94,0,no,,12,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089DF30,0x0049DF30,rechazado,sin_this,,,83,0,no,,12,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089DF90,0x0049DF90,rechazado,sin_this,,,29,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089DFB0,0x0049DFB0,confirmado,no_virtual,,,31,0,si,0xB40,16,,ECX = puntero del ped: this de 0x9BE5F0 getter en 0xAD9580 getter en 0xB911B0 getter en 0xB918A0; accede a campos hasta +0xB40 (mas alla de CPhysical)
+CPed,0x0089DFD0,0x0049DFD0,candidato,no_virtual,,,45,4,si,0xE10,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE10 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E000,0x0049E000,candidato,no_virtual,,,7,0,si,0xE10,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE10 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E010,0x0049E010,candidato,no_virtual,,,90,16,si,,47,,cercania de direcciones y usa ECX; sin receptor probado; 47 llamadas directas con ECX sin identificar
+CPed,0x0089E070,0x0049E070,confirmado,no_virtual,,,39,0,si,0xD6C,1,,ECX = puntero del ped: this de 0x8AC1E0; accede a campos hasta +0xD6C (mas alla de CPhysical)
+CPed,0x0089E0A0,0x0049E0A0,candidato,no_virtual,,,49,4,si,0xD6C,3,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD6C compatibles; 3 llamadas directas con ECX sin identificar
+CPed,0x0089E0E0,0x0049E0E0,candidato,no_virtual,,,64,4,si,0xD6C,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD6C compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E120,0x0049E120,candidato,no_virtual,,,36,0,si,0x21C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x21C compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089E150,0x0049E150,candidato,no_virtual,,,84,0,si,0x270,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x270 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E1B0,0x0049E1B0,rechazado,sin_this,,,57,0,no,,3,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089E1F0,0x0049E1F0,probable,no_virtual,,,84,0,si,0xA70,2,,ECX = puntero del ped: this de 0x8AC9D0; accede a campos hasta +0xA70 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089E250,0x0049E250,rechazado,sin_this,,,18,0,no,,4,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089E270,0x0049E270,candidato,no_virtual,,,94,4,si,0xB40,7,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB40 compatibles; 7 llamadas directas con ECX sin identificar
+CPed,0x0089E2D0,0x0049E2D0,candidato,no_virtual,,,40,8,si,0x2E,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E300,0x0049E300,probable,no_virtual,,,213,0,si,0xB40,5,,ECX = puntero del ped: this de 0x9BE7D0; accede a campos hasta +0xB40 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089E3E0,0x0049E3E0,candidato,no_virtual,,,102,0,si,0xB40,9,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB40 compatibles; 9 llamadas directas con ECX sin identificar
+CPed,0x0089E450,0x0049E450,candidato,no_virtual,,,38,0,si,0x2C,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089E480,0x0049E480,candidato,no_virtual,,,45,4,si,0xD78,20,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD78 compatibles; 20 llamadas directas con ECX sin identificar
+CPed,0x0089E4B0,0x0049E4B0,confirmado,virtual_redefinido,12,CPed,62,4,si,0xD6C,1,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089E4F0,0x0049E4F0,candidato,no_virtual,,,124,4,si,0xE68,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE68 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089E570,0x0049E570,candidato,no_virtual,,,44,0,si,0x8C4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x8C4 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x0089E5A0,0x0049E5A0,confirmado,no_virtual,,,111,4,si,0x214,7,,ECX = puntero del ped: this de 0x8AC150 this de 0x8AC180 this de 0x8AC1B0 this de 0x9C1910 (+3); accede a campos hasta +0x214 (mas alla de CPhysical)
+CPed,0x0089E610,0x0049E610,probable,no_virtual,,,11,,si,,7,,ECX = puntero del ped: this de 0x8AA570 this de 0x8AAA80; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x0089E620,0x0049E620,candidato,no_virtual,,,30,4,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x0089E640,0x0049E640,probable,no_virtual,,,22,4,si,,19,,ECX = puntero del ped: this de 0x8AA570 getter en 0xB91A50; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x0089E660,0x0049E660,candidato,no_virtual,,,33,4,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089E690,0x0049E690,candidato,no_virtual,,,7,0,si,0x14,15,,cercania de direcciones y usa ECX; sin receptor probado; 15 llamadas directas con ECX sin identificar
+CPed,0x0089E6A0,0x0049E6A0,rechazado,no_virtual,,,8,,si,,0,,"es slot de tablas ajenas (CTaskSimpleMoveDoNothing, 1 en total)"
+CPed,0x0089E6B0,0x0049E6B0,candidato,no_virtual,,,637,0,si,0x28,7,,cercania de direcciones y usa ECX; sin receptor probado; 7 llamadas directas con ECX sin identificar
+CPed,0x0089E930,0x0049E930,rechazado,no_virtual,,,77,12,si,0x20,5,,"es slot de tablas ajenas (CAnimatedBuilding, 7 en total)"
+CPed,0x0089E980,0x0049E980,probable,no_virtual,,,242,4,si,0x100,10,,ECX = puntero del ped: this de 0x8A4D00 this de 0x8AB9C0; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x0089EA80,0x0049EA80,rechazado,no_virtual,,,48,0,si,0x44,27,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0x224"
+CPed,0x0089EAB0,0x0049EAB0,rechazado,no_virtual,,,317,4,si,0x24,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa this+0x27C"
+CPed,0x0089EBF0,0x0049EBF0,rechazado,sin_this,,,35,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089EC20,0x0049EC20,candidato,no_virtual,,,209,4,si,0xA70,16,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA70 compatibles; 16 llamadas directas con ECX sin identificar
+CPed,0x0089ED00,0x0049ED00,confirmado,virtual_redefinido,3,CPed,724,4,si,0xAB0,1,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089EFE0,0x0049EFE0,confirmado,virtual_redefinido,57,CPed,106,8,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089F050,0x0049F050,confirmado,virtual_redefinido,45,CPed,237,4,si,0xBF0,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x0089F140,0x0049F140,candidato,no_virtual,,,591,8,si,0xB40,22,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB40 compatibles; 22 llamadas directas con ECX sin identificar
+CPed,0x0089F390,0x0049F390,candidato,no_virtual,,,188,8,si,0xAB0,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xAB0 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089F450,0x0049F450,rechazado,sin_this,,,219,0,no,,0,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x0089F530,0x0049F530,candidato,no_virtual,,,644,0,si,0x20,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x0089F7C0,0x0049F7C0,candidato,no_virtual,,,505,8,si,0x224,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x224 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x0089F9C0,0x0049F9C0,probable,no_virtual,,,1122,0,si,0xBA4,2,,ECX = puntero del ped: this de 0x8A08A0 this de 0x8A70C0; accede a campos hasta +0xBA4 (mas alla de CPhysical); cadena indirecta
+CPed,0x0089FE30,0x0049FE30,confirmado,no_virtual,,,370,0,si,0xBEC,2,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xBEC (mas alla de CPhysical)
+CPed,0x0089FFB0,0x0049FFB0,confirmado,no_virtual,,,791,0,si,0xBB0,1,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xBB0 (mas alla de CPhysical)
+CPed,0x008A02D0,0x004A02D0,confirmado,no_virtual,,,619,0,si,0x7C4,2,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0x7C4 (mas alla de CPhysical)
+CPed,0x008A0540,0x004A0540,probable,no_virtual,,,308,12,si,0x78,1,,ECX = puntero del ped: this de 0x8A0720; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x008A0680,0x004A0680,candidato,no_virtual,,,146,0,si,0xBAC,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xBAC compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x008A0720,0x004A0720,confirmado,no_virtual,,,180,0,si,0xD38,2,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xD38 (mas alla de CPhysical)
+CPed,0x008A07E0,0x004A07E0,probable,no_virtual,,,108,4,si,0xB90,17,,ECX = puntero del ped: this de 0x9BF660; accede a campos hasta +0xB90 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A0850,0x004A0850,candidato,no_virtual,,,67,4,si,0xA90,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA90 compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x008A08A0,0x004A08A0,confirmado,no_virtual,,,319,0,si,0xB90,2,,ECX = puntero del ped: this de 0x9BE780; accede a campos hasta +0xB90 (mas alla de CPhysical)
+CPed,0x008A09E0,0x004A09E0,confirmado,no_virtual,,,2508,0,si,0xD00,1,,ECX = puntero del ped: this de 0x8A15E0; accede a campos hasta +0xD00 (mas alla de CPhysical)
+CPed,0x008A13B0,0x004A13B0,rechazado,sin_this,,,541,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008A15E0,0x004A15E0,confirmado,virtual_redefinido,58,CPed,2664,4,si,0xD00,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A2050,0x004A2050,candidato,no_virtual,,,869,16,si,0xB20,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB20 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A23C0,0x004A23C0,confirmado,no_virtual,,,1262,0,si,0xB24,1,,ECX = puntero del ped: this de 0x8A7D70; accede a campos hasta +0xB24 (mas alla de CPhysical)
+CPed,0x008A28B0,0x004A28B0,confirmado,no_virtual,,,203,0,si,0xAB0,2,IV-SDK.Net:CPed::ProcessHeading;IV-SDK:CPed::ProcessHeading,ECX = puntero del ped: this de 0x8A7D70; accede a campos hasta +0xAB0 (mas alla de CPhysical)
+CPed,0x008A2980,0x004A2980,confirmado,no_virtual,,,878,8,si,0x7E4,1,,ECX = puntero del ped: this de 0x8A7D70; accede a campos hasta +0x7E4 (mas alla de CPhysical)
+CPed,0x008A2CF0,0x004A2CF0,confirmado,no_virtual,,,521,0,si,0xE1C,1,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xE1C (mas alla de CPhysical)
+CPed,0x008A2F00,0x004A2F00,confirmado,no_virtual,,,510,0,si,0xB90,1,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xB90 (mas alla de CPhysical)
+CPed,0x008A3100,0x004A3100,candidato,no_virtual,,,328,4,si,0x7B0,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7B0 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x008A3250,0x004A3250,confirmado,virtual_redefinido,54,CPed,320,0,si,0x100,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A3390,0x004A3390,probable,no_virtual,,,93,0,si,0xA84,2,,ECX = puntero del ped: this de 0x8A7890 this de 0x9BE5F0; accede a campos hasta +0xA84 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A33F0,0x004A33F0,confirmado,no_virtual,,,144,8,si,0xA70,4,,ECX = puntero del ped: this de 0x447BA0; accede a campos hasta +0xA70 (mas alla de CPhysical)
+CPed,0x008A3480,0x004A3480,candidato,no_virtual,,,501,4,si,0xA70,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xA70 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A3680,0x004A3680,candidato,no_virtual,,,233,4,si,0x224,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x224 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x008A3770,0x004A3770,candidato,no_virtual,,,104,8,si,0xE4C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE4C compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A37E0,0x004A37E0,candidato,no_virtual,,,99,0,si,0xE4C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE4C compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A3850,0x004A3850,confirmado,virtual_redefinido,33,CPed,315,0,si,0xEA8,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A3990,0x004A3990,confirmado,virtual_nuevo,73,CPed,78,0,si,0x228,1,,slot en la vtable RTTI 0xD69844; slot nuevo
+CPed,0x008A39E0,0x004A39E0,candidato,no_virtual,,,325,0,si,0x7C8,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7C8 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A3B30,0x004A3B30,confirmado,virtual_redefinido,35,CPed,907,16,si,0xEA8,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A3EC0,0x004A3EC0,confirmado,virtual_redefinido,38,CPed,8,0,si,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A3ED0,0x004A3ED0,probable,no_virtual,,,324,8,si,0x0,7,,ECX = puntero del ped: this de 0x8A4730; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x008A4020,0x004A4020,probable,no_virtual,,,1754,12,si,0x1BC,1,,ECX = puntero del ped: this de 0x8A4730; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x008A4730,0x004A4730,confirmado,no_virtual,,,889,4,si,0xD64,1,,ECX = puntero del ped: this de 0x8A9070; accede a campos hasta +0xD64 (mas alla de CPhysical)
+CPed,0x008A4AB0,0x004A4AB0,probable,no_virtual,,,290,12,si,,6,,ECX = puntero del ped: this de 0x8A5830; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x008A4BE0,0x004A4BE0,candidato,no_virtual,,,95,4,si,0x100,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPed,0x008A4C40,0x004A4C40,candidato,no_virtual,,,177,8,si,0x29F,30,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x29F compatibles; 30 llamadas directas con ECX sin identificar
+CPed,0x008A4D00,0x004A4D00,confirmado,no_virtual,,,301,8,si,0x29F,18,,ECX = puntero del ped: this de 0x8A6910 this de 0x8A8340 getter en 0xADFA50; accede a campos hasta +0x29F (mas alla de CPhysical)
+CPed,0x008A4E30,0x004A4E30,candidato,no_virtual,,,55,12,si,0x29F,6,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x29F compatibles; 6 llamadas directas con ECX sin identificar
+CPed,0x008A4E70,0x004A4E70,candidato,no_virtual,,,55,12,si,0x29F,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x29F compatibles; 4 llamadas directas con ECX sin identificar
+CPed,0x008A4EB0,0x004A4EB0,candidato,no_virtual,,,147,8,si,0x7C4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7C4 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A4F50,0x004A4F50,candidato,no_virtual,,,211,8,si,0x7C4,22,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7C4 compatibles; 22 llamadas directas con ECX sin identificar
+CPed,0x008A5030,0x004A5030,candidato,no_virtual,,,42,8,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008A5060,0x004A5060,confirmado,virtual_redefinido,39,CPed,298,4,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A5190,0x004A5190,candidato,no_virtual,,,546,4,si,0xB3,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008A53C0,0x004A53C0,rechazado,sin_this,,,229,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008A54B0,0x004A54B0,candidato,no_virtual,,,267,0,si,0x7C4,8,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7C4 compatibles; 8 llamadas directas con ECX sin identificar
+CPed,0x008A55C0,0x004A55C0,candidato,no_virtual,,,196,4,si,0x7C4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x7C4 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A5690,0x004A5690,candidato,no_virtual,,,13,0,si,0x0,10,,cercania de direcciones y usa ECX; sin receptor probado; 10 llamadas directas con ECX sin identificar
+CPed,0x008A56A0,0x004A56A0,rechazado,sin_this,,,42,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008A56D0,0x004A56D0,candidato,no_virtual,,,39,4,si,0xD3C,3,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xD3C compatibles; 3 llamadas directas con ECX sin identificar
+CPed,0x008A5700,0x004A5700,confirmado,no_virtual,,,55,0,si,0x264,17,,ECX = puntero del ped: this de 0x8A5780 this de 0x8AA480 this de 0x8AADC0 this de 0x8AC9D0 (+1); accede a campos hasta +0x264 (mas alla de CPhysical)
+CPed,0x008A5740,0x004A5740,candidato,no_virtual,,,61,4,si,0xE54,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE54 compatibles; 1 llamadas directas con ECX sin identificar
+CPed,0x008A5780,0x004A5780,probable,no_virtual,,,95,4,si,0xE54,1,,ECX = puntero del ped: this de 0x8AC9D0; accede a campos hasta +0xE54 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A57E0,0x004A57E0,probable,no_virtual,,,76,8,si,0xE5C,6,,ECX = puntero del ped: this de 0x8AA480 this de 0x8AC9D0; accede a campos hasta +0xE5C (mas alla de CPhysical); cadena indirecta
+CPed,0x008A5830,0x004A5830,probable,no_virtual,,,2772,44,si,0xE0C,3,,ECX = puntero del ped: this de 0x8A90F0; accede a campos hasta +0xE0C (mas alla de CPhysical); cadena indirecta
+CPed,0x008A63A0,0x004A63A0,probable,no_virtual,,,321,16,si,0x294,1,,ECX = puntero del ped: this de 0x8A90F0; accede a campos hasta +0x294 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A64F0,0x004A64F0,rechazado,no_virtual,,,59,0,si,0x20,0,,"es slot de tablas ajenas (CTaskSimpleMoveDoNothing, 1 en total)"
+CPed,0x008A6530,0x004A6530,candidato,no_virtual,,,72,0,si,0xD8,23,,cercania de direcciones y usa ECX; sin receptor probado; 23 llamadas directas con ECX sin identificar
+CPed,0x008A6580,0x004A6580,rechazado,no_virtual,,,82,4,no,,0,,"es slot de tablas ajenas (CPedData, 1 en total)"
+CPed,0x008A65E0,0x004A65E0,rechazado,no_virtual,,,120,12,no,,0,,"es slot de tablas ajenas (CPedData, 1 en total)"
+CPed,0x008A6660,0x004A6660,rechazado,no_virtual,,,231,4,si,0x0,0,,"es slot de tablas ajenas (CPedData, 3 en total)"
+CPed,0x008A6750,0x004A6750,rechazado,sin_this,,,35,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008A6780,0x004A6780,confirmado,virtual_redefinido,42,CPed,396,0,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A6910,0x004A6910,confirmado,no_virtual,,,1263,12,si,0xB08,21,,ECX = puntero del ped: this de 0x8A8CC0 this de 0x8AAA80 this de 0x8AAC30 this de 0x8AAC50 (+1); accede a campos hasta +0xB08 (mas alla de CPhysical)
+CPed,0x008A6E00,0x004A6E00,candidato,no_virtual,,,51,8,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008A6E40,0x004A6E40,rechazado,sin_this,,,626,0,no,,38,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008A70C0,0x004A70C0,probable,no_virtual,,,271,8,si,0xBA4,50,plugin_IV:CPed::SetDuck,ECX = puntero del ped: this de 0x9BF660; accede a campos hasta +0xBA4 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A71D0,0x004A71D0,probable,no_virtual,,,775,16,si,0xBEC,2,,ECX = puntero del ped: this de 0x8A74E0; accede a campos hasta +0xBEC (mas alla de CPhysical); cadena indirecta
+CPed,0x008A74E0,0x004A74E0,confirmado,no_virtual,,,547,0,si,0xD34,2,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0xD34 (mas alla de CPhysical)
+CPed,0x008A7710,0x004A7710,probable,no_virtual,,,38,4,si,0xBB4,27,,ECX = puntero del ped: this de 0x8A7740; accede a campos hasta +0xBB4 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A7740,0x004A7740,probable,no_virtual,,,229,0,si,0x21C,1,,ECX = puntero del ped: this de 0x8AA570; accede a campos hasta +0x21C (mas alla de CPhysical); cadena indirecta
+CPed,0x008A7890,0x004A7890,confirmado,no_virtual,,,1237,0,si,0xB18,2,,ECX = puntero del ped: this de 0x8A7D70; accede a campos hasta +0xB18 (mas alla de CPhysical)
+CPed,0x008A7D70,0x004A7D70,confirmado,virtual_redefinido,65,CPed,1481,12,si,0xB20,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A8340,0x004A8340,confirmado,virtual_redefinido,51,CPed,2429,0,si,0xBC0,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A8CC0,0x004A8CC0,confirmado,virtual_redefinido,31,CPed,880,12,si,0xBF0,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A9030,0x004A9030,candidato,no_virtual,,,58,0,si,0x70,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008A9070,0x004A9070,confirmado,virtual_redefinido,69,CPed,116,4,si,0xD64,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008A90F0,0x004A90F0,probable,no_virtual,,,449,32,si,0xB40,1,,ECX = puntero del ped: this de 0x8AB200; accede a campos hasta +0xB40 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A92C0,0x004A92C0,probable,no_virtual,,,66,4,si,0xA84,15,,ECX = puntero del ped: this de 0x9BF660; accede a campos hasta +0xA84 (mas alla de CPhysical); cadena indirecta
+CPed,0x008A9310,0x004A9310,candidato,no_virtual,,,627,8,si,0xB3,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008A9590,0x004A9590,candidato,no_virtual,,,3796,12,si,0xB40,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xB40 compatibles; 2 llamadas directas con ECX sin identificar
+CPed,0x008AA480,0x004AA480,confirmado,no_virtual,,,126,4,si,0xE5C,12,plugin_IV:CPed::RemoveHelmet,ECX = puntero del ped: this de 0x8AADC0 getter en 0x8AB720 getter en 0xB924F0 getter en 0xC28600; accede a campos hasta +0xE5C (mas alla de CPhysical)
+CPed,0x008AA500,0x004AA500,candidato,no_virtual,,,59,0,si,0x224,9,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x224 compatibles; 9 llamadas directas con ECX sin identificar
+CPed,0x008AA540,0x004AA540,rechazado,no_virtual,,,46,4,si,0x14,1,,"es slot de tablas ajenas (CTaskSimpleMoveDoNothing, 1 en total)"
+CPed,0x008AA570,0x004AA570,confirmado,no_virtual,,,1294,0,si,0xE68,2,,ECX = puntero del ped: this de 0x8ABF10 this de 0xBC8870; accede a campos hasta +0xE68 (mas alla de CPhysical)
+CPed,0x008AAA80,0x004AAA80,confirmado,no_virtual,,,432,12,si,0xBF0,2,,ECX = puntero del ped: this de 0x8AC500 this de 0xBC8870; accede a campos hasta +0xBF0 (mas alla de CPhysical)
+CPed,0x008AAC30,0x004AAC30,confirmado,virtual_redefinido,44,CPed,32,0,si,0x7C4,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AAC50,0x004AAC50,confirmado,no_virtual,,,128,,si,0x7C4,11,,ECX = puntero del ped: this de 0x8AC520 this de 0x8AC540; accede a campos hasta +0x7C4 (mas alla de CPhysical)
+CPed,0x008AACD0,0x004AACD0,confirmado,no_virtual,,,39,0,si,0x7CC,2,,ECX = puntero del ped: this de 0x8AADC0; accede a campos hasta +0x7CC (mas alla de CPhysical)
+CPed,0x008AAD00,0x004AAD00,candidato,no_virtual,,,89,8,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x008AAD60,0x004AAD60,candidato,no_virtual,,,89,8,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x008AADC0,0x004AADC0,confirmado,virtual_redefinido,29,CPed,1075,0,si,0xE60,2,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AB200,0x004AB200,confirmado,no_virtual,,,1303,0,si,0xD64,1,,ECX = puntero del ped: this de 0x8AC540; accede a campos hasta +0xD64 (mas alla de CPhysical)
+CPed,0x008AB720,0x004AB720,rechazado,sin_this,,,339,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008AB880,0x004AB880,rechazado,sin_this,,,318,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008AB9C0,0x004AB9C0,probable,no_virtual,,,1350,8,si,0x224,1,,ECX = puntero del ped: this de 0x8AC9D0; accede a campos hasta +0x224 (mas alla de CPhysical); cadena indirecta
+CPed,0x008ABF10,0x004ABF10,confirmado,ctor_dtor,,,565,8,si,0xE5C,2,,escribe [this]=vtable de CPed; distinguir ctor/dtor/inline a mano
+CPed,0x008AC150,0x004AC150,confirmado,virtual_redefinido,60,CPed,35,4,si,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC180,0x004AC180,confirmado,virtual_redefinido,61,CPed,40,8,si,,1,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC1B0,0x004AC1B0,confirmado,virtual_redefinido,62,CPed,43,4,si,0x0,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC1E0,0x004AC1E0,confirmado,ctor_dtor,,,799,,si,0xD94,2,,escribe [this]=vtable de CPed; llamado desde virtual 0x8ACAC0 (destructor); distinguir ctor/dtor/inline a mano
+CPed,0x008AC500,0x004AC500,confirmado,virtual_redefinido,14,CPed,17,4,si,,2,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC520,0x004AC520,confirmado,virtual_redefinido,55,CPed,23,,si,0x6C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC540,0x004AC540,confirmado,virtual_redefinido,70,CPed,1160,0,si,0xD5C,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008AC9D0,0x004AC9D0,confirmado,no_virtual,,,239,4,si,0xE5C,10,,ECX = puntero del ped: getter en 0xB924C0; accede a campos hasta +0xE5C (mas alla de CPhysical)
+CPed,0x008ACAC0,0x004ACAC0,confirmado,virtual_redefinido,0,CPed,33,4,si,,0,,slot en la vtable RTTI 0xD69844; difiere de CPhysical
+CPed,0x008ACAF0,0x004ACAF0,candidato,no_virtual,,,32,4,si,0x8,215,,cercania de direcciones y usa ECX; sin receptor probado; 215 llamadas directas con ECX sin identificar
+CPed,0x008ACB10,0x004ACB10,rechazado,sin_this,,,43,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACB40,0x004ACB40,rechazado,sin_this,,,130,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACBD0,0x004ACBD0,rechazado,sin_this,,,183,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACC90,0x004ACC90,rechazado,sin_this,,,34,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACCC0,0x004ACCC0,rechazado,sin_this,,,65,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACD10,0x004ACD10,candidato,no_virtual,,,60,,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPed,0x008ACD50,0x004ACD50,rechazado,sin_this,,,110,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACDC0,0x004ACDC0,rechazado,sin_this,,,107,0,no,,4,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACE30,0x004ACE30,rechazado,sin_this,,,12,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACE40,0x004ACE40,rechazado,sin_this,,,61,0,no,,7,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACE80,0x004ACE80,rechazado,sin_this,,,5,,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACE90,0x004ACE90,rechazado,no_virtual,,,5,,si,0x8,0,,"es slot de tablas ajenas (T_CB_Generic_NoArgs<bool_(__cdecl*)(void)>, 1 en total)"
+CPed,0x008ACEA0,0x004ACEA0,candidato,no_virtual,,,71,0,si,0x18,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPed,0x008ACEF0,0x004ACEF0,rechazado,sin_this,,,35,0,no,,3,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACF20,0x004ACF20,rechazado,sin_this,,,37,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACF50,0x004ACF50,rechazado,sin_this,,,66,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008ACFA0,0x004ACFA0,candidato,no_virtual,,,5,,si,,48,,cercania de direcciones y usa ECX; sin receptor probado; 48 llamadas directas con ECX sin identificar
+CPed,0x008ACFB0,0x004ACFB0,candidato,no_virtual,,,8,0,si,0x10,8,,cercania de direcciones y usa ECX; sin receptor probado; 8 llamadas directas con ECX sin identificar
+CPed,0x008ACFC0,0x004ACFC0,rechazado,sin_this,,,76,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPed,0x008AE670,0x004AE670,rechazado,no_virtual,,,19,4,si,0x0,2,,"metodo de un componente u objeto apuntado, no del ped: 0x9C0B00 le pasa en ECX el puntero guardado en this+0x1C60"
+CPed,0x008DB8B0,0x004DB8B0,candidato,libre_o_estatica_con_ped,,,249,0,no,,8,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x008DD270,0x004DD270,rechazado,no_virtual,,,164,0,si,0x58,3,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1E60 le pasa en ECX el puntero guardado en this+0xEA8"
+CPed,0x008DD530,0x004DD530,candidato,libre_o_estatica_con_ped,,,764,0,no,,2,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x008DD8B0,0x004DD8B0,rechazado,no_virtual,,,5,,si,,2,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1E60 le pasa en ECX el puntero guardado en this+0xEA8"
+CPed,0x00929820,0x00529820,rechazado,no_virtual,,,67,0,no,,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa en ECX el puntero guardado en this+0xBA0"
+CPed,0x0094E500,0x0054E500,rechazado,no_virtual,,,564,0,si,,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0xBC0"
+CPed,0x0094E740,0x0054E740,rechazado,no_virtual,,,11,,si,0x0,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0xBC0"
+CPed,0x0094E770,0x0054E770,rechazado,no_virtual,,,27,0,si,0x44,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0xBC0"
+CPed,0x00952250,0x00552250,rechazado,no_virtual,,,2480,0,si,0x54,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A3850 le pasa this+0xBC0"
+CPed,0x00959A20,0x00559A20,rechazado,no_virtual,,,101,0,si,0x140,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A8340 le pasa this+0xBC0"
+CPed,0x009720E0,0x005720E0,rechazado,no_virtual,,,25,0,si,0x19,6,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1910 le pasa en ECX el puntero guardado en this+0x32C"
+CPed,0x00972470,0x00572470,rechazado,no_virtual,,,262,4,si,0x10,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa en ECX el puntero guardado en this+0x32C"
+CPed,0x00987730,0x00587730,rechazado,no_virtual,,,978,0,no,,39,,"metodo de un componente u objeto apuntado, no del ped: 0x9C0B00 le pasa en ECX el puntero guardado en this+0x50"
+CPed,0x009A9CF0,0x005A9CF0,rechazado,no_virtual,,,56,0,si,0x38,240,,"metodo de un componente u objeto apuntado, no del ped: 0x9C0B00 le pasa this+0x2B0"
+CPed,0x009AB4A0,0x005AB4A0,rechazado,no_virtual,,,411,0,si,0x119,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x2B0"
+CPed,0x009AB750,0x005AB750,rechazado,no_virtual,,,362,20,si,0xD5,62,IV-SDK.Net:PedWeapons::GiveWeapon;IV-SDK:PedWeapons::GiveWeapon,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa this+0x2B0"
+CPed,0x009ABD30,0x005ABD30,rechazado,no_virtual,,,214,0,si,0xF8,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0x2B0"
+CPed,0x009AC3D0,0x005AC3D0,rechazado,no_virtual,,,205,8,si,0x119,4,,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa this+0x2B0"
+CPed,0x009AC500,0x005AC500,rechazado,no_virtual,,,729,4,si,0x119,5,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa this+0x2B0"
+CPed,0x009BE5D0,0x005BE5D0,confirmado,no_virtual,,,26,0,si,0x219,109,IV-SDK.Net:CPed::GetPadFromPlayer;IV-SDK:CPed::GetPadFromPlayer,ECX = puntero del ped: getter en 0x815900 getter en 0x9ADB90 getter en 0x9AEA60 getter en 0x9AEB30 (+6); accede a campos hasta +0x219 (mas alla de CPhysical)
+CPed,0x009BE780,0x005BE780,confirmado,virtual_nuevo,72,CPed,5,,si,,0,,slot en la vtable RTTI 0xD69844; slot nuevo
+CPed,0x009BE7D0,0x005BE7D0,confirmado,no_virtual,,,1652,0,si,0xB40,3,IV-SDK.Net:CPed::ProcessWeaponSwitch;IV-SDK:CPed::ProcessWeaponSwitch,ECX = puntero del ped: this de 0x9C0B00; accede a campos hasta +0xB40 (mas alla de CPhysical)
+CPed,0x009C4590,0x005C4590,rechazado,no_virtual,,,891,0,si,0x288,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa en ECX el puntero guardado en this+0x224"
+CPed,0x009C4910,0x005C4910,rechazado,no_virtual,,,40,0,si,0x2E8,10,,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa en ECX el puntero guardado en this+0x224"
+CPed,0x009C4940,0x005C4940,rechazado,no_virtual,,,457,0,si,0x2CC,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa en ECX el puntero guardado en this+0x224"
+CPed,0x009C4DF0,0x005C4DF0,rechazado,no_virtual,,,249,4,si,0x40,16,,"metodo de un componente u objeto apuntado, no del ped: 0x8A8CC0 le pasa en ECX el puntero guardado en this+0x224"
+CPed,0x009DFC70,0x005DFC70,probable,no_virtual,,,149,0,si,0x100,6,,ECX = puntero del ped: this de 0x8A6910; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x009DFD10,0x005DFD10,probable,no_virtual,,,95,,si,0x100,2,,ECX = puntero del ped: this de 0x8A6910; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x009DFED0,0x005DFED0,rechazado,no_virtual,,,100,0,si,0x5B,3,,recibe this del ped (this de 0x8A8340) pero tambien recibe this de 0x9E15B0 (tabla de CAnimatedBuilding); probable metodo de una clase base o compartido
+CPed,0x009DFF40,0x005DFF40,candidato,no_virtual,,,327,0,si,0x210,3,,"recibe this del ped (this de 0x8A3850) pero tambien recibe this de 0xC2B270 (tabla de CCutsceneObject); accede a +0x210, fuera de CPhysical: revisar"
+CPed,0x009E0340,0x005E0340,probable,no_virtual,,,199,0,si,0x108,4,,ECX = puntero del ped: this de 0xA4B290; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x009E0410,0x005E0410,confirmado,virtual_heredado,7,CDynamicEntity,47,0,si,0x48,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0440,0x005E0440,confirmado,virtual_heredado,8,CDynamicEntity,67,0,si,0xB8,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0490,0x005E0490,confirmado,virtual_heredado,22,CDynamicEntity,63,0,si,0xFC,1,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E04D0,0x005E04D0,confirmado,virtual_heredado,21,CDynamicEntity,228,4,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E05C0,0x005E05C0,confirmado,virtual_heredado,20,CDynamicEntity,79,4,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0610,0x005E0610,confirmado,virtual_heredado,23,CDynamicEntity,71,4,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0660,0x005E0660,confirmado,virtual_heredado,24,CDynamicEntity,43,0,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0690,0x005E0690,confirmado,virtual_heredado,25,CDynamicEntity,43,0,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E06C0,0x005E06C0,confirmado,virtual_heredado,26,CDynamicEntity,1287,4,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E0BD0,0x005E0BD0,confirmado,virtual_heredado,27,CDynamicEntity,1469,4,si,0x38,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E1190,0x005E1190,rechazado,no_virtual,,,349,0,si,0x100,20,,recibe this del ped (this de 0x8A8CC0) pero tambien recibe this de 0xA4A890 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x009E14A0,0x005E14A0,rechazado,no_virtual,,,262,0,si,0x100,3,,recibe this del ped (this de 0x8A8340) pero tambien recibe this de 0x9E15B0 (tabla de CAnimatedBuilding); probable metodo de una clase base o compartido
+CPed,0x009E17B0,0x005E17B0,rechazado,no_virtual,,,185,0,si,0x100,14,,recibe this del ped (this de 0x8AAA80) pero tambien recibe this de 0x8E0640 (tabla de CCutsceneObject); probable metodo de una clase base o compartido
+CPed,0x009E18A0,0x005E18A0,confirmado,virtual_heredado,18,CDynamicEntity,94,4,si,0x100,1,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E1960,0x005E1960,confirmado,virtual_heredado,4,CDynamicEntity,410,0,si,0x70,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E1B70,0x005E1B70,confirmado,virtual_heredado,34,CDynamicEntity,380,0,si,0x100,1,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E1CF0,0x005E1CF0,rechazado,no_virtual,,,61,4,si,0xF4,9,,recibe this del ped (this de 0x8AAA80) pero tambien recibe this de 0x8E0640 (tabla de CCutsceneObject); probable metodo de una clase base o compartido
+CPed,0x009E1D30,0x005E1D30,rechazado,no_virtual,,,309,4,si,0x100,3,,recibe this del ped (this de 0x8AAA80) pero tambien recibe this de 0xBC5DE0 (recibe this de 0xBC6DC0 (tabla de CDummyPed)); probable metodo de una clase base o compartido
+CPed,0x009E1ED0,0x005E1ED0,confirmado,virtual_heredado,6,CDynamicEntity,145,0,si,0x70,0,,slot en la vtable RTTI 0xD69844; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E1F70,0x005E1F70,rechazado,no_virtual,,,647,0,si,0x70,38,,recibe this del ped (this de 0x8A4730 this de 0x8A8CC0 this de 0x8AB200 this de 0x8AC540) pero tambien recibe this de 0x9D6170 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x009E2320,0x005E2320,rechazado,no_virtual,,,60,0,si,0x24,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x238"
+CPed,0x009E2390,0x005E2390,rechazado,no_virtual,,,27,0,si,0x18,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A3B30 le pasa this+0x238"
+CPed,0x009E24B0,0x005E24B0,rechazado,no_virtual,,,89,,si,0x18,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0x238"
+CPed,0x009E3110,0x005E3110,candidato,libre_o_estatica_con_ped,,,161,0,no,,8,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x009E58B0,0x005E58B0,rechazado,no_virtual,,,526,12,si,0x3C,62,IV-SDK.Net:CPedTasks::AssignTask,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa en ECX el puntero guardado en this+0x268"
+CPed,0x009E6580,0x005E6580,rechazado,no_virtual,,,72,4,no,,653,,"metodo de un componente u objeto apuntado, no del ped: 0x8A8CC0 le pasa en ECX el puntero guardado en this+0x16C"
+CPed,0x009E6830,0x005E6830,probable,no_virtual,,,44,8,si,0x48,19,,ECX = puntero del ped: this de 0xBC8870; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x009E69E0,0x005E69E0,confirmado,virtual_heredado,15,CEntity,39,4,si,0x0,0,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 16 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009E6A80,0x005E6A80,rechazado,no_virtual,,,90,0,si,0x34,3,,"es slot de tablas ajenas (CBuilding, 5 en total)"
+CPed,0x009E6BD0,0x005E6BD0,probable,no_virtual,,,171,4,si,0x0,30,,ECX = puntero del ped: this de 0x8AADC0 this de 0x9E85A0; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x009E7080,0x005E7080,rechazado,no_virtual,,,64,0,si,0x38,89,IV-SDK.Net:CPhysical::GetConstrainedCollider;IV-SDK:CPhysical::GetConstrainedCollider,recibe this del ped (this de 0x89C100 this de 0x89D3A0 this de 0x89ED00 this de 0x8A8CC0) pero tambien recibe this de 0x9D6170 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x009E7140,0x005E7140,rechazado,no_virtual,,,35,16,no,,2,,"es slot de tablas ajenas (CAnimatedBuilding, 9 en total)"
+CPed,0x009E7B60,0x005E7B60,probable,no_virtual,,,191,0,si,0x6C,6,,ECX = puntero del ped: this de 0x9E0340; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x009E7CF0,0x005E7CF0,rechazado,no_virtual,,,461,0,si,0x5B,4,,"es slot de tablas ajenas (CAutomobile, 13 en total)"
+CPed,0x009E85A0,0x005E85A0,probable,no_virtual,,,32,0,si,0x34,6,,ECX = puntero del ped: this de 0x8A2F00; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x009E86F0,0x005E86F0,rechazado,no_virtual,,,29,0,si,0x38,120,,recibe this del ped (this de 0x89D270 this de 0x89D3A0 this de 0x8A09E0 this de 0x8A15E0 (+1)) pero tambien recibe this de 0x8B9DF0 (tabla de CHeli); probable metodo de una clase base o compartido
+CPed,0x009E9440,0x005E9440,rechazado,no_virtual,,,159,4,si,0xC,199,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC540 le pasa en ECX el puntero guardado en this+0x1CC"
+CPed,0x009E9E10,0x005E9E10,confirmado,virtual_heredado,5,CEntity,1482,4,si,0x2E,0,,slot en la vtable RTTI 0xD69844; mismo destino que CEntity; direccion compartida con 16 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x009EA400,0x005EA400,rechazado,no_virtual,,,96,0,si,0x20,11,,recibe this del ped (this de 0xA4B290) pero tambien recibe this de 0x9E17B0 (recibe this de 0x8E0640 (tabla de CCutsceneObject)); probable metodo de una clase base o compartido
+CPed,0x009EA460,0x005EA460,rechazado,no_virtual,,,77,0,si,0x20,194,plugin_IV:CEntity::AllocateMatrix,"metodo de un componente u objeto apuntado, no del ped: 0x8AC540 le pasa en ECX el puntero guardado en this+0x1BC"
+CPed,0x009EB2C0,0x005EB2C0,rechazado,no_virtual,,,73,0,si,0x4C,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0xD98"
+CPed,0x009EB310,0x005EB310,rechazado,no_virtual,,,151,,si,0x58,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0xD98"
+CPed,0x00A00E00,0x00600E00,rechazado,no_virtual,,,128,8,si,0x1810,4,,"accede a +0x1810 sobre ECX, mayor que el objeto ped 0xF00"
+CPed,0x00A47570,0x00647570,rechazado,no_virtual,,,142,,si,0x1F8,4,,recibe this del ped (this de 0x8AC1E0) pero tambien recibe this de 0xA48610 (virtual de CPhysical); probable metodo de una clase base o compartido
+CPed,0x00A47660,0x00647660,rechazado,no_virtual,,,74,0,si,0x38,35,,recibe this del ped (this de 0x89D3A0 this de 0x8A8CC0) pero tambien recibe this de 0xA4A320 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x00A476B0,0x006476B0,rechazado,no_virtual,,,61,0,si,0x38,3,,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A47750,0x00647750,rechazado,no_virtual,,,149,4,si,0x38,57,,recibe this del ped (this de 0x8AC540 getter en 0xBAB470 getter en 0xBAB500 getter en 0xBAB580) pero tambien recibe this de 0xA4A320 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x00A477F0,0x006477F0,confirmado,virtual_heredado,59,CPhysical,68,4,si,,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 8 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00A47840,0x00647840,rechazado,no_virtual,,,149,4,si,0x38,18,,recibe this del ped (getter en 0xBAB470 getter en 0xBAB500 getter en 0xBAB580) pero tambien recibe this de 0xA4A320 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x00A47930,0x00647930,rechazado,no_virtual,,,17,4,si,0x1F0,2,,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A47950,0x00647950,rechazado,no_virtual,,,17,8,si,0x1F0,1,,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A47970,0x00647970,rechazado,no_virtual,,,25,4,si,0x1F0,1,,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A47990,0x00647990,rechazado,no_virtual,,,174,4,si,0x1E4,23,plugin_IV:CPed::SetLastDamageEntity,recibe this del ped (getter en 0xB60910) pero tambien recibe this de 0x8BB8B0 (tabla de CHeli); probable metodo de una clase base o compartido
+CPed,0x00A47C30,0x00647C30,rechazado,no_virtual,,,75,4,si,0x38,13,,recibe this del ped (this de 0x89D270 this de 0x8A09E0 this de 0x8A15E0 this de 0x8A23C0) pero tambien recibe this de 0x8E08F0 (tabla de CCutsceneObject); probable metodo de una clase base o compartido
+CPed,0x00A47E40,0x00647E40,rechazado,no_virtual,,,75,4,si,0x38,7,,recibe this del ped (this de 0x89D3A0) pero tambien recibe this de 0xBFD970 (tabla de CAutomobile); probable metodo de una clase base o compartido
+CPed,0x00A48550,0x00648550,confirmado,virtual_heredado,68,CPhysical,80,0,si,0x1E2,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00A486E0,0x006486E0,rechazado,no_virtual,,,129,0,si,0x1E2,2,,"es slot de tablas ajenas (CAutomobile, 7 en total)"
+CPed,0x00A48770,0x00648770,rechazado,no_virtual,,,337,4,si,0x38,6,,"es slot de tablas ajenas (CTrain, 2 en total)"
+CPed,0x00A48A40,0x00648A40,rechazado,no_virtual,,,1023,8,si,0x2E,5,,"es slot de tablas ajenas (CBike, 3 en total)"
+CPed,0x00A48E40,0x00648E40,confirmado,virtual_heredado,2,CPhysical,104,12,si,0x20,3,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00A48EB0,0x00648EB0,confirmado,virtual_heredado,1,CPhysical,229,12,si,0x20,1,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00A49290,0x00649290,rechazado,no_virtual,,,531,0,si,0x1A8,3,,recibe this del ped (this de 0x8AADC0) pero tambien recibe this de 0x8E4D90 (tabla de CCutsceneObject); probable metodo de una clase base o compartido
+CPed,0x00A49650,0x00649650,confirmado,virtual_heredado,64,CPhysical,130,,si,0x118,0,,slot en la vtable RTTI 0xD69844; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPed,0x00A4A320,0x0064A320,rechazado,no_virtual,,,1379,4,si,0x1E2,1,,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A4A890,0x0064A890,rechazado,no_virtual,,,1054,0,si,0x25C,2,,"es slot de tablas ajenas (CAutomobile, 7 en total)"
+CPed,0x00A4AF20,0x0064AF20,rechazado,no_virtual,,,876,0,si,0x208,1,IV-SDK.Net:CPhysical::_ProcessWater;IV-SDK:CPhysical::_ProcessWater,"es slot de tablas ajenas (CAutomobile, 9 en total)"
+CPed,0x00A4B290,0x0064B290,probable,no_virtual,,,494,0,si,0x208,6,,ECX = puntero del ped: this de 0x8ABF10 this de 0xBC8870; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x00A4B940,0x0064B940,candidato,libre_o_estatica_con_ped,,,133,0,no,,7,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x00A4BCF0,0x0064BCF0,rechazado,no_virtual,,,19,4,si,0x4,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A8340 le pasa en ECX el puntero guardado en this+0x34"
+CPed,0x00A59B60,0x00659B60,rechazado,no_virtual,,,164,,si,0x204,4,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0x580"
+CPed,0x00A5CF70,0x0065CF70,rechazado,no_virtual,,,2127,0,si,0x201,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa this+0x580"
+CPed,0x00A661E0,0x006661E0,rechazado,no_virtual,,,254,4,si,0x13C,7,,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa en ECX el puntero guardado en this+0x21C"
+CPed,0x00A66830,0x00666830,rechazado,no_virtual,,,40,,si,,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa en ECX el puntero guardado en this+0x21C"
+CPed,0x00AA7D70,0x006A7D70,rechazado,no_virtual,,,32,0,si,0xC,2,,"metodo de un componente u objeto apuntado, no del ped: 0x89D360 le pasa en ECX el puntero guardado en this+0x2A8"
+CPed,0x00AA7DA0,0x006A7DA0,rechazado,no_virtual,,,84,0,si,0x10,8,,"metodo de un componente u objeto apuntado, no del ped: 0x89D360 le pasa en ECX el puntero guardado en this+0x2A8"
+CPed,0x00AA7E00,0x006A7E00,rechazado,no_virtual,,,94,4,si,0x10,4,,"metodo de un componente u objeto apuntado, no del ped: 0x89D360 le pasa en ECX el puntero guardado en this+0x2A8"
+CPed,0x00AAD110,0x006AD110,rechazado,no_virtual,,,231,0,si,0x1A0,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x3D0"
+CPed,0x00AAD210,0x006AD210,rechazado,no_virtual,,,138,,si,0xB4,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0x3D0"
+CPed,0x00AAE360,0x006AE360,rechazado,no_virtual,,,336,12,si,0x1A0,3,,"metodo de un componente u objeto apuntado, no del ped: 0x8A15E0 le pasa this+0x3D0"
+CPed,0x00AAF6F0,0x006AF6F0,rechazado,no_virtual,,,3075,0,si,0x198,2,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa this+0x3D0"
+CPed,0x00AB3B60,0x006B3B60,candidato,libre_o_estatica_con_ped,,,863,0,no,,16,,no usa ECX de entrada (no es metodo de instancia); recibe el ped en la pila desde un metodo de la clase: podria ser estatica o libre
+CPed,0x00B2A8F0,0x0072A8F0,rechazado,no_virtual,,,137,4,si,0x45,22,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1910 le pasa this+0x80"
+CPed,0x00B4EF10,0x0074EF10,rechazado,no_virtual,,,13,4,si,0x1F4,0,plugin_IV:CPed::SetMoney,"es slot de tablas ajenas (UIFontString, 3 en total)"
+CPed,0x00BC60D0,0x007C60D0,probable,no_virtual,,,55,4,si,0x2E,14,,ECX = puntero del ped: this de 0x89C3B0 this de 0x89C460; sin campos exclusivos del ped: podria ser de una clase base; cadena indirecta
+CPed,0x00BC6670,0x007C6670,probable,no_virtual,,,247,4,si,0x78,1,,ECX = puntero del ped: this de 0xBC8870; sin campos exclusivos del ped: podria ser de una clase base
+CPed,0x00BC8870,0x007C8870,confirmado,ctor_dtor,,,2115,4,si,0xE48,1,,escribe [this]=vtable de CPed; distinguir ctor/dtor/inline a mano
+CPed,0x00BC9B00,0x007C9B00,rechazado,no_virtual,,,59,12,si,0x24,17,,"metodo de un componente u objeto apuntado, no del ped: 0xBC8870 le pasa en ECX el puntero guardado en this+0xA90"
+CPed,0x00C28820,0x00828820,rechazado,no_virtual,,,1,0,no,,2373,,"metodo de un componente u objeto apuntado, no del ped: 0x8AADC0 le pasa this+0xBC0"
+CPed,0x00C68B50,0x00868B50,rechazado,no_virtual,,,20,0,si,0x20,3,,"metodo de un componente u objeto apuntado, no del ped: 0x9C1910 le pasa this+0xE80"
+CPed,0x00C6E8E0,0x0086E8E0,rechazado,no_virtual,,,2456,20,si,0x24,8,,"metodo de un componente u objeto apuntado, no del ped: 0x8A6780 le pasa this+0x124"
+CPed,0x00C72BD0,0x00872BD0,rechazado,no_virtual,,,828,4,si,0x38,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0xA64"
+CPed,0x00CE8270,0x008E8270,rechazado,no_virtual,,,15,0,si,0x4,24,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x580"
+CPed,0x00CECF80,0x008ECF80,rechazado,no_virtual,,,49,0,si,0x18,68,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x6F0"
+CPed,0x00CED1D0,0x008ED1D0,rechazado,no_virtual,,,22,0,si,0x48,16,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x650"
+CPed,0x00CF0E80,0x008F0E80,rechazado,no_virtual,,,15,0,si,0x4,6,,"metodo de un componente u objeto apuntado, no del ped: 0x8ABF10 le pasa this+0x790"
+CPed,0x00CF0E90,0x008F0E90,rechazado,no_virtual,,,35,0,si,0x4,4,,"metodo de un componente u objeto apuntado, no del ped: 0x8AC1E0 le pasa this+0x790"
+CPlayerPed,0x00447970,0x00047970,confirmado,virtual_heredado,30,CEntity,5,12,no,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 59 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00447B20,0x00047B20,confirmado,virtual_heredado,56,CPhysical,15,0,si,0x118,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 2 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00447B40,0x00047B40,confirmado,virtual_heredado,66,CPhysical,8,8,no,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00447B50,0x00047B50,confirmado,virtual_heredado,67,CPhysical,50,4,si,0x20C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00447B90,0x00047B90,confirmado,virtual_heredado,52 53,CPed,7,0,si,0x21C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x00447BA0,0x00047BA0,confirmado,virtual_heredado,13,CPed,10,0,si,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x00447C00,0x00047C00,confirmado,virtual_heredado,41,CPed,7,0,si,0x7BC,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x00447C10,0x00047C10,confirmado,virtual_heredado,40,CPed,7,0,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x00549100,0x00149100,confirmado,virtual_heredado,49 50,CEntity,1,0,no,,50,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 289 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00550FF0,0x00150FF0,confirmado,virtual_heredado,37,CEntity,3,4,no,,14,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 585 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x005FDCD0,0x001FDCD0,confirmado,virtual_heredado,9 10 11 36,CEntity,3,0,no,,4,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 593 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00707920,0x00307920,confirmado,virtual_heredado,28,CPed,3,0,no,,2,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed; direccion compartida con 260 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x007BDC00,0x003BDC00,probable,virtual_redefinido,48,CPlayerPed,3,0,no,,16,,slot en la vtable RTTI 0xD819C4; difiere de CPed; direccion compartida con 274 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x0089C100,0x0049C100,confirmado,virtual_heredado,43,CPed,255,0,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089C200,0x0049C200,confirmado,virtual_heredado,46,CPed,186,16,si,0xD6C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089C520,0x0049C520,confirmado,virtual_heredado,16,CPed,61,0,si,0x21C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089C560,0x0049C560,confirmado,virtual_heredado,19,CPed,59,4,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089C5A0,0x0049C5A0,confirmado,virtual_heredado,17,CPed,5,,si,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089D360,0x0049D360,confirmado,virtual_heredado,32,CPed,57,,si,0x224,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089DCE0,0x0049DCE0,confirmado,virtual_heredado,71,CPed,63,0,si,0xB40,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089E4B0,0x0049E4B0,confirmado,virtual_heredado,12,CPed,62,4,si,0xD6C,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089ED00,0x0049ED00,confirmado,virtual_heredado,3,CPed,724,4,si,0xAB0,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089EFE0,0x0049EFE0,confirmado,virtual_heredado,57,CPed,106,8,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x0089F050,0x0049F050,confirmado,virtual_heredado,45,CPed,237,4,si,0xBF0,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A15E0,0x004A15E0,confirmado,virtual_heredado,58,CPed,2664,4,si,0xD00,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A3250,0x004A3250,confirmado,virtual_heredado,54,CPed,320,0,si,0x100,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A3850,0x004A3850,confirmado,virtual_heredado,33,CPed,315,0,si,0xEA8,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A3B30,0x004A3B30,confirmado,virtual_heredado,35,CPed,907,16,si,0xEA8,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A3EC0,0x004A3EC0,confirmado,virtual_heredado,38,CPed,8,0,si,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A5060,0x004A5060,confirmado,virtual_heredado,39,CPed,298,4,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A6780,0x004A6780,confirmado,virtual_heredado,42,CPed,396,0,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A7D70,0x004A7D70,confirmado,virtual_heredado,65,CPed,1481,12,si,0xB20,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A8340,0x004A8340,confirmado,virtual_heredado,51,CPed,2429,0,si,0xBC0,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A8CC0,0x004A8CC0,confirmado,virtual_heredado,31,CPed,880,12,si,0xBF0,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008A9070,0x004A9070,confirmado,virtual_heredado,69,CPed,116,4,si,0xD64,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008AAC30,0x004AAC30,confirmado,virtual_heredado,44,CPed,32,0,si,0x7C4,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008AC520,0x004AC520,confirmado,virtual_heredado,55,CPed,23,,si,0x6C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x008AC540,0x004AC540,confirmado,virtual_heredado,70,CPed,1160,0,si,0xD5C,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x009BE0A0,0x005BE0A0,rechazado,no_virtual,,,33,4,si,,0,,"es slot de tablas ajenas (CTaskComplexGetOffBoat, 1 en total)"
+CPlayerPed,0x009BE0D0,0x005BE0D0,rechazado,no_virtual,,,246,4,si,0x34,0,,"es slot de tablas ajenas (CTaskComplexGetOffBoat, 1 en total)"
+CPlayerPed,0x009BE1D0,0x005BE1D0,rechazado,no_virtual,,,170,4,si,0x30,0,,"es slot de tablas ajenas (CTaskComplexGetOffBoat, 1 en total)"
+CPlayerPed,0x009BE280,0x005BE280,rechazado,no_virtual,,,488,4,si,0x41,0,,"es slot de tablas ajenas (CTaskComplexGetOffBoat, 1 en total)"
+CPlayerPed,0x009BE470,0x005BE470,rechazado,no_virtual,,,33,4,si,,0,,"es slot de tablas ajenas (CTaskComplexDrivePointRoute, 1 en total)"
+CPlayerPed,0x009BE4A0,0x005BE4A0,rechazado,no_virtual,,,27,0,si,0x11E1,1,,"accede a +0x11E1 sobre ECX, mayor que el objeto ped 0xF00"
+CPlayerPed,0x009BE4C0,0x005BE4C0,confirmado,no_virtual,,,263,0,si,0x228,3,,ECX = puntero del ped: this de 0x9C1910; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BE5F0,0x005BE5F0,probable,no_virtual,,,29,0,si,,2,,ECX = puntero del ped: getter en 0xB91730; sin campos exclusivos del ped: podria ser de una clase base
+CPlayerPed,0x009BE610,0x005BE610,confirmado,no_virtual,,,338,0,si,0xEB4,1,,ECX = puntero del ped: this de 0x9BE770; accede a campos hasta +0xEB4 (mas alla de CPhysical)
+CPlayerPed,0x009BE770,0x005BE770,confirmado,virtual_redefinido,73,CPlayerPed,16,,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009BE780,0x005BE780,confirmado,virtual_heredado,72,CPed,5,,si,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPed
+CPlayerPed,0x009BE790,0x005BE790,candidato,no_virtual,,,56,8,si,0x2EC,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2EC compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BEE70,0x005BEE70,confirmado,no_virtual,,,32,0,si,0x219,14,,ECX = puntero del ped: this de 0x9C0B00; accede a campos hasta +0x219 (mas alla de CPhysical)
+CPlayerPed,0x009BEE90,0x005BEE90,rechazado,sin_this,,,60,0,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009BEED0,0x005BEED0,confirmado,no_virtual,,,27,0,si,0xE74,2,,ECX = puntero del ped: this de 0x9C0B00; accede a campos hasta +0xE74 (mas alla de CPhysical)
+CPlayerPed,0x009BEEF0,0x005BEEF0,confirmado,no_virtual,,,46,8,si,0x228,7,,ECX = puntero del ped: getter en 0xB90E80 getter en 0xB91150; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BEF20,0x005BEF20,confirmado,no_virtual,,,46,8,si,0x228,11,,ECX = puntero del ped: getter en 0xB90F00; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BEF50,0x005BEF50,candidato,no_virtual,,,25,,si,0x228,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BEF70,0x005BEF70,confirmado,no_virtual,,,25,,si,0x228,1,,ECX = puntero del ped: getter en 0xC00580; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BEF90,0x005BEF90,candidato,no_virtual,,,223,12,si,0x20,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF070,0x005BF070,candidato,no_virtual,,,84,0,si,0x228,5,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF0D0,0x005BF0D0,probable,no_virtual,,,271,12,si,0x228,3,,ECX = puntero del ped: this de 0x9BF660 this de 0x9BFCC0 this de 0x9BFD20; accede a campos hasta +0x228 (mas alla de CPhysical); cadena indirecta
+CPlayerPed,0x009BF1E0,0x005BF1E0,probable,no_virtual,,,105,0,si,0x0,1,,ECX = puntero del ped: getter en 0xB91D60; sin campos exclusivos del ped: podria ser de una clase base
+CPlayerPed,0x009BF250,0x005BF250,probable,no_virtual,,,114,0,si,0x0,2,,ECX = puntero del ped: getter en 0xB91D70; sin campos exclusivos del ped: podria ser de una clase base
+CPlayerPed,0x009BF2D0,0x005BF2D0,candidato,no_virtual,,,52,0,si,0x228,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF310,0x005BF310,candidato,no_virtual,,,73,0,si,0x228,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 4 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF360,0x005BF360,rechazado,sin_this,,,47,4,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009BF390,0x005BF390,candidato,no_virtual,,,142,4,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF420,0x005BF420,candidato,no_virtual,,,401,4,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF5D0,0x005BF5D0,candidato,no_virtual,,,23,0,si,0xEE4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xEE4 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF5F0,0x005BF5F0,candidato,no_virtual,,,69,0,si,0xEE4,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xEE4 compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF640,0x005BF640,candidato,no_virtual,,,29,0,si,0xEEC,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xEEC compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BF660,0x005BF660,confirmado,no_virtual,,,163,4,si,0xA80,2,,ECX = puntero del ped: this de 0x9C0AA0; accede a campos hasta +0xA80 (mas alla de CPhysical)
+CPlayerPed,0x009BF710,0x005BF710,rechazado,sin_this,,,557,0,no,,2,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009BF940,0x005BF940,candidato,no_virtual,,,431,8,si,0x228,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009BFAF0,0x005BFAF0,confirmado,no_virtual,,,454,0,si,0xB40,5,,ECX = puntero del ped: getter en 0x8BD640 getter en 0xA1B260 getter en 0xA1B3C0; accede a campos hasta +0xB40 (mas alla de CPhysical)
+CPlayerPed,0x009BFCC0,0x005BFCC0,confirmado,no_virtual,,,89,4,si,0x228,2,,ECX = puntero del ped: getter en 0xB91EF0; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BFD20,0x005BFD20,confirmado,no_virtual,,,89,4,si,0x228,2,,ECX = puntero del ped: getter en 0xB91F30; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BFD80,0x005BFD80,confirmado,no_virtual,,,332,8,si,0x228,2,,ECX = puntero del ped: this de 0x9C0B00; accede a campos hasta +0x228 (mas alla de CPhysical)
+CPlayerPed,0x009BFED0,0x005BFED0,candidato,no_virtual,,,1132,8,si,0x2A0,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2A0 compatibles; 4 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C0340,0x005C0340,candidato,no_virtual,,,156,4,si,0x228,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C03E0,0x005C03E0,candidato,no_virtual,,,626,20,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C0660,0x005C0660,candidato,no_virtual,,,320,12,si,0x0,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C07A0,0x005C07A0,rechazado,sin_this,,,711,24,no,,4,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009C0A70,0x005C0A70,rechazado,sin_this,,,39,0,no,,7,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009C0AA0,0x005C0AA0,confirmado,virtual_redefinido,14,CPlayerPed,87,4,si,0x21C,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C0B00,0x005C0B00,confirmado,virtual_redefinido,29,CPlayerPed,2046,0,si,0xEF4,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1300,0x005C1300,candidato,no_virtual,,,1549,20,si,0x0,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C1910,0x005C1910,confirmado,ctor_dtor,,,884,12,si,0xEF4,1,,escribe [this]=vtable de CPlayerPed; distinguir ctor/dtor/inline a mano
+CPlayerPed,0x009C1C90,0x005C1C90,confirmado,virtual_redefinido,75,CPlayerPed,7,0,si,0xEBC,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1CA0,0x005C1CA0,confirmado,virtual_redefinido,76,CPlayerPed,7,0,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1CB0,0x005C1CB0,confirmado,virtual_redefinido,77,CPlayerPed,7,0,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1CC0,0x005C1CC0,confirmado,virtual_redefinido,78,CPlayerPed,13,4,si,0xEBC,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1CD0,0x005C1CD0,confirmado,virtual_nuevo,81,CPlayerPed,13,4,si,0xEF0,0,,slot en la vtable RTTI 0xD819C4; slot nuevo
+CPlayerPed,0x009C1CE0,0x005C1CE0,confirmado,virtual_redefinido,63,CPlayerPed,11,,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1CF0,0x005C1CF0,confirmado,virtual_redefinido,60,CPlayerPed,41,4,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1D20,0x005C1D20,confirmado,virtual_redefinido,61,CPlayerPed,41,8,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1D50,0x005C1D50,confirmado,virtual_redefinido,62,CPlayerPed,56,4,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1D90,0x005C1D90,confirmado,virtual_redefinido,79,CPlayerPed,50,4,si,0xECC,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1DD0,0x005C1DD0,confirmado,virtual_redefinido,80,CPlayerPed,50,4,si,0xEDC,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1E10,0x005C1E10,confirmado,virtual_redefinido,47,CPlayerPed,74,20,si,0x6C,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C1E60,0x005C1E60,confirmado,ctor_dtor,,,299,,si,0xEA8,1,,escribe [this]=vtable de CPlayerPed; llamado desde virtual 0x9C2260 (destructor); distinguir ctor/dtor/inline a mano
+CPlayerPed,0x009C1F90,0x005C1F90,candidato,no_virtual,,,483,4,si,0xE7C,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0xE7C compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2180,0x005C2180,candidato,no_virtual,,,218,8,si,0x228,4,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x228 compatibles; 4 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2260,0x005C2260,confirmado,virtual_redefinido,0,CPlayerPed,33,4,si,,0,,slot en la vtable RTTI 0xD819C4; difiere de CPed
+CPlayerPed,0x009C2290,0x005C2290,rechazado,no_virtual,,,36,4,si,0x0,0,,"es slot de tablas ajenas (CObjectScanner, 1 en total)"
+CPlayerPed,0x009C22C0,0x005C22C0,candidato,no_virtual,,,13,4,si,0xD0,10,,cercania de direcciones y usa ECX; sin receptor probado; 10 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C22D0,0x005C22D0,candidato,no_virtual,,,13,4,si,0xD4,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C22E0,0x005C22E0,candidato,no_virtual,,,13,4,si,0xDC,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C22F0,0x005C22F0,candidato,no_virtual,,,17,4,si,0xE0,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2310,0x005C2310,candidato,no_virtual,,,17,4,si,0xE4,9,,cercania de direcciones y usa ECX; sin receptor probado; 9 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2330,0x005C2330,candidato,no_virtual,,,283,8,si,0x40,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2450,0x005C2450,candidato,no_virtual,,,75,0,si,0x1C0,3,,cercania de direcciones y usa ECX; sin receptor probado; 3 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C24A0,0x005C24A0,candidato,no_virtual,,,15,,si,0x0,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C24B0,0x005C24B0,candidato,no_virtual,,,33,0,si,0x25C,3,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x25C compatibles; 3 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C24E0,0x005C24E0,candidato,no_virtual,,,58,0,si,0x25C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x25C compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2520,0x005C2520,candidato,no_virtual,,,18,0,si,0x25C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x25C compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2540,0x005C2540,candidato,no_virtual,,,57,4,si,0x260,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x260 compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2580,0x005C2580,candidato,no_virtual,,,23,8,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C25A0,0x005C25A0,candidato,no_virtual,,,23,8,si,,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C25C0,0x005C25C0,candidato,no_virtual,,,23,8,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C25E0,0x005C25E0,candidato,no_virtual,,,52,4,si,,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2620,0x005C2620,candidato,no_virtual,,,14,0,si,,10,,cercania de direcciones y usa ECX; sin receptor probado; 10 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2630,0x005C2630,candidato,no_virtual,,,14,0,si,,7,,cercania de direcciones y usa ECX; sin receptor probado; 7 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2640,0x005C2640,candidato,no_virtual,,,57,0,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2680,0x005C2680,rechazado,no_virtual,,,59,0,si,0x2E0,4,,"metodo de un componente u objeto apuntado, no del ped: 0x8A3850 le pasa en ECX el puntero guardado en this+0x224"
+CPlayerPed,0x009C26C0,0x005C26C0,candidato,no_virtual,,,92,0,si,0x2E0,8,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2E0 compatibles; 8 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2720,0x005C2720,candidato,no_virtual,,,390,8,si,0x2E0,9,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2E0 compatibles; 9 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C28B0,0x005C28B0,candidato,no_virtual,,,123,0,si,0x2E0,5,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2E0 compatibles; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2930,0x005C2930,candidato,no_virtual,,,33,,si,0x0,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2960,0x005C2960,rechazado,no_virtual,,,114,4,si,0x70,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A7D70 le pasa en ECX el puntero guardado en this+0x224"
+CPlayerPed,0x009C29E0,0x005C29E0,candidato,no_virtual,,,115,0,si,0x2E0,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2E0 compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2A60,0x005C2A60,candidato,no_virtual,,,61,0,si,,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2AA0,0x005C2AA0,candidato,no_virtual,,,104,4,si,0x40,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2B10,0x005C2B10,candidato,no_virtual,,,111,0,si,0x40,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2B80,0x005C2B80,candidato,no_virtual,,,45,8,si,0xF1,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2BB0,0x005C2BB0,candidato,no_virtual,,,30,0,si,0x2D4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2D4 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2BD0,0x005C2BD0,candidato,no_virtual,,,41,4,si,0x2D4,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2D4 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2C00,0x005C2C00,candidato,no_virtual,,,250,0,si,0x40,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2D00,0x005C2D00,rechazado,sin_this,,,5,,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009C2D10,0x005C2D10,candidato,no_virtual,,,62,4,si,0x2C8,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2C8 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2D50,0x005C2D50,candidato,no_virtual,,,59,4,si,0x2C8,3,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2C8 compatibles; 3 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2D90,0x005C2D90,candidato,no_virtual,,,52,8,si,0x2CC,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2CC compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2DD0,0x005C2DD0,candidato,no_virtual,,,51,0,si,0x28,4,,cercania de direcciones y usa ECX; sin receptor probado; 4 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2E10,0x005C2E10,candidato,no_virtual,,,28,0,si,0x28,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2E30,0x005C2E30,candidato,no_virtual,,,73,4,si,0x4C,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2E80,0x005C2E80,candidato,no_virtual,,,333,20,si,0xE4,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C2E94,0x005C2E94,candidato,no_virtual,,,313,20,si,0xE4,0,,cercania de direcciones y usa ECX; sin receptor probado; sin llamadas directas
+CPlayerPed,0x009C2FD0,0x005C2FD0,candidato,no_virtual,,,108,4,si,,19,,cercania de direcciones y usa ECX; sin receptor probado; 19 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3040,0x005C3040,candidato,no_virtual,,,67,0,si,0x44,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3090,0x005C3090,rechazado,no_virtual,,,48,0,si,0x40,12,plugin_IV:CPedIntelligence::IsSwimming,"metodo de un componente u objeto apuntado, no del ped: 0x8A3850 le pasa en ECX el puntero guardado en this+0x224"
+CPlayerPed,0x009C30C0,0x005C30C0,candidato,no_virtual,,,67,0,si,0x44,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3110,0x005C3110,candidato,no_virtual,,,67,0,si,0x44,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3160,0x005C3160,candidato,no_virtual,,,112,0,si,0x44,1,,cercania de direcciones y usa ECX; sin receptor probado; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C31D0,0x005C31D0,rechazado,no_virtual,,,139,0,si,0x44,1,,"metodo de un componente u objeto apuntado, no del ped: 0x8A3990 le pasa en ECX el puntero guardado en this+0x224"
+CPlayerPed,0x009C3260,0x005C3260,candidato,no_virtual,,,612,0,si,0x27C,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x27C compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C34D0,0x005C34D0,candidato,no_virtual,,,61,4,si,0x2A0,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2A0 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3510,0x005C3510,candidato,no_virtual,,,291,4,si,0x2C0,2,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2C0 compatibles; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3640,0x005C3640,candidato,no_virtual,,,18,0,si,,9,,cercania de direcciones y usa ECX; sin receptor probado; 9 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3660,0x005C3660,candidato,no_virtual,,,5,,si,,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3670,0x005C3670,candidato,no_virtual,,,697,12,si,0x28,7,,cercania de direcciones y usa ECX; sin receptor probado; 7 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3930,0x005C3930,candidato,no_virtual,,,914,8,si,0x28,11,,cercania de direcciones y usa ECX; sin receptor probado; 11 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3AF0,0x005C3AF0,rechazado,sin_this,,,360,8,no,,1,,no usa ECX de entrada (no es metodo de instancia)
+CPlayerPed,0x009C3CD0,0x005C3CD0,candidato,no_virtual,,,221,20,si,0x28,6,,cercania de direcciones y usa ECX; sin receptor probado; 6 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3DB0,0x005C3DB0,candidato,no_virtual,,,102,12,si,0x28,5,,cercania de direcciones y usa ECX; sin receptor probado; 5 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3E20,0x005C3E20,candidato,no_virtual,,,282,8,si,0x28,2,,cercania de direcciones y usa ECX; sin receptor probado; 2 llamadas directas con ECX sin identificar
+CPlayerPed,0x009C3F40,0x005C3F40,candidato,no_virtual,,,535,4,si,0x2D8,1,,cercania de direcciones y usa ECX; sin receptor probado; desplazamientos hasta +0x2D8 compatibles; 1 llamadas directas con ECX sin identificar
+CPlayerPed,0x009E0410,0x005E0410,confirmado,virtual_heredado,7,CDynamicEntity,47,0,si,0x48,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0440,0x005E0440,confirmado,virtual_heredado,8,CDynamicEntity,67,0,si,0xB8,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0490,0x005E0490,confirmado,virtual_heredado,22,CDynamicEntity,63,0,si,0xFC,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E04D0,0x005E04D0,confirmado,virtual_heredado,21,CDynamicEntity,228,4,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E05C0,0x005E05C0,confirmado,virtual_heredado,20,CDynamicEntity,79,4,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0610,0x005E0610,confirmado,virtual_heredado,23,CDynamicEntity,71,4,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0660,0x005E0660,confirmado,virtual_heredado,24,CDynamicEntity,43,0,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0690,0x005E0690,confirmado,virtual_heredado,25,CDynamicEntity,43,0,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E06C0,0x005E06C0,confirmado,virtual_heredado,26,CDynamicEntity,1287,4,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E0BD0,0x005E0BD0,confirmado,virtual_heredado,27,CDynamicEntity,1469,4,si,0x38,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E18A0,0x005E18A0,confirmado,virtual_heredado,18,CDynamicEntity,94,4,si,0x100,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E1960,0x005E1960,confirmado,virtual_heredado,4,CDynamicEntity,410,0,si,0x70,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E1B70,0x005E1B70,confirmado,virtual_heredado,34,CDynamicEntity,380,0,si,0x100,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E1ED0,0x005E1ED0,confirmado,virtual_heredado,6,CDynamicEntity,145,0,si,0x70,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CDynamicEntity; direccion compartida con 10 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E69E0,0x005E69E0,confirmado,virtual_heredado,15,CEntity,39,4,si,0x0,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 16 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x009E9E10,0x005E9E10,confirmado,virtual_heredado,5,CEntity,1482,4,si,0x2E,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CEntity; direccion compartida con 16 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00A477F0,0x006477F0,confirmado,virtual_heredado,59,CPhysical,68,4,si,,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 8 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00A48550,0x00648550,confirmado,virtual_heredado,68,CPhysical,80,0,si,0x1E2,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00A48E40,0x00648E40,confirmado,virtual_heredado,2,CPhysical,104,12,si,0x20,3,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00A48EB0,0x00648EB0,confirmado,virtual_heredado,1,CPhysical,229,12,si,0x20,1,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00A49650,0x00649650,confirmado,virtual_heredado,64,CPhysical,130,,si,0x118,0,,slot en la vtable RTTI 0xD819C4; mismo destino que CPhysical; direccion compartida con 9 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)
+CPlayerPed,0x00CFAEE0,0x008FAEE0,probable,virtual_redefinido,74,CPlayerPed,3,0,no,,50,,slot en la vtable RTTI 0xD819C4; difiere de CPed; direccion compartida con 437 tablas ajenas (cuerpo plegado o heredado por otra rama: la pertenencia de la direccion no es exclusiva)

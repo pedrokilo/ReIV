@@ -258,19 +258,21 @@ namespace ReIV.Tools
         static void WriteDependencyProvenance(string root, List<Section> sections, Dictionary<long, SortedSet<string>> owners,
             Dictionary<long, SortedSet<string>> names, Dictionary<long, bool> reconstructed, Dictionary<long, Entry> entries)
         {
-            var headerPath = Path.Combine(root, "source", "game", "Peds", "CPlayerPed.h");
+            var deps = new Dictionary<long, Dependency>();
+            var rx = new Regex(@"\b(call|query|resolve|state|ticks|before|threshold|modelAt|load|g|object|table)([0-9A-Fa-f]{6,8})\b");
+            foreach (var owner in new[] { "CPlayerPed", "CPed" })
+            {
+            var headerPath = Path.Combine(root, "source", "game", "Peds", owner + ".h");
             var text = File.ReadAllText(headerPath, Encoding.UTF8).Replace("\r\n", "\n");
             var banners = Regex.Matches(text, @"^// =+\n// (\w+)\n// =+$", RegexOptions.Multiline)
                 .Cast<Match>().Select(m => new KeyValuePair<int, string>(m.Index, m.Groups[1].Value)).ToList();
             Func<int, string> moduleAt = pos =>
             {
-                string name = "CPlayerPed";
+                string name = owner;
                 foreach (var b in banners) { if (b.Key <= pos) name = b.Value; else break; }
                 return name;
             };
 
-            var deps = new Dictionary<long, Dependency>();
-            var rx = new Regex(@"\b(call|query|resolve|state|ticks|before|threshold|modelAt|load|g|object|table)([0-9A-Fa-f]{6,8})\b");
             foreach (Match m in rx.Matches(text))
             {
                 // Comentarios de linea no cuentan como uso.
@@ -292,6 +294,7 @@ namespace ReIV.Tools
                 }
                 d.Uses++;
                 d.Modules.Add(moduleAt(m.Index));
+            }
             }
 
             var rows = new List<string[]>();
@@ -329,9 +332,9 @@ namespace ReIV.Tools
             sb.AppendLine();
             sb.AppendLine("[Inicio](../../README.md) · [Mapa de memoria](README.md) · [Clasificación de funciones](FunctionClassification.md) · [Progreso del reversing](../ReversedClasses.md)");
             sb.AppendLine();
-            sb.AppendLine("> Generado por `tools/ReIV.Tools` (C#) a partir de [CPlayerPed.h](../../source/game/Peds/CPlayerPed.h) y de los CSV de este directorio.");
+            sb.AppendLine("> Generado por `tools/ReIV.Tools` (C#) a partir de [CPlayerPed.h](../../source/game/Peds/CPlayerPed.h), [CPed.h](../../source/game/Peds/CPed.h) y de los CSV de este directorio.");
             sb.AppendLine();
-            sb.AppendLine("Este documento es un **análisis de procedencia de dependencias** (*Dependency Provenance Analysis*): para los cuerpos de CPlayerPed ya reconstruidos, cada dirección externa que invocan o leen (`call…`, `g…`, `object…`, `table…` y las funciones de sus estructuras de dependencias) se clasifica por su **procedencia**. Los cuerpos siguen dependiendo del EXE para todo lo listado aquí; reconstruirlo es trabajo pendiente.");
+            sb.AppendLine("Este documento es un **análisis de procedencia de dependencias** (*Dependency Provenance Analysis*): para los cuerpos de CPlayerPed y CPed ya reconstruidos, cada dirección externa que invocan o leen (`call…`, `g…`, `object…`, `table…` y las funciones de sus estructuras de dependencias) se clasifica por su **procedencia**. Los cuerpos siguen dependiendo del EXE para todo lo listado aquí; reconstruirlo es trabajo pendiente.");
             sb.AppendLine();
             sb.AppendLine("## Resumen");
             sb.AppendLine();

@@ -67,6 +67,7 @@
     <ClCompile Include="..\source\core\DebugLog.cpp" />
     <ClCompile Include="..\source\core\X87.cpp"><EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet></ClCompile>
     <ClCompile Include="..\source\game\scene\CDynamicEntity.cpp" />
+    <ClCompile Include="..\source\game\Peds\CPed.cpp" />
     <ClCompile Include="..\source\game\Peds\CPlayerPed.cpp" />
     <ClCompile Include="..\source\game\renderer\DrawLists\CBaseDC.cpp" />
     <ClCompile Include="..\source\game\renderer\DrawLists\CDrawRectDC.cpp" />

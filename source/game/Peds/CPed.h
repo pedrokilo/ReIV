@@ -3,12 +3,158 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: CPed
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own slot bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
-namespace reiv { namespace game {
-class CPed;
-} }
+namespace reiv::game {
+// External callees and globals of the CPed vtable slots below. Every binding is
+// explicit; none of these dependencies is reconstructed here. Callbacks take the
+// context first, then ECX (when the callee is thiscall), then the stack arguments.
+struct PedSlotDependencies {
+    void* context;
+    // Globals, addressed by their original VA (base 0x400000).
+    const void* const* table015F73B0; // indexed by the signed word at object+0x2E
+    const std::uint32_t* g0165D2E4;
+    std::uint32_t* g01639450;
+    const std::uint32_t* g01666884;
+    const std::uint32_t* g01666880;
+    const std::uint32_t* g00F36DFC;
+    const float* g00D5A154;
+    const std::uint8_t* g010C7CD0;
+    const std::uint32_t* g010D0170;
+    const std::uint32_t* g010E1984;
+    const std::uint32_t* g00E3447C;
+    const std::uint32_t* g00F0E4A0;
+    const float* g00DECD60;
+    const std::uint32_t* g016B775C;
+    const std::uint32_t* g01706E98;
+    const float* g00D529C4;
+    // Callees.
+    void (*call00A4AF20)(void*, void* object);
+    void* (*call009E7080)(void*, void* object);
+    std::uint32_t (*call008AAC50)(void*, void* object);
+    std::uint32_t (*call00A476B0)(void*, void* object);
+    const void* (*call009E6AF0)(void*, void* object);
+    const void* (*call009E6B00)(void*, void* object);
+    std::uint32_t (*call008A33F0)(void*, void* object, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call009E7CF0)(void*, void* object);
+    void (*call009E3110)(void*, void* object, void* block, void* drawable);
+    void (*call008DB8B0)(void*, void* object, void* block, void* drawable);
+    std::uint32_t (*call009E6A80)(void*, void* object);
+    void (*call00AA7D70)(void*, void* target);
+    void (*call00AA7E00)(void*, void* target, std::uint32_t);
+    std::uint32_t (*call00AA7DA0)(void*, void* target);
+    std::uint32_t (*call0089D8F0)(void*, void* object, std::uint32_t);
+    void (*call008A4730)(void*, void* object, std::uint32_t);
+    void (*call00A4A320)(void*, void* object, std::uint32_t);
+    void (*call00686AD0)(void*, void* target, std::uint32_t, std::uint32_t);
+    std::uint32_t (*call008A6910)(void*, void* object, std::uint32_t, std::uint32_t, std::uint32_t);
+    std::uint32_t (*call00A486E0)(void*, void* object);
+    std::uint32_t (*call008A08A0)(void*, void* object);
+    void* (*call00A4C560)(void*, void* pool, std::uint32_t handle);
+    std::uint32_t (*call00A40220)(void*, void* target, void* object, std::int32_t);
+    std::uint32_t (*call00A41600)(void*, void* target, void* object);
+    std::uint32_t (*call007D6880)(void*, void* object, void* output, const void* offset);
+    std::uint32_t (*call009E8390)(void*, void* object, void* output);
+    float (*call009E8490)(void*, void* object, void* output);
+    void (*call0098AA80)(void*, std::uint32_t value, std::uint32_t* result);
+    void (*call0089E0E0)(void*, void* target, void* object);
+    void (*call009E6580)(void*, void* target, void* field);
+    void (*call005171A0)(void*, void* target, const void* matrix);
+    void (*call0069C760)(void*, void* target, std::uint32_t);
+    void (*call005D35A0)(void*, void* target, const void* matrix);
+    void (*call0069AE50)(void*, void* target, std::uint32_t);
+    void (*call00699F90)(void*, void* target, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call0069A240)(void*, void* target, std::uint32_t, std::uint32_t);
+    void (*call009E7140)(void*, void* object, std::uint32_t* array, std::int32_t* count, std::int32_t limit, std::uint32_t extra);
+    void (*call00A48A40)(void*, void* object, std::uint32_t, std::uint32_t);
+    void (*call0089C2C0)(void*, void* object, std::uint32_t);
+    void (*call00A48770)(void*, void* object, std::uint32_t);
+    std::uint8_t (*call0089C890)(void*, void* object);
+    std::uint32_t (*call00A4B8D0)(void*, std::uint32_t, std::uint32_t);
+    const void* (*call004D9100)(void*, void* object, std::uint32_t);
+    std::uint8_t (*call00444370)(void*);
+    void (*call00A66860)(void*, void* target, void* object);
+    std::uint8_t (*call009C3090)(void*, void* target);
+    std::uint8_t (*call009C2680)(void*, void* target);
+    void (*call00952250)(void*, void* target);
+    std::uint32_t (*call009DFF40)(void*, void* object);
+    void (*call009E8280)(void*, void* object, void* output);
+    void (*call009E6A10)(void*, void* object, void* argument);
+    void (*call0053BDA0)(void*, void* target, void* field);
+    void (*call009EBE30)(void*, void* target, void* argument);
+    void* (*call0059A640)(void*, void* target, std::uint32_t);
+    void (*call00CBA1F0)(void*, void* target, void* field);
+    std::uint32_t (*call009EA680)(void*, void* object);
+    void (*call00C79660)(void*, void* pool, void* item);
+    std::uint8_t (*call0089BA00)(void*, void* matrix, float);
+    void (*call0089E6B0)(void*, void* matrix);
+    std::uint32_t (*call009EAF60)(void*, void* object, void* matrix, std::uint32_t, std::uint32_t);
+    void (*call00A47AE0)(void*, void* object, std::uint32_t);
+};
+
+// Reconstructed virtual slots of CPed (vtable 0x00D69844) that CPlayerPed
+// (0x00D819C4) inherits unchanged. Operations on an existing object: no layout,
+// inheritance or ownership is reconstructed, and no native ABI is provided.
+// Names describe offsets and callees, not gameplay meaning. The class that
+// originally declared each slot is not recovered.
+class CPed {
+public:
+    CPed() = delete;
+    // Only AL is defined for the boolean results.
+    static std::uint8_t ReturnFalseSlot9(); // 0x005FDCD0, slots 9, 10, 11, 36
+    static void SetFlag24Bit5AndForward(void* object, std::uint32_t argument); // 0x0089E4B0, slot 12
+    static void ForwardToObjects7C0(void* object, std::uint32_t argument); // 0x0089C560, slot 19
+    static float GetHeightWithOffsetFC(void* object, const PedSlotDependencies& deps); // 0x009E0490, slot 22
+    static const void* GetMatrixRow20(void* object, const PedSlotDependencies& deps); // 0x009E0660, slot 24
+    static const void* GetMatrixRow10(void* object, const PedSlotDependencies& deps); // 0x009E0690, slot 25
+    static std::uint8_t ReturnTrueSlot28(); // 0x00707920, slot 28
+    static std::uint8_t ReturnFalseSlot30(); // 0x00447970, slot 30
+    static void EmptySlot37(); // 0x00550FF0, slot 37
+    static std::uint32_t GetField7C4(const void* object); // 0x00447C10, slot 40
+    static std::uint32_t GetField7BC(const void* object); // 0x00447C00, slot 41
+    static void EmptySlot49(); // 0x00549100, slots 49, 50
+    static std::uint32_t GetField21C(const void* object); // 0x00447B90, slots 52, 53
+    static std::uint32_t DispatchByByte6C(void* object, const PedSlotDependencies& deps); // 0x008AC520, slot 55
+    static std::uint32_t GetInvertedBit3Field118(const void* object); // 0x00447B20, slot 56
+    static void SetVectorSlot2(void* object, const void* input, std::uint8_t skipNotify, std::uint32_t argument); // 0x00A48E40, slot 2
+    static void* GetVectorSlot59(void* object, void* output, const PedSlotDependencies& deps); // 0x00A477F0, slot 59
+    static std::uint32_t ReturnOneSlot66(); // 0x00447B40, slot 66
+    static void CopyBlock200(void* object, const void* input); // 0x00447B50, slot 67
+    static void SyncFlagsFromObjectB40(void* object, const PedSlotDependencies& deps); // 0x0089DCE0, slot 71
+    static std::uint32_t ForwardSlot13(void* object, const PedSlotDependencies& deps); // 0x00447BA0
+    static std::uint8_t RunDrawableCallsSlot16(void* object, const PedSlotDependencies& deps); // 0x0089C520
+    static std::uint32_t ForwardSlot17(void* object, const PedSlotDependencies& deps); // 0x0089C5A0
+    static std::uint32_t RefreshObject224Slot32(void* object, const PedSlotDependencies& deps); // 0x0089D360
+    static std::uint32_t ForwardSlot38(void* object, const PedSlotDependencies& deps); // 0x008A3EC0
+    static void ResetAndForwardSlot69(void* object, std::uint32_t argument, const PedSlotDependencies& deps); // 0x008A9070
+    static std::uint32_t DispatchRelatedSlot44(void* object, const PedSlotDependencies& deps); // 0x008AAC30
+    static std::uint32_t ForwardSlot72(void* object, const PedSlotDependencies& deps); // 0x009BE780
+    static std::uint32_t LookupIndex48Slot7(void* object, const PedSlotDependencies& deps); // 0x009E0410
+    static std::uint32_t ReleaseIndex48Slot8(void* object, const PedSlotDependencies& deps); // 0x009E0440
+    static std::uint32_t TransformSlot20(void* object, void* output, const PedSlotDependencies& deps); // 0x009E05C0
+    static float TransformAndHeightSlot23(void* object, void* output, const PedSlotDependencies& deps); // 0x009E0610
+    // The callee receives the address of a local copy of the argument, not of the
+    // caller's stack slot.
+    static std::uint32_t FilterArgumentSlot15(void* object, std::uint32_t argument, const PedSlotDependencies& deps); // 0x009E69E0
+    static void DetachObject1BCSlot68(void* object, const PedSlotDependencies& deps); // 0x00A48550
+    static void NotifyObject38Slot43(void* object, const PedSlotDependencies& deps); // 0x0089C100
+    static void CollectRelatedSlot46(void* object, std::uint32_t* array, std::int32_t* count, std::int32_t limit, std::uint32_t extra, const PedSlotDependencies& deps); // 0x0089C200
+    static void CheckObject7C4Slot57(void* object, std::uint32_t first, std::uint32_t second, const PedSlotDependencies& deps); // 0x0089EFE0
+    static void CheckDistance7C4Slot45(void* object, std::uint32_t reset, const PedSlotDependencies& deps); // 0x0089F050
+    // The fourth component of the vector handed to the callee is undefined in the
+    // original (stack residue); here it is zero.
+    static std::uint32_t UpdateMember80Slot54(void* object, const PedSlotDependencies& deps); // 0x008A3250
+    static std::uint32_t PreUpdateSlot33(void* object, const PedSlotDependencies& deps); // 0x008A3850
+    static void* TransformPointSlot21(void* object, void* output, const PedSlotDependencies& deps); // 0x009E04D0
+    static void CollectFromMembersSlot18(void* object, void* argument, const PedSlotDependencies& deps); // 0x009E18A0
+    static void ReleaseList70Slot6(void* object, const PedSlotDependencies& deps); // 0x009E1ED0
+    // The four fourth components of the local matrix are undefined in the
+    // original; here they are zero.
+    static std::uint32_t SetMatrixSlot1(void* object, const void* matrix, std::uint8_t skipNotify, std::uint32_t argument, const PedSlotDependencies& deps); // 0x00A48EB0
+    static std::uint32_t UpdateFlags118Slot64(void* object, const PedSlotDependencies& deps); // 0x00A49650
+};
+}
 
 namespace reiv { namespace memory_map { namespace type_ed2d58262c404aa3 {
 inline constexpr char name[] = "CPed";

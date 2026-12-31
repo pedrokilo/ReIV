@@ -154,7 +154,7 @@ namespace ReIV.Tools
             line("| Dimensión | Estado actual | Qué hay que hacer |");
             line("| --- | --- | --- |");
             line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas (" + N(candidates) + " candidatas estáticas sin validar); " + N(unidentified) + " sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |");
-            line("| Dependencias de funciones originales eliminadas | " + N(dependencyCount) + " direcciones externas en los cuerpos de CPlayerPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |");
+            line("| Dependencias de funciones originales eliminadas | " + N(dependencyCount) + " direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |");
             int asmBlocks = 0, nakedFunctions = 0, asmFiles = 0;
             foreach (var r in Csv.Read(Path.Combine(root, "docs", "source_audit.csv")))
             {
