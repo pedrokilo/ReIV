@@ -1,15 +1,15 @@
 ﻿{
     "passed":  true,
     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256":  "36f92f9d2f098651c7db1a15cf4fe0a87107a3f866b4f9dc3b9b5047ba8cf463",
-    "implementation_sha256":  "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
+    "asi_sha256":  "744e4831b3eccb166415f5af4f6f416db776ec3fab59d8ffc0b789c51f99864f",
+    "implementation_sha256":  "afc6c81119eb9dc554e9b3b66e378040b835a1672d07501d718e083bbb041972",
     "additional_source_sha256":  {
                                      "source/core/ReIV.cpp":  "467089b5fa0651736597e461fbac77daa758cb07996f265122bb01442c1a1ecf",
                                      "source/hooks/PlayerPedNativeProbe.h":  "0cfc195942f33a41890d890f79495dc0b7ed148767d88982a4198432da789a7d",
-                                     "source/game/Peds/CPlayerPed.h":  "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3",
-                                     "source/game/Peds/CPlayerPed.cpp":  "031acb414418d9bf0a7284b80ee5bf2980152361435974a3e92dd039169c8135",
-                                     "source/core/X87.h":  "ae86c4b9a5242b4d118be1114320da429cbcede254f93d960c4bc6de6980a502",
-                                     "source/core/X87.cpp":  "60831891853202f6289867a899a42c750732481f6b2e10e6387bfa8b250e6a3e",
+                                     "source/game/Peds/CPlayerPed.h":  "afc6c81119eb9dc554e9b3b66e378040b835a1672d07501d718e083bbb041972",
+                                     "source/game/Peds/CPlayerPed.cpp":  "aada410a2a12aab200a816a57825582e725330cdd1611a0d4a0345cbe9e6d84f",
+                                     "source/core/X87.h":  "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
+                                     "source/core/X87.cpp":  "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
                                      "reversing/CPlayerPed/CoffClone.h":  "677eb1e06507744df1efea089832e512f3156fa05c97e7ed617ac93d81be5822",
                                      "reversing/CPlayerPed/NativeObserverBridge.h":  "41703e431fcfb981bb2c959ee4dca9d141873f10131c53d2ad4c6d3c0bdf2048",
                                      "reversing/CPlayerPed/NativeValidatedResolver.h":  "ed710ac7d1b96fe1c62f04c1e3334fa49fe618047be7468af94feedb0da4d3d9",
@@ -28,12 +28,12 @@
                    "scope":  "Update slot29 only; no duplicate stateful comparison"
                },
     "baseline":  {
-                     "date":  "2026-12-31T13:19:41.0739675-06:00",
+                     "date":  "2026-12-31T13:39:21.8586278-06:00",
                      "passed":  true,
                      "forced_stop":  false,
                      "exit_code":  0,
                      "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-                     "asi_sha256":  "36f92f9d2f098651c7db1a15cf4fe0a87107a3f866b4f9dc3b9b5047ba8cf463",
+                     "asi_sha256":  "744e4831b3eccb166415f5af4f6f416db776ec3fab59d8ffc0b789c51f99864f",
                      "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
                      "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
                      "result":  {
@@ -44,19 +44,19 @@
                                     "failures":  0,
                                     "exceptions":  0,
                                     "ticks":  252,
-                                    "entity":  "0x06CC0C90",
-                                    "matrix":  "0x082D92C0",
+                                    "entity":  "0x071DBE70",
+                                    "matrix":  "0x087F44A0",
                                     "position":  [
-                                                     -0.000864818343,
-                                                     -0.000946010754,
-                                                     -0.00986114983
+                                                     -0.00078499649,
+                                                     -0.000992083107,
+                                                     -0.0100206751
                                                  ],
                                     "game_loaded":  true,
                                     "ingame_started":  false
                                 },
-                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-131903",
+                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-133844",
                      "console":  {
-                                     "console_window":  "0x004A0610",
+                                     "console_window":  "0x005509D2",
                                      "visible":  true,
                                      "writable":  true,
                                      "always_enabled":  true
@@ -67,7 +67,7 @@
                                           "bank_pairs":  8320,
                                           "bank_failures":  0,
                                           "hooked":  true,
-                                          "hook_calls":  368045,
+                                          "hook_calls":  368990,
                                           "runtime_pairs":  4096,
                                           "runtime_failures":  0,
                                           "game_loaded":  true,

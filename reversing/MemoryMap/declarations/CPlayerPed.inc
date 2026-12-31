@@ -2006,6 +2006,25 @@ class PlayerPedRelatedFlags {    static std::uint32_t Read(const void* p, std::u
 }
 
 
+// ======================================================================
+// InheritedSlots
+// ======================================================================
+namespace reiv { namespace game {
+// External callees of the CPlayerPed vtable slots shared with CPed. Every
+// binding is explicit; none of these dependencies is reconstructed here.
+struct PlayerPedInheritedDependencies {
+    void* context;
+    void (*call00A4AF20)(void* context, void* object);
+    void* (*call009E7080)(void* context, void* object);
+    std::uint32_t (*call008AAC50)(void* context, void* object);
+    std::uint32_t (*call00A476B0)(void* context, void* object);
+    const void* (*call009E6AF0)(void* context, void* object);
+    const void* (*call009E6B00)(void* context, void* object);
+    const void* const* table015F73B0; // indexed by the signed word at object+0x2E
+};
+} }
+
+
 namespace reiv { namespace game {
 // Reconstructed operations on an existing object. No complete layout or ownership.
 // Offsets and names describe machine-code behavior, not gameplay semantics.
@@ -2018,6 +2037,29 @@ class CPlayerPed {
     }
 public:
     CPlayerPed() = delete;
+    // CPlayerPed vtable slots inherited from CPed (same target in both tables).
+    // Names describe offsets and results; the declaring class is not recovered.
+    // Only AL is defined for the boolean results. No native ABI is provided.
+    static std::uint8_t ReturnFalseSlot9(); // 0x005FDCD0, slots 9, 10, 11, 36
+    static void SetFlag24Bit5AndForward(void* object, std::uint32_t argument); // 0x0089E4B0, slot 12
+    static void ForwardToObjects7C0(void* object, std::uint32_t argument); // 0x0089C560, slot 19
+    static float GetHeightWithOffsetFC(void* object, const PlayerPedInheritedDependencies& deps); // 0x009E0490, slot 22
+    static const void* GetMatrixRow20(void* object, const PlayerPedInheritedDependencies& deps); // 0x009E0660, slot 24
+    static const void* GetMatrixRow10(void* object, const PlayerPedInheritedDependencies& deps); // 0x009E0690, slot 25
+    static std::uint8_t ReturnTrueSlot28(); // 0x00707920, slot 28
+    static std::uint8_t ReturnFalseSlot30(); // 0x00447970, slot 30
+    static void EmptySlot37(); // 0x00550FF0, slot 37
+    static std::uint32_t GetField7C4(const void* object); // 0x00447C10, slot 40
+    static std::uint32_t GetField7BC(const void* object); // 0x00447C00, slot 41
+    static void EmptySlot49(); // 0x00549100, slots 49, 50
+    static std::uint32_t GetField21C(const void* object); // 0x00447B90, slots 52, 53
+    static std::uint32_t DispatchByByte6C(void* object, const PlayerPedInheritedDependencies& deps); // 0x008AC520, slot 55
+    static std::uint32_t GetInvertedBit3Field118(const void* object); // 0x00447B20, slot 56
+    static void SetVectorSlot2(void* object, const void* input, std::uint8_t skipNotify, std::uint32_t argument); // 0x00A48E40, slot 2
+    static void* GetVectorSlot59(void* object, void* output, const PlayerPedInheritedDependencies& deps); // 0x00A477F0, slot 59
+    static std::uint32_t ReturnOneSlot66(); // 0x00447B40, slot 66
+    static void CopyBlock200(void* object, const void* input); // 0x00447B50, slot 67
+    static void SyncFlagsFromObjectB40(void* object, const PlayerPedInheritedDependencies& deps); // 0x0089DCE0, slot 71
     // Additional confirmed own callers. ASM bindings are isolated single-thread fixtures.
     static void ClearReferenceE74(void* object, const PlayerPedReferenceClearDependencies& deps) { PlayerPedReferenceClear::ClearFieldE74(object, deps); }
     static std::uint8_t AdjustValueIsolated(void* object, std::uint32_t flag, float value) { return player_adjustment::Adjust(object, nullptr, flag, value); }

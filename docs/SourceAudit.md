@@ -69,10 +69,10 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | Header | Líneas | Cuerpos en el header | `.cpp` | Ensamblador |
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16010 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16020 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
-| [source/core/X87.h](../source/core/X87.h) | 17 | 0 | sí | no |
+| [source/core/X87.h](../source/core/X87.h) | 20 | 0 | sí | no |
 | [source/hooks/ARTComplexProbe.h](../source/hooks/ARTComplexProbe.h) | 49 | 0 | sí | no |
 | [source/hooks/ARTExtraProbe.h](../source/hooks/ARTExtraProbe.h) | 51 | 0 | sí | no |
 | [source/hooks/ARTFixtureProbe.h](../source/hooks/ARTFixtureProbe.h) | 67 | 0 | sí | no |

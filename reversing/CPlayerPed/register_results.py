@@ -43,6 +43,7 @@ def main():
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/related-flags-validation.json', [('UpdateRelatedFlagsRaw', '005BF250')]),
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/actions-validation.json', [('ActInRangeIsolated', '005C1F90')]),
         ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/actions-validation.json', [('RequestActionIsolated', '005C2180')]),
+        ('CPlayerPed.h', 'reversing/CPlayerPed/evidence/inherited-slots-validation.json', [('ReturnFalseSlot9', '001FDCD0'), ('SetFlag24Bit5AndForward', '0049E4B0'), ('ForwardToObjects7C0', '0049C560'), ('GetHeightWithOffsetFC', '005E0490'), ('GetMatrixRow20', '005E0660'), ('GetMatrixRow10', '005E0690'), ('ReturnTrueSlot28', '00307920'), ('ReturnFalseSlot30', '00047970'), ('EmptySlot37', '00150FF0'), ('GetField7C4', '00047C10'), ('GetField7BC', '00047C00'), ('EmptySlot49', '00149100'), ('GetField21C', '00047B90'), ('DispatchByByte6C', '004AC520'), ('GetInvertedBit3Field118', '00047B20'), ('SetVectorSlot2', '00648E40'), ('GetVectorSlot59', '006477F0'), ('ReturnOneSlot66', '00047B40'), ('CopyBlock200', '00047B50'), ('SyncFlagsFromObjectB40', '0049DCE0')]),
     ]
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)

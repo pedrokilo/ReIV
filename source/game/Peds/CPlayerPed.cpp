@@ -980,3 +980,139 @@ std::uint32_t PlayerPedRelatedFlags::UpdateRaw(void* player,const PlayerPedRelat
         return result;
     }
 }
+
+// ======================================================================
+// InheritedSlots
+// ======================================================================
+namespace reiv { namespace game {
+namespace {
+std::uint32_t Field(const void* object, std::uint32_t offset) {
+    std::uint32_t value;
+    std::memcpy(&value, static_cast<const std::uint8_t*>(object) + offset, 4);
+    return value;
+}
+void SetField(void* object, std::uint32_t offset, std::uint32_t value) {
+    std::memcpy(static_cast<std::uint8_t*>(object) + offset, &value, 4);
+}
+std::uint8_t ByteAt(const void* object, std::uint32_t offset) {
+    return static_cast<const std::uint8_t*>(object)[offset];
+}
+std::uint8_t* PointerAt(const void* object, std::uint32_t offset) {
+    return reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(Field(object, offset)));
+}
+const float& FloatAt(const void* object, std::uint32_t offset) {
+    return *reinterpret_cast<const float*>(static_cast<const std::uint8_t*>(object) + offset);
+}
+// Entry of the object's own vtable, read at each call as the original does.
+template <class Function>
+Function VirtualEntry(const void* object, std::uint32_t offset) {
+    return reinterpret_cast<Function>(static_cast<std::uintptr_t>(Field(PointerAt(object, 0), offset)));
+}
+// Shared head of slots 22, 24 and 25: the object returned by virtual +0xA0,
+// or the one at +0x38. Null when neither exists.
+const std::uint8_t* MatrixSource(void* object) {
+    using Query = const std::uint8_t*(__thiscall*)(void*);
+    const std::uint8_t* source = VirtualEntry<Query>(object, 0xA0)(object);
+    return source ? source : PointerAt(object, 0x38);
+}
+}
+
+std::uint8_t CPlayerPed::ReturnFalseSlot9() { return 0; }
+std::uint8_t CPlayerPed::ReturnTrueSlot28() { return 1; }
+std::uint8_t CPlayerPed::ReturnFalseSlot30() { return 0; }
+void CPlayerPed::EmptySlot37() {}
+void CPlayerPed::EmptySlot49() {}
+std::uint32_t CPlayerPed::ReturnOneSlot66() { return 1; }
+std::uint32_t CPlayerPed::GetField7C4(const void* object) { return Field(object, 0x7C4); }
+std::uint32_t CPlayerPed::GetField7BC(const void* object) { return Field(object, 0x7BC); }
+std::uint32_t CPlayerPed::GetField21C(const void* object) { return Field(object, 0x21C); }
+std::uint32_t CPlayerPed::GetInvertedBit3Field118(const void* object) { return ~(Field(object, 0x118) >> 3) & 1u; }
+void CPlayerPed::CopyBlock200(void* object, const void* input) { player_detail::CopyBlock(object, input, 0x200); }
+
+void CPlayerPed::SetFlag24Bit5AndForward(void* object, std::uint32_t argument) {
+    const std::uint32_t flags = Field(object, 0x24);
+    SetField(object, 0x24, flags ^ ((((argument & 0xFFu) << 5) ^ flags) & 0x20u));
+    using Forward = void(__thiscall*)(void*, std::uint32_t);
+    // Each pointer is read after the previous callback; the whole DWORD is forwarded.
+    for (std::uint32_t offset = 0xD68; offset != 0xD78; offset += 4)
+        if (std::uint8_t* child = PointerAt(object, offset))
+            VirtualEntry<Forward>(child, 0x30)(child, argument);
+}
+
+void CPlayerPed::ForwardToObjects7C0(void* object, std::uint32_t argument) {
+    using Forward = void(__thiscall*)(void*, std::uint32_t);
+    for (std::uint32_t offset : {0x7C0u, 0x7C4u})
+        if (std::uint8_t* child = PointerAt(object, offset))
+            VirtualEntry<Forward>(child, 8)(child, argument);
+}
+
+float CPlayerPed::GetHeightWithOffsetFC(void* object, const PlayerPedInheritedDependencies& deps) {
+    if (const std::uint8_t* source = MatrixSource(object))
+        return core::x87::AddUnrounded(FloatAt(PointerAt(PointerAt(source, 4), 0xC), 8), FloatAt(object, 0xFC));
+    std::int16_t index;
+    std::memcpy(&index, static_cast<const std::uint8_t*>(object) + 0x2E, 2);
+    return core::x87::AddUnrounded(FloatAt(deps.table015F73B0[index], 0x1C), FloatAt(object, 0xFC));
+}
+
+const void* CPlayerPed::GetMatrixRow20(void* object, const PlayerPedInheritedDependencies& deps) {
+    if (const std::uint8_t* source = MatrixSource(object))
+        return PointerAt(PointerAt(source, 4), 0xC) + 0x20;
+    return deps.call009E6AF0(deps.context, object);
+}
+
+const void* CPlayerPed::GetMatrixRow10(void* object, const PlayerPedInheritedDependencies& deps) {
+    if (const std::uint8_t* source = MatrixSource(object))
+        return PointerAt(PointerAt(source, 4), 0xC) + 0x10;
+    return deps.call009E6B00(deps.context, object);
+}
+
+std::uint32_t CPlayerPed::DispatchByByte6C(void* object, const PlayerPedInheritedDependencies& deps) {
+    const std::uint8_t* related = PointerAt(object, 0x6C);
+    if (related && ByteAt(related, 0xE))
+        return deps.call008AAC50(deps.context, object);
+    return deps.call00A476B0(deps.context, object);
+}
+
+void CPlayerPed::SetVectorSlot2(void* object, const void* input, std::uint8_t skipNotify, std::uint32_t argument) {
+    if (std::uint8_t* matrix = PointerAt(object, 0x20)) {
+        player_detail::CopyBlock(matrix, input, 0x30);
+    } else {
+        const auto* in = static_cast<const std::uint8_t*>(input);
+        const float first = core::x87::Load(FloatAt(in, 0));
+        const std::uint32_t second = Field(in, 4), third = Field(in, 8);
+        std::memcpy(static_cast<std::uint8_t*>(object) + 0x10, &first, 4);
+        SetField(object, 0x14, second);
+        SetField(object, 0x18, third);
+    }
+    // +0x20 is read again: the copy above may have overwritten it.
+    if (Field(object, 0x20) && !skipNotify) {
+        using Notify = void(__thiscall*)(void*, std::uint32_t);
+        VirtualEntry<Notify>(object, 0xB4)(object, argument);
+    }
+}
+
+void* CPlayerPed::GetVectorSlot59(void* object, void* output, const PlayerPedInheritedDependencies& deps) {
+    const void* source = deps.call009E7080(deps.context, object);
+    for (std::uint32_t offset = 0; offset != 12; offset += 4) {
+        if (source) {
+            // Load and store one component at a time; output may overlap the source.
+            const float value = core::x87::Load(FloatAt(source, 0x110 + offset));
+            std::memcpy(static_cast<std::uint8_t*>(output) + offset, &value, 4);
+        } else {
+            SetField(output, offset, 0);
+        }
+    }
+    return output;
+}
+
+void CPlayerPed::SyncFlagsFromObjectB40(void* object, const PlayerPedInheritedDependencies& deps) {
+    if (ByteAt(object, 0x26C) & 4) {
+        if (const std::uint8_t* source = PointerAt(object, 0xB40)) {
+            SetField(object, 0x24, Field(object, 0x24) ^ ((Field(source, 0x24) ^ Field(object, 0x24)) & 0x20000000u));
+            SetField(object, 0x118, Field(object, 0x118) ^ ((Field(source, 0x118) ^ Field(object, 0x118)) & 0x80000u));
+            return;
+        }
+    }
+    deps.call00A4AF20(deps.context, object);
+}
+} }

@@ -29,6 +29,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x008a3990,0x004a3990,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,,1,Counter
 0x008a70c0,0x004a70c0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,plugin_IV:CPed::SetDuck,1,ModelReset
 0x008a92c0,0x004a92c0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ModelReset
+0x008aac50,0x004aac50,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,InheritedSlots
 0x008aadc0,0x004aadc0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,,3,Update
 0x008ac1e0,0x004ac1e0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Destruction
 0x008ac500,0x004ac500,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,,1,Control
@@ -81,8 +82,13 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x009c5d60,0x005c5d60,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CVehicle,IV-SDK.Net:CVehicle::IsDriver;IV-SDK:CVehicle::IsDriver,2,InputSelection
 0x009e6580,0x005e6580,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ReferenceClear
 0x009e6630,0x005e6630,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,Update
+0x009e6af0,0x005e6af0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CBuilding;CDummyObject;CEntity;CPrtSysEntity,,1,InheritedSlots
+0x009e6b00,0x005e6b00,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CBuilding;CDummyObject;CEntity;CPrtSysEntity,,1,InheritedSlots
+0x009e7080,0x005e7080,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPhysical,IV-SDK.Net:CPhysical::GetConstrainedCollider;IV-SDK:CPhysical::GetConstrainedCollider,1,InheritedSlots
 0x009e9090,0x005e9090,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ActionSelection
 0x009e9340,0x005e9340,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ActionSelection
+0x00a476b0,0x006476b0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CAutomobile;CBike;CBoat;CCutsceneObject;CHeli;CObject;(+4),,1,InheritedSlots
+0x00a4af20,0x0064af20,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CAutomobile;CBike;CBoat;CCutsceneObject;CHeli;CObject;(+4),IV-SDK.Net:CPhysical::_ProcessWater;IV-SDK:CPhysical::_ProcessWater,1,InheritedSlots
 0x00aa80d0,0x006a80d0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,Update
 0x00aa83f0,0x006a83f0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,Update
 0x00ab3b60,0x006b3b60,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,Update
@@ -135,7 +141,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x011dde7c,0x00ddde7c,dato,.data,Dato con nombre de referencia,nombre de referencia (SDK),n/a,,IV-SDK.Net:CTimer::ms_fTimeStep;IV-SDK:CTimer::ms_fTimeStep,8,Update;ValueAdjustment
 0x011ddf38,0x00dddf38,dato,.data,Dato con nombre de referencia,nombre de referencia (SDK),n/a,,IV-SDK.Net:CTimer::m_FrameCounter;IV-SDK:CTimer::m_FrameCounter,4,InputSelection;Update
 0x01548f88,0x01148f88,dato,.data,Dato global sin nombre,ninguna,n/a,,,1,Destruction
-0x015f73b0,0x011f73b0,dato,.data,Dato con nombre de referencia,nombre de referencia (SDK),n/a,,IV-SDK.Net:CModelInfo::ms_modelInfoPtrs;IV-SDK:CModelInfo::address_line_174;plugin_IV:CModelInfo::ms_modelInfoPtrs,1,Control
+0x015f73b0,0x011f73b0,dato,.data,Dato con nombre de referencia,nombre de referencia (SDK),n/a,,IV-SDK.Net:CModelInfo::ms_modelInfoPtrs;IV-SDK:CModelInfo::address_line_174;plugin_IV:CModelInfo::ms_modelInfoPtrs,2,Control;InheritedSlots
 0x01618020,0x01218020,dato,.data,Dato con nombre de referencia,nombre de referencia (SDK),n/a,,IV-SDK.Net:CPools::ms_pCameraPool;IV-SDK:CPools::ms_pCameraPool,2,Update
 0x016180e8,0x012180e8,dato,.data,Dato global sin nombre,ninguna,n/a,,,6,Update
 0x016180ec,0x012180ec,dato,.data,Dato global sin nombre,ninguna,n/a,,,6,Update

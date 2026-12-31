@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 1112448,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 20 complete original bodies of CPlayerPed vtable slots shared with CPed, against CPlayerPed.cpp. Synthetic objects, deterministic stubs for external callees; full arena, call trace, return value (ST0 as 80 bits), x87 status and MXCSR under 48 FP environments. No native ABI, no gameplay validation.",
+  "implementation_sha256": "afc6c81119eb9dc554e9b3b66e378040b835a1672d07501d718e083bbb041972",
+  "source_sha256": {
+    "source/game/Peds/CPlayerPed.h": "afc6c81119eb9dc554e9b3b66e378040b835a1672d07501d718e083bbb041972",
+    "source/game/Peds/CPlayerPed.cpp": "aada410a2a12aab200a816a57825582e725330cdd1611a0d4a0345cbe9e6d84f",
+    "source/core/X87.h": "6babc4ae8a49b2c88a908d001cea9450e2bb7ccf15d3f59ef238f9ab060aeda8",
+    "source/core/X87.cpp": "03f753004099f4a9bb572fd0f0e69e76606f80b3c13f4a14168397ab4d660e68",
+    "reversing/CPlayerPed/check-inherited-slots.cpp": "0ea575d6a125cd701529a2836c61962342383a05ff56710f4fa25453dbf93ace",
+    "reversing/CPlayerPed/inherited-fixture.h": "556f860cf9f599781cfdf41d5bee1a865f43cf771677b5957d78555fe858725f"
+  },
+  "bodies": {
+    "F9": {
+      "va": "0x5fdcd0",
+      "size": 3,
+      "cases": 192
+    },
+    "S12": {
+      "va": "0x89e4b0",
+      "size": 62,
+      "cases": 311040
+    },
+    "S19": {
+      "va": "0x89c560",
+      "size": 59,
+      "cases": 6912
+    },
+    "S22": {
+      "va": "0x9e0490",
+      "size": 63,
+      "cases": 393216
+    },
+    "S24": {
+      "va": "0x9e0660",
+      "size": 43,
+      "cases": 24576
+    },
+    "S25": {
+      "va": "0x9e0690",
+      "size": 43,
+      "cases": 24576
+    },
+    "T28": {
+      "va": "0x707920",
+      "size": 3,
+      "cases": 192
+    },
+    "F30": {
+      "va": "0x447970",
+      "size": 5,
+      "cases": 192
+    },
+    "E37": {
+      "va": "0x550ff0",
+      "size": 3,
+      "cases": 192
+    },
+    "G40": {
+      "va": "0x447c10",
+      "size": 7,
+      "cases": 3072
+    },
+    "G41": {
+      "va": "0x447c00",
+      "size": 7,
+      "cases": 3072
+    },
+    "E49": {
+      "va": "0x549100",
+      "size": 1,
+      "cases": 192
+    },
+    "G52": {
+      "va": "0x447b90",
+      "size": 7,
+      "cases": 3072
+    },
+    "D55": {
+      "va": "0x8ac520",
+      "size": 23,
+      "cases": 49152
+    },
+    "G56": {
+      "va": "0x447b20",
+      "size": 15,
+      "cases": 3072
+    },
+    "V2": {
+      "va": "0xa48e40",
+      "size": 104,
+      "cases": 110592
+    },
+    "V59": {
+      "va": "0xa477f0",
+      "size": 68,
+      "cases": 24576
+    },
+    "O66": {
+      "va": "0x447b40",
+      "size": 8,
+      "cases": 192
+    },
+    "C67": {
+      "va": "0x447b50",
+      "size": 50,
+      "cases": 31488
+    },
+    "S71": {
+      "va": "0x89dce0",
+      "size": 63,
+      "cases": 122880
+    }
+  }
+}

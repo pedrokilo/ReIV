@@ -45,7 +45,8 @@ static float output;static unsigned outputInitial;
 static void Init(){for(auto*p:{&player,&candidate,&candidate2,&transform,&direction,&tls})p->fill(0);trace.clear();locals.clear();stackAnchor=0;outputInitial=0xDEADBEEF;std::memcpy(&output,&outputInitial,4);
  W(player.data(),0xE7C,U(player.data()));W(player.data(),0x20,U(transform.data()));W(player.data(),0xD78,(scenario&32)?1:0);player[0x267]=(scenario&64)?1:0;
  for(auto*p:{&candidate,&candidate2}){W(p->data(),0x28,(scenario&128)?0xC0:0);(*p)[0xA70]=(scenario&256)?2:0;}
- for(unsigned o=0x10;o<=0x38;o+=4)W(transform.data(),o,patterns[(fpPattern+1)%10]);for(unsigned o:{0u,4u,8u})W(direction.data(),o,patterns[(fpPattern+3)%10]);
+ // Neighbouring fields get distinct values so that reading the wrong offset is detected.
+ for(unsigned o=0x10;o<=0x38;o+=4)W(transform.data(),o,patterns[(fpPattern+1+(o-0x10)/4)%10]);for(unsigned o:{0u,4u,8u})W(direction.data(),o,patterns[(fpPattern+3+o/4)%10]);
  for(auto b:SelectionGlobalBindings)*b.storage=0x3F800000;
  S::g00F2F869=(scenario>>9)&1;S::g00F2F86A=(scenario>>10)&1;S::g01618106=(scenario>>11)&1;S::g01618101=(scenario>>12)&1;
  S::g00DECD60=0;S::g011DC4C0=S::g011DC4C4=S::g011DC4C8=0;S::g011DC4E0=S::g011DC4E4=S::g011DC4E8=0;

@@ -10,21 +10,21 @@ Este documento es un **análisis de procedencia de dependencias** (*Dependency P
 
 | Medida | Cantidad |
 | --- | ---: |
-| Direcciones externas distintas | 154 |
-| Funciones (sección ejecutable) | 91 |
+| Direcciones externas distintas | 160 |
+| Funciones (sección ejecutable) | 97 |
 | Datos globales | 63 |
-| Usos en el código | 347 |
+| Usos en el código | 354 |
 
 ### Funciones por procedencia y estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 6 | 0 | 12 | 0 | 18 |
+| GTA IV (juego) | 6 | 0 | 17 | 0 | 23 |
 | RAGE (motor) | 0 | 0 | 0 | 0 | 0 |
 | ART (NaturalMotion) | 0 | 0 | 0 | 0 | 0 |
 | NMutils | 0 | 0 | 0 | 0 | 0 |
 | Compartida entre varios origenes | 0 | 0 | 1 | 0 | 1 |
-| Sin procedencia identificada | 0 | 0 | 0 | 72 | 72 |
+| Sin procedencia identificada | 0 | 0 | 0 | 73 | 73 |
 
 Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equivalente ni código generado: esa separación exige desensamblar cada destino y queda pendiente.
 
@@ -49,6 +49,11 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009bf660` | GTA IV (juego) | CPlayerPed | — | Completamente revertidas | 1 | Control |
 | `0x009bfd80` | GTA IV (juego) | CPlayerPed | — | Completamente revertidas | 2 | Update |
 | `0x009c5d60` | GTA IV (juego) | CVehicle | IV-SDK.Net:CVehicle::IsDriver;IV-SDK:CVehicle::IsDriver | Sin revertir | 2 | InputSelection |
+| `0x009e6af0` | GTA IV (juego) | CBuilding;CDummyObject;CEntity;(+1) | — | Sin revertir | 1 | InheritedSlots |
+| `0x009e6b00` | GTA IV (juego) | CBuilding;CDummyObject;CEntity;(+1) | — | Sin revertir | 1 | InheritedSlots |
+| `0x009e7080` | GTA IV (juego) | CPhysical | IV-SDK.Net:CPhysical::GetConstrainedCollider;IV-SDK:CPhysical::GetConstrainedCollider | Sin revertir | 1 | InheritedSlots |
+| `0x00a476b0` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | InheritedSlots |
+| `0x00a4af20` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | IV-SDK.Net:CPhysical::_ProcessWater;IV-SDK:CPhysical::_ProcessWater | Sin revertir | 1 | InheritedSlots |
 | `0x00afea00` | GTA IV (juego) | CCamScriptInstruction | plugin_IV:CCamScriptInstruction::SetInstruction | Sin revertir | 2 | Update |
 | `0x00c28820` | Compartida entre varios origenes | CAddModelInfoReferenceDC;CAddTxdReferenceDC;CAlterWantedLevelEvent;(+173) | — | Sin revertir | 2 | ActionRange, ActionSelection |
 | `0x00401950` | Sin procedencia identificada | — | — | Desconocido | 5 | Update |
@@ -75,6 +80,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x008a07e0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
 | `0x008a3390` | Sin procedencia identificada | — | — | Desconocido | 1 | ReceiverHelpers |
 | `0x008a92c0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
+| `0x008aac50` | Sin procedencia identificada | — | — | Desconocido | 1 | InheritedSlots |
 | `0x008ac1e0` | Sin procedencia identificada | — | — | Desconocido | 1 | Destruction |
 | `0x008ae670` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
 | `0x008db2b0` | Sin procedencia identificada | — | — | Desconocido | 1 | Control |
@@ -173,7 +179,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x011dde7c` | `.data` | IV-SDK.Net:CTimer::ms_fTimeStep;IV-SDK:CTimer::ms_fTimeStep | 8 | Update, ValueAdjustment |
 | `0x011ddf38` | `.data` | IV-SDK.Net:CTimer::m_FrameCounter;IV-SDK:CTimer::m_FrameCounter | 4 | InputSelection, Update |
 | `0x01548f88` | `.data` | — | 1 | Destruction |
-| `0x015f73b0` | `.data` | IV-SDK.Net:CModelInfo::ms_modelInfoPtrs;IV-SDK:CModelInfo::address_line_174;plugin_IV:CModelInfo::ms_modelInfoPtrs | 1 | Control |
+| `0x015f73b0` | `.data` | IV-SDK.Net:CModelInfo::ms_modelInfoPtrs;IV-SDK:CModelInfo::address_line_174;plugin_IV:CModelInfo::ms_modelInfoPtrs | 2 | Control, InheritedSlots |
 | `0x01618020` | `.data` | IV-SDK.Net:CPools::ms_pCameraPool;IV-SDK:CPools::ms_pCameraPool | 2 | Update |
 | `0x016180e8` | `.data` | — | 6 | Update |
 | `0x016180ec` | `.data` | — | 6 | Update |

@@ -38,6 +38,7 @@ ITEMS = {
     CP + 'evidence/update-validation.json': (139920, [(CP + 'check-update.cpp', 'check-upd-CPlayerPed')]),
     CP + 'evidence/value-adjustment-validation.json': (2457600, [(CP + 'check-value-adjust.cpp', 'check-value-adjust-CPlayerPed')]),
     CP + 'evidence/input-selection-validation.json': (74448, [(CP + 'check-input-select.cpp', 'check-input-select-CPlayerPed')]),
+    CP + 'evidence/inherited-slots-validation.json': (1112448, [(CP + 'check-inherited-slots.cpp', 'check-inherited-slots-CPlayerPed')]),
     'reversing/PlayerPedFloatCopy/native-summary.json': (62976, [('reversing/PlayerPedFloatCopy/check.cpp', 'check-PlayerPedFloatCopy')]),
 }
 

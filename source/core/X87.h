@@ -9,6 +9,9 @@ namespace reiv::core::x87 {
 float Load(const float& value);
 // FLD left, FADD right under the current x87 precision and rounding control.
 float Add(const float& left, const float& right);
+// FLD left, FADD right, leaving the sum in ST0 without the store to single that
+// Add performs. For callers that return the ST0 result unchanged.
+float AddUnrounded(const float& left, const float& right);
 // FLD left, FMUL right under the current x87 precision and rounding control.
 float Multiply(const float& left, const float& right);
 // FILD value, FMUL left, FMUL right on ST0, converted to a truncated integer;
