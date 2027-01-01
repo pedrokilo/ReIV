@@ -1,12 +1,36 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtComposerOptimized::CombiningFilter
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
-// Nested/template type: declaration deferred until its owner/parameters are known.
+namespace reiv { namespace rage { namespace crmtComposerOptimizedTypes {
+struct CombiningFilterDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB6F70;  // rage::crFrameFilters<8,0>
+    std::uint32_t vtable00EB6F88;
+    std::uint32_t vtable00D52950;  // rage::datBase
+    // Constructor de cada entrada de field_C (0x005133F0, this en ECX, sin reconstruir).
+    void* (__fastcall* construct005133F0)(void* element, void* unused);
+};
+// field_C: 8 punteros a filtros; field_2C: número de entradas; field_30: máscara por entrada.
+class CombiningFilter {
+public:
+    static void* Construct(void* self, const CombiningFilterDependencies& deps);                // 0x00512990
+    // 0x005129D0: cuerpo compartido con la vtable de rage::crFrameFilters<8,0>.
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const CombiningFilterDependencies& deps);
+    // 0x00512A00: devuelve bool en AL. Los 24 bits altos de EAX dependen de lo que deje
+    // cada filtro hijo y no se comparan.
+    static std::uint32_t Slot3(void* self, std::uint32_t argument0, std::uint32_t argument1, std::uint32_t argument2);
+    static std::uint32_t Slot4(void* self);                                                     // 0x00512A90
+    // Función del padre rage::crFrameFilters<8,0> que llama Slot4.
+    static std::uint32_t CrFrameFilters80Slot4(void* self);                                     // 0x005133B0
+};
+} } }
 
 namespace reiv { namespace memory_map { namespace type_cf10036d61265065 {
 inline constexpr char name[] = "rage::crmtComposerOptimized::CombiningFilter";

@@ -3,6 +3,7 @@
 // entrada. El banco define BankMap antes de la primera llamada.
 #include <cstdio>
 #include <cstdlib>
+#include <utility>
 #include "../../source/hooks/Replacements.h"
 
 static void* BankMap(std::uint32_t va);
@@ -51,5 +52,18 @@ inline void* HookedCopy(const char* owner, const char* name) {
     }
     std::printf("hook %s.%s no registrado\n", owner, name);
     std::exit(9);
+}
+// Entrada con hook del sitio de esa dirección (se instala una vez); nullptr si el sitio
+// no existe o está bloqueado, y el banco llama entonces a la reconstrucción directa.
+inline void* HookedByVa(std::uint32_t va) {
+    Map = TestMap;
+    static std::vector<std::pair<std::uint32_t, void*>> copies;
+    for (const auto& copy : copies)
+        if (copy.first == va) return copy.second;
+    void* entry = nullptr;
+    for (const Site* site : Sites())
+        if (site->va == va && !site->blocked) entry = HookedCopy(site->owner, site->name);
+    copies.push_back({ va, entry });
+    return entry;
 }
 }  // namespace reiv::hooks

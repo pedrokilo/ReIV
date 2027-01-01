@@ -145,6 +145,10 @@ static const Shape shapes[] = {
     { "CPed.GetFieldB40IfFlag26C", Word, 0 }, { "CPed.SetState7C8", None, 2 }, { "CPed.SetTimedFloatA74", None, 1 },
     { "CPed.TestState210", Word, 0 }, { "CPed.TestFlags26C", Word, 0 }, { "CPed.SetThresholdFlags214", None, 1 },
     { "rage.atStringHash", Word, 0 },
+    { "ptxTimeLine.GetGlobal18A857C", Word, 0 }, { "rageShaderMaterialGroup.GetGlobal18A879C", Word, 0 },
+    { "ExpressionFilter.Slot3", Byte, 3 }, { "ExpressionFilter.Slot4", Word, 0 }, { "crWeightSet.Construct", None, 0 },
+    { "crmtMotionTree.Construct", None, 0 }, { "CMediaStreamReaderCallback.Construct", None, 0 },
+    { "CMediaStreamReaderCallback.Destruct", None, 0 }, { "crmtObserverFunctor.Construct", None, 0 },
 };
 
 static unsigned char object[0x1000], other[0x1000], input[0x100];
@@ -154,7 +158,7 @@ static u32 Random() { state ^= state << 13; state ^= state >> 17; state ^= state
 // Globales del juego que leen o escriben estas funciones.
 static const u32 globals[] = { 0x12308B0, 0xF1023C, 0xEBE030, 0xEBE02C, 0x11DDE7C, 0xDCC5EC, 0xD81948, 0xD81950,
                                0xDECD60, 0xD81958, 0xD50398, 0xF1D9D8,
-                               0x11DDE74, 0xDCEA38, 0xD8F340 };
+                               0x11DDE74, 0xDCEA38, 0xD8F340, 0x18A857C, 0x18A879C };
 
 static u32 AnyValue() {
     const u32 floats[] = { 0, 0x80000000, 0x3F800000, 0xBF800000, 0x7F800000, 0x7FC00001, 0x7F800001, 1 };
@@ -188,6 +192,18 @@ static void Seed(const Site& site, u32 seed) {
     if (!(Random() & 3)) std::memset(other + 0x60 + 0x3D8, 0, 4);
     for (unsigned i = 0; i < 63; ++i) input[0x80 + i] = static_cast<unsigned char>(Random() % 95 + 32);
     input[0x80 + Random() % 64] = 0;
+    if (std::strcmp(site.owner, "ExpressionFilter") == 0) {
+        // Lista de una o ninguna entrada (el número es la segunda palabra).
+        const u32 list = U(input), entry = U(other), count = Random() & 1;
+        std::memcpy(object + 0x0C, &list, 4);
+        std::memcpy(input, &entry, 4);
+        std::memcpy(input + 4, &count, 4);
+        other[0] = static_cast<unsigned char>(Random() & 1);
+        other[2] = static_cast<unsigned char>(Random() & 1);
+        other[0x0A] = static_cast<unsigned char>(Random() & 1);
+        other[0x0B] = static_cast<unsigned char>(Random() & 1);
+        if (Random() & 1) { arguments[0] = 5 + (Random() & 1); arguments[1] = 0; }
+    }
 }
 
 static u32 Invoke(const Site& site, const Shape& shape) {
@@ -312,7 +328,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 162 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 221 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());

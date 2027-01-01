@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 3,
+  "bank": "3 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 4/4",
+  "comparisons": "EAX completo (constructor y destructor con borrado; el destructor es void), traza de llamadas con argumentos y resumen de memoria, y los 8 KB de memoria sintética",
+  "source_sha256": {
+    "source/rage/base/src/grpostfx/CPostFX.h": "a44306fcaaf9cd75f77361f1a6abd2d3a1fa7c6d8013ff73011a6c89268bedcf",
+    "source/rage/base/src/grpostfx/CPostFX.cpp": "8c1b2ef229021ac92175642940c7405d5f0bc06c82dd5cb9a307df43854eb05e",
+    "reversing/Classes/CPostFX/check-cpostfx.cpp": "28d90191798fda5804c98d9da3c949c37c12bfc36241bc6c3799ece14ff71720",
+    "reversing/Classes/CPostFX/fixture.h": "77612a1fbc06c13bf3f60295d21b3e4e0f855d62c7e40f82c7c134e401f7cbcb"
+  }
+}

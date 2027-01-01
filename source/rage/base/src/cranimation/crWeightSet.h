@@ -1,13 +1,28 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crWeightSet
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crWeightSet;
+struct crWeightSetDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB94E4;
+    std::uint32_t vtable00D52950;  // rage::datBase
+    void (*call0058BB10)(void* context, void* array, std::uint32_t count);  // thiscall
+};
+class crWeightSet {
+public:
+    static void* Construct(void* self, const crWeightSetDependencies& deps);                          // 0x0059A8E0
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const crWeightSetDependencies& deps); // 0x0059A910
+    static void* Construct(void* self, void* source, const crWeightSetDependencies& deps);            // 0x0059A940
+    static void Destruct(void* self, const crWeightSetDependencies& deps);                            // 0x0059A980 (this en ESI)
+    static void Reset(void* self, void* source, const crWeightSetDependencies& deps);                 // 0x0059AA00
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_fabdbf5e40532d7e {

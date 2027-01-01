@@ -1,13 +1,28 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtMotionTree
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtMotionTree;
+struct crmtMotionTreeDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB6C5C;
+    std::uint32_t vtable00D52950;  // rage::datBase
+    // Original: objeto en ESI y un argumento en la pila.
+    void (*call0050C890)(void* context, void* object, void* argument);
+};
+class crmtMotionTree {
+public:
+    static void* Construct(void* self, const crmtMotionTreeDependencies& deps);                      // 0x0050CB40
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const crmtMotionTreeDependencies& deps); // 0x0050CB70
+    static void Destruct(void* self, const crmtMotionTreeDependencies& deps);                        // 0x0050CBB0
+    static void Reset(void* self, const crmtMotionTreeDependencies& deps);                           // 0x0050CC10
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_5f042a41ed3a65a0 {

@@ -67,4 +67,4 @@ Como en ReSA, cada clase o módulo con código tiene su `.h` (declaraciones) y s
 
 `source/` se compila con MSBuild (`cmake/ReIV.vcxproj`, lista única de fuentes) o con CMake, que la lee de ahí ([Build.md](../docs/Build.md)); la versión de CMake no se ha probado en el juego. Las sustituciones de `hooks/` están apagadas por defecto y nunca se han probado jugando ([Hooks.md](../docs/Hooks.md)).
 
-Lo siguiente: clases pequeñas de [ClassAnalysis](../docs/MemoryMap/ClassAnalysis.md), bases de RAGE, los 18 métodos pendientes de `CPed`, nombres de campos ([Layouts](../docs/MemoryMap/Layouts.md), [Fields_CPed](../docs/MemoryMap/Fields_CPed.md)) y prueba en `shadow`. Detalle en el [README principal](../README.md#siguientes-pasos).
+Lo siguiente: clases pequeñas de [ClassAnalysis](../docs/MemoryMap/ClassAnalysis.md) (el multijugador va al final: sin `CNetObj*`, `CNetworkObject*` ni red de RAGE), bases de RAGE, los 18 métodos pendientes de `CPed`, nombres de campos ([Layouts](../docs/MemoryMap/Layouts.md), [Fields_CPed](../docs/MemoryMap/Fields_CPed.md)) y prueba en `shadow`. Detalle en el [README principal](../README.md#siguientes-pasos).

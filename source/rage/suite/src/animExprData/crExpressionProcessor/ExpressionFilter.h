@@ -1,12 +1,26 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crExpressionProcessor::ExpressionFilter
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
-// Nested/template type: declaration deferred until its owner/parameters are known.
+namespace reiv { namespace rage { namespace crExpressionProcessorTypes {
+struct ExpressionFilterDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00D52950;  // rage::datBase
+};
+// RTTI rage::crExpressionProcessor::ExpressionFilter.
+class ExpressionFilter {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const ExpressionFilterDependencies& deps); // 0x0050ECC0
+    static bool Slot3(const void* self, std::uint8_t kind, std::uint16_t value);                    // 0x0050ECF0
+    static std::uint32_t Slot4(const void* self);                                                   // 0x0050ED70
+};
+} } }
 
 namespace reiv { namespace memory_map { namespace type_6e12e1955cfddb66 {
 inline constexpr char name[] = "rage::crExpressionProcessor::ExpressionFilter";

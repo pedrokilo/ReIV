@@ -19,9 +19,9 @@ La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalo
 
 | Alcance | Entradas |
 | --- | ---: |
-| `reconstruir` | 40,991 |
+| `reconstruir` | 40,998 |
 | `generado` | 3,170 |
-| `terceros` | 869 |
+| `terceros` | 862 |
 | `no_es_funcion` | 415 |
 | `crt` | 164 |
 
@@ -41,54 +41,54 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 162/45,165 · 0.36% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 221/45,165 · 0.49% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
-| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,070/45,165 · 22.30% |
-| Desconocido | `███████████████░░░░░` | 34,933/45,165 · 77.35% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,038/45,165 · 22.23% |
+| Desconocido | `███████████████░░░░░` | 34,906/45,165 · 77.29% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 149 | 0 | 5,441 | 0 | 5,590 |
-| RAGE (motor) | 1 | 0 | 4,033 | 0 | 4,034 |
-| ART (NaturalMotion) | 0 | 0 | 187 | 0 | 187 |
+| GTA IV (juego) | 156 | 0 | 5,436 | 0 | 5,592 |
+| RAGE (motor) | 45 | 0 | 4,013 | 0 | 4,058 |
+| ART (NaturalMotion) | 7 | 0 | 181 | 0 | 188 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
-| Compartida entre varios origenes | 12 | 0 | 406 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,933 | 34,933 |
-| **Total** | 162 | 0 | 10,070 | 34,933 | 45,165 |
+| Compartida entre varios origenes | 13 | 0 | 405 | 0 | 418 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,906 | 34,906 |
+| **Total** | 221 | 0 | 10,038 | 34,906 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,933 |
-| RTTI/vtable, referencia o catalogo con propietario | 10,023 |
+| ninguna | 34,906 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,050 |
 | solo nombre de referencia (SDK) | 209 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 162 entradas
+### Completamente revertidas · 221 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 162 |
+| `.text` | 221 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 10,070 entradas
+### Sin revertir · 10,038 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 10,070 |
+| `.text` | 10,038 |
 
-### Desconocido · 34,933 entradas
+### Desconocido · 34,906 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,933 |
+| `.text` | 34,906 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

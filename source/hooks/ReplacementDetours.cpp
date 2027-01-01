@@ -6,6 +6,10 @@ namespace reiv::hooks {
 
 extern Site* const PedSites[];
 extern const std::size_t PedSiteCount;
+extern Site* const Batch1Sites[];
+extern const std::size_t Batch1SiteCount;
+extern Site* const Batch2Sites[];
+extern const std::size_t Batch2SiteCount;
 
 namespace {
 using game::CPlayerPed;
@@ -581,6 +585,8 @@ u32 __cdecl D_rage_atStringHash(const char* text, u32 seed) {
 const std::vector<Site*>& Sites() {
     static const std::vector<Site*> all = [] {
         std::vector<Site*> list(PedSites, PedSites + PedSiteCount);
+        list.insert(list.end(), Batch1Sites, Batch1Sites + Batch1SiteCount);
+        list.insert(list.end(), Batch2Sites, Batch2Sites + Batch2SiteCount);
         for (Site* site : {
                  &S_CPlayerPed_GetFieldEBC,
                  &S_CPlayerPed_GetBlockEC0,

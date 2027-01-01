@@ -96,15 +96,15 @@ LibertyRecomp, Xbox 360, otras versiones PC y EFLC podrán incorporarse posterio
 
 | Medida | Funciones |
 | --- | ---: |
-| Hay que reconstruir | **40.991** |
-| Ya reconstruidas (direcciones distintas) | 162 (0,40 %) |
-| Pendientes | 40.829 |
-| Con clase asignada | 12.311 (808 solo con asignación candidata de confianza baja) |
-| Sin clase asignada | 28.680 |
+| Hay que reconstruir | **40.998** |
+| Ya reconstruidas (direcciones distintas) | 221 (0,54 %) |
+| Pendientes | 40.777 |
+| Con clase asignada | 12.328 (807 solo con asignación candidata de confianza baja) |
+| Sin clase asignada | 28.670 |
 
-- De las 45.609 entradas de código se excluyen 4.618: CRT (164, se usa el de Visual Studio), generado por el compilador (3.170, sale al compilar), [librerías de terceros](docs/MemoryMap/ThirdParty.md) (869, se enlazan o se dejan fuera) y entradas que no son función (415). RAGE es motor del juego y sí cuenta. 40.991 es una cota superior: lo no identificado se incluye.
-- Las 162 direcciones corresponden a 225 entradas del catálogo de clases (una dirección compartida puede figurar en varias), de 16.146 en el [catálogo de hooks](docs/hooks.csv).
-- 0 clases completamente revertidas y 5 parcialmente: `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (105 de 111 destinos conocidos; 81 de 81 ranuras de vtable; 18 métodos no virtuales confirmados siguen pendientes) y `CPlayerPed` (104 de 104 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. Ver [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
+- De las 45.609 entradas de código se excluyen 4.611: CRT (164, se usa el de Visual Studio), generado por el compilador (3.170, sale al compilar), [librerías de terceros](docs/MemoryMap/ThirdParty.md) (862, se enlazan o se dejan fuera) y entradas que no son función (415). RAGE es motor del juego y sí cuenta. 40.998 es una cota superior: lo no identificado se incluye.
+- Las 221 direcciones corresponden a 284 entradas del catálogo de clases (una dirección compartida puede figurar en varias), de 16.205 en el [catálogo de hooks](docs/hooks.csv).
+- 0 clases completamente revertidas y 21 parcialmente: las 9 de la [tanda 1](reversing/Batch1/README.md), las 4 de [reversing/Classes](reversing/Classes/README.md) y 3 padres suyos, `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (105 de 111 destinos conocidos; 81 de 81 ranuras de vtable; 18 métodos no virtuales confirmados siguen pendientes) y `CPlayerPed` (104 de 104 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. Ver [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
 - Las reconstruidas tienen prueba aprobada con su alcance explícito, en gran parte bancos aislados con dependencias simuladas. **Como sustitución dentro del juego solo se han probado `rage::atStringHash` y, de forma breve, `CPlayerPed::Update`.** Las [sustituciones por función](docs/Hooks.md) de `ReIV.asi` están todas apagadas por defecto y nunca se han probado jugando.
 - Las dependencias de funciones originales siguen sin eliminar ([procedencia](docs/MemoryMap/DependencyProvenance.md)). `source/` ya no tiene ensamblador en línea ([auditoría](docs/SourceAudit.md)) y compila con [MSBuild y con CMake](docs/Build.md); la versión de CMake no se ha probado en el juego.
 
@@ -174,7 +174,8 @@ Orden inicial por dependencias: núcleo de RAGE, matemáticas y memoria; streami
 
 ### Siguientes pasos
 
-1. **Clases pequeñas y baratas**, con funciones de clase confirmada: ver «Clases objetivo» en [ClassAnalysis.md](docs/MemoryMap/ClassAnalysis.md). Al reconstruirlas se espera confirmar más funciones y abrir nuevos caminos; no está garantizado.
+1. **Clases pequeñas y baratas**, con funciones de clase confirmada: ver «Clases objetivo» en [ClassAnalysis.md](docs/MemoryMap/ClassAnalysis.md). Al reconstruirlas se espera confirmar más funciones y abrir nuevos caminos; no está garantizado. Primera tanda hecha: 9 clases, 36 funciones ([banco](reversing/Batch1/README.md)).
+   **El multijugador va al final** (decisión del usuario): las clases de red (`CNetObj*`, `CNetworkObject*` y la red de RAGE) se dejan fuera de las tandas hasta entonces.
 2. **Bases de RAGE desde pronto** (memoria, matemáticas, contenedores), porque las clases del juego dependen de ellas.
 3. **Los 18 métodos no virtuales confirmados de `CPed`**, aplazados ([lista](reversing/CPed/README.md)).
 4. **Nombres de campos en el código**, a partir de [Layouts](docs/MemoryMap/Layouts.md) y [Fields_CPed](docs/MemoryMap/Fields_CPed.md). El EXE confirma posición y ancho, no el nombre.

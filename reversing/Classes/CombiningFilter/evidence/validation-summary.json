@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 6,
+  "bank": "PASS functions=5 pairs=20000 failures=0 bad_stack=0",
+  "mutations": "PASS mutations detected=5/5 (por excepcion: 0)",
+  "al_only_children": "AL-ONLY Slot3 samples=4000 al_differences=0 upper24_differences=1219",
+  "comparisons": "EAX completo, traza de llamadas con argumentos y 64 KB de memoria sintética; en 0x00512A00 (retorno bool) solo AL",
+  "al_only_returns": [
+    "0x00512A00"
+  ],
+  "source_sha256": {
+    "source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.h": "f05257ea3f97f8a5fa088bcf4e6810005c8238d689bb6ced35ef165a44ab4f7f",
+    "source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp": "1aeffa0e68590f3754911d7ef72a22d94e87c370468c44f2a7161d1d38ee10d2",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "reversing/Classes/CombiningFilter/check-combining.cpp": "a21b4f1df2a16b9e88be1ab46a90417fe7591aca7bd0626437e7cf0ed8c770db",
+    "reversing/Classes/CombiningFilter/combining-fixture.h": "6fe87685e80d4cb601da7b2cbd5b454b6fad30541d00ab304977fada1ef22cfe"
+  }
+}

@@ -99,6 +99,24 @@
     <ClCompile Include="..\source\hooks\RageFixtureProbe.cpp" />
     <ClCompile Include="..\source\hooks\RageStubsProbe.cpp" />
     <ClCompile Include="..\source\hooks\RageWriteProbe.cpp" />
+    <ClCompile Include="..\source\core\GameAbi.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsBatch1.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch1.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\rmptfx\ptxTimeLine.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\shaderMaterial\rageShaderMaterialGroup.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\animExprData\crExpressionProcessor\ExpressionFilter.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\cranimation\crWeightSet.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtMotionTree.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtFrameBufferDynamic.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\external\ART\AgentComponentsManager.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\external\ART\AssetManager.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\frontend\CMediaStreamReaderCallback.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsBatch2.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch2.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\grpostfx\CPostFX.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtComposerOptimizedData.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtComposerOptimized\CombiningFilter.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtObserverFunctor.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -1,32 +1,32 @@
-﻿{
-    "date":  "2026-12-31T19:51:34.7404489-06:00",
-    "passed":  true,
-    "comparisons":  62976,
-    "failures":  0,
-    "scope":  "copied original bytes, masked x87 exceptions, all four rounding modes, three precision modes, DAZ/FTZ, float edge cases, alias offsets -20 through +20; not in-game",
-    "in_game":  false,
-    "implementation_kind":  "C++ reconstruction with x87 loads compiled /arch:IA32",
-    "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "implementation_sha256":  "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
-    "test_sha256":  "656637c787c4e33a77dbd808c731709a6a712aee2556c1998a4fe8b38e5a4515",
-    "comparison_exe_sha256":  "b0aa3aab4fc61062da60215eba1cf5a9df236c787a1d7308c087a3a7357ffd20",
-    "compiler":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231",
-    "entries":  [
-                    {
-                        "slot":  79,
-                        "rva":  "0x005c1d90",
-                        "destination":  "0xec0",
-                        "bytes":  "8b 44 24 04 d9 00 f3 0f 10 40 04 f3 0f 10 48 08 d9 99 c0 0e 00 00 f3 0f 11 81 c4 0e 00 00 f3 0f 11 89 c8 0e 00 00 d9 40 0c d9 99 cc 0e 00 00 c2 04 00",
-                        "body_size":  50,
-                        "stack_cleanup":  4
-                    },
-                    {
-                        "slot":  80,
-                        "rva":  "0x005c1dd0",
-                        "destination":  "0xed0",
-                        "bytes":  "8b 44 24 04 d9 00 f3 0f 10 40 04 f3 0f 10 48 08 d9 99 d0 0e 00 00 f3 0f 11 81 d4 0e 00 00 f3 0f 11 89 d8 0e 00 00 d9 40 0c d9 99 dc 0e 00 00 c2 04 00",
-                        "body_size":  50,
-                        "stack_cleanup":  4
-                    }
-                ]
+{
+  "date": "2026-12-31T20:58:51.1210867-06:00",
+  "passed": true,
+  "comparisons": 62976,
+  "failures": 0,
+  "scope": "copied original bytes, masked x87 exceptions, all four rounding modes, three precision modes, DAZ/FTZ, float edge cases, alias offsets -20 through +20; not in-game",
+  "in_game": false,
+  "implementation_kind": "C++ reconstruction with x87 loads compiled /arch:IA32",
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "implementation_sha256": "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
+  "test_sha256": "656637c787c4e33a77dbd808c731709a6a712aee2556c1998a4fe8b38e5a4515",
+  "comparison_exe_sha256": "4077ba4649db0da72855d8f52f47d07dfee567f9d9b1646c7b29bdb460c20e3f",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231",
+  "entries": [
+    {
+      "slot": 79,
+      "rva": "0x005c1d90",
+      "destination": "0xec0",
+      "bytes": "8b 44 24 04 d9 00 f3 0f 10 40 04 f3 0f 10 48 08 d9 99 c0 0e 00 00 f3 0f 11 81 c4 0e 00 00 f3 0f 11 89 c8 0e 00 00 d9 40 0c d9 99 cc 0e 00 00 c2 04 00",
+      "body_size": 50,
+      "stack_cleanup": 4
+    },
+    {
+      "slot": 80,
+      "rva": "0x005c1dd0",
+      "destination": "0xed0",
+      "bytes": "8b 44 24 04 d9 00 f3 0f 10 40 04 f3 0f 10 48 08 d9 99 d0 0e 00 00 f3 0f 11 81 d4 0e 00 00 f3 0f 11 89 d8 0e 00 00 d9 40 0c d9 99 dc 0e 00 00 c2 04 00",
+      "body_size": 50,
+      "stack_cleanup": 4
+    }
+  ]
 }

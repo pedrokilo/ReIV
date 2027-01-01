@@ -10,25 +10,25 @@
 
 | Medida | Funciones |
 | --- | ---: |
-| Desconocidas de partida | 30755 |
-| Asignadas a una clase | 3226 (10.5 %) |
-| - confianza alta | 1632 |
-| - confianza media | 261 |
-| - confianza baja | 1333 |
-| Siguen sin clase | 27529 |
+| Desconocidas de partida | 30729 |
+| Asignadas a una clase | 3208 (10.4 %) |
+| - confianza alta | 1617 |
+| - confianza media | 260 |
+| - confianza baja | 1331 |
+| Siguen sin clase | 27521 |
 | Compartidas entre jerarquias sin base comun (no asignadas) | 695 |
 | Con llamadores incompatibles o mayores que la clase (no asignadas) | 2 |
 
-Total asignadas (incluidas las que ya tenian propietario): 12538 de 44766; clases con alguna funcion propia: 2246 de 4016.
+Total asignadas (incluidas las que ya tenian propietario): 12546 de 44766; clases con alguna funcion propia: 2246 de 4016.
 
 ## Por evidencia
 
 | Evidencia | Alta | Media | Baja | De ellas desconocidas |
 | --- | ---: | ---: | ---: | ---: |
 | vtable | 9091 | 94 | 0 | 0 |
-| ctor_dtor | 1655 | 0 | 0 | 1617 |
-| this_llamada | 0 | 262 | 1358 | 1592 |
-| registro_previo | 76 | 0 | 0 | 15 |
+| ctor_dtor | 1655 | 0 | 0 | 1602 |
+| this_llamada | 0 | 261 | 1356 | 1589 |
+| registro_previo | 87 | 0 | 0 | 15 |
 | cadena | 0 | 0 | 2 | 2 |
 
 ## Criterios
@@ -47,35 +47,35 @@ Filtro: sin plantillas, 3-25 funciones propias, 150-2500 bytes, ninguna reconstr
 | # | Clase | Base | V / no V | Alta | Bytes | x87 | Llamadas | Campos this / nombrados | Bases pend. (B) | Derivadas | Hermanas aptas |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
 | 1 | CNetObjPlayer::CNetObjPlayerSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 232 | 0 | 0 | 5 / 0 | 41 | 0 | 4 |
-| 2 | rage::rageShaderMaterialGroup |  | 2 / 1 | 3 | 153 | 0 | 5 | 6 / 0 | 0 | 0 | 16 |
-| 3 | rage::ptxTimeLine |  | 2 / 1 | 3 | 182 | 0 | 4 | 4 / 0 | 0 | 0 | 16 |
-| 4 | rage::crExpressionProcessor::ExpressionFilter | rage::crFrameFilter | 3 / 0 | 3 | 249 | 0 | 1 | 1 / 0 | 66 | 0 | 0 |
-| 5 | CNetObjObject::CNetObjObjectSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 286 | 0 | 0 | 20 / 0 | 41 | 0 | 4 |
-| 6 | rage::crmtComposerOptimizedData | rage::crmtComposerData | 2 / 1 | 3 | 225 | 0 | 3 | 15 / 0 | 118 | 0 | 0 |
-| 7 | rage::crWeightSet | rage::datBase | 1 / 3 | 3 | 247 | 0 | 3 | 7 / 0 | 41 | 0 | 6 |
-| 8 | rage::CPostFX | rage::datBase | 1 / 2 | 3 | 317 | 0 | 5 | 34 / 46 | 41 | 0 | 6 |
-| 9 | rage::crmtComposerOptimized::CombiningFilter | rage::crFrameFilters<8,0> | 2 / 1 | 3 | 210 | 0 | 3 | 5 / 0 | 246 | 0 | 0 |
-| 10 | rage::crmtObserverFunctor | rage::crmtObserver | 2 / 2 | 4 | 254 | 0 | 4 | 6 / 0 | 125 | 1 | 0 |
-| 11 | rage::crmtMotionTree | rage::atReferenceCounter | 1 / 3 | 3 | 222 | 0 | 6 | 8 / 0 | 66 | 0 | 0 |
-| 12 | ART::AgentComponentsManager | ART::SegmentLoader | 3 / 0 | 3 | 258 | 0 | 5 | 2 / 0 | 41 | 0 | 1 |
-| 13 | rage::crmtRequestExtrapolate | rage::crmtRequestSource<1> | 3 / 1 | 4 | 226 | 2 | 5 | 10 / 0 | 102 | 0 | 0 |
-| 14 | rage::crmtFrameBufferDynamic | rage::crmtFrameBuffer | 3 / 0 | 3 | 279 | 0 | 9 | 3 / 0 | 41 | 0 | 0 |
-| 15 | rage::crmtRequestFrame | rage::crmtRequest | 3 / 2 | 5 | 292 | 0 | 8 | 6 / 0 | 102 | 0 | 1 |
-| 16 | rage::audWrapperSound | rage::audSound | 2 / 2 | 4 | 262 | 0 | 2 | 4 / 0 | 795 | 0 | 19 |
-| 17 | CMediaStreamReaderCallback | IWMReaderCallback | 5 / 2 | 7 | 376 | 0 | 7 | 2 / 0 | 0 | 0 | 0 |
-| 18 | rage::rlGamespy | rage::netVSocket | 2 / 1 | 3 | 268 | 0 | 10 | 5 / 0 | 215 | 0 | 0 |
-| 19 | ART::AssetManager | ART::SegmentLoader | 3 / 1 | 4 | 352 | 0 | 8 | 4 / 0 | 41 | 0 | 1 |
-| 20 | rage::audVariableCurveSound | rage::audSound | 2 / 1 | 3 | 297 | 0 | 6 | 6 / 0 | 795 | 0 | 19 |
-| 21 | rage::crmtRequestAddSubtract | rage::crmtRequestSource<2> | 3 / 2 | 5 | 363 | 2 | 10 | 8 / 0 | 102 | 0 | 1 |
-| 22 | rage::crCreatureComponentExtraDofs | rage::crCreatureComponent | 9 / 0 | 9 | 388 | 0 | 12 | 4 / 0 | 66 | 0 | 1 |
-| 23 | rage::grcIndexBufferD3D | rage::grcIndexBuffer | 6 / 1 | 7 | 376 | 0 | 15 | 7 / 0 | 116 | 0 | 0 |
-| 24 | rage::crmtRequestBlend | rage::crmtRequestSource<2> | 3 / 2 | 5 | 442 | 4 | 10 | 11 / 0 | 102 | 0 | 1 |
-| 25 | rage::crmtRequestAnimation | rage::crmtRequest | 3 / 2 | 5 | 469 | 4 | 11 | 10 / 0 | 102 | 0 | 1 |
-| 26 | CPedIntelligenceNY | CPedIntelligence | 7 / 0 | 7 | 454 | 2 | 17 | 2 / 1 | 63 | 0 | 0 |
-| 27 | rage::parStreamOutXml | rage::parStreamOut | 6 / 0 | 6 | 617 | 0 | 19 | 5 / 0 | 41 | 0 | 1 |
-| 28 | CVehicleFactoryNY | CVehicleFactory | 5 / 0 | 5 | 594 | 4 | 15 | 0 / 0 | 372 | 0 | 0 |
-| 29 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2893 | 0 | 0 |
-| 30 | rage::ProceduralTextureVerletWater | rage::ProceduralTexture | 6 / 0 | 6 | 787 | 2 | 16 | 9 / 0 | 103 | 0 | 0 |
+| 2 | rage::crFrame |  | 3 / 2 | 5 | 201 | 0 | 5 | 5 / 0 | 0 | 1 | 13 |
+| 3 | rage::rmPtfxShader |  | 2 / 1 | 3 | 188 | 0 | 5 | 5 / 0 | 0 | 0 | 13 |
+| 4 | CNetObjObject::CNetObjObjectSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 286 | 0 | 0 | 20 / 0 | 41 | 0 | 4 |
+| 5 | rage::crmtRequestExtrapolate | rage::crmtRequestSource<1> | 3 / 1 | 4 | 226 | 2 | 5 | 10 / 0 | 102 | 0 | 0 |
+| 6 | rage::grmShaderPreset | rage::datBase | 1 / 2 | 3 | 262 | 0 | 8 | 6 / 0 | 41 | 0 | 4 |
+| 7 | rage::crmtRequestFrame | rage::crmtRequest | 3 / 2 | 5 | 292 | 0 | 8 | 6 / 0 | 102 | 0 | 1 |
+| 8 | rage::audWrapperSound | rage::audSound | 2 / 2 | 4 | 262 | 0 | 2 | 4 / 0 | 795 | 0 | 19 |
+| 9 | rage::rlGamespy | rage::netVSocket | 2 / 1 | 3 | 268 | 0 | 10 | 5 / 0 | 215 | 0 | 0 |
+| 10 | rage::ptxRulePropList | rage::datBase | 3 / 1 | 4 | 256 | 0 | 18 | 2 / 0 | 41 | 2 | 4 |
+| 11 | rage::audVariableCurveSound | rage::audSound | 2 / 1 | 3 | 297 | 0 | 6 | 6 / 0 | 795 | 0 | 19 |
+| 12 | rage::crmtRequestAddSubtract | rage::crmtRequestSource<2> | 3 / 2 | 5 | 363 | 2 | 10 | 8 / 0 | 102 | 0 | 1 |
+| 13 | rage::crCreatureComponentExtraDofs | rage::crCreatureComponent | 9 / 0 | 9 | 388 | 0 | 12 | 4 / 0 | 66 | 0 | 1 |
+| 14 | rage::grcIndexBufferD3D | rage::grcIndexBuffer | 6 / 1 | 7 | 376 | 0 | 15 | 7 / 0 | 116 | 0 | 0 |
+| 15 | rage::crmtRequestBlend | rage::crmtRequestSource<2> | 3 / 2 | 5 | 442 | 4 | 10 | 11 / 0 | 102 | 0 | 1 |
+| 16 | rage::crmtRequestAnimation | rage::crmtRequest | 3 / 2 | 5 | 469 | 4 | 11 | 10 / 0 | 102 | 0 | 1 |
+| 17 | CPedIntelligenceNY | CPedIntelligence | 7 / 0 | 7 | 454 | 2 | 17 | 2 / 1 | 63 | 0 | 0 |
+| 18 | rage::parStreamOutXml | rage::parStreamOut | 6 / 0 | 6 | 617 | 0 | 19 | 5 / 0 | 41 | 0 | 1 |
+| 19 | CVehicleFactoryNY | CVehicleFactory | 5 / 0 | 5 | 594 | 4 | 15 | 0 / 0 | 372 | 0 | 0 |
+| 20 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2893 | 0 | 0 |
+| 21 | rage::ProceduralTextureVerletWater | rage::ProceduralTexture | 6 / 0 | 6 | 787 | 2 | 16 | 9 / 0 | 103 | 0 | 0 |
+| 22 | CParseDummyPed | CParseDynamicEntity | 6 / 1 | 6 | 706 | 0 | 23 | 1 / 0 | 208 | 0 | 0 |
+| 23 | ART::Rockstar::NmRsCBUDynamicBalancer | ART::Rockstar::CBUTaskBase | 6 / 0 | 6 | 771 | 6 | 19 | 23 / 0 | 102 | 0 | 6 |
+| 24 | ART::Rockstar::NmRsCBUHighFall | ART::Rockstar::CBUTaskBase | 5 / 0 | 5 | 927 | 0 | 29 | 20 / 0 | 102 | 0 | 6 |
+| 25 | CReplayButton | CReplayWidget | 3 / 3 | 5 | 852 | 8 | 24 | 15 / 0 | 31 | 0 | 0 |
+| 26 | rage::ptxSpriteRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 763 | 18 | 21 | 18 / 0 | 101 | 0 | 1 |
+| 27 | rage::crmtRequestAddN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 416 | 0 | 1 |
+| 28 | rage::crmtRequestBlendN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 416 | 0 | 1 |
+| 29 | rage::netBandwidthRecorder | rage::netPacketRecorder | 4 / 0 | 4 | 668 | 43 | 0 | 11 / 0 | 41 | 0 | 0 |
+| 30 | rage::ptxModelRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 794 | 20 | 23 | 20 / 0 | 101 | 0 | 1 |
 
 ## 30 clases con mas funciones propias
 

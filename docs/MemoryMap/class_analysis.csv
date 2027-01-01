@@ -1,8 +1,8 @@
 class,bases,virtual_own,nonvirtual_own,high,medium,low,reconstructed,bytes,x87,external_calls,indirect_calls,this_offsets,named_fields,size,slots,slots_resolved,pending_base_bytes,derived,functions
 ART::APILogger,,1,0,1,0,0,0,41,0,0,1,0,0,,2,1,0,1,0x005d4f10:A:vtable:v
 ART::ARTFeedbackInterface,,1,1,2,0,0,0,38,0,1,0,0,0,,7,1,0,1,0x00c70e40:A:vtable:v 0x00c71920:A:ctor_dtor
-ART::AgentComponentsManager,ART::SegmentLoader,3,0,3,0,0,0,258,0,1,4,2,0,,3,3,41,0,0x005d7090:A:vtable:v 0x005d70f0:A:vtable:v 0x005d7160:A:vtable:v
-ART::AssetManager,ART::SegmentLoader,3,1,4,0,0,0,352,0,1,7,4,0,,3,3,41,0,0x005d7b90:A:vtable:v 0x005d7bc0:A:ctor_dtor 0x005d7c40:A:vtable:v 0x005d7cb0:A:vtable:v
+ART::AgentComponentsManager,ART::SegmentLoader,3,0,3,0,0,3,258,0,1,4,2,0,,3,3,41,0,0x005d7090:A:vtable:v 0x005d70f0:A:vtable:v 0x005d7160:A:vtable:v
+ART::AssetManager,ART::SegmentLoader,3,1,4,0,0,4,352,0,1,7,4,0,,3,3,41,0,0x005d7b90:A:vtable:v 0x005d7bc0:A:ctor_dtor 0x005d7c40:A:vtable:v 0x005d7cb0:A:vtable:v
 ART::Engine,,1,0,1,0,0,0,41,0,0,1,0,0,,8,1,0,1,0x005fdca0:A:vtable:v
 ART::IncomingTransformProcessor,,1,0,1,0,0,0,41,0,0,1,0,0,,4,1,0,1,0x005e0ad0:A:vtable:v
 ART::MemoryManager,,1,0,1,0,0,0,41,0,0,1,0,0,,1,1,0,0,0x005d6fc0:A:vtable:v
@@ -438,7 +438,7 @@ CLoader,,1,0,1,0,0,0,31,0,1,0,0,0,,16,1,0,1,0x00897d60:A:vtable:v
 CLoaderDirect,CLoader,12,7,12,0,7,0,2853,16,54,11,15,0,0x3148,16,13,31,0,0x00c569e0:A:vtable:v 0x00c569f0:A:vtable:v 0x00c56a20:A:vtable:v 0x00c56be0:A:vtable:v 0x00c56c50:A:vtable:v 0x00c56c80:A:vtable:v 0x00c56c90:A:vtable:v 0x00c56cc0:A:vtable:v 0x00c56da0:B:this_llamada_r2 0x00c56e00:B:this_llamada_r2 0x00c571d0:B:this_llamada_r3 0x00c573b0:B:this_llamada 0x00c57430:A:vtable:v 0x00c574d0:B:this_llamada 0x00c575a0:B:this_llamada_r2 0x00c575d0:B:this_llamada 0x00c57730:A:vtable:v 0x00c57790:A:vtable:v 0x00c57830:A:vtable:v
 CLockRenderTargetDC,CBaseDC,1,1,2,0,0,0,108,0,0,1,5,0,0x18,6,1,41,0,0x007be860:A:ctor_dtor 0x007be8c0:A:vtable:v
 CMarkAsNoLongerNeededEvent,CNetworkEvent,4,0,4,0,0,0,276,0,6,0,3,0,,24,7,120,0,0x0048a630:A:vtable:v 0x00491c20:A:vtable:v 0x00491ca0:A:vtable:v 0x00491d00:A:vtable:v
-CMediaStreamReaderCallback,IWMReaderCallback;IWMStatusCallback;IUnknown,5,2,7,0,0,0,376,0,4,3,2,0,0xC,5,5,0,0,0x00b4d280:A:ctor_dtor 0x00b4d290:A:vtable:v 0x00b4d2e0:A:vtable:v 0x00b4dc30:A:vtable:v 0x00b4dc70:A:vtable:v 0x00b4e2f0:A:ctor_dtor 0x00b4e310:A:vtable:v
+CMediaStreamReaderCallback,IWMReaderCallback;IWMStatusCallback;IUnknown,5,2,7,0,0,7,376,0,4,3,2,0,0xC,5,5,0,0,0x00b4d280:A:ctor_dtor 0x00b4d290:A:vtable:v 0x00b4d2e0:A:vtable:v 0x00b4dc30:A:vtable:v 0x00b4dc70:A:vtable:v 0x00b4e2f0:A:ctor_dtor 0x00b4e310:A:vtable:v
 CMedicTaskInfo,CTargetTaskInfo;CTaskInfo,7,3,10,0,0,0,1103,0,38,2,3,0,,17,9,577,0,0x009a0bc0:A:ctor_dtor 0x009a0bf0:A:ctor_dtor 0x009a0c50:A:ctor_dtor 0x009a0c90:A:vtable:v 0x009a0da0:A:vtable:v 0x009a0e10:A:vtable:v 0x009a0e40:A:vtable:v 0x009a0ed0:A:vtable:v 0x009a1020:A:vtable:v 0x009a9730:A:vtable:v
 CMeleeTaskInfo,CTargetTaskInfo;CTaskInfo,7,3,9,0,1,0,317,0,6,0,1,0,,17,9,577,0,0x009a03f0:B:this_llamada 0x009a1030:A:ctor_dtor 0x009a1050:A:ctor_dtor 0x009a1070:A:vtable:v 0x009a10a0:A:vtable:v 0x009a10c0:A:vtable:v 0x009a10e0:A:vtable:v 0x009a1110:A:vtable:v 0x009a1140:A:vtable:v 0x009a9520:A:vtable:v
 CMessageBuffer,rage::datBitBuffer,1,1,2,0,0,0,87,0,0,1,7,0,,3,1,0,1,0x00492660:A:ctor_dtor 0x00496800:A:vtable:v
@@ -1255,7 +1255,7 @@ crFrameFilterBoneMask,rage::crFrameFilter;rage::atReferenceCounter;rage::datBase
 crmtManagerChannel,rage::crmtManagerMixer;rage::crmtManager,5,3,7,1,0,0,1131,0,35,4,11,0,,9,8,573,1,0x0050c3b0:M:this_llamada 0x009ed7d0:A:ctor_dtor 0x009ed810:A:vtable:v 0x009ed8d0:A:vtable:v 0x009ee4f0:A:ctor_dtor 0x009ee5a0:A:vtable:v 0x009eea90:A:vtable:v 0x009eebd0:A:vtable:v
 crmtManagerPriority,crmtManagerChannel;rage::crmtManagerMixer;rage::crmtManager,4,0,4,0,0,0,220,0,3,0,5,0,,9,8,1454,0,0x009ed8f0:A:vtable:v 0x009ee620:A:vtable:v 0x009eecb0:A:vtable:v 0x009eecf0:A:vtable:v
 crmtManagerPriority::crFrameFilterWeightCorrection,rage::crFrameFilterN;rage::atReferenceCounter;rage::datBase,3,0,3,0,0,0,365,0,1,0,1,0,,7,5,81,0,0x009eb110:A:vtable:v 0x009eb120:A:vtable:v 0x009eb260:A:vtable:v
-crmtObserverFunctorNoRefCount,rage::crmtObserverFunctor;rage::crmtObserver;rage::atReferenceCounter;rage::datBase,1,0,1,0,0,0,30,0,1,0,0,0,,4,2,231,0,0x009ebb70:A:vtable:v
+crmtObserverFunctorNoRefCount,rage::crmtObserverFunctor;rage::crmtObserver;rage::atReferenceCounter;rage::datBase,1,0,1,0,0,0,30,0,1,0,0,0,,4,2,125,0,0x009ebb70:A:vtable:v
 crmtObserverPooledObject,rage::crmtObserver;rage::atReferenceCounter;rage::datBase,1,0,1,0,0,0,33,0,1,0,0,0,,4,3,125,0,0x00a4dc70:A:vtable:v
 exception,,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,
 fiDeviceLiveContent,rage::fiDeviceLocal;rage::fiDevice,7,3,7,1,2,0,862,0,8,7,0,0,0x4C,32,24,2837,0,0x00813620:A:vtable:v 0x00bbe840:M:this_llamada 0x00bbe890:B:this_llamada 0x00bbe8e0:A:vtable:v 0x00bbe970:A:vtable:v 0x00bbea30:A:vtable:v 0x00bbeb00:A:vtable:v 0x00bbecc0:B:this_llamada 0x00bbece0:A:vtable:v 0x00bbed70:A:vtable:v
@@ -1279,7 +1279,7 @@ rage::AutoIdDescriptor_T<rage::snEvent>,rage::AutoIdDescriptor,1,0,1,0,0,0,63,0,
 rage::CBaseStreamReader,,1,0,1,0,0,0,31,0,1,0,0,0,,10,1,0,2,0x00cf5b20:A:vtable:v
 rage::CMsgPlayerIsTyping::AutoIdDesc__,rage::AutoIdDescriptor_T<rage::netMessage>;rage::AutoIdDescriptor,0,0,0,0,0,0,0,0,0,0,0,0,,1,1,104,0,
 rage::CMsgTextMessage::AutoIdDesc__,rage::AutoIdDescriptor_T<rage::netMessage>;rage::AutoIdDescriptor,0,0,0,0,0,0,0,0,0,0,0,0,,1,1,104,0,
-rage::CPostFX,rage::datBase,1,2,3,0,0,0,317,0,4,1,34,46,0x390,1,1,41,0,0x00882590:A:ctor_dtor 0x00882b70:A:ctor_dtor 0x00882c70:A:vtable:v
+rage::CPostFX,rage::datBase,1,2,3,0,0,3,317,0,4,1,34,46,0x390,1,1,41,0,0x00882590:A:ctor_dtor 0x00882b70:A:ctor_dtor 0x00882c70:A:vtable:v
 rage::CWMStreamReader,rage::CBaseStreamReader,9,3,10,0,2,0,1651,5,14,31,11,0,0x200B8,10,10,31,0,0x00cf6620:A:vtable:v 0x00cf6670:A:vtable:v 0x00cf67f0:B:this_llamada_r2 0x00cf68f0:A:vtable:v 0x00cf6910:A:vtable:v 0x00cf6930:A:vtable:v 0x00cf6990:A:vtable:v 0x00cf69c0:A:ctor_dtor 0x00cf6a10:A:vtable:v 0x00cf6a20:A:vtable:v 0x00cf6a30:B:this_llamada 0x00cf6d00:A:vtable:v
 rage::CurveNurbsBlendFunctionConst,rage::datBase,0,0,0,0,0,0,0,0,0,0,0,0,,1,0,41,0,
 rage::CurveNurbsKnot,rage::datBase,0,0,0,0,0,0,0,0,0,0,0,0,,1,0,41,0,
@@ -1440,7 +1440,7 @@ rage::crCreatureComponentExtraDofs,rage::crCreatureComponent,9,0,9,0,0,0,388,0,6
 rage::crCreatureComponentMover,rage::crCreatureComponent,9,0,9,0,0,0,636,0,13,1,16,0,,12,10,66,0,0x0059f3d0:A:vtable:v 0x0059f430:A:vtable:v 0x0059f450:A:vtable:v 0x0059f460:A:vtable:v 0x0059f4a0:A:vtable:v 0x0059f5e0:A:vtable:v 0x0059f650:A:vtable:v 0x0059f670:A:vtable:v 0x0059f680:A:vtable:v
 rage::crCreatureComponentSkeleton,rage::crCreatureComponent,7,0,7,0,0,0,345,0,8,1,5,0,,12,9,66,0,0x0059f780:A:vtable:v 0x0059f7d0:A:vtable:v 0x0059f7e0:A:vtable:v 0x0059f830:A:vtable:v 0x0059f880:A:vtable:v 0x0059f8a0:A:vtable:v 0x0059f8d0:A:vtable:v
 rage::crExpressionProcessor,rage::atReferenceCounter;rage::datBase,1,1,2,0,0,0,108,0,0,2,6,0,,3,3,66,1,0x0050e900:A:ctor_dtor 0x0050e940:A:vtable:v
-rage::crExpressionProcessor::ExpressionFilter,rage::crFrameFilter;rage::atReferenceCounter;rage::datBase,3,0,3,0,0,0,249,0,0,1,1,0,,5,5,66,0,0x0050ecc0:A:vtable:v 0x0050ecf0:A:vtable:v 0x0050ed70:A:vtable:v
+rage::crExpressionProcessor::ExpressionFilter,rage::crFrameFilter;rage::atReferenceCounter;rage::datBase,3,0,3,0,0,3,249,0,0,1,1,0,,5,5,66,0,0x0050ecc0:A:vtable:v 0x0050ecf0:A:vtable:v 0x0050ed70:A:vtable:v
 rage::crFrame,,3,2,5,0,0,0,201,0,2,3,5,0,,3,3,0,1,0x0058c850:A:ctor_dtor 0x0058c870:A:vtable:v 0x0058c9c0:A:ctor_dtor 0x0058da30:A:vtable:v 0x0058da40:A:vtable:v
 rage::crFrameBuffer,rage::crFrame,2,3,4,1,0,0,402,0,5,6,13,1,,3,2,81,0,0x0058ca70:M:this_llamada 0x0058da60:A:vtable:v 0x009eb080:A:vtable:v 0x009eb2c0:A:ctor_dtor 0x009eb310:A:ctor_dtor
 rage::crFrameDof,,1,0,1,0,0,0,41,0,0,1,0,0,,12,1,0,4,0x005879e0:A:vtable:v
@@ -1451,25 +1451,25 @@ rage::crFrameDofVector3,rage::crFrameDof,11,1,12,0,0,0,1230,23,2,2,9,0,,14,12,41
 rage::crFrameFilter,rage::atReferenceCounter;rage::datBase,0,1,1,0,0,0,17,0,0,0,2,0,,5,2,66,5,0x0059bc60:A:ctor_dtor
 rage::crFrameFilterMover,rage::crFrameFilter;rage::atReferenceCounter;rage::datBase,1,1,2,0,0,0,131,0,0,0,6,0,,5,3,66,0,0x0059bcc0:A:ctor_dtor 0x0059bd40:A:vtable:v
 rage::crFrameFilterN,rage::atReferenceCounter;rage::datBase,1,1,2,0,0,0,31,0,0,0,1,0,,7,3,66,1,0x0059bc90:A:ctor_dtor 0x0059bcb0:A:vtable:v
-"rage::crFrameFilters<8,0>",rage::crFrameFilter;rage::atReferenceCounter;rage::datBase,3,0,3,0,0,0,180,0,0,3,3,0,,5,5,66,1,0x005129d0:A:vtable:v 0x00513360:A:vtable:v 0x005133b0:A:vtable:v
+"rage::crFrameFilters<8,0>",rage::crFrameFilter;rage::atReferenceCounter;rage::datBase,3,0,3,0,0,2,180,0,0,3,3,0,,5,5,66,1,0x005129d0:A:vtable:v 0x00513360:A:vtable:v 0x005133b0:A:vtable:v
 rage::crJointData,rage::datBase,1,0,1,0,0,0,6,0,0,0,0,0,,2,1,41,0,0x00658f70:A:vtable:v
 rage::crJointDataFile,,2,0,2,0,0,0,69,0,1,1,2,0,,2,2,0,0,0x00642cd0:A:vtable:v 0x00642ce0:A:vtable:v
 rage::crMiniHeapAllocator,rage::sysMemAllocator,4,0,4,0,0,0,381,0,2,0,0,0,,29,7,103,0,0x0058b660:A:vtable:v 0x0058b7a0:A:vtable:v 0x0058b7c0:A:vtable:v 0x0058b7e0:A:vtable:v
-rage::crWeightSet,rage::datBase,1,3,3,0,1,0,247,0,2,1,7,0,0x18,1,1,41,0,0x0059a8e0:A:ctor_dtor 0x0059a910:A:vtable:v 0x0059a940:A:ctor_dtor 0x0059aa00:B:this_llamada
+rage::crWeightSet,rage::datBase,1,4,5,0,0,5,369,0,1,4,7,0,0x18,1,1,41,0,0x0059a8e0:A:ctor_dtor 0x0059a910:A:vtable:v 0x0059a940:A:ctor_dtor 0x0059a980:A:registro_previo 0x0059aa00:A:registro_previo
 rage::crmfAngle,,2,0,2,0,0,0,54,2,0,1,1,0,,2,2,0,1,0x0050a6f0:A:vtable:v 0x0050a720:A:vtable:v
 rage::crmfAngleRadians,rage::crmfAngle,0,0,0,0,0,0,0,0,0,0,0,0,,2,2,54,0,
 rage::crmtComposer,rage::crmtIterator,7,0,7,0,0,0,483,0,4,8,11,0,,29,8,215,1,0x00511cf0:A:vtable:v 0x00514220:A:vtable:v 0x00514340:A:vtable:v 0x00514380:A:vtable:v 0x005143d0:A:vtable:v 0x005143f0:A:vtable:v 0x005144f0:A:vtable:v
-rage::crmtComposerData,,3,1,4,0,0,0,238,0,1,4,7,0,,3,3,0,1,0x005099a0:A:vtable:v 0x005099d0:A:ctor_dtor 0x00509a50:A:vtable:v 0x00509b90:A:vtable:v
+rage::crmtComposerData,,3,1,4,0,0,1,238,0,1,4,7,0,,3,3,0,1,0x005099a0:A:vtable:v 0x005099d0:A:ctor_dtor 0x00509a50:A:vtable:v 0x00509b90:A:vtable:v
 rage::crmtComposerOptimized,rage::crmtComposer;rage::crmtIterator,32,6,32,3,3,0,4299,24,53,36,13,0,,34,34,698,0,0x00511d10:A:vtable:v 0x00511d40:A:vtable:v 0x00511d90:A:vtable:v 0x00511da0:A:vtable:v 0x00511de0:A:vtable:v 0x00511e10:A:vtable:v 0x00511e60:A:vtable:v 0x00511ee0:A:vtable:v 0x00511f80:A:vtable:v 0x00512020:A:vtable:v 0x005120c0:A:vtable:v 0x00512130:A:vtable:v 0x00512200:A:vtable:v 0x00512270:A:vtable:v 0x00512340:A:vtable:v 0x005123b0:A:vtable:v 0x00512450:A:vtable:v 0x005124b0:A:vtable:v 0x00512510:A:vtable:v 0x00512540:A:vtable:v 0x00512560:A:vtable:v 0x00512590:A:vtable:v 0x005125e0:A:vtable:v 0x00512620:A:vtable:v 0x00512650:A:vtable:v 0x00512670:A:vtable:v 0x005126f0:A:vtable:v 0x00512ab0:M:this_llamada 0x00512af0:A:vtable:v 0x00512b10:B:this_llamada 0x00513060:A:vtable:v 0x005130c0:A:vtable:v 0x00513160:A:vtable:v 0x005132e0:A:vtable:v 0x00514810:M:this_llamada 0x00514940:M:this_llamada 0x00514ab0:B:this_llamada 0x00514e70:B:this_llamada
-rage::crmtComposerOptimized::CombiningFilter,"rage::crFrameFilters<8,0>;rage::crFrameFilter;rage::atReferenceCounter;rage::datBase",2,1,3,0,0,0,210,0,1,2,5,0,,5,5,246,0,0x00512990:A:ctor_dtor 0x00512a00:A:vtable:v 0x00512a90:A:vtable:v
-rage::crmtComposerOptimizedData,rage::crmtComposerData,2,1,3,0,0,0,225,0,1,2,15,0,,3,3,118,0,0x00509af0:A:vtable:v 0x00509b20:A:ctor_dtor 0x00509bd0:A:vtable:v
+rage::crmtComposerOptimized::CombiningFilter,"rage::crFrameFilters<8,0>;rage::crFrameFilter;rage::atReferenceCounter;rage::datBase",2,1,3,0,0,3,210,0,1,2,5,0,,5,5,138,0,0x00512990:A:ctor_dtor 0x00512a00:A:vtable:v 0x00512a90:A:vtable:v
+rage::crmtComposerOptimizedData,rage::crmtComposerData,2,3,5,0,0,5,442,0,2,4,15,0,,3,3,118,0,0x00509a60:A:registro_previo 0x00509af0:A:vtable:v 0x00509b20:A:ctor_dtor 0x00509bd0:A:vtable:v 0x00514500:A:registro_previo
 rage::crmtFrameBuffer,,1,0,1,0,0,0,41,0,0,1,0,0,,3,1,0,2,0x00513eb0:A:vtable:v
-rage::crmtFrameBufferDynamic,rage::crmtFrameBuffer,3,0,3,0,0,0,279,0,2,7,3,0,,3,3,41,0,0x00513ee0:A:vtable:v 0x005140a0:A:vtable:v 0x00514130:A:vtable:v
+rage::crmtFrameBufferDynamic,rage::crmtFrameBuffer,3,1,4,0,0,4,378,0,3,9,3,0,,3,3,41,0,0x00513ee0:A:vtable:v 0x00514030:A:registro_previo 0x005140a0:A:vtable:v 0x00514130:A:vtable:v
 rage::crmtFrameBufferFixed<50>,rage::crmtFrameBuffer,3,6,6,0,3,0,637,0,16,0,2,0,0x414,3,3,41,0,0x009ebbd0:B:this_llamada 0x009ed750:B:this_llamada 0x009ed780:B:this_llamada 0x009ee270:A:ctor_dtor 0x009ee2c0:A:ctor_dtor 0x009ee300:A:vtable:v 0x009ee380:A:vtable:v 0x009ee3f0:A:vtable:v 0x009ee410:A:ctor_dtor
 rage::crmtIterator,,2,0,2,0,0,0,215,0,2,8,0,0,,5,2,0,3,0x00515380:A:vtable:v 0x005155b0:A:vtable:v
 rage::crmtManager,,4,1,5,0,0,0,189,0,1,7,1,0,,5,4,0,3,0x0050c020:A:vtable:v 0x0050c060:A:ctor_dtor 0x0050f490:A:vtable:v 0x0050f4b0:A:vtable:v 0x0050f4d0:A:vtable:v
 rage::crmtManagerMixer,rage::crmtManager,5,1,6,0,0,0,432,0,9,6,2,0,,8,7,157,2,0x0050c010:A:ctor_dtor 0x0050c080:A:vtable:v 0x0050c0b0:A:vtable:v 0x0050c2f0:A:vtable:v 0x0050c3d0:A:vtable:v 0x0050c410:A:vtable:v
-rage::crmtMotionTree,rage::atReferenceCounter;rage::datBase,1,3,3,1,0,0,222,0,1,5,8,0,,3,3,66,0,0x0050cb40:A:ctor_dtor 0x0050cb70:A:vtable:v 0x0050cbb0:A:ctor_dtor 0x0050cc10:M:this_llamada
+rage::crmtMotionTree,rage::atReferenceCounter;rage::datBase,1,3,4,0,0,4,222,0,1,5,8,0,,3,3,66,0,0x0050cb40:A:ctor_dtor 0x0050cb70:A:vtable:v 0x0050cbb0:A:ctor_dtor 0x0050cc10:A:registro_previo
 rage::crmtNode,,4,0,4,0,0,0,229,0,6,2,4,0,,14,4,0,15,0x00510c10:A:vtable:v 0x00510c50:A:vtable:v 0x00510c70:A:vtable:v 0x00516580:A:vtable:v
 rage::crmtNodeAddN,rage::crmtNodeN;rage::crmtNodeParent;rage::crmtNode,3,0,3,0,0,0,253,10,0,5,10,0,,14,9,1048,0,0x00515620:A:vtable:v 0x00515730:A:vtable:v 0x00515740:A:vtable:v
 rage::crmtNodeAddSubtract,rage::crmtNodePair;rage::crmtNodeParent;rage::crmtNode,2,0,2,0,0,0,35,2,0,1,2,0,,15,9,738,0,0x00515920:A:vtable:v 0x00515940:A:vtable:v
@@ -1486,8 +1486,8 @@ rage::crmtNodeN,rage::crmtNodeParent;rage::crmtNode,4,0,4,0,0,0,546,0,2,7,10,0,,
 rage::crmtNodePair,rage::crmtNodeParent;rage::crmtNode,4,0,4,0,0,0,236,0,3,3,7,0,,15,8,502,2,0x00515800:A:vtable:v 0x00515ec0:A:vtable:v 0x00515f10:A:vtable:v 0x00515f30:A:vtable:v
 rage::crmtNodeParent,rage::crmtNode,7,2,8,0,1,0,430,0,8,7,5,0,,14,7,229,11,0x0050ba50:A:vtable:v 0x0050ba60:A:vtable:v 0x0050ba80:A:vtable:v 0x00511140:A:vtable:v 0x00511170:A:ctor_dtor 0x005111c0:A:vtable:v 0x005111f0:A:vtable:v 0x00511270:A:vtable:v 0x00511320:B:this_llamada
 rage::crmtNodeProxy,rage::crmtNode,4,1,5,0,0,0,290,0,6,6,5,0,,14,6,229,0,0x00516390:A:vtable:v 0x005163c0:A:ctor_dtor 0x005164d0:A:vtable:v 0x005164e0:A:vtable:v 0x00516520:A:vtable:v
-rage::crmtObserver,rage::atReferenceCounter;rage::datBase,1,3,3,0,1,0,213,0,0,3,3,0,0x10,4,3,66,3,0x0050b710:A:ctor_dtor 0x0050b730:A:vtable:v 0x0050b770:A:ctor_dtor 0x00510e40:B:this_llamada
-rage::crmtObserverFunctor,rage::crmtObserver;rage::atReferenceCounter;rage::datBase,2,2,4,0,0,0,254,0,0,4,6,0,,4,4,125,1,0x0050b7f0:A:ctor_dtor 0x0050b810:A:vtable:v 0x0050b840:A:ctor_dtor 0x0050b8c0:A:vtable:v
+rage::crmtObserver,rage::atReferenceCounter;rage::datBase,1,3,4,0,0,1,213,0,0,3,3,0,0x10,4,3,66,3,0x0050b710:A:ctor_dtor 0x0050b730:A:vtable:v 0x0050b770:A:ctor_dtor 0x00510e40:A:registro_previo
+rage::crmtObserverFunctor,rage::crmtObserver;rage::atReferenceCounter;rage::datBase,2,6,8,0,0,8,555,0,0,7,6,0,,4,4,125,1,0x0050b7f0:A:ctor_dtor 0x0050b810:A:vtable:v 0x0050b840:A:ctor_dtor 0x0050b8c0:A:vtable:v 0x0050b900:A:registro_previo 0x0050b930:A:registro_previo 0x0050b970:A:registro_previo 0x0050ba00:A:registro_previo
 rage::crmtRequest,,2,1,3,0,0,0,175,0,4,1,5,0,,3,2,0,12,0x0050fe40:A:vtable:v 0x0050fea0:A:vtable:v 0x00511b00:A:ctor_dtor
 rage::crmtRequestAddN,rage::crmtRequestN;rage::crmtRequestSource<32>;rage::crmtRequest,2,2,4,0,0,0,537,32,4,7,29,0,,3,3,416,0,0x0050fbc0:A:ctor_dtor 0x0050fbf0:A:vtable:v 0x0050fc20:A:ctor_dtor 0x0050fcc0:A:vtable:v
 rage::crmtRequestAddSubtract,rage::crmtRequestSource<2>;rage::crmtRequest,3,2,5,0,0,0,363,2,3,7,8,0,,3,3,102,0,0x005118e0:A:vtable:v 0x00511910:A:ctor_dtor 0x00511960:A:ctor_dtor 0x005119c0:A:vtable:v 0x00511a00:A:vtable:v
@@ -1702,10 +1702,10 @@ rage::ptxRulePropList,rage::datBase,3,1,4,0,0,0,256,0,17,1,2,0,,3,3,41,2,0x0055c
 rage::ptxSimpleEmitter,rage::ParseClass<rage::ptxSimpleEmitter>;rage::datBase,1,0,1,0,0,0,6,0,0,0,0,0,,2,1,41,0,0x005458f0:A:vtable:v
 rage::ptxSprite,rage::ptxRule;rage::atReferenceCounter;rage::datBase,18,0,18,0,0,0,12018,108,70,11,60,0,,35,24,229,0,0x00529730:A:vtable:v 0x0055de20:A:vtable:v 0x0055de30:A:vtable:v 0x0055de60:A:vtable:v 0x0055de70:A:vtable:v 0x0055e710:A:vtable:v 0x0055e820:A:vtable:v 0x0055f180:A:vtable:v 0x0055f200:A:vtable:v 0x0055f340:A:vtable:v 0x0055f380:A:vtable:v 0x0055fee0:A:vtable:v 0x0055ff20:A:vtable:v 0x0055ffb0:A:vtable:v 0x005617b0:A:vtable:v 0x00562670:A:vtable:v 0x00566950:A:vtable:v 0x00566970:A:vtable:v
 rage::ptxSpriteRulePropList,rage::ptxRulePropList;rage::datBase,3,0,3,0,0,0,763,18,20,1,18,0,,3,3,101,0,0x0055d710:A:vtable:v 0x0055d9e0:A:vtable:v 0x0055d9f0:A:vtable:v
-rage::ptxTimeLine,,2,1,3,0,0,0,182,0,0,4,4,0,,2,2,0,0,0x0056f960:A:vtable:v 0x0056f970:A:vtable:v 0x00585360:A:ctor_dtor
+rage::ptxTimeLine,,2,1,3,0,0,3,182,0,0,4,4,0,,2,2,0,0,0x0056f960:A:vtable:v 0x0056f970:A:vtable:v 0x00585360:A:ctor_dtor
 rage::ptxgpuRenderSettings,rage::ParseClass<rage::ptxgpuRenderSettings>;rage::datBase,1,1,1,0,1,0,185,0,0,3,0,0,,1,1,41,0,0x005458b0:A:vtable:v 0x00545cd0:B:this_llamada
 rage::rageShaderMaterial,,2,1,3,0,0,0,249,0,1,7,9,0,,2,2,0,0,0x00650490:A:vtable:v 0x006504a0:A:vtable:v 0x006508f0:A:ctor_dtor
-rage::rageShaderMaterialGroup,,2,1,3,0,0,0,153,0,4,1,6,0,,2,2,0,0,0x006707a0:A:vtable:v 0x00670920:A:vtable:v 0x00670950:A:ctor_dtor
+rage::rageShaderMaterialGroup,,2,1,3,0,0,3,153,0,4,1,6,0,,2,2,0,0,0x006707a0:A:vtable:v 0x00670920:A:vtable:v 0x00670950:A:ctor_dtor
 rage::rageShaderMaterialParam,,8,1,9,0,0,0,1208,6,15,27,14,0,,21,8,0,10,0x00661030:A:vtable:v 0x00661040:A:vtable:v 0x006611c0:A:vtable:v 0x006611f0:A:ctor_dtor 0x006612c0:A:vtable:v 0x00661440:A:vtable:v 0x006615c0:A:vtable:v 0x00661630:A:vtable:v 0x00661660:A:vtable:v
 rage::rageShaderMaterialParamBool,rage::rageShaderMaterialParam,15,0,15,0,0,0,5406,0,102,78,3,0,,21,15,1003,0,0x0065f730:A:vtable:v 0x0065f740:A:vtable:v 0x0065f750:A:vtable:v 0x0065f8c0:A:vtable:v 0x0065fa90:A:vtable:v 0x0065faa0:A:vtable:v 0x0065fad0:A:vtable:v 0x0065fb10:A:vtable:v 0x0065fb30:A:vtable:v 0x0065fb50:A:vtable:v 0x0065fb90:A:vtable:v 0x0065fbb0:A:vtable:v 0x0065fbf0:A:vtable:v 0x0065fc70:A:vtable:v 0x00660cb0:A:vtable:v
 rage::rageShaderMaterialParamFloat,rage::rageShaderMaterialParam,14,0,14,0,0,0,5287,17,103,77,5,0,,21,14,1003,0,0x00667150:A:vtable:v 0x00667160:A:vtable:v 0x006672d0:A:vtable:v 0x00667580:A:vtable:v 0x006675a0:A:vtable:v 0x006675d0:A:vtable:v 0x00667620:A:vtable:v 0x00667650:A:vtable:v 0x00667670:A:vtable:v 0x00667690:A:vtable:v 0x006676c0:A:vtable:v 0x00667700:A:vtable:v 0x00667780:A:vtable:v 0x006687b0:A:vtable:v

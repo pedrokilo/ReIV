@@ -3,11 +3,28 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::CPostFX
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class CPostFX;
+struct CPostFXDependencies {
+    void* context;
+    std::uint32_t vtable00D666C8;
+    const std::uint32_t* global00D50398;  // bits de un float constante
+    std::uint8_t* global011E8F10;
+    std::uint8_t* global011E8F12;
+    void (*call00881F20)(void* context, void* self);            // thiscall, miembro de 0xF0 bytes
+    void (*call00882800)(void* context, std::uint32_t value);   // cdecl
+    std::uint64_t (*call005A8A80)(void* context);               // cdecl, EDX:EAX
+    void (*call005B1C10)(void* context, void* memory);          // cdecl, libera
+    void (*call0059BCA0)(void* context, void* self);            // thiscall, destructor de rage::datBase
+};
+class CPostFX {
+public:
+    static void* Construct(void* self, const CPostFXDependencies& deps);                                        // 0x00882B70
+    static void Destruct(void* self, const CPostFXDependencies& deps);                                          // 0x00882590
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const CPostFXDependencies& deps);    // 0x00882C70
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_c3ad12857a2e3741 {

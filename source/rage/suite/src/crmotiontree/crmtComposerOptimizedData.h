@@ -1,13 +1,40 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtComposerOptimizedData
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtComposerOptimizedData;
+struct crmtComposerOptimizedDataDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB6B88;  // la propia
+    std::uint32_t vtable00EB6B78;  // rage::crmtComposerData
+    std::uint32_t vtable00D52950;  // la que queda en cada elemento de 0x34 al destruirlo
+    // Iterador de construcción de vectores, stdcall: (array, tamaño, número, constructor).
+    void (*call00401020)(void* context, void* array, std::uint32_t size, std::uint32_t count, std::uint32_t constructor);
+    std::uint32_t constructor0050A640;  // elementos de 0x30
+    std::uint32_t constructor00512990;  // elementos de 0x34 (CombiningFilter)
+};
+// field_4: puntero a una tabla de punteros; field_8: número de entradas (16 bits).
+// field_C: objeto cuya ranura 2 libera cada entrada.
+// field_1C: 64 elementos de 0x30 enlazados por su offset 4; field_E1C: 64 de 0x34.
+class crmtComposerOptimizedData {
+public:
+    static void* Construct(void* self, const crmtComposerOptimizedDataDependencies& deps);   // 0x00509A60 (this en ESI)
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtComposerOptimizedDataDependencies& deps); // 0x00509AF0
+    // Los retornos reproducen el EAX que deja el original.
+    static std::uint32_t Destruct(void* self, const crmtComposerOptimizedDataDependencies& deps);  // 0x00509B20
+    static std::uint32_t Slot2(void* self);                                                  // 0x00509BD0
+    // De la clase padre rage::crmtComposerData (destructor).
+    static std::uint32_t ParentDestruct(void* self, const crmtComposerOptimizedDataDependencies& deps); // 0x005099D0
+    // Auxiliar sin clase atribuida: original con el subobjeto (this+4) en ESI.
+    static void ReleaseEntries00514500(void* entries);                                       // 0x00514500
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_781a93fe69c34c61 {

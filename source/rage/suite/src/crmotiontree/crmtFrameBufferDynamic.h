@@ -1,13 +1,37 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtFrameBufferDynamic
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtFrameBufferDynamic;
+struct crmtFrameBufferDynamicDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB6FA0;
+    std::uint32_t vtable00D83F34;  // rage::crmtFrameBuffer
+    std::uint32_t vtable00EB94D4;  // el de los nodos que reserva
+    // Importaciones del ejecutable: se leen de la tabla de importación.
+    void (__stdcall* const* deleteCriticalSection)(void*);
+    void (__stdcall* const* enterCriticalSection)(void*);
+    void (__stdcall* const* leaveCriticalSection)(void*);
+    void (*call0058C9C0)(void* context, void* node);  // thiscall
+    // Original: nodo en EDI y tres argumentos en la pila.
+    void (*call0058CAB0)(void* context, void* node, std::uint32_t source, std::uint32_t first, std::uint32_t second);
+};
+// field_4: lista de nodos libres; field_8: lista de nodos en uso; enlace en node+0x14.
+// field_C: CRITICAL_SECTION (se usa si su primera palabra no es cero).
+class crmtFrameBufferDynamic {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtFrameBufferDynamicDependencies& deps);            // 0x00513EE0
+    static void Destroy(void* self, const crmtFrameBufferDynamicDependencies& deps);                  // 0x00514030 (this en ESI)
+    static void* Slot1(void* self, const crmtFrameBufferDynamicDependencies& deps);                   // 0x005140A0
+    static void Slot2(void* self, void* node, const crmtFrameBufferDynamicDependencies& deps);        // 0x00514130
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_579994503d6e3600 {

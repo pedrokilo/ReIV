@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,146 |
-| Tipos con entradas asociadas | 3,103 |
-| Tipos sin entradas asociadas | 913 |
-| Entradas asociadas por nombre exacto | 16,145 |
+| Entradas del catálogo de hooks | 16,205 |
+| Tipos con entradas asociadas | 3,113 |
+| Tipos sin entradas asociadas | 903 |
+| Entradas asociadas por nombre exacto | 16,204 |
 | Entradas sin tipo RTTI asociado | 1 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -18,6 +18,24 @@ Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son dire
 `validated` se interpreta junto con `entry_kind` y `reconstruction_validated`: probar un wrapper hacia el original no equivale a reconstruirlo. Los resultados son evidencia histórica con el alcance indicado, no una garantía de vigencia de todo el ASI.
 
 ## Tipos con métodos catalogados
+
+### `ART::AgentComponentsManager`
+
+Tipo: `class`. Descriptor VA `0x010c3d58`, RVA `0x00cc3d58`. Vtables: `0x00eba5fc`.
+
+Header: [abrir archivo](../../source/external/ART/AgentComponentsManager.h). Bases registradas: `ART::SegmentLoader`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `ScalarDeletingDestructor` | `0x005D7090` | `0x001D7090` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AgentComponentsManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot1` | `0x005D70F0` | `0x001D70F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AgentComponentsManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot2` | `0x005D7160` | `0x001D7160` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AgentComponentsManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `ART::APILogger`
 
@@ -46,6 +64,26 @@ Header: [abrir archivo](../../source/external/ART/ARTFeedbackInterface.h). Bases
 Alcance de las pruebas:
 
 - `Fixture_RVA_000EE420`: 64 calls; return_minus_one at synthetic field offset/value 0; isolated stoART only; no game-owned objects; no complete class layout established; inferred descriptive name.
+
+### `ART::AssetManager`
+
+Tipo: `class`. Descriptor VA `0x010c3da4`, RVA `0x00cc3da4`. Vtables: `0x00eba60c`.
+
+Header: [abrir archivo](../../source/external/ART/AssetManager.h). Bases registradas: `ART::SegmentLoader`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `ScalarDeletingDestructor` | `0x005D7B90` | `0x001D7B90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AssetManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x005D7BC0` | `0x001D7BC0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AssetManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot1` | `0x005D7C40` | `0x001D7C40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AssetManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot2` | `0x005D7CB0` | `0x001D7CB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/external/ART/AssetManager.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `ART::Engine`
 
@@ -9108,6 +9146,32 @@ Alcance de las pruebas:
 - `ReturnStub_RVA_006AAF20`: 64 calls; complete RET 4 body; one explicit synthetic stack argument discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_00091800`: 64 calls; complete RET 12 body; three explicit synthetic stack arguments discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ComplexFixture_RVA_004B8740`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; comparison/bit/scalar bodies only; EDX/high return not established.
+
+### `CMediaStreamReaderCallback`
+
+Tipo: `class`. Descriptor VA `0x00f3c4ac`, RVA `0x00b3c4ac`. Vtables: `0x00da8d3c`.
+
+Header: [abrir archivo](../../source/game/frontend/CMediaStreamReaderCallback.h). Bases registradas: `IWMReaderCallback;IWMStatusCallback;IUnknown`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Construct` | `0x00B4E2F0` | `0x0074E2F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x00B4D280` | `0x0074D280` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `QueryInterface` | `0x00B4D290` | `0x0074D290` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `AddRef` | `0x00B4D2E0` | `0x0074D2E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Release` | `0x00B4DC30` | `0x0074DC30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `OnStatus` | `0x00B4DC70` | `0x0074DC70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `OnSample` | `0x00B4E310` | `0x0074E310` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/frontend/CMediaStreamReaderCallback.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `QueryInterface`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `AddRef`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Release`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `OnStatus`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `OnSample`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `CMedicTaskInfo`
 
@@ -24147,6 +24211,24 @@ Alcance de las pruebas:
 - `PendingFixture_RVA_002A1F30`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
 - `PendingFixture_RVA_00384520`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
 
+### `rage::CPostFX`
+
+Tipo: `class`. Descriptor VA `0x00f21714`, RVA `0x00b21714`. Vtables: `0x00d666c8`.
+
+Header: [abrir archivo](../../source/rage/base/src/grpostfx/CPostFX.h). Bases registradas: `rage::datBase`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Destruct` | `0x00882590` | `0x00482590` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grpostfx/CPostFX.cpp) · [Evidencia](../../reversing/Classes/CPostFX/evidence/validation-summary.json) |
+| `Construct` | `0x00882B70` | `0x00482B70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grpostfx/CPostFX.cpp) · [Evidencia](../../reversing/Classes/CPostFX/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x00882C70` | `0x00482C70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grpostfx/CPostFX.cpp) · [Evidencia](../../reversing/Classes/CPostFX/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+
 ### `rage::crAnimChannel`
 
 Tipo: `class`. Descriptor VA `0x010c3414`, RVA `0x00cc3414`. Vtables: `0x00eb95d4`.
@@ -24632,10 +24714,16 @@ Header: [abrir archivo](../../source/rage/suite/src/animExprData/crExpressionPro
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `ScalarDeletingDestructor` | `0x0050ECC0` | `0x0010ECC0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot3` | `0x0050ECF0` | `0x0010ECF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot4` | `0x0050ED70` | `0x0010ED70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot3`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot4`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crFrameBuffer`
 
@@ -24830,10 +24918,12 @@ Header: [abrir archivo](../../source/rage/base/src/cranimation/crFrameFilters_8_
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `Slot4` | `0x005133B0` | `0x001133B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp) · [Evidencia](../../reversing/Classes/CombiningFilter/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `Slot4`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crJointData`
 
@@ -24909,6 +24999,20 @@ Alcance de las pruebas:
 - `PendingFixture_RVA_001CB1D0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
 - `NonDeletingMode_RVA_0018B630`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; ONLY flags bit0 clear; writes vtable and returns this; freeing/TLS allocator branch statically excluded and NEVER called; does not validate deleting mode.
 
+### `rage::crmtComposerData`
+
+Tipo: `class`. Descriptor VA `0x010c03e4`, RVA `0x00cc03e4`. Vtables: `0x00eb6b78`.
+
+Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtComposerData.h). Bases registradas: —.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Destruct` | `0x005099D0` | `0x001099D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+
 ### `rage::crmtComposerOptimized::CombiningFilter`
 
 Tipo: `class`. Descriptor VA `0x010c0928`, RVA `0x00cc0928`. Vtables: `0x00eb6f88`.
@@ -24918,10 +25022,40 @@ Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtComposerOpt
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `Construct` | `0x00512990` | `0x00112990` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp) · [Evidencia](../../reversing/Classes/CombiningFilter/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x005129D0` | `0x001129D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp) · [Evidencia](../../reversing/Classes/CombiningFilter/evidence/validation-summary.json) |
+| `Slot4` | `0x00512A90` | `0x00112A90` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp) · [Evidencia](../../reversing/Classes/CombiningFilter/evidence/validation-summary.json) |
+| `Slot3` | `0x00512A00` | `0x00112A00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp) · [Evidencia](../../reversing/Classes/CombiningFilter/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation. Body shared with the vtable of rage::crFrameFilters<8,0>; registered once..
+- `Slot4`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot3`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation. Bool return: only AL is compared (the upper 24 bits of EAX depend on what each child filter leaves); no shadow mode..
+
+### `rage::crmtComposerOptimizedData`
+
+Tipo: `class`. Descriptor VA `0x010c03b4`, RVA `0x00cc03b4`. Vtables: `0x00eb6b88`.
+
+Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.h). Bases registradas: `rage::crmtComposerData`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Construct` | `0x00509A60` | `0x00109A60` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x00509AF0` | `0x00109AF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+| `Destruct` | `0x00509B20` | `0x00109B20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+| `Slot2` | `0x00509BD0` | `0x00109BD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+| `ReleaseEntries00514500` | `0x00514500` | `0x00114500` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp) · [Evidencia](../../reversing/Classes/crmtComposerOptimizedData/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ReleaseEntries00514500`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation. Helper with no attributed class, listed under the class whose Slot2 needs it..
 
 ### `rage::crmtFrameBuffer`
 
@@ -24936,6 +25070,26 @@ Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtFrameBuffer
 Alcance de las pruebas:
 
 - `NonDeletingMode_RVA_00113EB0`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; ONLY flags bit0 clear; writes vtable and returns this; freeing/TLS allocator branch statically excluded and NEVER called; does not validate deleting mode.
+
+### `rage::crmtFrameBufferDynamic`
+
+Tipo: `class`. Descriptor VA `0x010c09fc`, RVA `0x00cc09fc`. Vtables: `0x00eb6fa0`.
+
+Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.h). Bases registradas: `rage::crmtFrameBuffer`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `ScalarDeletingDestructor` | `0x00513EE0` | `0x00113EE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destroy` | `0x00514030` | `0x00114030` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot1` | `0x005140A0` | `0x001140A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Slot2` | `0x00514130` | `0x00114130` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destroy`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crmtIterator`
 
@@ -24992,10 +25146,18 @@ Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtMotionTree.
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `Construct` | `0x0050CB40` | `0x0010CB40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtMotionTree.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x0050CB70` | `0x0010CB70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtMotionTree.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x0050CBB0` | `0x0010CBB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtMotionTree.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Reset` | `0x0050CC10` | `0x0010CC10` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtMotionTree.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Reset`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crmtNode`
 
@@ -25373,11 +25535,13 @@ Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtObserver.h)
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_00150FF0` | `0x00550FF0` | `0x00150FF0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `ParentDetach` | `0x00510E40` | `0x00110E40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_00150FF0`: 64 calls of complete return_only_stack_pop machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `ParentDetach`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crmtObserverFunctor`
 
@@ -25388,10 +25552,26 @@ Header: [abrir archivo](../../source/rage/suite/src/crmotiontree/crmtObserverFun
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `PendingFixture_RVA_0010B6E0` | `0x0050B6E0` | `0x0010B6E0` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/PendingScalarProbe.h) · [Evidencia](../../reversing/PendingAnalysis/rage-art/evidence/runtime-summary.json) |
+| `Construct` | `0x0050B7F0` | `0x0010B7F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x0050B810` | `0x0010B810` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `Destruct` | `0x0050B840` | `0x0010B840` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `Slot3` | `0x0050B8C0` | `0x0010B8C0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `Add` | `0x0050B900` | `0x0010B900` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `Reset` | `0x0050B930` | `0x0010B930` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `GrowEntries` | `0x0050B970` | `0x0010B970` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
+| `AllocateEntries` | `0x0050BA00` | `0x0010BA00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp) · [Evidencia](../../reversing/Classes/crmtObserverFunctor/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Slot3`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation. Body shared with crmtObserverFunctorNoRefCount; registered once. Only the three cdecl arguments reach the functor (ECX/EDX/EAX of the original call are not reproduced; callers not all reviewed)..
+- `Add`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Reset`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `GrowEntries`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `AllocateEntries`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::crmtRequestExtrapolate`
 
@@ -25436,6 +25616,28 @@ Alcance de las pruebas:
 
 - `ReturnStub_RVA_00149100`: 64 calls of complete return_only machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
 - `NonDeletingMode_RVA_001155B0`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; ONLY flags bit0 clear; writes vtable and returns this; freeing/TLS allocator branch statically excluded and NEVER called; does not validate deleting mode.
+
+### `rage::crWeightSet`
+
+Tipo: `class`. Descriptor VA `0x010c32c0`, RVA `0x00cc32c0`. Vtables: `0x00eb94e4`.
+
+Header: [abrir archivo](../../source/rage/base/src/cranimation/crWeightSet.h). Bases registradas: `rage::datBase`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Construct` | `0x0059A8E0` | `0x0019A8E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/cranimation/crWeightSet.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x0059A910` | `0x0019A910` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/cranimation/crWeightSet.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Construct` | `0x0059A940` | `0x0019A940` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/cranimation/crWeightSet.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x0059A980` | `0x0019A980` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/cranimation/crWeightSet.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Reset` | `0x0059AA00` | `0x0019AA00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/cranimation/crWeightSet.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Reset`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::CurveNurbsBlendFunctionConst`
 
@@ -28578,6 +28780,42 @@ Alcance de las pruebas:
 - `Fixture_RVA_0015A8F0`: 64 calls; get_float at synthetic field offset/value 276; isolated storage only; no game-owned objects; no complete class layout established; inferred descriptive name.
 - `Fixture_RVA_0015DE60`: 64 calls; set_u32 at synthetic field offset/value 388; isolated storage only; no game-owned objects; no complete class layout established; inferred descriptive name.
 - `PendingFixture_RVA_0010B6E0`: 64 isolated-storage calls; straight-line scalar body; complete entry bytes checked; full object guard; synthetic x86 convention only; not original class ABI or reconstruction; integer return validates only mask-defined EAX bits; EDX/high return and class semantics not established.
+
+### `rage::ptxTimeLine`
+
+Tipo: `class`. Descriptor VA `0x010c2670`, RVA `0x00cc2670`. Vtables: `0x00eb89c4`.
+
+Header: [abrir archivo](../../source/rage/suite/src/rmptfx/ptxTimeLine.h). Bases registradas: —.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `GetGlobal18A857C` | `0x0056F960` | `0x0016F960` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/rmptfx/ptxTimeLine.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x0056F970` | `0x0016F970` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/rmptfx/ptxTimeLine.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x00585360` | `0x00185360` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/rmptfx/ptxTimeLine.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `GetGlobal18A857C`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+
+### `rage::rageShaderMaterialGroup`
+
+Tipo: `class`. Descriptor VA `0x010c53fc`, RVA `0x00cc53fc`. Vtables: `0x00ebb980`.
+
+Header: [abrir archivo](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.h). Bases registradas: —.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `GetGlobal18A879C` | `0x006707A0` | `0x002707A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x00670920` | `0x00270920` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+| `Destruct` | `0x00670950` | `0x00270950` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp) · [Evidencia](../../reversing/Batch1/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `GetGlobal18A879C`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees, imports, allocator and TLS table: EAX (AL for bool returns; nothing for void), call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Synthetic objects; no gameplay validation..
 
 ### `rage::rageShaderMaterialParam`
 
@@ -69562,10 +69800,10 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 
 | Tipo RTTI | Header | Descriptor VA / RVA | Locators VA | Vtables VA | Bases RTTI | Entradas / reconstruidas / probadas |
 | --- | --- | --- | --- | --- | --- | ---: |
-| `ART::AgentComponentsManager` | [Header](../../source/external/ART/AgentComponentsManager.h) | `0x010c3d58`<br>`0x00cc3d58` | `0x00f03318` | `0x00eba5fc` | `ART::SegmentLoader` | 0 / 0 / 0 |
+| `ART::AgentComponentsManager` | [Header](../../source/external/ART/AgentComponentsManager.h) | `0x010c3d58`<br>`0x00cc3d58` | `0x00f03318` | `0x00eba5fc` | `ART::SegmentLoader` | 3 / 3 / 3 |
 | `ART::APILogger` | [Header](../../source/external/ART/APILogger.h) | `0x010c3bac`<br>`0x00cc3bac` | `0x00f02ff8` | `0x00eba55c` | — | 1 / 0 / 1 |
 | `ART::ARTFeedbackInterface` | [Header](../../source/external/ART/ARTFeedbackInterface.h) | `0x00f40e80`<br>`0x00b40e80` | `0x00ecf554` | `0x00dc2334` | — | 1 / 0 / 1 |
-| `ART::AssetManager` | [Header](../../source/external/ART/AssetManager.h) | `0x010c3da4`<br>`0x00cc3da4` | `0x00f033ac` | `0x00eba60c` | `ART::SegmentLoader` | 0 / 0 / 0 |
+| `ART::AssetManager` | [Header](../../source/external/ART/AssetManager.h) | `0x010c3da4`<br>`0x00cc3da4` | `0x00f033ac` | `0x00eba60c` | `ART::SegmentLoader` | 4 / 4 / 4 |
 | `ART::Engine` | [Header](../../source/external/ART/Engine.h) | `0x010c3df0`<br>`0x00cc3df0` | `0x00f03a30` | `0x00eba950` | — | 2 / 0 / 2 |
 | `ART::IncomingTransformProcessor` | [Header](../../source/external/ART/IncomingTransformProcessor.h) | `0x010c3e34`<br>`0x00cc3e34` | `0x00f03590` | `0x00eba648` | — | 1 / 0 / 1 |
 | `ART::MemoryManager` | [Header](../../source/external/ART/MemoryManager.h) | `0x010c3d38`<br>`0x00cc3d38` | `0x00f032d0` | `0x00eba5e4` | — | 1 / 0 / 1 |
@@ -70054,7 +70292,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CLoaderDirect` | [Header](../../source/game/streaming/CLoaderDirect.h) | `0x00f21cf0`<br>`0x00b21cf0` | `0x00ec1618` | `0x00d68a14` | `CLoader` | 3 / 0 / 3 |
 | `CLockRenderTargetDC` | [Header](../../source/game/renderer/DrawLists/CLockRenderTargetDC.h) | `0x00f1034c`<br>`0x00b1034c` | `0x00ebf3b0` | `0x00d556c0` | `CBaseDC` | 3 / 0 / 3 |
 | `CMarkAsNoLongerNeededEvent` | [Header](../../source/game/network/Events/CMarkAsNoLongerNeededEvent.h) | `0x01090504`<br>`0x00c90504` | `0x00ed53a4` | `0x00ea071c` | `CNetworkEvent` | 8 / 0 / 8 |
-| `CMediaStreamReaderCallback` | [Header](../../source/game/frontend/CMediaStreamReaderCallback.h) | `0x00f3c4ac`<br>`0x00b3c4ac` | `0x00ecd25c` | `0x00da8d3c` | `IWMReaderCallback;IWMStatusCallback;IUnknown` | 0 / 0 / 0 |
+| `CMediaStreamReaderCallback` | [Header](../../source/game/frontend/CMediaStreamReaderCallback.h) | `0x00f3c4ac`<br>`0x00b3c4ac` | `0x00ecd25c` | `0x00da8d3c` | `IWMReaderCallback;IWMStatusCallback;IUnknown` | 7 / 7 / 7 |
 | `CMedicTaskInfo` | [Header](../../source/game/task/Service/CMedicTaskInfo.h) | `0x00f2c764`<br>`0x00b2c764` | `0x00ec413c` | `0x00d7f33c` | `CTargetTaskInfo;CTaskInfo` | 4 / 0 / 4 |
 | `CMeleeTaskInfo` | [Header](../../source/game/task/Combat/CMeleeTaskInfo.h) | `0x00f2c784`<br>`0x00b2c784` | `0x00ec418c` | `0x00d7f384` | `CTargetTaskInfo;CTaskInfo` | 4 / 0 / 4 |
 | `CMessageBuffer` | [Header](../../source/game/network/General/CMessageBuffer.h) | `0x01090230`<br>`0x00c90230` | `0x00ed4e90` | `0x00e9f8d4` | `rage::datBitBuffer` | 3 / 0 / 3 |
@@ -70935,7 +71173,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::CBaseStreamReader` | [Header](../../source/rage/base/src/video/CBaseStreamReader.h) | `0x00f43510`<br>`0x00b43510` | `0x00ed1a04` | `0x00ddcab8` | — | 0 / 0 / 0 |
 | `rage::CMsgPlayerIsTyping::AutoIdDesc__` | [Header](../../source/rage/base/src/net/CMsgPlayerIsTyping/AutoIdDesc_fd3786315cda.h) | `0x010c1fbc`<br>`0x00cc1fbc` | `0x00effb44` | `0x00eb811c` | `rage::AutoIdDescriptor_T<rage::netMessage>;rage::AutoIdDescriptor` | 0 / 0 / 0 |
 | `rage::CMsgTextMessage::AutoIdDesc__` | [Header](../../source/rage/base/src/net/CMsgTextMessage/AutoIdDesc_fd3786315cda.h) | `0x010c1ff0`<br>`0x00cc1ff0` | `0x00effb94` | `0x00eb8114` | `rage::AutoIdDescriptor_T<rage::netMessage>;rage::AutoIdDescriptor` | 0 / 0 / 0 |
-| `rage::CPostFX` | [Header](../../source/rage/base/src/grpostfx/CPostFX.h) | `0x00f21714`<br>`0x00b21714` | `0x00ec13a0` | `0x00d666c8` | `rage::datBase` | 0 / 0 / 0 |
+| `rage::CPostFX` | [Header](../../source/rage/base/src/grpostfx/CPostFX.h) | `0x00f21714`<br>`0x00b21714` | `0x00ec13a0` | `0x00d666c8` | `rage::datBase` | 3 / 3 / 3 |
 | `rage::crAnimation` | [Header](../../source/rage/base/src/cranimation/crAnimation.h) | `0x010c323c`<br>`0x00cc323c` | `0x00f01ce0` | `0x00eb9414` | `rage::datBase` | 0 / 0 / 0 |
 | `rage::crAnimChannel` | [Header](../../source/rage/base/src/cranimation/crAnimChannel.h) | `0x010c3414`<br>`0x00cc3414` | `0x00f02088` | `0x00eb95d4` | — | 8 / 0 / 8 |
 | `rage::crAnimChannelCurveFloat` | [Header](../../source/rage/base/src/cranimation/crAnimChannelCurveFloat.h) | `0x010c3544`<br>`0x00cc3544` | `0x00f022d4` | `0x00eb976c` | `rage::crAnimChannel` | 4 / 0 / 4 |
@@ -70959,7 +71197,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::crCreatureComponentMover` | [Header](../../source/rage/base/src/creature/crCreatureComponentMover.h) | `0x010c3488`<br>`0x00cc3488` | `0x00f02164` | `0x00eb9704` | `rage::crCreatureComponent` | 4 / 0 / 4 |
 | `rage::crCreatureComponentSkeleton` | [Header](../../source/rage/base/src/creature/crCreatureComponentSkeleton.h) | `0x010c34b4`<br>`0x00cc34b4` | `0x00f021b0` | `0x00eb9738` | `rage::crCreatureComponent` | 5 / 0 / 5 |
 | `rage::crExpressionProcessor` | [Header](../../source/rage/suite/src/animExprData/crExpressionProcessor.h) | `0x010c0614`<br>`0x00cc0614` | `0x00efd168` | `0x00eb6c6c` | `rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
-| `rage::crExpressionProcessor::ExpressionFilter` | [Header](../../source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.h) | `0x010c05d8`<br>`0x00cc05d8` | `0x00efd0d8` | `0x00eb6c7c` | `rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
+| `rage::crExpressionProcessor::ExpressionFilter` | [Header](../../source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.h) | `0x010c05d8`<br>`0x00cc05d8` | `0x00efd0d8` | `0x00eb6c7c` | `rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 4 / 3 / 4 |
 | `rage::crFrame` | [Header](../../source/rage/base/src/cranimation/crFrame.h) | `0x010c325c`<br>`0x00cc325c` | `0x00f01d2c` | `0x00eb94d4` | — | 0 / 0 / 0 |
 | `rage::crFrameBuffer` | [Header](../../source/rage/base/src/cranimation/crFrameBuffer.h) | `0x00f346d8`<br>`0x00b346d8` | `0x00ec5b14` | `0x00d83f24` | `rage::crFrame` | 1 / 0 / 1 |
 | `rage::crFrameDof` | [Header](../../source/rage/base/src/cranimation/crFrameDof.h) | `0x010c321c`<br>`0x00cc321c` | `0x00f01c98` | `0x00d61b4c` | — | 1 / 0 / 1 |
@@ -70970,24 +71208,24 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::crFrameFilter` | [Header](../../source/rage/base/src/cranimation/crFrameFilter.h) | `0x010c05b4`<br>`0x00cc05b4` | `0x00f01fdc` | `0x00eb9584` | `rage::atReferenceCounter;rage::datBase` | 4 / 0 / 4 |
 | `rage::crFrameFilterMover` | [Header](../../source/rage/base/src/cranimation/crFrameFilterMover.h) | `0x010c336c`<br>`0x00cc336c` | `0x00f01f38` | `0x00eb95bc` | `rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 3 / 0 / 3 |
 | `rage::crFrameFilterN` | [Header](../../source/rage/base/src/cranimation/crFrameFilterN.h) | `0x010c3394`<br>`0x00cc3394` | `0x00f01f8c` | `0x00eb959c` | `rage::atReferenceCounter;rage::datBase` | 5 / 0 / 5 |
-| `rage::crFrameFilters<8,0>` | [Header](../../source/rage/base/src/cranimation/crFrameFilters_8_0_3730f132ac14.h) | `0x010c0964`<br>`0x00cc0964` | `0x00efd800` | `0x00eb6f70` | `rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
+| `rage::crFrameFilters<8,0>` | [Header](../../source/rage/base/src/cranimation/crFrameFilters_8_0_3730f132ac14.h) | `0x010c0964`<br>`0x00cc0964` | `0x00efd800` | `0x00eb6f70` | `rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 2 / 1 / 2 |
 | `rage::crJointData` | [Header](../../source/rage/base/src/cranimation/crJointData.h) | `0x010c5068`<br>`0x00cc5068` | `0x00f049d0` | `0x00ebb550` | `rage::datBase` | 1 / 0 / 1 |
 | `rage::crJointDataFile` | [Header](../../source/rage/base/src/cranimation/crJointDataFile.h) | `0x010c4da0`<br>`0x00cc4da0` | `0x00f04590` | `0x00ebb2fc` | — | 0 / 0 / 0 |
 | `rage::crmfAngle` | [Header](../../source/rage/suite/src/crmotiontree/crmfAngle.h) | `0x010c042c`<br>`0x00cc042c` | `0x00efcdd8` | `0x00d77b0c` | — | 1 / 0 / 1 |
 | `rage::crmfAngleRadians` | [Header](../../source/rage/suite/src/crmotiontree/crmfAngleRadians.h) | `0x010c0408`<br>`0x00cc0408` | `0x00efcd8c` | `0x00d77b18` | `rage::crmfAngle` | 1 / 0 / 1 |
 | `rage::crMiniHeapAllocator` | [Header](../../source/rage/base/src/cranimation/crMiniHeapAllocator.h) | `0x010c31a4`<br>`0x00cc31a4` | `0x00f01bb4` | `0x00eb941c` | `rage::sysMemAllocator` | 10 / 0 / 10 |
 | `rage::crmtComposer` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposer.h) | `0x010c09b0`<br>`0x00cc09b0` | `0x00efd910` | `0x00eb6fb4` | `rage::crmtIterator` | 0 / 0 / 0 |
-| `rage::crmtComposerData` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerData.h) | `0x010c03e4`<br>`0x00cc03e4` | `0x00efcd44` | `0x00eb6b78` | — | 0 / 0 / 0 |
+| `rage::crmtComposerData` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerData.h) | `0x010c03e4`<br>`0x00cc03e4` | `0x00efcd44` | `0x00eb6b78` | — | 1 / 1 / 1 |
 | `rage::crmtComposerOptimized` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized.h) | `0x010c09d0`<br>`0x00cc09d0` | `0x00efd854` | `0x00eb6ee4` | `rage::crmtComposer;rage::crmtIterator` | 0 / 0 / 0 |
-| `rage::crmtComposerOptimized::CombiningFilter` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.h) | `0x010c0928`<br>`0x00cc0928` | `0x00efd7a8` | `0x00eb6f88` | `rage::crFrameFilters<8,0>;rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
-| `rage::crmtComposerOptimizedData` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.h) | `0x010c03b4`<br>`0x00cc03b4` | `0x00efccf8` | `0x00eb6b88` | `rage::crmtComposerData` | 0 / 0 / 0 |
+| `rage::crmtComposerOptimized::CombiningFilter` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.h) | `0x010c0928`<br>`0x00cc0928` | `0x00efd7a8` | `0x00eb6f88` | `rage::crFrameFilters<8,0>;rage::crFrameFilter;rage::atReferenceCounter;rage::datBase` | 5 / 4 / 5 |
+| `rage::crmtComposerOptimizedData` | [Header](../../source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.h) | `0x010c03b4`<br>`0x00cc03b4` | `0x00efccf8` | `0x00eb6b88` | `rage::crmtComposerData` | 5 / 5 / 5 |
 | `rage::crmtFrameBuffer` | [Header](../../source/rage/suite/src/crmotiontree/crmtFrameBuffer.h) | `0x010c0a28`<br>`0x00cc0a28` | `0x00efd970` | `0x00d83f34` | — | 1 / 0 / 1 |
-| `rage::crmtFrameBufferDynamic` | [Header](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.h) | `0x010c09fc`<br>`0x00cc09fc` | `0x00efd924` | `0x00eb6fa0` | `rage::crmtFrameBuffer` | 0 / 0 / 0 |
+| `rage::crmtFrameBufferDynamic` | [Header](../../source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.h) | `0x010c09fc`<br>`0x00cc09fc` | `0x00efd924` | `0x00eb6fa0` | `rage::crmtFrameBuffer` | 4 / 4 / 4 |
 | `rage::crmtFrameBufferFixed<50>` | [Header](../../source/rage/suite/src/crmotiontree/crmtFrameBufferFixed_50_d0593ed30aa0.h) | `0x00f34908`<br>`0x00b34908` | `0x00ec5ed8` | `0x00d84018` | `rage::crmtFrameBuffer` | 0 / 0 / 0 |
 | `rage::crmtIterator` | [Header](../../source/rage/suite/src/crmotiontree/crmtIterator.h) | `0x010c0990`<br>`0x00cc0990` | `0x00efd9b8` | `0x00eb702c` | — | 3 / 0 / 3 |
 | `rage::crmtManager` | [Header](../../source/rage/suite/src/crmotiontree/crmtManager.h) | `0x010c0524`<br>`0x00cc0524` | `0x00efd254` | `0x00eb6d0c` | — | 1 / 0 / 1 |
 | `rage::crmtManagerMixer` | [Header](../../source/rage/suite/src/crmotiontree/crmtManagerMixer.h) | `0x010c0544`<br>`0x00cc0544` | `0x00efcfb8` | `0x00eb6bfc` | `rage::crmtManager` | 1 / 0 / 1 |
-| `rage::crmtMotionTree` | [Header](../../source/rage/suite/src/crmotiontree/crmtMotionTree.h) | `0x010c0590`<br>`0x00cc0590` | `0x00efd088` | `0x00eb6c5c` | `rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
+| `rage::crmtMotionTree` | [Header](../../source/rage/suite/src/crmotiontree/crmtMotionTree.h) | `0x010c0590`<br>`0x00cc0590` | `0x00efd088` | `0x00eb6c5c` | `rage::atReferenceCounter;rage::datBase` | 5 / 4 / 5 |
 | `rage::crmtNode` | [Header](../../source/rage/suite/src/crmotiontree/crmtNode.h) | `0x010c04bc`<br>`0x00cc04bc` | `0x00efd60c` | `0x00eb6e68` | — | 4 / 0 / 4 |
 | `rage::crmtNodeAddN` | [Header](../../source/rage/suite/src/crmotiontree/crmtNodeAddN.h) | `0x010c0a6c`<br>`0x00cc0a6c` | `0x00efda18` | `0x00eb705c` | `rage::crmtNodeN;rage::crmtNodeParent;rage::crmtNode` | 6 / 0 / 6 |
 | `rage::crmtNodeAddSubtract` | [Header](../../source/rage/suite/src/crmotiontree/crmtNodeAddSubtract.h) | `0x010c0aac`<br>`0x00cc0aac` | `0x00efda6c` | `0x00eb709c` | `rage::crmtNodePair;rage::crmtNodeParent;rage::crmtNode` | 6 / 0 / 6 |
@@ -71004,8 +71242,8 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::crmtNodePair` | [Header](../../source/rage/suite/src/crmotiontree/crmtNodePair.h) | `0x010c0a8c`<br>`0x00cc0a8c` | `0x00efdc3c` | `0x00eb7194` | `rage::crmtNodeParent;rage::crmtNode` | 5 / 0 / 5 |
 | `rage::crmtNodeParent` | [Header](../../source/rage/suite/src/crmotiontree/crmtNodeParent.h) | `0x010c04d8`<br>`0x00cc04d8` | `0x00efd620` | `0x00eb6e2c` | `rage::crmtNode` | 5 / 0 / 5 |
 | `rage::crmtNodeProxy` | [Header](../../source/rage/suite/src/crmotiontree/crmtNodeProxy.h) | `0x010c0b64`<br>`0x00cc0b64` | `0x00efdc50` | `0x00eb7214` | `rage::crmtNode` | 5 / 0 / 5 |
-| `rage::crmtObserver` | [Header](../../source/rage/suite/src/crmotiontree/crmtObserver.h) | `0x010c049c`<br>`0x00cc049c` | `0x00efce74` | `0x00eb6b98` | `rage::atReferenceCounter;rage::datBase` | 2 / 0 / 2 |
-| `rage::crmtObserverFunctor` | [Header](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.h) | `0x010c044c`<br>`0x00cc044c` | `0x00efce20` | `0x00eb6bac` | `rage::crmtObserver;rage::atReferenceCounter;rage::datBase` | 1 / 0 / 1 |
+| `rage::crmtObserver` | [Header](../../source/rage/suite/src/crmotiontree/crmtObserver.h) | `0x010c049c`<br>`0x00cc049c` | `0x00efce74` | `0x00eb6b98` | `rage::atReferenceCounter;rage::datBase` | 3 / 1 / 3 |
+| `rage::crmtObserverFunctor` | [Header](../../source/rage/suite/src/crmotiontree/crmtObserverFunctor.h) | `0x010c044c`<br>`0x00cc044c` | `0x00efce20` | `0x00eb6bac` | `rage::crmtObserver;rage::atReferenceCounter;rage::datBase` | 9 / 8 / 9 |
 | `rage::crmtRequest` | [Header](../../source/rage/suite/src/crmotiontree/crmtRequest.h) | `0x010c06b4`<br>`0x00cc06b4` | `0x00efd468` | `0x00eb6d64` | — | 0 / 0 / 0 |
 | `rage::crmtRequestAddN` | [Header](../../source/rage/suite/src/crmotiontree/crmtRequestAddN.h) | `0x010c0724`<br>`0x00cc0724` | `0x00efd38c` | `0x00eb6d54` | `rage::crmtRequestN;rage::crmtRequestSource<32>;rage::crmtRequest` | 0 / 0 / 0 |
 | `rage::crmtRequestAddSubtract` | [Header](../../source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.h) | `0x010c08ac`<br>`0x00cc08ac` | `0x00efd6bc` | `0x00eb6eb4` | `rage::crmtRequestSource<2>;rage::crmtRequest` | 0 / 0 / 0 |
@@ -71022,7 +71260,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::crmtRequestSource<2>` | [Header](../../source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.h) | `0x010c085c`<br>`0x00cc085c` | — | — | — | 0 / 0 / 0 |
 | `rage::crmtRequestSource<32>` | [Header](../../source/rage/suite/src/crmotiontree/crmtRequestSource_32_e2659f91db67.h) | `0x010c06d4`<br>`0x00cc06d4` | `0x00efd2bc` | `0x00eb6d34` | `rage::crmtRequest` | 0 / 0 / 0 |
 | `rage::crmtUpdater` | [Header](../../source/rage/suite/src/crmotiontree/crmtUpdater.h) | `0x010c0a4c`<br>`0x00cc0a4c` | `0x00efd9cc` | `0x00eb7044` | `rage::crmtIterator` | 2 / 0 / 2 |
-| `rage::crWeightSet` | [Header](../../source/rage/base/src/cranimation/crWeightSet.h) | `0x010c32c0`<br>`0x00cc32c0` | `0x00f01e0c` | `0x00eb94e4` | `rage::datBase` | 0 / 0 / 0 |
+| `rage::crWeightSet` | [Header](../../source/rage/base/src/cranimation/crWeightSet.h) | `0x010c32c0`<br>`0x00cc32c0` | `0x00f01e0c` | `0x00eb94e4` | `rage::datBase` | 5 / 5 / 5 |
 | `rage::CurveNurbsBlendFunctionConst` | [Header](../../source/rage/base/src/curve/CurveNurbsBlendFunctionConst.h) | `0x010c5b38`<br>`0x00cc5b38` | `0x00f05f28` | `0x00ebce6c` | `rage::datBase` | 1 / 0 / 1 |
 | `rage::CurveNurbsKnot` | [Header](../../source/rage/base/src/curve/CurveNurbsKnot.h) | `0x010c5b68`<br>`0x00cc5b68` | `0x00f05f74` | `0x00ebce64` | `rage::datBase` | 1 / 0 / 1 |
 | `rage::cvCurve<rage::Vector3>` | [Header](../../source/rage/base/src/curve/cvCurve_rage_Vector3_378ef7d61916.h) | `0x010c5950`<br>`0x00cc5950` | `0x00f05af4` | `0x00ebc870` | — | 5 / 0 / 5 |
@@ -71244,9 +71482,9 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::ptxSimpleEmitter` | [Header](../../source/rage/suite/src/rmptfx/ptxSimpleEmitter.h) | `0x010c1c3c`<br>`0x00cc1c3c` | `0x00eff68c` | `0x00dbe3d0` | `rage::ParseClass<rage::ptxSimpleEmitter>;rage::datBase` | 1 / 0 / 1 |
 | `rage::ptxSprite` | [Header](../../source/rage/suite/src/rmptfx/ptxSprite.h) | `0x010c2540`<br>`0x00cc2540` | `0x00f004c4` | `0x00eb8774` | `rage::ptxRule;rage::atReferenceCounter;rage::datBase` | 8 / 0 / 8 |
 | `rage::ptxSpriteRulePropList` | [Header](../../source/rage/suite/src/rmptfx/ptxSpriteRulePropList.h) | `0x010c2560`<br>`0x00cc2560` | `0x00f00518` | `0x00eb8760` | `rage::ptxRulePropList;rage::datBase` | 0 / 0 / 0 |
-| `rage::ptxTimeLine` | [Header](../../source/rage/suite/src/rmptfx/ptxTimeLine.h) | `0x010c2670`<br>`0x00cc2670` | `0x00f007e4` | `0x00eb89c4` | — | 0 / 0 / 0 |
+| `rage::ptxTimeLine` | [Header](../../source/rage/suite/src/rmptfx/ptxTimeLine.h) | `0x010c2670`<br>`0x00cc2670` | `0x00f007e4` | `0x00eb89c4` | — | 3 / 3 / 3 |
 | `rage::rageShaderMaterial` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterial.h) | `0x010c4fe8`<br>`0x00cc4fe8` | `0x00f048f0` | `0x00ebb514` | — | 0 / 0 / 0 |
-| `rage::rageShaderMaterialGroup` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.h) | `0x010c53fc`<br>`0x00cc53fc` | `0x00f04f14` | `0x00ebb980` | — | 0 / 0 / 0 |
+| `rage::rageShaderMaterialGroup` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.h) | `0x010c53fc`<br>`0x00cc53fc` | `0x00f04f14` | `0x00ebb980` | — | 3 / 3 / 3 |
 | `rage::rageShaderMaterialParam` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterialParam.h) | `0x010c50cc`<br>`0x00cc50cc` | `0x00f04aec` | `0x00ebb5d4` | — | 7 / 0 / 7 |
 | `rage::rageShaderMaterialParamBool` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterialParamBool.h) | `0x010c50f8`<br>`0x00cc50f8` | `0x00f04a6c` | `0x00ebb57c` | `rage::rageShaderMaterialParam` | 6 / 0 / 6 |
 | `rage::rageShaderMaterialParamFloat` | [Header](../../source/rage/base/src/shaderMaterial/rageShaderMaterialParamFloat.h) | `0x010c51f8`<br>`0x00cc51f8` | `0x00f04c30` | `0x00ebb78c` | `rage::rageShaderMaterialParam` | 4 / 0 / 4 |
@@ -73604,7 +73842,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `1b3c362480c1b3db05b9395011909e15896a2e445ac33811fe74a6faad47d1cf`.
+- `docs/hooks.csv`: `9ce243a0035edb059bc38d8754c548e7c6f4148b85facc7c45b5571a92cb5230`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

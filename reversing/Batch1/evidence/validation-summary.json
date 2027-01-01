@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 36,
+  "bank": "PASS functions=36 pairs=144000 failures=0",
+  "mutations": "PASS mutations detected=36/36",
+  "comparisons": "EAX (solo AL en los retornos bool; nada en los void), traza de llamadas externas con sus argumentos y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/suite/src/rmptfx/ptxTimeLine.cpp": "380988632cc5b58203f4fed997d4087821fe3cf63656976ba18badac6f775092",
+    "source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp": "6c3fc940443e4bb5f33982d23c9e81522ebd531c2a6e10b902a29437dc2b213d",
+    "source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp": "64b483187e7d292eab9730037b13adf53ae03568f7405ef0b7b8d9f76a5a9ef5",
+    "source/rage/base/src/cranimation/crWeightSet.cpp": "986c5b9e48d4cc7f849205c2f9a3f4db7d8bf5925ed6dd748d2263d114c79881",
+    "source/rage/suite/src/crmotiontree/crmtMotionTree.cpp": "6ec9a76ac1a7ebc20301155624e00037460046b8bdcae4ec3b2b7cd0add9a660",
+    "source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp": "645fac1d06db577590ccb2c090bb13605416a28b5a5152ffd3401c06a77fb89d",
+    "source/external/ART/AgentComponentsManager.cpp": "e5185303580839e2d79475de46522033c96b72783beacc21bd356c420effad62",
+    "source/external/ART/AssetManager.cpp": "541fa9536136ccb15f107d09ac3761540f874184e7d0457bc5927a8764c194c0",
+    "source/game/frontend/CMediaStreamReaderCallback.cpp": "c8517520ce4285c585e4ec0db78eb309140329da19a446db0dcdac718e1b266d",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/rage/suite/src/rmptfx/ptxTimeLine.h": "105940729a1789fb38aefe6018f7f75a202b31c4bed195de6c764a86e3b9bd9c",
+    "source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.h": "57519a1ce509d733ec88f7a2d58ec35ea0b63f13bdeafe1c22070240a47b6ade",
+    "source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.h": "78f53704a3e247130ddc1edbc8c13e4a5ecb029d4242ceb569802e2727311752",
+    "source/rage/base/src/cranimation/crWeightSet.h": "2f1c4331047df9493186d2474bb38b6f2e1fb7347df9321f888c9a5fa2550831",
+    "source/rage/suite/src/crmotiontree/crmtMotionTree.h": "2270715025b536654ffeb861031fc8a9704f8740579c960c78176326924a7f10",
+    "source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.h": "2b33357c5d47665cf13fd93fe503be866156fb093fc533093ffb8c307344ff90",
+    "source/external/ART/AgentComponentsManager.h": "edee6712bde6b4efb760cd5773bf4bf293f762bb9f240f889a482966f1313952",
+    "source/external/ART/AssetManager.h": "271e2a7ccf011ea31b076f2b8cf9a75bdbb2a5205f79cc56832d8b0a566e0145",
+    "source/game/frontend/CMediaStreamReaderCallback.h": "dfa99bc43450bbdf41706af807e5b6a52f8bb7746573365cf83109221a5a0a71",
+    "reversing/Batch1/check-batch1.cpp": "1a504f4aa67ef0534255480bdc35287cd175245ad41c67ea3b3a5b2fe8b51654",
+    "reversing/Batch1/batch1-fixture.h": "a8d71ca889a9373affae8d9dd6224fcd7f051c4ccf49c1ba52469565751c14a7"
+  }
+}

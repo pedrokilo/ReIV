@@ -1,65 +1,65 @@
 {
-    "schema":  1,
-    "passed":  true,
-    "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "comparisons":  65536,
-    "failures":  0,
-    "runtime_checked":  false,
-    "scope":  "Isolated Win32 bank: 8 complete original bodies of non-virtual CPed routines and CPlayerPed 0x9BFAF0, run in place in a private mapping of GTAIV.exe with only their callees replaced by deterministic stubs (some write to the object and globals to check re-reads); same production dependency bindings as the hooks. Whole synthetic arena and globals, call trace, return value in AL, access violations, x87 status and MXCSR under varied MXCSR and x87 precision/rounding control. Allowed differences, explicit in the stubs: bytes the original never computes (fourth vector components, input content of callee outputs, buffers not filled) are not compared, and caller locals are compared by content, not address. Synthetic objects; no gameplay validation.",
-    "source_sha256":  {
-                          "source/game/Peds/CPed.h":  "a03e0d6e5a2f4551313171dac0c53054be9d8feef7ed1328303092e3ba1e027f",
-                          "source/game/Peds/CPed.cpp":  "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
-                          "source/game/Peds/CPlayerPed.h":  "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
-                          "source/game/Peds/CPlayerPed.cpp":  "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
-                          "source/core/X87.h":  "6b824e14fe0e22a999dca26cf8b443030eb999277c223566449b928be92dbb8b",
-                          "source/core/X87.cpp":  "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
-                          "source/hooks/ReplacementDepsPed.cpp":  "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-                          "reversing/CPed/check-routines.cpp":  "6c30aeded7df93b52c5faf7cbdf25bf52ae77f9af12d5bd542b4a8afa2fb4e86"
-                      },
-    "bodies":  {
-                   "CPed.UpdateFloatD38":  {
-                                               "va":  "0x8a0720",
-                                               "cases":  8192
-                                           },
-                   "CPed.ApplyScaledVectorA90":  {
-                                                     "va":  "0x89d270",
-                                                     "cases":  8192
-                                                 },
-                   "CPed.SetState264":  {
-                                            "va":  "0x8ac9d0",
-                                            "cases":  8192
-                                        },
-                   "CPed.CopyMatrix":  {
-                                           "va":  "0x8a4d00",
-                                           "cases":  8192
-                                       },
-                   "CPed.UpdateStateB90":  {
-                                               "va":  "0x8a08a0",
-                                               "cases":  8192
-                                           },
-                   "CPed.UpdateVectorBE0":  {
-                                                "va":  "0x89fe30",
-                                                "cases":  8192
-                                            },
-                   "CPed.UpdateHandle7A8":  {
-                                                "va":  "0x446970",
-                                                "cases":  8192
-                                            },
-                   "CPlayerPed.ScanNearbyEntries":  {
-                                                        "va":  "0x9bfaf0",
-                                                        "cases":  8192
-                                                    }
-               },
-    "mutations":  {
-                      "UpdateFloatD38":  true,
-                      "ApplyScaledVectorA90":  true,
-                      "SetState264":  true,
-                      "CopyMatrix":  true,
-                      "UpdateStateB90":  true,
-                      "UpdateVectorBE0":  true,
-                      "UpdateHandle7A8":  true,
-                      "ScanNearbyEntries":  true
-                  },
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 65536,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 8 complete original bodies of non-virtual CPed routines and CPlayerPed 0x9BFAF0, run in place in a private mapping of GTAIV.exe with only their callees replaced by deterministic stubs (some write to the object and globals to check re-reads); same production dependency bindings as the hooks. Whole synthetic arena and globals, call trace, return value in AL, access violations, x87 status and MXCSR under varied MXCSR and x87 precision/rounding control. Allowed differences, explicit in the stubs: bytes the original never computes (fourth vector components, input content of callee outputs, buffers not filled) are not compared, and caller locals are compared by content, not address. Synthetic objects; no gameplay validation.",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "a03e0d6e5a2f4551313171dac0c53054be9d8feef7ed1328303092e3ba1e027f",
+    "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
+    "source/game/Peds/CPlayerPed.h": "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
+    "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
+    "source/core/X87.h": "6b824e14fe0e22a999dca26cf8b443030eb999277c223566449b928be92dbb8b",
+    "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
+    "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
+    "reversing/CPed/check-routines.cpp": "6c30aeded7df93b52c5faf7cbdf25bf52ae77f9af12d5bd542b4a8afa2fb4e86"
+  },
+  "bodies": {
+    "CPed.UpdateFloatD38": {
+      "va": "0x8a0720",
+      "cases": 8192
+    },
+    "CPed.ApplyScaledVectorA90": {
+      "va": "0x89d270",
+      "cases": 8192
+    },
+    "CPed.SetState264": {
+      "va": "0x8ac9d0",
+      "cases": 8192
+    },
+    "CPed.CopyMatrix": {
+      "va": "0x8a4d00",
+      "cases": 8192
+    },
+    "CPed.UpdateStateB90": {
+      "va": "0x8a08a0",
+      "cases": 8192
+    },
+    "CPed.UpdateVectorBE0": {
+      "va": "0x89fe30",
+      "cases": 8192
+    },
+    "CPed.UpdateHandle7A8": {
+      "va": "0x446970",
+      "cases": 8192
+    },
+    "CPlayerPed.ScanNearbyEntries": {
+      "va": "0x9bfaf0",
+      "cases": 8192
+    }
+  },
+  "mutations": {
+    "UpdateFloatD38": true,
+    "ApplyScaledVectorA90": true,
+    "SetState264": true,
+    "CopyMatrix": true,
+    "UpdateStateB90": true,
+    "UpdateVectorBE0": true,
+    "UpdateHandle7A8": true,
+    "ScanNearbyEntries": true
+  },
   "additional_source_sha256":  {
     "source/game/Peds/CPed.h":  "a03e0d6e5a2f4551313171dac0c53054be9d8feef7ed1328303092e3ba1e027f",
     "source/game/Peds/CPed.cpp":  "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a"

@@ -22,7 +22,25 @@ $player = 'source/game/Peds/CPlayerPed.cpp'
 $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
     'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp',
     'source/game/renderer/DrawLists/CBaseDC.cpp', 'source/game/renderer/DrawLists/CDrawRectDC.cpp',
-    'source/game/renderer/DrawLists/CDrawSpriteDC.cpp', 'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp')
+    'source/game/renderer/DrawLists/CDrawSpriteDC.cpp', 'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp',
+    'source/core/GameAbi.cpp',
+    'source/hooks/ReplacementDepsBatch1.cpp',
+    'source/hooks/ReplacementDetoursBatch1.cpp',
+    'source/rage/suite/src/rmptfx/ptxTimeLine.cpp',
+    'source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp',
+    'source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp',
+    'source/rage/base/src/cranimation/crWeightSet.cpp',
+    'source/rage/suite/src/crmotiontree/crmtMotionTree.cpp',
+    'source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp',
+    'source/external/ART/AgentComponentsManager.cpp',
+    'source/external/ART/AssetManager.cpp',
+    'source/game/frontend/CMediaStreamReaderCallback.cpp',
+    'source/hooks/ReplacementDepsBatch2.cpp',
+    'source/hooks/ReplacementDetoursBatch2.cpp',
+    'source/rage/base/src/grpostfx/CPostFX.cpp',
+    'source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp',
+    'source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp',
+    'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

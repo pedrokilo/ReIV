@@ -10,15 +10,15 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Medida | Cantidad |
 | --- | ---: |
-| Headers | 4,058 |
+| Headers | 4,061 |
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
 | — escritos a mano con código | 3 |
-| — de solo datos o declaraciones (sin cuerpos de función) | 39 |
-| Archivos `.cpp` | 40 |
-| Headers con su `.cpp` | 35 |
-| Headers sin `.cpp` | 4,023 |
+| — de solo datos o declaraciones (sin cuerpos de función) | 42 |
+| Archivos `.cpp` | 58 |
+| Headers con su `.cpp` | 49 |
+| Headers sin `.cpp` | 4,012 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
-| `.cpp` sin `.h` | 5 |
+| `.cpp` sin `.h` | 9 |
 | Archivos con ensamblador (`__asm` o `naked`) | 0 |
 | Bloques `__asm` | 0 |
 | Funciones `naked` | 0 |
@@ -27,8 +27,8 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Carpeta | Headers | De tipos RTTI | A mano o datos | Con `.cpp` | Sin `.cpp` | Con ensamblador |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `core` | 7 | 0 | 7 | 5 | 2 | 0 |
-| `external` | 48 | 48 | 0 | 0 | 48 | 0 |
+| `core` | 8 | 0 | 8 | 6 | 2 | 0 |
+| `external` | 48 | 48 | 0 | 2 | 46 | 0 |
 | `game/Cutscene` | 1 | 1 | 0 | 0 | 1 | 0 |
 | `game/Objects` | 2 | 2 | 0 | 0 | 2 | 0 |
 | `game/PedGroup` | 8 | 8 | 0 | 0 | 8 | 0 |
@@ -40,7 +40,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/camera` | 176 | 176 | 0 | 0 | 176 | 0 |
 | `game/control` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/event` | 85 | 85 | 0 | 0 | 85 | 0 |
-| `game/frontend` | 70 | 70 | 0 | 0 | 70 | 0 |
+| `game/frontend` | 70 | 70 | 0 | 1 | 69 | 0 |
 | `game/ik` | 2 | 2 | 0 | 0 | 2 | 0 |
 | `game/modelinfo` | 7 | 7 | 0 | 0 | 7 | 0 |
 | `game/network` | 159 | 159 | 0 | 0 | 159 | 0 |
@@ -55,12 +55,12 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/templates` | 3 | 3 | 0 | 0 | 3 | 0 |
 | `game/vfx` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/weapons` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `hooks` | 34 | 0 | 34 | 23 | 11 | 0 |
+| `hooks` | 36 | 0 | 36 | 23 | 13 | 0 |
 | `rage` | 1 | 0 | 1 | 1 | 0 | 0 |
-| `rage/base` | 2527 | 2527 | 0 | 0 | 2527 | 0 |
+| `rage/base` | 2527 | 2527 | 0 | 3 | 2524 | 0 |
 | `rage/framework` | 4 | 4 | 0 | 0 | 4 | 0 |
 | `rage/script` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `rage/suite` | 213 | 213 | 0 | 0 | 213 | 0 |
+| `rage/suite` | 213 | 213 | 0 | 7 | 206 | 0 |
 
 ## Headers escritos a mano o de datos
 
@@ -69,8 +69,9 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | Header | Líneas | Cuerpos en el header | `.cpp` | Ensamblador |
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
+| [source/core/GameAbi.h](../source/core/GameAbi.h) | 29 | 0 | sí | no |
 | [source/core/Hooks.h](../source/core/Hooks.h) | 101 | 6 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16153 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16212 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
 | [source/core/X87.h](../source/core/X87.h) | 31 | 0 | sí | no |
@@ -109,6 +110,8 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/hooks/RageWriteProbe.h](../source/hooks/RageWriteProbe.h) | 32 | 0 | sí | no |
 | [source/hooks/ReplacementStartup.h](../source/hooks/ReplacementStartup.h) | 10 | 0 | sí | no |
 | [source/hooks/Replacements.h](../source/hooks/Replacements.h) | 42 | 0 | no | no |
+| [source/hooks/ReplacementsBatch1.h](../source/hooks/ReplacementsBatch1.h) | 29 | 0 | no | no |
+| [source/hooks/ReplacementsBatch2.h](../source/hooks/ReplacementsBatch2.h) | 16 | 0 | no | no |
 | [source/rage/AtStringHash.h](../source/rage/AtStringHash.h) | 7 | 0 | sí | no |
 
 ## Excepciones documentadas
@@ -126,7 +129,11 @@ Ninguno.
 
 - [source/core/ReIV.cpp](../source/core/ReIV.cpp)
 - [source/hooks/ReplacementDeps.cpp](../source/hooks/ReplacementDeps.cpp)
+- [source/hooks/ReplacementDepsBatch1.cpp](../source/hooks/ReplacementDepsBatch1.cpp)
+- [source/hooks/ReplacementDepsBatch2.cpp](../source/hooks/ReplacementDepsBatch2.cpp)
 - [source/hooks/ReplacementDepsPed.cpp](../source/hooks/ReplacementDepsPed.cpp)
 - [source/hooks/ReplacementDetours.cpp](../source/hooks/ReplacementDetours.cpp)
+- [source/hooks/ReplacementDetoursBatch1.cpp](../source/hooks/ReplacementDetoursBatch1.cpp)
+- [source/hooks/ReplacementDetoursBatch2.cpp](../source/hooks/ReplacementDetoursBatch2.cpp)
 - [source/hooks/ReplacementDetoursPed.cpp](../source/hooks/ReplacementDetoursPed.cpp)
 

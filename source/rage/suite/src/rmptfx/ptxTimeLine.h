@@ -1,13 +1,26 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::ptxTimeLine
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class ptxTimeLine;
+struct ptxTimeLineDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    const std::uint32_t* g018A857C;
+    std::uint32_t vtable00EB89C4;
+};
+// self: objeto nativo; los nombres field_N son su desplazamiento.
+class ptxTimeLine {
+public:
+    static std::uint32_t GetGlobal18A857C(const ptxTimeLineDependencies& deps);                   // 0x0056F960
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const ptxTimeLineDependencies& deps); // 0x0056F970
+    static void Destruct(void* self, const ptxTimeLineDependencies& deps);                        // 0x00585360
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_3269f6653a178957 {

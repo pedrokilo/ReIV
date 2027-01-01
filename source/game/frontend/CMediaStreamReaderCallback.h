@@ -1,13 +1,43 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: CMediaStreamReaderCallback
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace game {
-class CMediaStreamReaderCallback;
+struct CMediaStreamReaderCallbackDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00DA8D3C;
+    const void* address00E9E5B0;  // GUID que acepta QueryInterface
+    const std::uint32_t* g017237B0;  // índice TLS
+    long (__stdcall* const* interlockedIncrement)(long*);
+    long (__stdcall* const* interlockedDecrement)(long*);
+    int (__stdcall* const* setEvent)(void*);
+    std::uint32_t (*call00404CE0)(void* context, const void* first, const void* second);  // cdecl
+    void (*call005B1C10)(void* context, void* memory);                                   // cdecl
+    void (*call00B4D3B0)(void* context, void* receiver, std::uint32_t argument);          // thiscall
+    void (*call00B4E290)(void* context, void* receiver, const std::uint32_t* arguments);  // thiscall, 7 argumentos
+};
+// Implementa IWMReaderCallback. field_4: último HRESULT; field_8: contador de referencias.
+class CMediaStreamReaderCallback {
+public:
+    static void* Construct(void* self, const CMediaStreamReaderCallbackDependencies& deps);            // 0x00B4E2F0
+    static void Destruct(void* self, const CMediaStreamReaderCallbackDependencies& deps);              // 0x00B4D280
+    static std::uint32_t QueryInterface(void* self, const void* riid, void** object,
+                                        const CMediaStreamReaderCallbackDependencies& deps);           // 0x00B4D290
+    static std::uint32_t AddRef(void* self, const CMediaStreamReaderCallbackDependencies& deps);       // 0x00B4D2E0
+    static std::uint32_t Release(void* self, const CMediaStreamReaderCallbackDependencies& deps);      // 0x00B4DC30
+    static std::uint32_t OnStatus(void* self, std::uint32_t status, std::int32_t result, std::uint32_t type,
+                                  const void* value, void* reader,
+                                  const CMediaStreamReaderCallbackDependencies& deps);                 // 0x00B4DC70
+    // arguments[0..6] son los siete primeros argumentos de la interfaz; reader el octavo.
+    static std::uint32_t OnSample(void* self, const std::uint32_t (&arguments)[7], void* reader,
+                                  const CMediaStreamReaderCallbackDependencies& deps);                 // 0x00B4E310
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_138392cc7ba8f989 {

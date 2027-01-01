@@ -25,7 +25,15 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp', 'source/game/Peds/CPed.cpp',
     'source/game/Peds/CPlayerPed.cpp', 'source/game/renderer/DrawLists/CBaseDC.cpp',
     'source/game/renderer/DrawLists/CDrawRectDC.cpp', 'source/game/renderer/DrawLists/CDrawSpriteDC.cpp',
-    'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp')
+    'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp',
+    'source/core/GameAbi.cpp', 'source/hooks/ReplacementDepsBatch1.cpp', 'source/hooks/ReplacementDetoursBatch1.cpp',
+    'source/rage/suite/src/rmptfx/ptxTimeLine.cpp', 'source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp',
+    'source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp',
+    'source/rage/base/src/cranimation/crWeightSet.cpp', 'source/rage/suite/src/crmotiontree/crmtMotionTree.cpp',
+    'source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp', 'source/external/ART/AgentComponentsManager.cpp',
+    'source/external/ART/AssetManager.cpp', 'source/game/frontend/CMediaStreamReaderCallback.cpp',
+    'source/hooks/ReplacementDepsBatch2.cpp', 'source/hooks/ReplacementDetoursBatch2.cpp', 'source/rage/base/src/grpostfx/CPostFX.cpp',
+    'source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp', 'source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp', 'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -52,6 +60,8 @@ $banks = [ordered]@{
     referenceclear = ''; relatedflags = ''; accumulation = 'D81948:D81950'; extrafields = ''
     statehelpers = 'D50398:F1D9D8'; protected = ''; receivers = ''; drawrect = 'F1023C:EBE030'
     drawsprite = '852540:852570'; methods = '11DDE74:DCEA38'; routines = 'D50398:EBE030'
+    batch1 = 'EB6C5C:D52950'; cpostfx = 'D50398:11E8F10'; composerdata = 'EB6B78:D52950'
+    combining = 'EB6F88:EB6F70'; functor = 'EB6BAC:D52950'
 }
 $used = @{}
 $failed = @()

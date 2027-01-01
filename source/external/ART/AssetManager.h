@@ -1,13 +1,32 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: ART::AssetManager
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace ART {
-class AssetManager;
+struct AssetManagerDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    // Dirección del juego de cada cadena que el original pasa al asignador de ART.
+    std::uint32_t address00E16A90, address00E16A94, address00E16A98, address00E16A9C;
+    std::uint32_t vtable00EBA60C;
+    std::uint32_t vtable00EBA5EC;  // ART::SegmentLoader
+    void (*call00D10D10)(void* context, void* destination, const void* source, std::uint32_t size);  // cdecl
+};
+// field_8: como en AgentComponentsManager. field_14: entradas de 28 bytes (puntero en
+// 0x14). field_18 y field_24: otros bloques propios.
+class AssetManager {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const AssetManagerDependencies& deps); // 0x005D7B90
+    static void Destruct(void* self, const AssetManagerDependencies& deps);                           // 0x005D7BC0
+    static bool Slot1(void* self, std::uint32_t index, std::uint32_t kind, const void* source,
+                      std::uint32_t size, const AssetManagerDependencies& deps);                      // 0x005D7C40
+    static bool Slot2(void* self, std::uint32_t index, std::uint32_t kind, const AssetManagerDependencies& deps); // 0x005D7CB0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_0793e273d6594100 {

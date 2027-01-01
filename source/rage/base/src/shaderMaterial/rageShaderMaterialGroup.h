@@ -1,13 +1,30 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::rageShaderMaterialGroup
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class rageShaderMaterialGroup;
+struct rageShaderMaterialGroupDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    const std::uint32_t* g018A879C;
+    std::uint32_t vtable00EBB980;
+    // Convenciones por registro en el original: 0x0061DE90 recibe el array en EDI y el
+    // número en la pila; 0x006709C0 el número en EAX y el array en la pila.
+    void (*call0061DE90)(void* context, void* array, std::uint32_t count);
+    void (*call006709C0)(void* context, std::uint32_t count, void* array);
+};
+class rageShaderMaterialGroup {
+public:
+    static std::uint32_t GetGlobal18A879C(const rageShaderMaterialGroupDependencies& deps);        // 0x006707A0
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const rageShaderMaterialGroupDependencies& deps);         // 0x00670920
+    static void Destruct(void* self, const rageShaderMaterialGroupDependencies& deps);              // 0x00670950
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_b2d7c52a17e69103 {

@@ -1,13 +1,33 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: ART::AgentComponentsManager
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace ART {
-class AgentComponentsManager;
+struct AgentComponentsManagerDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    // Dirección del juego de cada cadena que el original pasa al asignador de ART.
+    std::uint32_t address00E16AF4, address00E16AF8, address00E16AFC, address00E16B00,
+        address00E16B04, address00E16B08, address00E16B0C, address00E16B10;
+    std::uint32_t vtable00EBA5FC;
+    std::uint32_t vtable00EBA5EC;  // ART::SegmentLoader
+    void (*call00D10D10)(void* context, void* destination, const void* source, std::uint32_t size);  // cdecl
+};
+// field_8 lleva a una tabla de funciones de memoria ([[field_8+4]+4]): 0 reservar,
+// 8 liberar, 0x18 su dato de usuario. field_10: pares {puntero, tamaño}.
+class AgentComponentsManager {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const AgentComponentsManagerDependencies& deps);            // 0x005D7090
+    static bool Slot1(void* self, std::uint32_t index, std::uint32_t kind, const void* source,
+                      std::uint32_t size, const AgentComponentsManagerDependencies& deps);            // 0x005D70F0
+    static bool Slot2(void* self, std::uint32_t index, const AgentComponentsManagerDependencies& deps); // 0x005D7160
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_2b4835eddf975561 {

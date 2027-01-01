@@ -25,7 +25,13 @@ CPed.ProcessSlot65=off
 rage.atStringHash=shadow
 ```
 
-Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage`.
+Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` y, de la
+[tanda 1](../reversing/Batch1/README.md), `ptxTimeLine`, `rageShaderMaterialGroup`,
+`ExpressionFilter`, `crWeightSet`, `crmtMotionTree`, `crmtFrameBufferDynamic`,
+`AgentComponentsManager`, `AssetManager`, `CMediaStreamReaderCallback`; y de
+[reversing/Classes](../reversing/Classes), `CPostFX`, `crmtComposerOptimizedData`,
+`crmtComposerData`, `CombiningFilter`, `crFrameFilters80` (padre `rage::crFrameFilters<8,0>`),
+`crmtObserverFunctor` y `crmtObserver`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -48,13 +54,13 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-162 direcciones registradas:
+221 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 157 |
-| De ellos, admiten `shadow` | 48 |
-| No instalables | 5 |
+| Instalables en `replace` | 203 |
+| De ellos, admiten `shadow` | 57 |
+| No instalables | 18 |
 
 **Shadow** solo se ofrece donde la original no llama a nada, así que se sabe todo
 lo que escribe: las que solo leen se ejecutan dos veces sobre el estado real; las
@@ -63,8 +69,11 @@ global) y después se comparan. Ningún efecto se aplica dos veces. Las demás l
 a otras funciones del juego: ejecutarlas dos veces duplicaría sus efectos, así que
 pedir `shadow` las deja en `off` y lo anota.
 
-**No instalables** (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
-`SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`): sus cuerpos
+**No instalables.** Ocho de la tanda 1: la función, o una a la que llama, pasa `this`
+o argumentos por registro, y `source/` no usa ensamblador. Cinco de reversing/Classes
+por lo mismo (`crmtComposerOptimizedData.Construct` y `.ReleaseEntries00514500`,
+`crmtObserverFunctor.GrowEntries` y `.AllocateEntries`, `crmtObserver.ParentDetach`). Y cinco de CPlayerPed (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
+`SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`), cuyos cuerpos
 usan variables propias como copia por valor de globales del juego. Enlazarlas
 exige reescribirlas para que reciban punteros.
 
@@ -79,7 +88,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
 - `check-engine`: carga las secciones de `GTAIV.exe` en memoria propia e instala
   cada sitio sobre esa copia. Comprueba que `off` no toca nada, que `replace` y
   `shadow` solo escriben el salto, el trampolín, la restauración exacta y el
-  rechazo de bytes distintos. En los 48 sitios con `shadow` ejecuta además los tres
+  rechazo de bytes distintos. En los 57 sitios con `shadow` ejecuta además los tres
   estados y mete un impostor en el trampolín: `replace` no debe cambiar y `shadow`
   debe verlo.
 - `hooked-*`: los bancos diferenciales que ya existían, sin cambiarlos, con la
@@ -87,7 +96,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
   repiten con un enlace cambiado a propósito y deben fallar.
 
-De los 157 instalables, 155 se ejecutan a través de su hook en alguno de los dos
+De los 203 instalables, 201 se ejecutan a través de su hook en alguno de los dos
 bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
 comprobación de estructura: los bancos entran por `DestroyDeleting` y
 `UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.
@@ -100,6 +109,11 @@ comprobación de estructura: los bancos entran por `DestroyDeleting` y
 - **Nada de esto se ha probado jugando.** Los bancos demuestran que cada hook
   enruta bien y que la reconstrucción coincide con la original en los casos
   generados, no que el juego funcione con ellos puestos.
+- `CombiningFilter.Slot3` (`0x00512A00`) devuelve `bool`: se compara solo `AL` y no
+  admite `shadow`.
+- `crmtObserverFunctor.Slot3` (`0x0050B8C0`) solo garantiza al functor sus tres
+  argumentos `cdecl`; la original le deja además `ECX`, `EDX` y `EAX`, y no se han
+  revisado todos los invocadores. Confirmarlo antes de activarlo.
 - Se comparan los resultados que la original define. Registros que la original deja
   con restos (por ejemplo `EAX` en funciones sin valor de retorno) no se imitan.
 - Las diferencias aceptadas de CPed (bytes que la original nunca calcula, locales
