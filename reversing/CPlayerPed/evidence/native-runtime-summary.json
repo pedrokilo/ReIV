@@ -1,7 +1,7 @@
 {
   "passed": true,
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "asi_sha256": "e2dfee4d2d61e956b28063343fa05b27130a5665e4656561428b955e57567977",
+  "asi_sha256": "009fad04a182320f09aeaaea74e219d1a94f877777c8e35e65e0e44ba1aa67ea",
   "implementation_sha256": "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
   "additional_source_sha256": {
     "source/core/ReIV.cpp": "d09093b74d0944cf97efd5cd374a6e1547427dacd50e17051066a3caa59b6188",
@@ -30,12 +30,12 @@
     "scope": "Update slot29 only; no duplicate stateful comparison"
   },
   "baseline": {
-    "date": "2027-01-01T15:10:28.3197132-06:00",
+    "date": "2027-01-01T16:25:33.5420206-06:00",
     "passed": true,
     "forced_stop": false,
     "exit_code": 0,
     "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256": "e2dfee4d2d61e956b28063343fa05b27130a5665e4656561428b955e57567977",
+    "asi_sha256": "009fad04a182320f09aeaaea74e219d1a94f877777c8e35e65e0e44ba1aa67ea",
     "wrapper_sha256": "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
     "probe_sha256": "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
     "result": {
@@ -45,20 +45,20 @@
       "calls": 64,
       "failures": 0,
       "exceptions": 0,
-      "ticks": 252,
-      "entity": "0x06647E70",
-      "matrix": "0x07C603F0",
+      "ticks": 253,
+      "entity": "0x06DAAF50",
+      "matrix": "0x083C3480",
       "position": [
-        -0.000786387653,
-        -0.000991855632,
-        -0.0100193918
+        -0.000700102595,
+        -0.00099388638,
+        -0.0100672916
       ],
       "game_loaded": true,
       "ingame_started": false
     },
-    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-150950",
+    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-162455",
     "console": {
-      "console_window": "0x007B07E0",
+      "console_window": "0x00B602A8",
       "visible": true,
       "writable": true,
       "always_enabled": true
@@ -69,12 +69,12 @@
       "bank_pairs": 8320,
       "bank_failures": 0,
       "hooked": true,
-      "hook_calls": 369381,
+      "hook_calls": 369086,
       "runtime_pairs": 4096,
       "runtime_failures": 0,
       "game_loaded": true,
       "ingame_started": true,
-      "script_ticks": 253
+      "script_ticks": 254
     },
     "atStringHash_passed": true
   },

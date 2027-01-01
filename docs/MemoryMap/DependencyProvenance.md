@@ -20,11 +20,11 @@ Este documento es un **análisis de procedencia de dependencias** (*Dependency P
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GTA IV (juego) | 38 | 0 | 43 | 0 | 81 |
-| RAGE (motor) | 1 | 0 | 0 | 0 | 1 |
+| RAGE (motor) | 2 | 0 | 0 | 0 | 2 |
 | ART (NaturalMotion) | 0 | 0 | 0 | 0 | 0 |
 | NMutils | 0 | 0 | 0 | 0 | 0 |
 | Compartida entre varios origenes | 1 | 0 | 1 | 0 | 2 |
-| Sin procedencia identificada | 0 | 0 | 0 | 227 | 227 |
+| Sin procedencia identificada | 0 | 0 | 0 | 226 | 226 |
 
 Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equivalente ni código generado: esa separación exige desensamblar cada destino y queda pendiente.
 
@@ -114,6 +114,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00aa80d0` | GTA IV (juego) | CEventGroup | — | Completamente revertidas | 1 | Update |
 | `0x00afea00` | GTA IV (juego) | CCamScriptInstruction | plugin_IV:CCamScriptInstruction::SetInstruction | Sin revertir | 1 | Update |
 | `0x005b1c30` | RAGE (motor) | rage | IV-SDK.Net:rage::atStringHash;IV-SDK:rage::atStringHash | Completamente revertidas | 1 | CPed |
+| `0x0069ad80` | RAGE (motor) | rage::phSleep | — | Completamente revertidas | 1 | CPed |
 | `0x00c28820` | Compartida entre varios origenes | CAddModelInfoReferenceDC;CAddTxdReferenceDC;CAlterWantedLevelEvent;(+173) | — | Sin revertir | 3 | ActionRange, ActionSelection, CPed |
 | `0x00cfaee0` | Compartida entre varios origenes | CAlterWantedLevelEvent;CAnimTaskInfo;CAnimatedBuilding;(+438) | — | Completamente revertidas | 1 | CPed |
 | `0x00401020` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -162,7 +163,6 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00699f90` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069a240` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069a800` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0069ad80` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069adf0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069ae50` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069c760` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |

@@ -30,8 +30,12 @@
 | [`CReplayButton`](CReplayButton/README.md) | 8 | 0 | incluye el constructor del padre `CReplayWidget` |
 | [`rage::ptxDomainVortex`, `ptxDomainSphere`](ptxDomainChildren/README.md) | 8 | 4 | |
 | [`rage::crCreatureComponentBlendShapes`](crCreatureComponentBlendShapes/README.md) | 20 | 13 | incluye 1 del padre `crCreatureComponent`; `Slot10` sustituye a su registro de stub |
+| [`rage::phSleep`](phSleep/README.md) | 6 | 1 | |
+| [`rage::phRopeContact`](phRopeContact/README.md) | 22 | 6 | incluye 8 del padre `rage::phContact`; `0x005FDCD0` ya registrada como `CPed.ReturnFalseSlot9` |
+| [`rage::parStreamOutRbf`](parStreamOutRbf/README.md) | 11 | 4 | |
+| [`rage::parStreamInXml`](parStreamInXml/README.md) | 20 | 13 | subconjunto de la clase |
 
-Primera tanda: 23 direcciones; segunda: 47; tercera: 30; cuarta: 55; quinta: 62. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`, `0x00534410`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
+Primera tanda: 23 direcciones; segunda: 47; tercera: 30; cuarta: 55; quinta: 62; sexta: 59. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`, `0x00534410`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
 
 Cada banco: `pwsh reversing/Classes/<clase>/run.ps1`. A través de los hooks: `pwsh reversing/Hooks/run.ps1`.
 

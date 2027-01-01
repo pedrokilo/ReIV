@@ -1,13 +1,66 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::phRopeContact
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and signatures remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class phRopeContact;
+struct phRopeContactDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;      // bloque: +8 asignador (ranura 3 libera)
+    std::uint32_t vtable00EBCA64;      // rage::phRopeContact
+    const float* threshold00DCC5D0;    // 1e-6; cuadrado mínimo de la fuerza
+};
+// Sin fuentes de nombres de campos ni de funciones (los nombres son descriptivos).
+//   phRopeContact: +0x00 vtable; base phContact en +0x10 (RTTI, mdisp 16), 0xB0 bytes;
+//     +0xC0 entradas de 0x40 bytes; +0x940 cuenta con signo.
+//   phContact: vectores en +0x30..+0x78; field_A0 puntero a datos (dos extremos: +0x34/+0x38
+//     objeto, +0x3C/+0x40 colisionador, +0x68/+0x70 índice); byte field_A4 (3 y 4 cambian la ranura).
+//   Entrada: +0x00 colisionador, +0x04 objeto, +0x10 dirección, +0x20 punto, +0x30 escala,
+//     +0x38 índice.
+//   Colisionador: ranuras virtuales 22, 23, 35, 37, 38 y 39. Objeto: ranura 7. Sin reconstruir.
+// Los argumentos `contact` apuntan al subobjeto phContact (this + 0x10).
+class phRopeContact {
+public:
+    using Deps = phRopeContactDependencies;
+
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const Deps& deps);   // 0x0070BB60
+    static std::uint32_t Reset(void* self);                                               // 0x0070D5A0
+    static std::uint32_t GetIndex(const void* self, std::int32_t end);                    // 0x0070D5C0
+    static std::uint32_t GetVector60(const void* self, std::int32_t end);                 // 0x0070D5F0
+    static std::uint32_t GetVector40(const void* self, std::int32_t end);                 // 0x0070D620
+    static std::int32_t FindObject(const void* self, std::uint32_t object, std::int32_t from);  // 0x0070D650
+    static void ApplyForce(void* self, const Deps& deps);                                 // 0x0070D6F0
+    static void ApplyForceWith(void* self, std::uint32_t argument, const float* force,
+                               const Deps& deps);                                         // 0x0070D8A0
+    static float SumVelocity6955F0(void* self, float time);                               // 0x0070DB60
+    static float SumVelocity6956B0(void* self, float time);                               // 0x0070DC20
+    static bool Slot10();                                                                 // 0x005FDCD0
+    static std::int32_t GetCount(const void* self);                                       // 0x0070DD40
+    static std::uint32_t GetEndObject(const void* self, std::int32_t end);                   // 0x0070DD50
+    // EAX no se usa.
+    static void GetEnd(void* self, std::int32_t end, std::uint32_t* object, std::uint32_t* collider,
+                       std::uint32_t* index, float* point);                               // 0x0070DD80
+    static float GetScale(const void* self, std::int32_t end);                            // 0x0070DDF0
+
+    // Del padre rage::phContact (sin vtable) y sus auxiliares.
+    static void ParentReset(void* contact);                                               // 0x00694780
+    static void ParentGetEnd(void* contact, std::int32_t end, std::uint32_t* object,
+                             std::uint32_t* collider, std::uint32_t* index, float* point);  // 0x00695770
+    static void ParentApply(const void* contact, void* collider, const float* force,
+                            const float* point, std::uint32_t index);                     // 0x00695080
+    static void ParentApplyWith(const void* contact, void* collider, std::uint32_t argument,
+                                const float* force, const float* point, std::uint32_t index);  // 0x006950D0
+    static float* ParentVelocity6954C0(void* collider, void* object, float* out, float time,
+                                       const float* point, std::uint32_t index);          // 0x006954C0
+    static float* ParentVelocity695570(void* collider, void* object, float* out, float time,
+                                       const float* point, std::uint32_t index);          // 0x00695570
+    static float ParentNormalVelocity6955F0(const void* contact, float time);             // 0x006955F0
+    static float ParentNormalVelocity6956B0(const void* contact, float time);             // 0x006956B0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_20e2a73c448b497d {

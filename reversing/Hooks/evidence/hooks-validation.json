@@ -1,8 +1,8 @@
 {
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
-    "sites=415 installable=323 shadow=79 blocked=92",
-    "PASS checks=101151 hooked_calls=316000 failures=0"
+    "sites=474 installable=358 shadow=84 blocked=116",
+    "PASS checks=128744 hooked_calls=336000 failures=0"
   ],
   "banks": {
     "virtual": {
@@ -216,172 +216,204 @@
     "blendshapes": {
       "summary": "PASS hooked",
       "exit": 0
+    },
+    "sleep": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "ropecontact": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "streamoutrbf": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "streaminxml": {
+      "summary": "PASS hooked",
+      "exit": 0
     }
   },
   "mutations": {
     "virtual": {
-      "mutation": "1666884:1666880",
-      "detected": true
+      "detected": true,
+      "mutation": "1666884:1666880"
     },
     "residue": {
-      "mutation": "D50398:D85E58",
-      "detected": true
+      "detected": true,
+      "mutation": "D50398:D85E58"
     },
     "final": {
-      "mutation": "D694E4:D694F0",
-      "detected": true
+      "detected": true,
+      "mutation": "D694E4:D694F0"
     },
     "inherited": {
-      "mutation": "9E6AF0:9E6B00",
-      "detected": true
+      "detected": true,
+      "mutation": "9E6AF0:9E6B00"
     },
     "destructor": {
-      "mutation": "1548F88:18A82AC",
-      "detected": true
+      "detected": true,
+      "mutation": "1548F88:18A82AC"
     },
     "constructor": {
-      "mutation": "447610:89E5A0",
-      "detected": true
+      "detected": true,
+      "mutation": "447610:89E5A0"
     },
     "modelreset": {
-      "mutation": "8A92C0:8A07E0",
-      "detected": true
+      "detected": true,
+      "mutation": "8A92C0:8A07E0"
     },
     "accumulation": {
-      "mutation": "D81948:D81950",
-      "detected": true
+      "detected": true,
+      "mutation": "D81948:D81950"
     },
     "statehelpers": {
-      "mutation": "D50398:F1D9D8",
-      "detected": true
+      "detected": true,
+      "mutation": "D50398:F1D9D8"
     },
     "drawrect": {
-      "mutation": "F1023C:EBE030",
-      "detected": true
+      "detected": true,
+      "mutation": "F1023C:EBE030"
     },
     "drawsprite": {
-      "mutation": "852540:852570",
-      "detected": true
+      "detected": true,
+      "mutation": "852540:852570"
     },
     "methods": {
-      "mutation": "11DDE74:DCEA38",
-      "detected": true
+      "detected": true,
+      "mutation": "11DDE74:DCEA38"
     },
     "routines": {
-      "mutation": "D50398:EBE030",
-      "detected": true
+      "detected": true,
+      "mutation": "D50398:EBE030"
     },
     "batch1": {
-      "mutation": "EB6C5C:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6C5C:D52950"
     },
     "cpostfx": {
-      "mutation": "D50398:11E8F10",
-      "detected": true
+      "detected": true,
+      "mutation": "D50398:11E8F10"
     },
     "composerdata": {
-      "mutation": "EB6B78:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6B78:D52950"
     },
     "combining": {
-      "mutation": "EB6F88:EB6F70",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6F88:EB6F70"
     },
     "functor": {
-      "mutation": "EB6BAC:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6BAC:D52950"
     },
     "frame": {
-      "mutation": "EB94D4:D61B88",
-      "detected": true
+      "detected": true,
+      "mutation": "EB94D4:D61B88"
     },
     "shader": {
-      "mutation": "EB858C:18A847C",
-      "detected": true
+      "detected": true,
+      "mutation": "EB858C:18A847C"
     },
     "preset": {
-      "mutation": "EBB2F4:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EBB2F4:D52950"
     },
     "ruleprops": {
-      "mutation": "55CE20:55CF00",
-      "detected": true
+      "detected": true,
+      "mutation": "55CE20:55CF00"
     },
     "extradofs": {
-      "mutation": "EB94EC:EB9550",
-      "detected": true
+      "detected": true,
+      "mutation": "EB94EC:EB9550"
     },
     "request": {
-      "mutation": "EB6D64:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6D64:D52950"
     },
     "template": {
-      "mutation": "EBB520:EBB524",
-      "detected": true
+      "detected": true,
+      "mutation": "EBB520:EBB524"
     },
     "htmlnode": {
-      "mutation": "E9EC78:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "E9EC78:D52950"
     },
     "addsubtract": {
-      "mutation": "EB6EB4:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6EB4:D52950"
     },
     "blend": {
-      "mutation": "EB6EA4:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6EA4:D52950"
     },
     "animation": {
-      "mutation": "EB6D84:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB6D84:D52950"
     },
     "skydome": {
-      "mutation": "DC4D64:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "DC4D64:D52950"
     },
     "userdata": {
-      "mutation": "18A8794:670C10",
-      "detected": true
+      "detected": true,
+      "mutation": "18A8794:670C10"
     },
     "eventgroup": {
-      "mutation": "D90084:D90080",
-      "detected": true
+      "detected": true,
+      "mutation": "D90084:D90080"
     },
     "ptxdomain": {
-      "mutation": "E93650:18A8484",
-      "detected": true
+      "detected": true,
+      "mutation": "E93650:18A8484"
     },
     "ptxchildren": {
-      "mutation": "18A8574:18A8578",
-      "detected": true
+      "detected": true,
+      "mutation": "18A8574:18A8578"
     },
     "pedintelligence": {
-      "mutation": "E9F3C8:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "E9F3C8:D52950"
     },
     "fragtune": {
-      "mutation": "EB78F8:D52950",
-      "detected": true
+      "detected": true,
+      "mutation": "EB78F8:D52950"
     },
     "shadermaterial": {
-      "mutation": "EBB514:EBB524",
-      "detected": true
+      "detected": true,
+      "mutation": "EBB514:EBB524"
     },
     "parstream": {
-      "mutation": "EB9ED8:EB9EA4",
-      "detected": true
+      "detected": true,
+      "mutation": "EB9ED8:EB9EA4"
     },
     "replaybutton": {
-      "mutation": "DBBDEC:DBAE0C",
-      "detected": true
+      "detected": true,
+      "mutation": "DBBDEC:DBAE0C"
     },
     "ptxshapes": {
-      "mutation": "18A848C:18A8490",
-      "detected": true
+      "detected": true,
+      "mutation": "18A848C:18A8490"
     },
     "blendshapes": {
-      "mutation": "EB94EC:EB951C",
-      "detected": true
+      "detected": true,
+      "mutation": "EB94EC:EB951C"
+    },
+    "sleep": {
+      "detected": true,
+      "mutation": "FD2858:FD285C"
+    },
+    "ropecontact": {
+      "detected": true,
+      "mutation": "EBCA64:EBBCE0"
+    },
+    "streamoutrbf": {
+      "detected": true,
+      "mutation": "EBA3D8:EB9EA4"
+    },
+    "streaminxml": {
+      "detected": true,
+      "mutation": "5B5080:5B5081"
     }
   },
   "sites_exercised_through_hooks": [
@@ -658,10 +690,45 @@
     "grmShaderPreset.DeletingDestructor",
     "grmShaderPreset.Destruct",
     "parStream.ScalarDeletingDestructor",
+    "parStreamInXml.Get_field_44F",
+    "parStreamInXml.PushBackWord",
+    "parStreamInXml.ReadBeginElement",
+    "parStreamInXml.ReadEndElement",
+    "parStreamInXml.SkipElement",
+    "parStreamInXml.Slot6",
+    "parStreamInXml.Slot9",
+    "parStreamOutRbf.Create",
+    "parStreamOutRbf.EndElement",
+    "parStreamOutRbf.FlushData",
+    "parStreamOutRbf.ScalarDeletingDestructor",
+    "parStreamOutRbf.WriteComment",
+    "parStreamOutRbf.WriteData",
+    "parStreamOutRbf.WriteHeader",
     "parStreamOutXml.Create",
     "parStreamOutXml.EndElement",
     "parStreamOutXml.WriteComment",
     "parStreamOutXml.WriteData",
+    "phRopeContact.ApplyForce",
+    "phRopeContact.ApplyForceWith",
+    "phRopeContact.DeletingDestructor",
+    "phRopeContact.FindObject",
+    "phRopeContact.GetCount",
+    "phRopeContact.GetEnd",
+    "phRopeContact.GetEndObject",
+    "phRopeContact.GetIndex",
+    "phRopeContact.GetScale",
+    "phRopeContact.GetVector40",
+    "phRopeContact.GetVector60",
+    "phRopeContact.ParentApply",
+    "phRopeContact.ParentGetEnd",
+    "phRopeContact.Reset",
+    "phRopeContact.SumVelocity6955F0",
+    "phRopeContact.SumVelocity6956B0",
+    "phSleep.Constructor",
+    "phSleep.DefaultConstructor",
+    "phSleep.DeletingDestructor",
+    "phSleep.Destructor",
+    "phSleep.Slot1",
     "ptxDomain.Slot1",
     "ptxDomain.Slot2",
     "ptxDomain.Slot3",
@@ -702,7 +769,7 @@
     "source/core/Hooks.cpp": "068bf3b682ac7483a2cfa9ad92b2f63da0e53cf29627edff610bb3749d03426b",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "52bbed2c2cbbe8f2d4f91fb7f6d7aedde08c7027d54bfd18739e9eead4ed88aa",
+    "source/hooks/ReplacementDetours.cpp": "ee89c68003bf64da329195a0199e167b17496a565b1505a2fd3ee55288cb585d",
     "source/hooks/ReplacementDetoursPed.cpp": "890a4c338c375188b9afee12f977b7a0473960d7a900174189a6191b00366c07",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
@@ -767,6 +834,12 @@
     "source/rage/suite/src/rmptfx/ptxDomainVortex.cpp": "a434fa9b268c51171018a07eb2972cba7bbc360c0bf1a9ba3f465b95cbdaf098",
     "source/rage/suite/src/rmptfx/ptxDomainSphere.cpp": "089fc1b0769141afe5c50d496a5fcb219b821f26ff06588578c9190332b0293c",
     "source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp": "ac72b1a199e3a8027efaffe59567c42ed54e9c30706d340289141434aac20c60",
+    "source/hooks/ReplacementDepsBatch7.cpp": "cae406b543efe1f5d4b0ee8c424aaa31478795c2d44c1ec736646e86ed10566f",
+    "source/hooks/ReplacementDetoursBatch7.cpp": "8d7fa85ecce76fc0910326928db1660cd736afa09400971b9b859b37306bbfca",
+    "source/rage/base/src/physics/phSleep.cpp": "c1bb501c44e7b36fc50c2b03a66f8088e56ab18c074a151628e7eddb3f741780",
+    "source/rage/base/src/physics/phRopeContact.cpp": "11ebfde4a1e94a31a3e2a88540575036455734ddc1391dae0dfb49549ac74372",
+    "source/rage/base/src/parser/parStreamOutRbf.cpp": "e97f073b5d79a790223c443b802285ec47461f1f2f0bc0142284ae29bf56a6e6",
+    "source/rage/base/src/parser/parStreamInXml.cpp": "f17e8d1c82892a093f98b45a5c4e2ee6cdebcaa386bc0284539518907ee75440",
     "source/core/Hooks.h": "48f6e585e5e2279924f28543d5713dcc4d1b831e98e50668c581e3f57fe0a2d7",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
     "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44"

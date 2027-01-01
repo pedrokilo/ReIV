@@ -71,7 +71,13 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/rage/suite/src/rmptfx/ptxDomainShape.cpp',
     'source/rage/suite/src/rmptfx/ptxDomainVortex.cpp',
     'source/rage/suite/src/rmptfx/ptxDomainSphere.cpp',
-    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp')
+    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp',
+    'source/hooks/ReplacementDepsBatch7.cpp',
+    'source/hooks/ReplacementDetoursBatch7.cpp',
+    'source/rage/base/src/physics/phSleep.cpp',
+    'source/rage/base/src/physics/phRopeContact.cpp',
+    'source/rage/base/src/parser/parStreamOutRbf.cpp',
+    'source/rage/base/src/parser/parStreamInXml.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -107,6 +113,7 @@ $banks = [ordered]@{
     userdata = '18A8794:670C10'; eventgroup = 'D90084:D90080'; ptxdomain = 'E93650:18A8484'; ptxchildren = '18A8574:18A8578'
     pedintelligence = 'E9F3C8:D52950'; fragtune = 'EB78F8:D52950'
     shadermaterial = 'EBB514:EBB524'; parstream = 'EB9ED8:EB9EA4'; replaybutton = 'DBBDEC:DBAE0C'; ptxshapes = '18A848C:18A8490'; blendshapes = 'EB94EC:EB951C'
+    sleep = 'FD2858:FD285C'; ropecontact = 'EBCA64:EBBCE0'; streamoutrbf = 'EBA3D8:EB9EA4'; streaminxml = '5B5080:5B5081'
 }
 $used = @{}
 $failed = @()

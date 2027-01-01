@@ -55,7 +55,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x00699f90,0x00299f90,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0069a240,0x0029a240,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0069a800,0x0029a800,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x0069ad80,0x0029ad80,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
+0x0069ad80,0x0029ad80,funcion,.text,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::phSleep,,1,CPed
 0x0069adf0,0x0029adf0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0069ae50,0x0029ae50,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0069c760,0x0029c760,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed

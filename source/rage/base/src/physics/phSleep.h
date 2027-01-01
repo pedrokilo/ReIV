@@ -3,11 +3,39 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::phSleep
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; inheritance remains unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class phSleep;
+// Objeto de 0x2C bytes, vtable 0x00EBBCE0. Campos: +0x04 m_fMinVelocity (IV-SDK); el resto sin
+// nombre: field_08/0C (float), field_10/14 (enteros), field_18 (lo pone la ranura 1),
+// field_1C (puntero recibido por el constructor), field_20/24 (enteros), field_28 (byte).
+// Nombres de función descriptivos (ranura de vtable o papel en el EXE).
+struct phSleepDependencies {
+    void* context;
+    std::uint32_t vtable00EBBCE0;
+    std::uint32_t destructor006975C0;                     // argumento del iterador de destructores
+    const std::uint32_t* global00FD2858;                  // bits de float
+    const std::uint32_t* global00FD285C;
+    const std::uint32_t* global010BF564;
+    const void* const* slot1Entry00EBBCE4;                // thiscall sin argumentos
+    void* const* (*threadSlots)(void* context);
+    // 0x00401240: iterador de destructores de vector (stdcall de 4 argumentos).
+    void (*call00401240)(void* context, void* array, std::uint32_t size, std::uint32_t count, std::uint32_t destructor);
+    // 0x0069AEA0, sin reconstruir: this en ESI, out1 en EDI, ret 0x18. first/second son bits de float.
+    void (*call0069AEA0)(void* context, void* self, float* out1, std::uint32_t first, std::uint32_t second,
+        float* out2, float* out3, float* out4, float* out5);
+};
+class phSleep {
+public:
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const phSleepDependencies& deps);  // 0x00697E40
+    static void Destructor(void* self, const phSleepDependencies& deps);                                // 0x006975C0
+    static void DefaultConstructor(void* self, const phSleepDependencies& deps);                        // 0x00697EB0
+    static void* Constructor(void* self, std::uint32_t pointer, const phSleepDependencies& deps);       // 0x0069AD80
+    static void Slot1(void* self);                                                                      // 0x0069AE90
+    static bool Slot2(const void* self, const float& first, const float& second,
+        const phSleepDependencies& deps);                                                               // 0x0069B1F0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_210cdffabc93189b {

@@ -4,12 +4,12 @@
 
 > Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
 
-Semillas: 415 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+Semillas: 474 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 0 | 1232 | 592 |
-| Promovidas (a esta confianza) | 60 | 1101 | 0 |
+| Atribuidas por primera vez | 0 | 1233 | 586 |
+| Promovidas (a esta confianza) | 60 | 1100 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
 
@@ -21,12 +21,12 @@ Se ocultan funciones virtuales cuya clase es segura por RTTI (3655, pliegues no 
 | --- | --- | ---: | ---: | ---: |
 | antes | alta | 0 | - | - |
 | antes | media | 18 | 44 % | 100 % |
-| antes | baja | 29 | 76 % | 90 % |
-| antes | total | 47 | 64 % | 94 % |
+| antes | baja | 32 | 78 % | 91 % |
+| antes | total | 50 | 66 % | 94 % |
 | despues | alta | 174 | 86 % | 100 % |
-| despues | media | 313 | 11 % | 96 % |
-| despues | baja | 33 | 76 % | 94 % |
-| despues | total | 520 | 40 % | 97 % |
+| despues | media | 326 | 14 % | 96 % |
+| despues | baja | 23 | 70 % | 91 % |
+| despues | total | 523 | 41 % | 97 % |
 
 Limite: las funciones virtuales casi nunca se llaman directamente, asi que la cobertura sobre ellas es baja y la precision puede no trasladarse igual a las no virtuales.
 
@@ -36,7 +36,7 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 | Regla | Casos | Exacta | Linea | Nivel |
 | --- | ---: | ---: | ---: | --- |
-| `reenvia1_1` | 265 | 8 % | 95 % | media |
+| `reenvia1_1` | 272 | 10 % | 95 % | media |
 | `constructor` | 231 | 90 % | 100 % | alta |
 | `this_1` | 82 | 15 % | 96 % | media |
 | `this_hermanas_3` | 27 | 89 % | 100 % | alta |
@@ -44,15 +44,16 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 | `this_hermanas_2` | 15 | 87 % | 100 % | media |
 | `reenvia1_linea_2_mixta` | 13 | 0 % | 100 % | media |
 | `objeto_global_linea_2_mixta` | 11 | 0 % | 100 % | media |
-| `reenvia2_1` | 7 | 71 % | 100 % | baja |
+| `reenvia2_1` | 8 | 75 % | 100 % | media |
 | `this_linea_2` | 4 | 25 % | 100 % | baja |
-| `objeto_local_1` | 4 | 100 % | 100 % | baja |
 | `this_hermanas_3_mixta` | 3 | 33 % | 100 % | baja |
 | `this_linea_3` | 3 | 100 % | 100 % | baja |
+| `objeto_local_1` | 3 | 100 % | 100 % | baja |
 | `reenvia1_hermanas_2_mixta` | 2 | 0 % | 100 % | baja |
 | `objeto_global_1` | 2 | 50 % | 100 % | baja |
 | `miembro_embebido_2` | 1 | 0 % | 0 % | baja |
 | `objeto_local_hermanas_2` | 1 | 0 % | 0 % | baja |
+| `objeto_local_linea_2_mixta` | 1 | 0 % | 100 % | baja |
 | `objeto_local_3` | 1 | 100 % | 100 % | baja |
 | `this_2` | 1 | 100 % | 100 % | baja |
 | `reenvia1_1_generica` | 1 | 0 % | 100 % | baja |
@@ -62,7 +63,7 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 
 ## Externas con registro llamadas por codigo reconstruido
 
-52 externas, llamadas por 61 funciones reconstruidas.
+57 externas, llamadas por 66 funciones reconstruidas.
 
 | VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -84,8 +85,8 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 | `0x00592200` |  | EAX | 206 | 2 | 3 |
 | `0x005922d0` |  | EAX | 669 | 2 | 3 |
 | `0x00524c80` |  | EAX | 86 | 2 | 2 |
+| `0x005b95e0` |  | EAX | 298 | 2 | 2 |
 | `0x00a4dbc0` |  | EAX | 142 | 1 | 57 |
-| `0x0051f940` | rage::datBase | EBX | 70 | 1 | 34 |
 
 ## Auxiliares compartidas sin reconstruir
 

@@ -48,10 +48,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0044cad0,nuevo,CPedDataCop,baja,,83,EAX,this_reg_1_generica,0x0044c9a0
 0x0044cd60,nuevo,CRenderPhasePhoneModel,media,,66,EAX/ESI,constructor_reg,escribe vtable en [esi]
 0x0044d550,nuevo,"T_CB_Generic_3Args<void_(__cdecl*)(float,float,float),float,float,float>",media,,72,EAX,constructor_reg,escribe vtable en [eax]
-0x004505d0,nuevo,rage::parStreamInXml,baja,,65,EAX/ESI/EDI,this_reg_1_generica,0x005b7220
-0x00450620,nuevo,CHtmlParser,baja,,85,EAX,this_reg_1,0x00450680
-0x00450db0,promovido,CHtmlParser,media,CHtmlParser:B,379,EAX/ECX,this_1,0x00450680
-0x00450f30,promovido,CHtmlParser,media,CHtmlParser:B,474,ECX,this_1,0x00450db0
+0x00450f30,promovido,CHtmlParser,media,CHtmlParser:B,474,ECX,reenvia1_1,0x00450620
 0x00451610,nuevo,CHtmlTextFormat,baja,,236,EAX/ESI/EDI,this_reg_1_generica,0x0043b830
 0x00451700,nuevo,CHtmlTextFormat,baja,,200,EAX/ESI,objeto_local_reg_2_generica,0x0043f3c0 0x0045a080
 0x004517d0,nuevo,CHtmlTextFormat,baja,,301,EAX,objeto_local_reg_2_generica,0x0043f3c0 0x0045a080
@@ -1310,10 +1307,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x005a9a40,nuevo,rage::sysMemSimpleAllocator,baja,,449,ESI,this_reg_1_generica,0x005a99c0
 0x005afdc0,nuevo,rage::datBase,baja,,343,ECX,miembro_embebido_1,0x00572af0
 0x005b2a60,nuevo,rage::fiAsciiTokenizer,baja,,69,EAX/ESI,objeto_local_reg_1_generica,0x006f5660
-0x005b5730,nuevo,rage::parStreamInXml,media,,107,EAX/ECX,constructor_reg,escribe vtable en [eax]
-0x005b5c50,nuevo,rage::parStreamInXml,baja,,131,EAX/ESI,this_reg_1_generica,0x005b7070
-0x005b5ce0,nuevo,CHtmlParser,baja,,129,ESI,this_reg_1_generica,0x00450db0
-0x005b71c0,nuevo,rage::parStreamInXml,baja,,84,ESI,this_reg_2,0x005b6ef0 0x005b7220
+0x005b6990,nuevo,rage::parStreamInXml,media,,350,EAX/ECX,reenvia1_1,0x005b57e0
 0x005bbd10,nuevo,rage::fiCachedDevice,media,,90,ESI,constructor_reg,escribe vtable en [esi]
 0x005c6f80,nuevo,rage::fiAsciiTokenizer,baja,,52,ECX,objeto_local_3,0x00633720 0x009081b0 0x009299f0 0x0092d780
 0x005c7040,nuevo,rage::fiBaseTokenizer,baja,,85,ESI,this_reg_1_generica,0x005c7120
@@ -1332,7 +1326,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x005cd3c0,nuevo,rage::sysMemBuddyAllocator,baja,,702,ESI/EDI,this_reg_1_generica,0x005aa610
 0x005ce7e0,nuevo,rage::parStreamInRbf,baja,,91,ESI,this_reg_2_generica,0x005ced80 0x005cf010
 0x005ce880,nuevo,rage::parStreamInRbf,baja,,227,EAX/ESI,this_reg_3,0x005cec80 0x005ced10 0x005ced80 0x005cee30
-0x005cf4d0,nuevo,rage::parStreamOutRbf,baja,,215,ESI,this_reg_2_generica,0x005cf5b0 0x005cf7b0
 0x005d2090,nuevo,rage::parMemberArray,baja,,27,EAX,this_reg_1_generica,0x005d22e0
 0x005d2110,promovido,rage::parMemberArray,media,rage::parMemberArray:B,354,EAX/ECX,this_1,0x005d22e0
 0x005d35a0,promovido,rage::phCollider,media,rage::phCollider:B,167,ECX,this_1,0x0069cba0
@@ -1726,6 +1719,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0087ecf0,promovido,UIMouseCursor,media,UIMouseCursor:B,13,ECX,this_1,0x0087ed00
 0x0087ee20,promovido,UIMouseCursor,media,UIMouseCursor:B,1972,ECX,this_1,0x0087f6f0
 0x008807e0,promovido,UIClipViewer,media,UIClipViewer:B,120,ECX,this_1,0x00880a40
+0x0088f630,nuevo,CPortalTracker,baja,,33,ECX,miembro_embebido_1,0x009bfed0
 0x0088f890,promovido,CTaskComplexMelee,media,CTaskComplexMelee:B,65,ECX,this_1,0x00891010
 0x0088fa10,promovido,CTaskComplexMelee,media,CTaskComplexMelee:B,102,ECX,this_1,0x00893fb0
 0x0088fdd0,promovido,CTaskComplexMelee,media,CTaskComplexMelee:B,153,ECX,this_1,0x008969b0
@@ -1959,7 +1953,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x009ba060,promovido,CTaskComplexDriveToPoint,media,CTaskComplexDriveToPoint:B,348,ECX,this_1,0x009bb3b0
 0x009bb3b0,promovido,CTaskComplexDriveToPoint,media,CTaskComplexDriveToPoint:B,179,ECX,this_1,0x009bda30
 0x009bf1e0,nuevo,CPed,media,,105,ECX,reenvia1_1,0x004389d0
-0x009bfed0,nuevo,CPlayerPed,baja,,1132,ECX,reenvia2_1,0x009be5d0
+0x009bfed0,nuevo,CPlayerPed,media,,1132,ECX,reenvia2_1,0x009be5d0
 0x009c5480,promovido,CVehicle,media,CVehicle:B,51,ECX,this_1,0x009c9020
 0x009c5510,promovido,CBike,media,CBike:B,84,ECX,this_1,0x00c04e30
 0x009c5570,promovido,CVehicle,alta,CVehicle:B,101,ECX,this_hermanas_3,0x008b8890 0x008b9c10 0x008b9df0 0x008bb8b0

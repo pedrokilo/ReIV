@@ -37,7 +37,7 @@ Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` 
 `crmtRequestAddSubtract`, `crmtRequestSource2`, `crmtRequestBlend`, `crmtRequestAnimation`, `SkyDome`, `rageShaderMaterialUserData`,
 `CEventGroup`, `ptxDomain`, `ptxSpriteRulePropList`, `ptxModelRulePropList`, `CPedIntelligenceNY`,
 `CPedIntelligence`, `fragTuneStruct`, `rageShaderMaterial`, `parStream`, `parStreamOutXml`, `CReplayWidget`,
-`CReplayButton`, `ptxDomainVortex`, `ptxDomainSphere`, `crCreatureComponentBlendShapes` y `crCreatureComponent`.
+`CReplayButton`, `ptxDomainVortex`, `ptxDomainSphere`, `crCreatureComponentBlendShapes`, `crCreatureComponent`, `phSleep`, `phRopeContact`, `parStreamOutRbf` y `parStreamInXml`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -60,13 +60,13 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-415 direcciones registradas:
+474 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 323 |
-| De ellos, admiten `shadow` | 79 |
-| No instalables | 92 |
+| Instalables en `replace` | 358 |
+| De ellos, admiten `shadow` | 84 |
+| No instalables | 116 |
 
 **Shadow** solo se ofrece donde la original no llama a nada, así que se sabe todo
 lo que escribe: las que solo leen se ejecutan dos veces sobre el estado real; las
@@ -85,7 +85,8 @@ peticiones, `crmtRequestSource2.GenerateSources` y `.AddChild`, `SkyDome.Destruc
 `CEventGroup.Construct`, `ptxDomain.ScalarDeletingDestructor`, 8 de las listas de reglas
 Sprite y Model y 3 de `CPedIntelligenceNY`) y 35 de la quinta (1 de `rageShaderMaterial`, 17 de
 `parStreamOutXml`, 4 de los dominios Vortex y Sphere y 13 de la familia BlendShapes; `parStreamOutXml.WriteHeader`
-y `.Indent` tienen un salto corto en el prólogo). Y cinco de CPlayerPed (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
+y `.Indent` tienen un salto corto en el prólogo) y 24 de la sexta (1 de `phSleep`, 6 de `phRopeContact`, 4 de
+`parStreamOutRbf` y 13 de `parStreamInXml`, por registros o retorno en XMM0). Y cinco de CPlayerPed (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
 `SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`), cuyos cuerpos
 usan variables propias como copia por valor de globales del juego. Enlazarlas
 exige reescribirlas para que reciban punteros.
@@ -101,7 +102,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
 - `check-engine`: carga las secciones de `GTAIV.exe` en memoria propia e instala
   cada sitio sobre esa copia. Comprueba que `off` no toca nada, que `replace` y
   `shadow` solo escriben el salto, el trampolín, la restauración exacta y el
-  rechazo de bytes distintos. En los 79 sitios con `shadow` ejecuta además los tres
+  rechazo de bytes distintos. En los 84 sitios con `shadow` ejecuta además los tres
   estados y mete un impostor en el trampolín: `replace` no debe cambiar y `shadow`
   debe verlo.
 - `hooked-*`: los bancos diferenciales que ya existían, sin cambiarlos, con la
@@ -109,7 +110,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
   repiten con un enlace cambiado a propósito y deben fallar.
 
-De los 323 instalables, 321 se ejecutan a través de su hook en alguno de los dos
+De los 358 instalables, 356 se ejecutan a través de su hook en alguno de los dos
 bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
 comprobación de estructura: los bancos entran por `DestroyDeleting` y
 `UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.

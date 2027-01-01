@@ -156,6 +156,7 @@ static const Shape shapes[] = {
     { "crmtRequestBlend.SetField1C", None, 1 }, { "crmtRequestAnimation.Set20_21", Byte, 2 },
     { "rageShaderMaterialUserData.Slot1", Word, 0 }, { "ptxDomain.Slot6", Word, 0 }, { "ptxSpriteRulePropList.Slot2", Word, 0 }, { "ptxModelRulePropList.Slot2", Word, 0 }, { "CPedIntelligenceNY.GetField2F0", Word, 0 }, { "CPedIntelligenceNY.GetField330", Word, 0 }, { "fragTuneStruct.Slot1", Word, 0 },
     { "rageShaderMaterial.Slot1", Word, 0 }, { "CReplayButton.UpdateField48", None, 0 }, { "ptxDomainVortex.Slot6", Word, 0 }, { "ptxDomainSphere.Slot6", Word, 0 }, { "crCreatureComponentBlendShapes.Slot10", Word, 0 },
+    { "phSleep.Destructor", None, 0 }, { "phSleep.DefaultConstructor", None, 0 }, { "phSleep.Slot1", None, 0 }, { "phRopeContact.GetCount", Word, 0 }, { "parStreamInXml.Get_field_44F", Byte, 0 },
 };
 
 static unsigned char object[0x1000], other[0x1000], input[0x100];
@@ -167,7 +168,8 @@ static const u32 globals[] = { 0x12308B0, 0xF1023C, 0xEBE030, 0xEBE02C, 0x11DDE7
                                0xDECD60, 0xD81958, 0xD50398, 0xF1D9D8,
                                0x11DDE74, 0xDCEA38, 0xD8F340, 0x18A857C, 0x18A879C, 0x18A847C, 0x18A8570, 0x18A874C,
                                0x18A8794, 0x18A8484, 0x18A8574, 0x18A8578, 0x18A8448,
-                               0x18A8744, 0x18A848C, 0x18A8490 };
+                               0x18A8744, 0x18A848C, 0x18A8490,
+                               0xFD2858, 0xFD285C, 0x10BF564 };
 
 static u32 AnyValue() {
     const u32 floats[] = { 0, 0x80000000, 0x3F800000, 0xBF800000, 0x7F800000, 0x7FC00001, 0x7F800001, 1 };
@@ -337,7 +339,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 415 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 474 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());

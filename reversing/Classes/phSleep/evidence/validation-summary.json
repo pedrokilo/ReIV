@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "6 funciones x 20000 semillas sin diferencias (Slot2 cierto en 2968)",
+  "mutations": "mutaciones detectadas: 6/6",
+  "comparisons": "EAX completo (constructor y destructor con borrado), AL en Slot2, nada en las 3 void; traza de llamadas con argumentos (salidas locales por contenido) y 1 KB de memoria sintética",
+  "source_sha256": {
+    "source/rage/base/src/physics/phSleep.h": "cb094181f01e121c7d803fbe9e9e93911005f489de027e9237753afe9bd8a038",
+    "source/rage/base/src/physics/phSleep.cpp": "c1bb501c44e7b36fc50c2b03a66f8088e56ab18c074a151628e7eddb3f741780",
+    "reversing/Classes/phSleep/check.cpp": "c384ad637eb4085a377bc68a91c712db35ce3f51508d37d51a62ea74f10c2997"
+  }
+}

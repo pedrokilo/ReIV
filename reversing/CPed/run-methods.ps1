@@ -78,7 +78,13 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source
     'source/rage/suite/src/rmptfx/ptxDomainShape.cpp',
     'source/rage/suite/src/rmptfx/ptxDomainVortex.cpp',
     'source/rage/suite/src/rmptfx/ptxDomainSphere.cpp',
-    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp')
+    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp',
+    'source/hooks/ReplacementDepsBatch7.cpp',
+    'source/hooks/ReplacementDetoursBatch7.cpp',
+    'source/rage/base/src/physics/phSleep.cpp',
+    'source/rage/base/src/physics/phRopeContact.cpp',
+    'source/rage/base/src/parser/parStreamOutRbf.cpp',
+    'source/rage/base/src/parser/parStreamInXml.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

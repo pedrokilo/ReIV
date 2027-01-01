@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 23,
+  "bank": "23/23 casos iguales, 4000 semillas cada uno; liberaciones 2035, ranura7 10176, 22 20263, 23 40484, 35/37 14010, 38/39 6740",
+  "mutations": "23/23 mutaciones detectadas (3 por excepcion)",
+  "comparisons": "retorno (EAX, AL en el bool, ST0 o XMM0), bytes desapilados, traza de llamadas y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/physics/phRopeContact.cpp": "11ebfde4a1e94a31a3e2a88540575036455734ddc1391dae0dfb49549ac74372",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/core/X87.h": "6b824e14fe0e22a999dca26cf8b443030eb999277c223566449b928be92dbb8b",
+    "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
+    "source/rage/base/src/physics/phRopeContact.h": "6265e063175a1b6697578568c9f12c477d0df22e14caf449b6995417016cdc79",
+    "reversing/Classes/phRopeContact/check.cpp": "b188aecdf14e3493b914787f9442f96caa047e37ed7880c65a509d6f5ddd5ea0",
+    "reversing/Classes/phRopeContact/fixture.h": "439d45b544ec06bb728b36f0e236a8525a4435b4a3e48711ad93fd548e627bc9"
+  }
+}
