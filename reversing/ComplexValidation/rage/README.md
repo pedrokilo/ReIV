@@ -4,4 +4,4 @@ The generator proves every reachable instruction in a forward-only DAG within 25
 
 64 samples mix small switch inputs, negative/boundary values, zero/nonzero/equal/unequal fields and varied isolated 4096-byte objects. Full buffer guards and defined EAX bits are checked. `expected_nodes_mask` records nodes traversed by the independent expected scalar model; it is not instrumentation of the original function. A mathematically impossible branch may remain unvisited. Original class ABI and gameplay behavior are not established. All functions remain unreconstructed/disabled.
 
-**Aviso al regenerar:** `prepare.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.
+**Regeneración desactivada:** `prepare.py` está desactivado: termina con un aviso sin escribir nada, porque sobrescribiría fuentes ya separadas en `.h`/`.cpp`. Las sondas se mantienen en `source/hooks`.

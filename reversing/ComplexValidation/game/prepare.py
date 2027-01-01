@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 """Recognize complete linear comparison and bit-accessor bodies; reject all calls/branches."""
 import csv,hashlib,json,pathlib,struct,capstone
 ROOT=pathlib.Path(__file__).resolve().parents[3];P=pathlib.Path(__file__).resolve().parent;EV=P/'evidence';EV.mkdir(parents=True,exist_ok=True)

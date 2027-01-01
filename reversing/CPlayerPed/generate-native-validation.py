@@ -28,7 +28,7 @@ while position<len(reloc_data):
         else:assert entry>>12==0
     position+=size
 manifest=json.loads((ROOT/'reversing/CPlayerPed/evidence/native-binding-design.json').read_text())
-callbacks=sorted({r['original_va'] for b in manifest['bodies'] for r in b['relocations'] if r['category']=='call'})
+callbacks=sorted({r['original_va'] for b in manifest['bodies'] for r in b['relocations'] if r['category']=='call' and r['original_va']<0xF0000000}) # F000000n are local x87 helpers
 specs=[('Update',0x9C0B00,2046),('Adjust',0x9BFD80,332),('Select',0x9BE7D0,1652)]
 specs += [(f'Callee{va:08X}',va,16) for va in callbacks]
 lines=['#pragma once','#include "../NativeValidatedResolver.h"','namespace reiv::player_native {','// ORIGINAL bytes below validate identity only; never exposed as executable templates.']

@@ -48,11 +48,11 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-154 direcciones registradas:
+162 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 149 |
+| Instalables en `replace` | 157 |
 | De ellos, admiten `shadow` | 48 |
 | No instalables | 5 |
 
@@ -87,7 +87,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
   repiten con un enlace cambiado a propósito y deben fallar.
 
-De los 149 instalables, 147 se ejecutan a través de su hook en alguno de los dos
+De los 157 instalables, 155 se ejecutan a través de su hook en alguno de los dos
 bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
 comprobación de estructura: los bancos entran por `DestroyDeleting` y
 `UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.

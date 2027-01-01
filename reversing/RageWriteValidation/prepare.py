@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ mantenidos a mano.
+raise SystemExit('Desactivado: sobrescribiria source/. No se ha escrito nada.')
 import csv,json,pathlib,hashlib,struct
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 EV=pathlib.Path(__file__).resolve().parent/'evidence';EV.mkdir(parents=True,exist_ok=True)

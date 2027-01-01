@@ -326,7 +326,7 @@ __declspec(naked) static void Stub00AA83F0() {
   mov frameBase, ebp
   mov eax, esp
   add eax, 4
-  push 3
+  push 0
   push eax
   push ecx
   push 0AA83F0h

@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 """Bounded entry disassembly plus complete finite scalar fixtures; never ABI inference."""
 import csv, hashlib, json, struct
 from pathlib import Path

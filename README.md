@@ -46,7 +46,7 @@ Cada dirección, offset y evidencia deberá corresponder al binario identificado
 1. Conservar una copia original de `GTAIV.exe` fuera del repositorio y crear otra instalación para pruebas.
 2. Verificar versión y arquitectura; calcular el hash con `Get-FileHash .\GTAIV.exe -Algorithm SHA256`.
 3. Importar ese binario en Ghidra para análisis estático x86; usar x32dbg para comprobaciones dinámicas.
-4. Compilar con Visual Studio y herramientas C++ mediante `contrib/build-reiv.ps1`. La base actual usa MSBuild (`cmake/ReIV.vcxproj`); la integración con CMake está pendiente.
+4. Compilar con Visual Studio y herramientas C++ mediante `contrib/build-reiv.ps1` (MSBuild, `cmake/ReIV.vcxproj`) o con CMake; ver [Compilar ReIV.asi](docs/Build.md). La versión compilada con CMake no se ha probado en el juego.
 5. Elegir una clase pequeña y llevarla por todo el recorrido: identificación, C++, hook y comparación con el original.
 
 Las partidas y configuraciones personales se conservarán fuera de los bancos. Las sondas deberán respaldar y restaurar los archivos que sustituyan, registrar hashes y cerrar únicamente el proceso que ellas mismas abran.
@@ -60,7 +60,8 @@ Se conserva la distribución existente, incluidos los nombres de las carpetas de
 ```text
 ReIV/
 ├── bin/                         Binarios locales generados
-├── cmake/                       Proyecto MSBuild (ReIV.vcxproj)
+├── CMakeLists.txt               Compilación con CMake (lee las fuentes del vcxproj)
+├── cmake/                       Proyecto MSBuild (ReIV.vcxproj) y lector para CMake
 ├── contrib/
 │   ├── IV SDK/
 │   ├── IV SDK.Net/
@@ -93,14 +94,33 @@ LibertyRecomp, Xbox 360, otras versiones PC y EFLC podrán incorporarse posterio
 
 **Estado a 31 de diciembre de 2026, según [docs/ReversedClasses.md](docs/ReversedClasses.md)** (generado; las cifras cambian, manda ese archivo):
 
-- 189 entradas reconstruidas, de 16.110 en el [catálogo de hooks](docs/hooks.csv) (entradas por propietario y dirección; no es un inventario exhaustivo del EXE).
-- 0 clases completamente revertidas y 5 parcialmente: `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (98 de 104 destinos conocidos; 81 de 81 ranuras de vtable) y `CPlayerPed` (103 de 103 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. El inventario estático de `CPed`/`CPlayerPed` está en [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
-- Las 189 tienen prueba aprobada con su alcance explícito, en gran parte bancos aislados con dependencias simuladas. **Como sustitución dentro del juego solo se han probado `rage::atStringHash` y, de forma breve, `CPlayerPed::Update`.** Las [sustituciones por función](docs/Hooks.md) de `ReIV.asi` están todas apagadas por defecto y nunca se han probado jugando.
-- Las dependencias de funciones originales siguen sin eliminar ([procedencia](docs/MemoryMap/DependencyProvenance.md)); queda ensamblador en línea pendiente según la [auditoría](docs/SourceAudit.md).
+| Medida | Funciones |
+| --- | ---: |
+| Hay que reconstruir | **40.991** |
+| Ya reconstruidas (direcciones distintas) | 162 (0,40 %) |
+| Pendientes | 40.829 |
+| Con clase asignada | 12.311 (808 solo con asignación candidata de confianza baja) |
+| Sin clase asignada | 28.680 |
+
+- De las 45.609 entradas de código se excluyen 4.618: CRT (164, se usa el de Visual Studio), generado por el compilador (3.170, sale al compilar), [librerías de terceros](docs/MemoryMap/ThirdParty.md) (869, se enlazan o se dejan fuera) y entradas que no son función (415). RAGE es motor del juego y sí cuenta. 40.991 es una cota superior: lo no identificado se incluye.
+- Las 162 direcciones corresponden a 225 entradas del catálogo de clases (una dirección compartida puede figurar en varias), de 16.146 en el [catálogo de hooks](docs/hooks.csv).
+- 0 clases completamente revertidas y 5 parcialmente: `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (105 de 111 destinos conocidos; 81 de 81 ranuras de vtable; 18 métodos no virtuales confirmados siguen pendientes) y `CPlayerPed` (104 de 104 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. Ver [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
+- Las reconstruidas tienen prueba aprobada con su alcance explícito, en gran parte bancos aislados con dependencias simuladas. **Como sustitución dentro del juego solo se han probado `rage::atStringHash` y, de forma breve, `CPlayerPed::Update`.** Las [sustituciones por función](docs/Hooks.md) de `ReIV.asi` están todas apagadas por defecto y nunca se han probado jugando.
+- Las dependencias de funciones originales siguen sin eliminar ([procedencia](docs/MemoryMap/DependencyProvenance.md)). `source/` ya no tiene ensamblador en línea ([auditoría](docs/SourceAudit.md)) y compila con [MSBuild y con CMake](docs/Build.md); la versión de CMake no se ha probado en el juego.
 
 [CPlayerPed](reversing/CPlayerPed/README.md) conserva el detalle de sus primeras pruebas: doce operaciones pasaron 768 comparaciones dentro del juego y la sustitución de `Update` pasó 64 llamadas naturales al cuerpo reconstruido, después de observar 32 originales; se restauró la vtable y el juego cerró normalmente. Los hashes identifican las fuentes y los ASI concretos probados; no certifican cualquier compilación posterior.
 
-Más información: [correlación clases/hooks](docs/MemoryMap/ClassesAndHooks.md) y [clasificación de funciones](docs/MemoryMap/FunctionClassification.md).
+### Informes
+
+| Informe | Contenido |
+| --- | --- |
+| [ReversedClasses](docs/ReversedClasses.md) | Progreso y cifra de funciones por reconstruir |
+| [ClassesAndHooks](docs/MemoryMap/ClassesAndHooks.md) · [FunctionClassification](docs/MemoryMap/FunctionClassification.md) | Clases/hooks y procedencia de cada entrada |
+| [ClassAnalysis](docs/MemoryMap/ClassAnalysis.md) | Funciones por clase y clases baratas para reconstruir |
+| [Layouts](docs/MemoryMap/Layouts.md) · [Fields_CPed](docs/MemoryMap/Fields_CPed.md) | Tamaños, bases y campos contrastados con el EXE |
+| [CatalogValidation](docs/MemoryMap/CatalogValidation.md) · [CatalogReview](docs/MemoryMap/CatalogReview.md) | Validación de las entradas candidatas |
+| [ProvenanceClasses](docs/MemoryMap/ProvenanceClasses.md) · [ThirdParty](docs/MemoryMap/ThirdParty.md) | CRT, código generado, helpers y terceros |
+| [Build](docs/Build.md) · [Hooks](docs/Hooks.md) | Compilación y sustituciones por función |
 
 La tabla siguiente conserva el estado histórico de la primera entrega.
 
@@ -140,10 +160,10 @@ También se registrarán bloqueos, dependencias y vigencia de las pruebas. Un ca
 | 0 · Referencia | Congelar versión, hash y copia de pruebas | Binario canónico identificado |
 | 1 · Análisis | Importar en Ghidra y contrastar SDKs | Primera clase con firmas, tamaños y offsets documentados |
 | 2 · Catálogo | Registrar funciones, clases, direcciones, estados y dependencias en `docs/` | Entradas trazables al EXE, sin direcciones de ejemplo |
-| 3 · Compilación | Preparar C++ x86, CMake y carga de DLL | Artefacto reproducible que arranca en la copia de pruebas |
+| 3 · Compilación | Preparar C++ x86, CMake y carga de DLL | Artefacto reproducible que arranca en la copia de pruebas (MSBuild y CMake listos; falta probar en el juego el de CMake) |
 | 4 · Primera reconstrucción | Implementar una clase pequeña y conectar sus hooks | Sustituciones verificadas en runtime |
 | 5 · Primera validación | Comparar original y reconstrucción con entradas equivalentes | Banco aprobado, logs y hashes archivados |
-| 5b · C++ puro | Sustituir todo ensamblador en línea por C++ equivalente y repetir el banco original/reconstrucción | Cero `__asm` y `naked` en `source/`, bancos aprobados |
+| 5b · C++ puro (hecha) | Sustituir todo ensamblador en línea por C++ equivalente y repetir el banco original/reconstrucción | Cero `__asm` y `naked` en `source/`, bancos aprobados |
 | 6 · Automatización | Auditar fuente, catálogo, hooks activos y evidencias | Detectar estados incoherentes y validaciones sin respaldo |
 | 7 · Subsistemas | Extender reconstrucción y bancos según dependencias | Avance medido por función y subsistema |
 | 8 · Comparación adicional | Contrastar otras versiones PC, Xbox 360 y EFLC cuando ayuden | Hipótesis confirmadas en el binario canónico |
@@ -151,6 +171,14 @@ También se registrarán bloqueos, dependencias y vigencia de las pruebas. Un ca
 | 10 · Standalone | Integrar arranque, motor y carga de recursos en ejecutable propio | Ejecución sin funciones del `GTAIV.exe` original |
 
 Orden inicial por dependencias: núcleo de RAGE, matemáticas y memoria; streaming; entidades y mundo; peds y vehículos; física y animación; IA y tareas; armas; audio; renderizado; scripts y UI. El orden se ajustará a lo que revele el análisis.
+
+### Siguientes pasos
+
+1. **Clases pequeñas y baratas**, con funciones de clase confirmada: ver «Clases objetivo» en [ClassAnalysis.md](docs/MemoryMap/ClassAnalysis.md). Al reconstruirlas se espera confirmar más funciones y abrir nuevos caminos; no está garantizado.
+2. **Bases de RAGE desde pronto** (memoria, matemáticas, contenedores), porque las clases del juego dependen de ellas.
+3. **Los 18 métodos no virtuales confirmados de `CPed`**, aplazados ([lista](reversing/CPed/README.md)).
+4. **Nombres de campos en el código**, a partir de [Layouts](docs/MemoryMap/Layouts.md) y [Fields_CPed](docs/MemoryMap/Fields_CPed.md). El EXE confirma posición y ancho, no el nombre.
+5. **Probar las sustituciones jugando en modo `shadow`** ([Hooks](docs/Hooks.md)).
 
 ### Validación contra el original
 

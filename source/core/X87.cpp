@@ -17,4 +17,12 @@ std::uint32_t TruncatedProduct(std::uint32_t value, const float& left, const flo
 void MultiplyInto(const float& left, const float& right, float& stored) { stored = left * right; }
 double MultiplyWide(double left, const float& right) { return left * right; }
 void NarrowInto(double value, float& stored) { stored = static_cast<float>(value); }
+static const float TwoPow32 = 4294967296.0f;
+void UnsignedMultiplyInto(std::uint32_t value, const float& right, float& stored) {
+    const std::int32_t signedValue = static_cast<std::int32_t>(value);
+    double product = signedValue;
+    if (signedValue < 0) product += TwoPow32;
+    product *= right;
+    stored = static_cast<float>(product);
+}
 }

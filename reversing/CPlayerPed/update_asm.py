@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 """Transcribe complete canonical caller into MSVC x86 inline assembly."""
 import json,re
 from pathlib import Path

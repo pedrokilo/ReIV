@@ -1,13 +1,13 @@
 # CPlayerPed: alcance del inventario (31 de diciembre de 2026)
 
-La clase no está completa. La enumeración de la vtable es exacta para el binario canónico (82 slots, 77 destinos distintos, 64 compartidos con CPed) y los destinos conocidos están reconstruidos (101 de 101, [ReversedClasses.md](../../docs/ReversedClasses.md)). La enumeración no cubre todos los métodos no virtuales.
+La clase no está completa. La enumeración de la vtable es exacta para el binario canónico (82 slots, 77 destinos distintos, 64 compartidos con CPed) y los destinos conocidos están reconstruidos (104 de 104, [ReversedClasses.md](../../docs/ReversedClasses.md)). La enumeración no cubre todos los métodos no virtuales.
 
 ## Trabajo pendiente
 
 - No virtuales sin adjudicar y candidatos: lista en [Pending.md](Pending.md) y recuento en [Inventory_CPed.md](../../docs/MemoryMap/Inventory_CPed.md).
 - `9BEE90`, `9BF360`, `9C0A70`: auxiliares (parámetro explícito o sin receptor); no se atribuyen al jugador por cercanía.
 - `88F660`: recibe el miembro embebido `+E7C` (desde `A606F3` y `9B431A`); es una dependencia de componente, sin reconstruir.
-- `Update`, `Adjust` e `InputSelection` siguen en ensamblador en `CPlayerPed.h`.
+- `Update`, `Adjust` e `InputSelection` ya son C++ en `CPlayerPed.cpp`.
 
 Ya reconstruidos desde la versión anterior de esta nota: `9BF250` (`UpdateRelatedFlagsRaw`) y los receptores vecinos `9BE5F0`, `9BE790`, `9BEEF0`, `9BEF20`, `9BEF70`. `9C2680`, `9C2960` y `9C3090` se excluyen: sus llamadores pasan en ECX el puntero de `+0x224`. Las entradas históricas con `reconstructed:false` en la evidencia no indican que falte el código.
 

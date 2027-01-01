@@ -363,6 +363,63 @@ struct PedMethodDependencies {
     std::uint8_t (*call00A66C40)(void*, void* entry, void* ped);
 };
 
+// Dependencies of the non-virtual CPed routines (second group).
+struct PedRoutineDependencies {
+    void* context;
+    // Globals, addressed by their original VA (base 0x400000).
+    const float* g00DCB2AC;
+    const float* g00D50398;
+    const float* g00DCD0EC;
+    const float* g00DCB2A8;
+    const float* g016394E4;
+    const std::uint32_t* g0108A340; // four raw dwords
+    const std::uint32_t* g00F36DB0; // four raw dwords
+    const void* table015F73B0;      // pointers indexed by the signed word at +0x2E
+    const float* g00EBE008;
+    const std::uint8_t* g00F27A40;
+    const std::uint8_t* const* g018A82AC; // address of a pool pointer
+    const float* g00E998B0;
+    const std::uint32_t* g011DDE84;
+    const void* address00E93B80;
+    const void* address00E93B8C;
+    // Callees.
+    std::uint32_t (*call00A58E00)(void*, void* member);
+    void (*call00A58E60)(void*, void* member, void** list);
+    void (*call008A0540)(void*, void* ped, void* entry, float length, std::uint32_t index);
+    void* (*call009E86F0)(void*, void* ped);
+    void (*call00A47C30)(void*, void* ped, const float* vector);
+    std::uint8_t (*call0089E1F0)(void*, void* ped);
+    std::int32_t (*call0089E250)(void*, void* ped);
+    std::int32_t (*call009E3000)(void*, void* ped, std::uint32_t);
+    std::uint32_t (*call009E3020)(void*, void* ped, std::uint32_t);
+    void (*call008A57E0)(void*, void* ped, std::uint32_t, std::uint32_t);
+    void (*call008AB9C0)(void*, void* ped, float* first, float* second);
+    std::uint32_t (*call008A5780)(void*, void* ped, std::uint32_t);
+    std::uint8_t (*call009E30F0)(void*, void* ped);
+    void (*call009E3540)(void*, void* ped, std::uint32_t, std::uint32_t index, std::uint32_t, std::uint32_t, const float* first, const float* second);
+    std::uint8_t (*call008A5700)(void*, void* ped);
+    std::uint32_t (*call00A4B8D0)(void*, std::uint32_t, std::uint32_t);
+    const void* (*call0089E980)(void*, void* ped, std::uint32_t);
+    void (*call0089D1B0)(void*, void* ped, std::uint32_t);
+    void (*call0089F9C0)(void*, void* ped);
+    std::uint32_t (*call00A28660)(void*, float);
+    std::uint32_t (*call00426850)(void*, void* list, std::uint32_t);
+    void (*call00987730)(void*, std::uint32_t, void* position, void* ped, std::uint32_t, std::uint32_t, float);
+    void* (*call009EBFF0)(void*, void* object, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call00426910)(void*, void* object, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call0089C780)(void*, void* ped);
+    void (*call00A4DBC0)(void*, void* object, float);
+    std::uint8_t (*call00444410)(void*, void* ped);
+    std::uint8_t (*call00445FD0)(void*);
+    std::uint8_t (*call0080E600)(void*, std::uint32_t);
+    std::uint32_t (*call00812700)(void*, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, const void*);
+    void (*call00810DC0)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call0080E720)(void*, std::uint32_t, std::uint32_t, float);
+    void (*call007E6DF0)(void*, const void* text, void* wide);
+    void (*call00811200)(void*, std::uint32_t, std::uint32_t, void* wide);
+    void (*call0080E620)(void*, std::uint32_t, std::uint32_t);
+};
+
 // Reconstructed virtual slots of CPed (vtable 0x00D69844): those CPlayerPed
 // (0x00D819C4) inherits unchanged and, listed last, some that it overrides. Operations on an existing object: no layout,
 // inheritance or ownership is reconstructed, and no native ABI is provided.
@@ -508,6 +565,15 @@ public:
     static std::uint8_t TestAvailability(void* object, std::uint8_t first, std::uint8_t second,
                                          const PedMethodDependencies& deps);                           // 0x008A33F0
     static void ApplyHeadingAB0(void* object, const PedMethodDependencies& deps);                      // 0x008A28B0
+    // Non-virtual routines, second group. Where the original hands a callee a stack
+    // local that it never initialized, the rebuild hands it zeros.
+    static void UpdateFloatD38(void* object, const PedRoutineDependencies& deps); // 0x008A0720
+    static void ApplyScaledVectorA90(void* object, const float& step, const PedRoutineDependencies& deps); // 0x0089D270
+    static std::uint8_t SetState264(void* object, std::uint32_t argument, const PedRoutineDependencies& deps); // 0x008AC9D0
+    static std::uint8_t CopyMatrix(void* object, void* output, std::uint32_t argument, const PedRoutineDependencies& deps); // 0x008A4D00
+    static void UpdateStateB90(void* object, const PedRoutineDependencies& deps); // 0x008A08A0
+    static void UpdateVectorBE0(void* object, const PedRoutineDependencies& deps); // 0x0089FE30
+    static void UpdateHandle7A8(void* object, const PedRoutineDependencies& deps); // 0x00446970
 };
 }
 

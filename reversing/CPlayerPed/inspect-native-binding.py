@@ -11,15 +11,18 @@ import struct
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 ROOT = Path(__file__).resolve().parents[2]
+OBJECT = "build/privateNativeBinding/CPlayerPed.obj"
+SOURCE = "source/game/Peds/CPlayerPed.cpp"
 SPECS = [
-    ("Update", "build/privateNativeBinding/check-update.obj", "source/game/Peds/CPlayerPed.h"),
-    ("Adjust", "build/privateNativeBinding/check-value-adjust.obj", "source/game/Peds/CPlayerPed.h"),
-    ("Select", "build/privateNativeBinding/check-input-select.obj", "source/game/Peds/CPlayerPed.h"),
+    ("Update", OBJECT, SOURCE),
+    ("Adjust", OBJECT, SOURCE),
+    ("Select", OBJECT, SOURCE),
 ]
+NAMESPACES = {"Update": "player_update", "Adjust": "player_adjustment", "Select": "player_input"}
 SNAPSHOT_HASHES = {
-    "Update": ("551840ddc84640a0dcc8f5294c72aa21fdc4642167a3be5d56df6463f2d17ee5", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
-    "Adjust": ("aecbf4bab47236f4a9e6ffe3a443e5c582b2e1d8ad82cb6b40775591c087ab37", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
-    "Select": ("f5e2b7fd75e1816b4654fcb2601f2b10f5b2c3256bb7d553b9d0859aa1d6b73d", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
+    "Update": ("e4a44f3f4a96101564a11d27974bb6a75a4bfd5d832d9d81397922276986b8bd", "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e"),
+    "Adjust": ("e4a44f3f4a96101564a11d27974bb6a75a4bfd5d832d9d81397922276986b8bd", "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e"),
+    "Select": ("e4a44f3f4a96101564a11d27974bb6a75a4bfd5d832d9d81397922276986b8bd", "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e"),
 }
 
 
@@ -45,7 +48,7 @@ def inspect(method, objpath, sourcepath):
         value, section, typ, storage, auxiliary = struct.unpack_from("<IhHBB", data, position + 8)
         symbols[index] = (name(data[position:position + 8]), value, section, typ, storage)
         index += 1 + auxiliary
-    matches = [s for s in symbols.values() if s[0].startswith("?" + method + "@")] 
+    matches = [s for s in symbols.values() if s[0].startswith("?" + method + "@" + NAMESPACES[method] + "@")]
     assert len(matches) == 1
     function = matches[0]
     section = function[2]
@@ -75,9 +78,10 @@ def inspect(method, objpath, sourcepath):
             assert symbol.startswith("$L") and value + addend < length
             category, va = "local_label", None
         else:
-            match = re.match(r"\?(g|object|call|table)([0-9A-F]{8})@", symbol)
+            match = re.match(r"\?(g|object|call|table|helper)([0-9A-F]{8})@", symbol)
             assert match, symbol
-            category, va = match[1], int(match[2], 16)
+            # helperF000000n: x87 helper bound by the consumer, patched like a callee cell.
+            category, va = "call" if match[1] == "helper" else match[1], int(match[2], 16)
             assert va >= 0x400000
         instruction = fields[offset]
         rows.append(dict(offset=offset, kind=kind, symbol=symbol, category=category,

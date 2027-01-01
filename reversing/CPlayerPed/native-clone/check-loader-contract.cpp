@@ -18,9 +18,14 @@ int main(){
  b=AdjustBody;b.relocations=rows.data();rows[0].offset=b.size-3;Check(Reject(b,Resolve));
  rows.assign(AdjustBody.relocations,AdjustBody.relocations+AdjustBody.count);rows[1].offset=rows[0].offset;Check(Reject(b,Resolve));
  rows.assign(AdjustBody.relocations,AdjustBody.relocations+AdjustBody.count);rows[0].kind=static_cast<Kind>(99);Check(Reject(b,Resolve));
- rows.assign(SelectBody.relocations,SelectBody.relocations+SelectBody.count);b=SelectBody;b.relocations=rows.data();rows[0].value=b.size;Check(Reject(b,Resolve));
- rows.assign(SelectBody.relocations,SelectBody.relocations+SelectBody.count);rows[1].addend=16;Check(Reject(b,Resolve));
- rows.assign(SelectBody.relocations,SelectBody.relocations+SelectBody.count);rows[1].kind=Kind::Global;Check(Reject(b,Resolve));
- CoffClone valid;valid.Create(SelectBody,Resolve);Check(valid.Immutable());bool repeatedRejected=false;try{valid.Create(SelectBody,Resolve);}catch(const std::exception&){repeatedRejected=true;}Check(repeatedRejected);
+ // Label/table validation needs a jump-table prefix, which no current body has: synthetic template.
+ static const unsigned char synthetic[32]={0xC3};
+ static const Relocation prefix[]={{0,Kind::Label,0,24,0},{4,Kind::Table,0x1000,0,0}};
+ const Body jumps{synthetic,sizeof synthetic,prefix,2,16};
+ rows.assign(prefix,prefix+2);b=jumps;b.relocations=rows.data();rows[0].value=b.size;Check(Reject(b,Resolve));
+ rows.assign(prefix,prefix+2);rows[1].addend=16;Check(Reject(b,Resolve));
+ rows.assign(prefix,prefix+2);rows[1].kind=Kind::Global;Check(Reject(b,Resolve));
+ CoffClone valid;valid.Create(jumps,Resolve);Check(valid.Immutable());bool repeatedRejected=false;try{valid.Create(jumps,Resolve);}catch(const std::exception&){repeatedRejected=true;}Check(repeatedRejected);
+ for(const Body* current:{&UpdateBody,&AdjustBody,&SelectBody}){CoffClone clone;clone.Create(*current,Resolve);Check(clone.Immutable());}
  std::printf("PASS loader_contract_checks=%u invalid_inputs_unpublished=1\n",count);
 }

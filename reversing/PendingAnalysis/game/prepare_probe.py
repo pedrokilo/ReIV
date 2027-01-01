@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 import pathlib,json
 ROOT=pathlib.Path(__file__).resolve().parents[3];P=pathlib.Path(__file__).resolve().parent
 items=json.loads((P/'fixture-scope.json').read_text())

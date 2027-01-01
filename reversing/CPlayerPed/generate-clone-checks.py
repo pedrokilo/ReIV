@@ -17,7 +17,7 @@ for b in manifest['bodies']:
     for r in b['relocations']:
         headers.append('{'+f"{r['offset']},Kind::{kinds[r['category']]},{r['original_va'] or 0},{r['symbol_value']},{r['addend']}"+'},')
     headers.append('};')
-    entry=88 if name=='Select' else 0
+    entry=0
     headers.append(f'inline constexpr Body {name}Body{{{name}Bytes,sizeof {name}Bytes,{name}Relocations,sizeof {name}Relocations/sizeof(Relocation),{entry}}};')
 headers.append('}')
 (OUT/'templates.h').write_text('\n'.join(headers)+'\n')
@@ -29,6 +29,8 @@ for method,filename,prefix in [('Update','check-update.cpp','Update'),('Adjust',
 static unsigned CloneResolve(reiv::player_clone::Kind kind,unsigned va){{
  if(kind==reiv::player_clone::Kind::Call){{for(auto b:{prefix}CallBindings)if(b.original==va)return U(*b.target);}}
 '''
+    if method=='Adjust':resolver+=' if(kind==reiv::player_clone::Kind::Call&&va==0xF0000002)return U(V::helperF0000002);\n'
+    if method=='Update':resolver+=' if(kind==reiv::player_clone::Kind::Call&&va==0xF0000001)return U(P::helperF0000001);\n'
     if method=='Update':resolver+=' if(kind==reiv::player_clone::Kind::Object&&va==0x168F910)return U(P::object0168F910);\n'
     resolver+=f' for(auto g:{prefix}GlobalBindings)if(g.original==va)return U(g.storage);return 0;\n}}\n'
     text=text.replace('int main(){',resolver+'int main(){',1)

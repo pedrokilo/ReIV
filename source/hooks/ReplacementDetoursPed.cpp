@@ -860,6 +860,80 @@ void __fastcall D_CPed_ApplyHeadingAB0(void* self, void*) {
     CPed::ApplyHeadingAB0(self, PedMethodDeps());
 }
 
+const game::PedRoutineDependencies& PedRoutineDeps() {
+    static const game::PedRoutineDependencies deps = MakePedRoutineDependencies();
+    return deps;
+}
+
+const game::PlayerPedScanDependencies& ScanDeps() {
+    static const game::PlayerPedScanDependencies deps = MakeScanDependencies();
+    return deps;
+}
+
+void __fastcall D_CPed_UpdateFloatD38(void* self, void*);
+Site S_CPed_UpdateFloatD38 = { "CPed", "UpdateFloatD38", 0x008A0720, 6, { 0x83, 0xEC, 0x08, 0x57, 0x8B, 0xF9 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_UpdateFloatD38) };
+void __fastcall D_CPed_UpdateFloatD38(void* self, void*) {
+    Count(S_CPed_UpdateFloatD38);
+    CPed::UpdateFloatD38(self, PedRoutineDeps());
+}
+
+void __fastcall D_CPed_ApplyScaledVectorA90(void* self, void*, float step);
+Site S_CPed_ApplyScaledVectorA90 = { "CPed", "ApplyScaledVectorA90", 0x0089D270, 6, { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF0 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ApplyScaledVectorA90) };
+void __fastcall D_CPed_ApplyScaledVectorA90(void* self, void*, float step) {
+    Count(S_CPed_ApplyScaledVectorA90);
+    CPed::ApplyScaledVectorA90(self, step, PedRoutineDeps());
+}
+
+std::uint8_t __fastcall D_CPed_SetState264(void* self, void*, std::uint32_t argument);
+Site S_CPed_SetState264 = { "CPed", "SetState264", 0x008AC9D0, 6, { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF0 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetState264) };
+std::uint8_t __fastcall D_CPed_SetState264(void* self, void*, std::uint32_t argument) {
+    Count(S_CPed_SetState264);
+    return CPed::SetState264(self, argument, PedRoutineDeps());
+}
+
+std::uint8_t __fastcall D_CPed_CopyMatrix(void* self, void*, void* output, std::uint32_t argument);
+Site S_CPed_CopyMatrix = { "CPed", "CopyMatrix", 0x008A4D00, 5, { 0x56, 0x8B, 0xF1, 0x8B, 0x06 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_CopyMatrix) };
+std::uint8_t __fastcall D_CPed_CopyMatrix(void* self, void*, void* output, std::uint32_t argument) {
+    Count(S_CPed_CopyMatrix);
+    return CPed::CopyMatrix(self, output, argument, PedRoutineDeps());
+}
+
+void __fastcall D_CPed_UpdateStateB90(void* self, void*);
+Site S_CPed_UpdateStateB90 = { "CPed", "UpdateStateB90", 0x008A08A0, 6, { 0x83, 0xEC, 0x08, 0x56, 0x8B, 0xF1 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_UpdateStateB90) };
+void __fastcall D_CPed_UpdateStateB90(void* self, void*) {
+    Count(S_CPed_UpdateStateB90);
+    CPed::UpdateStateB90(self, PedRoutineDeps());
+}
+
+void __fastcall D_CPed_UpdateVectorBE0(void* self, void*);
+Site S_CPed_UpdateVectorBE0 = { "CPed", "UpdateVectorBE0", 0x0089FE30, 6, { 0x56, 0x8B, 0xF1, 0x8B, 0x4E, 0x78 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_UpdateVectorBE0) };
+void __fastcall D_CPed_UpdateVectorBE0(void* self, void*) {
+    Count(S_CPed_UpdateVectorBE0);
+    CPed::UpdateVectorBE0(self, PedRoutineDeps());
+}
+
+void __fastcall D_CPed_UpdateHandle7A8(void* self, void*);
+Site S_CPed_UpdateHandle7A8 = { "CPed", "UpdateHandle7A8", 0x00446970, 9, { 0x56, 0x8B, 0xF1, 0x8B, 0x86, 0x1C, 0x02, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_UpdateHandle7A8) };
+void __fastcall D_CPed_UpdateHandle7A8(void* self, void*) {
+    Count(S_CPed_UpdateHandle7A8);
+    CPed::UpdateHandle7A8(self, PedRoutineDeps());
+}
+
+void __fastcall D_CPlayerPed_ScanNearbyEntries(void* self, void*);
+Site S_CPlayerPed_ScanNearbyEntries = { "CPlayerPed", "ScanNearbyEntries", 0x009BFAF0, 6, { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF0 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPlayerPed_ScanNearbyEntries) };
+void __fastcall D_CPlayerPed_ScanNearbyEntries(void* self, void*) {
+    Count(S_CPlayerPed_ScanNearbyEntries);
+    game::CPlayerPed::ScanNearbyEntries(self, ScanDeps());
+}
+
 }  // namespace
 
 extern Site* const PedSites[] = {
@@ -961,7 +1035,15 @@ extern Site* const PedSites[] = {
     &S_CPed_UpdateMember7C4,
     &S_CPed_TestAvailability,
     &S_CPed_ApplyHeadingAB0,
+    &S_CPed_UpdateFloatD38,
+    &S_CPed_ApplyScaledVectorA90,
+    &S_CPed_SetState264,
+    &S_CPed_CopyMatrix,
+    &S_CPed_UpdateStateB90,
+    &S_CPed_UpdateVectorBE0,
+    &S_CPed_UpdateHandle7A8,
+    &S_CPlayerPed_ScanNearbyEntries,
 };
-extern const std::size_t PedSiteCount = 98;
+extern const std::size_t PedSiteCount = 106;
 
 }  // namespace reiv::hooks

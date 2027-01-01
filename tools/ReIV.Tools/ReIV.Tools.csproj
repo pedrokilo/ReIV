@@ -9,6 +9,8 @@
     <PlatformTarget>x64</PlatformTarget>
     <OutputType>Exe</OutputType>
     <RootNamespace>ReIV.Tools</RootNamespace>
+    <!-- ClassFields y ClassAnalysis conservan su propio Main. -->
+    <StartupObject>ReIV.Tools.Program</StartupObject>
     <AssemblyName>ReIV.Tools</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -43,6 +45,13 @@
     <Compile Include="DrawRectBank.cs" />
     <Compile Include="DrawListBank.cs" />
     <Compile Include="DrawSpriteBank.cs" />
+    <Compile Include="ClassLayouts.cs" />
+    <Compile Include="CatalogValidation.cs" />
+    <Compile Include="CatalogReview.cs" />
+    <Compile Include="CatalogMerge.cs" />
+    <Compile Include="ClassFields.cs" />
+    <Compile Include="ClassFieldsOutput.cs" />
+    <Compile Include="ClassAnalysis.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

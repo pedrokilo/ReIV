@@ -2482,3 +2482,219 @@ void CPed::ApplyHeadingAB0(void* object, const PedMethodDependencies& deps) {
     ApplyHeading(object);
 }
 } }
+
+// ======================================================================
+// Routines (non-virtual, second group)
+// ======================================================================
+namespace reiv { namespace game {
+namespace {
+std::uint16_t HalfAt(const void* object, std::uint32_t offset) {
+    std::uint16_t value;
+    std::memcpy(&value, static_cast<const std::uint8_t*>(object) + offset, 2);
+    return value;
+}
+void* FromDword(std::uint32_t value) { return reinterpret_cast<void*>(static_cast<std::uintptr_t>(value)); }
+// Twelve floats of a 4x4 matrix (the fourth column is left alone), each through
+// x87, which quiets signaling NaNs; read and stored one by one.
+void CopyMatrixX87(void* output, const void* input) {
+    for (std::uint32_t row = 0; row < 0x40; row += 0x10)
+        for (std::uint32_t at = row; at < row + 0xC; at += 4) {
+            const float value = core::x87::Load(FloatAt(input, at));
+            std::memcpy(static_cast<std::uint8_t*>(output) + at, &value, 4);
+        }
+}
+} // namespace
+
+void CPed::UpdateFloatD38(void* object, const PedRoutineDependencies& deps) {
+    if (ByteAt(object, 0x2A2) & 1) return;
+    std::uint8_t* const member = static_cast<std::uint8_t*>(object) + 0x580;
+    const std::uint32_t time = deps.call00A58E00(deps.context, member);
+    if (!time) {
+        SetField(object, 0xD38, 0);
+        return;
+    }
+    float length;
+    core::x87::UnsignedMultiplyInto(time + 0x32, *deps.g00DCB2AC, length);
+    void* list = nullptr;
+    deps.call00A58E60(deps.context, member, &list);
+    if (list) {
+        const std::int32_t count = HalfAt(list, 0x24);
+        for (std::int32_t i = 0; i < count; ++i) {
+            void* const entry = PointerAt(PointerAt(list, 0x20), static_cast<std::uint32_t>(i) * 4);
+            if (entry && ByteAt(entry, 0) == 0x16)
+                deps.call008A0540(deps.context, object, entry, core::x87::Load(length), static_cast<std::uint32_t>(i));
+        }
+    }
+    std::memcpy(static_cast<std::uint8_t*>(object) + 0xD38, &length, 4);
+}
+
+void CPed::ApplyScaledVectorA90(void* object, const float& step, const PedRoutineDependencies& deps) {
+    if (!(ByteAt(object, 0x26C) & 1) && !((Field(PointerAt(object, 0xA90), 0x50) >> 6) & 1)) return;
+    if ((ByteAt(object, 0x1E2) & 0xF) >= 2) return;
+    const std::uint32_t related = Field(object, 0x38);
+    if (related && related == Field(object, 0x7C4)) return;
+    __declspec(align(16)) float vector[4] = {};
+    std::uint8_t* const member = PointerAt(object, 0xA90);
+    using Read = void(__thiscall*)(void*, float*, float);
+    VirtualEntry<Read>(member, 0x10)(member, vector, core::x87::Load(step));
+    void* const source = deps.call009E86F0(deps.context, object);
+    using Scale = float(__thiscall*)(void*);
+    const float scale = VirtualEntry<Scale>(source, 0x24)(source);
+    const __m128 factor = _mm_load_ss(&scale);
+    __m128 x = _mm_mul_ss(_mm_load_ss(&vector[0]), factor);
+    __m128 y = _mm_mul_ss(_mm_load_ss(&vector[1]), factor);
+    __m128 z = _mm_mul_ss(_mm_load_ss(&vector[2]), factor);
+    const __m128 inverse = _mm_div_ss(_mm_load_ss(deps.g00D50398), _mm_load_ss(&step));
+    __declspec(align(16)) float result[4] = {};
+    _mm_store_ss(&result[0], _mm_mul_ss(x, inverse));
+    _mm_store_ss(&result[1], _mm_mul_ss(inverse, y));
+    _mm_store_ss(&result[2], _mm_mul_ss(z, inverse));
+    deps.call00A47C30(deps.context, object, result);
+}
+
+std::uint8_t CPed::SetState264(void* object, std::uint32_t argument, const PedRoutineDependencies& deps) {
+    __declspec(align(16)) float first[4] = {};
+    __declspec(align(16)) float second[4] = {};
+    if (deps.call0089E1F0(deps.context, object)) {
+        const std::int32_t index = deps.call0089E250(deps.context, object);
+        if (index >= 0) {
+            if (!(Field(object, 0x264) & 0x8000u) &&
+                (Field(object, 0xE58) == 0xFFFFFFFFu || Field(object, 0xE5C) == 0xFFFFFFFFu)) {
+                const std::int32_t found = deps.call009E3000(deps.context, object, 0);
+                if (found != -1) {
+                    const std::uint32_t value = deps.call009E3020(deps.context, object, 0);
+                    deps.call008A57E0(deps.context, object, static_cast<std::uint32_t>(found), value);
+                }
+            }
+            if (argument != 0xFFFFFFFFu) deps.call008AB9C0(deps.context, object, first, second);
+            const std::uint32_t mapped = deps.call008A5780(deps.context, object, static_cast<std::uint32_t>(index));
+            if (deps.call009E30F0(deps.context, object) < 2 || deps.call009E3000(deps.context, object, 0) != -1) {
+                deps.call009E3540(deps.context, object, 0, static_cast<std::uint32_t>(index), mapped, argument, first, second);
+                SetField(object, 0x264, Field(object, 0x264) | 0x8000u);
+                SetField(object, 0xE50, 0);
+            }
+        }
+    }
+    return deps.call008A5700(deps.context, object);
+}
+
+std::uint8_t CPed::CopyMatrix(void* object, void* output, std::uint32_t argument, const PedRoutineDependencies& deps) {
+    using Get = void*(__thiscall*)(void*);
+    const auto lookup = [object]() -> void* {
+        if (VirtualEntry<Get>(object, 0xA0)(object)) {
+            void* const owner = VirtualEntry<Get>(object, 0xA0)(object);
+            return VirtualEntry<Get>(owner, 0xE0)(owner);
+        }
+        return PointerAt(object, 0x100);
+    };
+    if (!lookup()) {
+        CopyMatrixX87(output, PointerAt(object, 0x20));
+        return 0;
+    }
+    const void* const data = lookup();
+    const std::uint32_t index = deps.call00A4B8D0(deps.context, Field(data, 4), argument);
+    CopyMatrixX87(output, deps.call0089E980(deps.context, object, index));
+    return ByteAt(object, 0x29F) & 1;
+}
+
+void CPed::UpdateStateB90(void* object, const PedRoutineDependencies& deps) {
+    if (Field(object, 0xA84) == 2 || (ByteAt(object, 0x26C) & 4)) deps.call0089D1B0(deps.context, object, 1);
+    deps.call0089F9C0(deps.context, object);
+    std::uint8_t* const member = PointerAt(object, 0xA90);
+    using Apply = void(__thiscall*)(void*);
+    VirtualEntry<Apply>(member, 4)(member);
+    const std::uint8_t* const velocity = PointerAt(object, 0xA90);
+    const __m128 x = Scalar(velocity, 4);
+    const __m128 y = Scalar(velocity, 8);
+    __m128 length = _mm_add_ss(_mm_mul_ss(y, y), _mm_mul_ss(x, x));
+    length = _mm_sqrt_ss(length);
+    if (_mm_comigt_ss(_mm_setzero_ps(), length)) length = _mm_setzero_ps();
+    else if (_mm_comigt_ss(length, _mm_load_ss(deps.g00DCD0EC))) length = _mm_load_ss(deps.g00DCD0EC);
+    float speed;
+    _mm_store_ss(&speed, length);
+    const std::uint32_t state = deps.call00A28660(deps.context, core::x87::Load(speed));
+    SetField(object, 0xB90, state);
+    if (state != 3 && state != 4) return;
+    const std::uint8_t* const related = PointerAt(object, 0x6C);
+    if (related && ByteAt(related, 0xE)) return;
+    const std::uint8_t* const entries = PointerAt(object, 0x224) + 0x44;
+    bool match = false;
+    for (std::uint32_t i = 0; i < 5; ++i) {
+        if (!Field(entries, i * 4)) continue;
+        std::uint8_t* const entry = PointerAt(entries, i * 4);
+        if (entry) {
+            using Kind = std::uint32_t(__thiscall*)(void*);
+            match = VirtualEntry<Kind>(entry, 0xC)(entry) == 0x390 &&
+                _mm_comige_ss(_mm_load_ss(deps.g016394E4), _mm_load_ss(deps.g00DCB2A8));
+        }
+        break;
+    }
+    const std::uint32_t found = deps.call00426850(deps.context, PointerAt(object, 0x224) + 0x44, 0x3B8);
+    if (match || found) return;
+    deps.call00987730(deps.context, 2, PointerAt(object, 0x20) + 0x30, object, 0, 0, 0.0f);
+}
+
+void CPed::UpdateVectorBE0(void* object, const PedRoutineDependencies& deps) {
+    if (deps.call009EBFF0(deps.context, PointerAt(object, 0x78), 0x80000000u, 1) &&
+        !deps.call00426910(deps.context, PointerAt(object, 0x224) + 0x2E0, 0x410, 0)) {
+        const std::uint32_t* source;
+        if (!ByteAt(object, 0x218) && ByteAt(object, 0x219) && Field(object, 0x228) && Field(object, 0xBA8) == 0x47) {
+            source = deps.g0108A340;
+        } else {
+            using Notify = void(__thiscall*)(void*);
+            VirtualEntry<Notify>(object, 0xD0)(object);
+            source = deps.g00F36DB0;
+        }
+        const std::uint32_t x = source[0], y = source[1], z = source[2];
+        SetField(object, 0xBE0, x);
+        SetField(object, 0xBE4, y);
+        SetField(object, 0xBE8, z);
+        SetField(object, 0xBEC, source[3]);
+    }
+    if (ByteAt(object, 0x26C) & 4) {
+        const std::int32_t model = static_cast<std::int16_t>(HalfAt(object, 0x2E));
+        const void* const info = PointerAt(deps.table015F73B0, static_cast<std::uint32_t>(model) * 4);
+        SetField(object, 0xBA8, (Field(info, 0x120) & 2) ? 0x45 : 0x46);
+    }
+    const std::uint32_t related = Field(object, 0x38);
+    if (!(related && related == Field(object, 0x7C4)) && !deps.call0089C780(deps.context, object) &&
+        static_cast<std::int32_t>(Field(object, 0xB90)) <= 2 && !((Field(object, 0x2A0) >> 15) & 1))
+        return;
+    void* const animation = deps.call009EBFF0(deps.context, PointerAt(object, 0x78), 0x80000u, 1);
+    if (animation) deps.call00A4DBC0(deps.context, animation, core::x87::Load(*deps.g00EBE008));
+}
+
+void CPed::UpdateHandle7A8(void* object, const PedRoutineDependencies& deps) {
+    if (Field(PointerAt(object, 0x21C), 0x12C) == 2 && !(ByteAt(object, 0x26C) & 4) && !ByteAt(object, 0x211) &&
+        !deps.call00444410(deps.context, object) && deps.call00445FD0(deps.context) && *deps.g00F27A40) {
+        if (!deps.call0080E600(deps.context, Field(object, 0x7A8))) {
+            const std::uint8_t* const pool = *deps.g018A82AC;
+            const std::int32_t index = static_cast<std::int32_t>(Address(object) - Field(pool, 0)) /
+                static_cast<std::int32_t>(Field(pool, 0xC));
+            const std::uint32_t handle = (static_cast<std::uint32_t>(index) << 8) +
+                PointerAt(pool, 4)[index];
+            const std::uint32_t created = deps.call00812700(deps.context, 1, 2, handle, 2, deps.address00E93B80);
+            SetField(object, 0x7A8, created);
+            deps.call00810DC0(deps.context, 3, created, 1);
+            const float value = core::x87::Load(*deps.g00E998B0);
+            deps.call0080E720(deps.context, 0, Field(object, 0x7A8), value);
+            deps.call00810DC0(deps.context, 0xD, Field(object, 0x7A8), 1);
+            // Buffer at +0x78 of the first TLS block.
+            const auto block = [] {
+                return static_cast<std::uint8_t*>(*reinterpret_cast<void* const*>(
+                    static_cast<std::uintptr_t>(__readfsdword(0x2C)))) + 0x78;
+            };
+            deps.call007E6DF0(deps.context, deps.address00E93B8C, block());
+            deps.call00811200(deps.context, 0x11, Field(object, 0x7A8), block());
+            deps.call00810DC0(deps.context, 0xF, Field(object, 0x7A8), 0);
+        }
+        const std::uint32_t time = HalfAt(object, 0x2C) + *deps.g011DDE84;
+        deps.call00810DC0(deps.context, 5, Field(object, 0x7A8), (time / 500) & 1 ? 0x30 : 0x32);
+        return;
+    }
+    if (deps.call0080E600(deps.context, Field(object, 0x7A8))) {
+        deps.call0080E620(deps.context, Field(object, 0x7A8), 1);
+        SetField(object, 0x7A8, 0xFFFFFFFFu);
+    }
+}
+} }

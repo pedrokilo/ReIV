@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = 'ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c'
 SOURCES = ['source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp', 'source/core/X87.h', 'source/core/X87.cpp',
+           'source/core/X87Compare.h', 'source/core/X87Compare.cpp',
            'source/game/Peds/CPed.h', 'source/game/Peds/CPed.cpp']
 CP = 'reversing/CPlayerPed/'
 # evidencia original -> (recuento esperado, [(check fuente, exe)])

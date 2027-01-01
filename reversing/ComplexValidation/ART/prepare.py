@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 """Entire bounded ART bodies and both branches on isolated storage only."""
 import csv,hashlib,json,struct
 from pathlib import Path

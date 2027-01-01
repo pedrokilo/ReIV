@@ -13,13 +13,15 @@ $env:LIB = "$taskTool/lib/x86;C:/Program Files (x86)/Windows Kits/10/Lib/$taskSd
 $env:PATH = "$taskTool/bin/Hostx64/x86;$env:PATH"
 & cl /nologo /c /std:c++17 /O2 /arch:IA32 /I source source/core/X87.cpp /Fobuild/privateNativeBinding/X87.obj
 if ($LASTEXITCODE) { throw 'x87 helper compilation failed' }
+& cl /nologo /c /std:c++17 /O2 /arch:SSE /I source source/core/X87Compare.cpp /Fobuild/privateNativeBinding/X87Compare.obj
+if ($LASTEXITCODE) { throw 'x87 compare helper compilation failed' }
 $taskResults = @()
 foreach ($taskName in @('loader-contract','update','value-adjust','input-select')) {
     $taskExecutableName = if ($taskName -eq 'update') { 'tick-check' } else { $taskName }
     $taskExe = "build/privateNativeBinding/clone-$taskExecutableName.exe"
     New-Item -ItemType Directory -Force "build/privateNativeBinding/clone-obj-$taskName" | Out-Null
     $taskPlayerSources = "source/game/Peds/CPlayerPed.cpp"
-    & cl /nologo /std:c++17 /O2 /EHsc /I source /I reversing/CPlayerPed "reversing/CPlayerPed/native-clone/check-$taskName.cpp" $taskPlayerSources build/privateNativeBinding/X87.obj "/Fe$taskExe" "/Fobuild/privateNativeBinding/clone-obj-$taskName/"
+    & cl /nologo /std:c++17 /O2 /EHsc /I source /I reversing/CPlayerPed "reversing/CPlayerPed/native-clone/check-$taskName.cpp" $taskPlayerSources build/privateNativeBinding/X87.obj build/privateNativeBinding/X87Compare.obj "/Fe$taskExe" "/Fobuild/privateNativeBinding/clone-obj-$taskName/"
     if ($LASTEXITCODE) { throw "Compilation failed: $taskName" }
     $taskOutput = & ".\$taskExe" 2>&1
     $taskExit = $LASTEXITCODE

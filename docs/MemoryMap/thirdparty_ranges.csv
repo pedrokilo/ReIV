@@ -1,0 +1,1007 @@
+va,rva,library,confidence,body_bytes,exclude,already_group,evidence
+0x005bf9c0,0x001bf9c0,zlib 1.2.3,alta,29,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005bf9e0,0x001bf9e0,zlib 1.2.3,alta,395,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005bfb70,0x001bfb70,zlib 1.2.3,alta,122,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005bfbf0,0x001bfbf0,zlib 1.2.3,alta,39,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005bfc20,0x001bfc20,zlib 1.2.3,alta,78,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005bfc70,0x001bfc70,zlib 1.2.3,alta,1955,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0420,0x001c0420,zlib 1.2.3,alta,210,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0500,0x001c0500,zlib 1.2.3,alta,104,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0570,0x001c0570,zlib 1.2.3,alta,134,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0600,0x001c0600,zlib 1.2.3,alta,380,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0780,0x001c0780,zlib 1.2.3,alta,194,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0850,0x001c0850,zlib 1.2.3,alta,221,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0930,0x001c0930,zlib 1.2.3,alta,465,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0b10,0x001c0b10,zlib 1.2.3,alta,876,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005c0e90,0x001c0e90,zlib 1.2.3,alta,1014,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb380,0x001cb380,zlib 1.2.3,alta,25,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb3a0,0x001cb3a0,zlib 1.2.3,alta,654,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb640,0x001cb640,zlib 1.2.3,alta,89,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb6a0,0x001cb6a0,zlib 1.2.3,alta,185,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb760,0x001cb760,zlib 1.2.3,alta,233,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cb850,0x001cb850,zlib 1.2.3,alta,5189,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005ccd30,0x001ccd30,zlib 1.2.3,alta,67,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cfc10,0x001cfc10,zlib 1.2.3,alta,96,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cfc70,0x001cfc70,zlib 1.2.3,alta,110,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cfce0,0x001cfce0,zlib 1.2.3,alta,198,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cfdb0,0x001cfdb0,zlib 1.2.3,alta,526,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cffd0,0x001cffd0,zlib 1.2.3,alta,126,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005cfff0,0x001cfff0,zlib 1.2.3,alta,102,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0060,0x001d0060,zlib 1.2.3,alta,507,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0260,0x001d0260,zlib 1.2.3,alta,227,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0350,0x001d0350,zlib 1.2.3,alta,1291,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0860,0x001d0860,zlib 1.2.3,alta,201,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0930,0x001d0930,zlib 1.2.3,alta,607,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0ba0,0x001d0ba0,zlib 1.2.3,alta,152,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0c40,0x001d0c40,zlib 1.2.3,alta,489,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d0e30,0x001d0e30,zlib 1.2.3,alta,515,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1040,0x001d1040,zlib 1.2.3,alta,1035,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1450,0x001d1450,zlib 1.2.3,alta,203,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1520,0x001d1520,zlib 1.2.3,alta,117,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d15a0,0x001d15a0,zlib 1.2.3,alta,115,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1620,0x001d1620,zlib 1.2.3,alta,123,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d16a0,0x001d16a0,zlib 1.2.3,alta,613,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1920,0x001d1920,zlib 1.2.3,alta,33,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d1950,0x001d1950,zlib 1.2.3,alta,29,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d2610,0x001d2610,zlib 1.2.3,alta,1201,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d26b0,0x001d26b0,zlib 1.2.3,alta,1041,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d2ad0,0x001d2ad0,zlib 1.2.3,alta,1206,1,,cierre de llamadas desde cadenas de version/error de zlib
+0x005d5ff0,0x001d5ff0,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005d6020,0x001d6020,NaturalMotion ART/NMutils,media,70,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d6070,0x001d6070,NaturalMotion ART/NMutils,baja,91,0,,dentro del bloque ART sin prueba de llamadas
+0x005d60d0,0x001d60d0,NaturalMotion ART/NMutils,baja,91,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6130,0x001d6130,NaturalMotion ART/NMutils,baja,420,0,,dentro del bloque ART sin prueba de llamadas
+0x005d62f0,0x001d62f0,NaturalMotion ART/NMutils,baja,160,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6390,0x001d6390,NaturalMotion ART/NMutils,baja,84,0,,dentro del bloque ART sin prueba de llamadas
+0x005d63f0,0x001d63f0,NaturalMotion ART/NMutils,baja,84,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6450,0x001d6450,NaturalMotion ART/NMutils,baja,127,0,,dentro del bloque ART sin prueba de llamadas
+0x005d64d0,0x001d64d0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d6500,0x001d6500,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d6530,0x001d6530,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d65d0,0x001d65d0,NaturalMotion ART/NMutils,alta,104,1,,RTTI/vtable ART o NMutils
+0x005d6640,0x001d6640,NaturalMotion ART/NMutils,baja,125,0,,dentro del bloque ART sin prueba de llamadas
+0x005d66c0,0x001d66c0,NaturalMotion ART/NMutils,alta,80,1,,RTTI/vtable ART o NMutils
+0x005d6710,0x001d6710,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d6750,0x001d6750,NaturalMotion ART/NMutils,baja,14,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6760,0x001d6760,NaturalMotion ART/NMutils,baja,16,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6770,0x001d6770,NaturalMotion ART/NMutils,baja,19,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6790,0x001d6790,NaturalMotion ART/NMutils,baja,12,0,,dentro del bloque ART sin prueba de llamadas
+0x005d67f0,0x001d67f0,NaturalMotion ART/NMutils,alta,94,1,,RTTI/vtable ART o NMutils
+0x005d6850,0x001d6850,NaturalMotion ART/NMutils,media,108,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d68d0,0x001d68d0,NaturalMotion ART/NMutils,baja,72,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6920,0x001d6920,NaturalMotion ART/NMutils,baja,363,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6a90,0x001d6a90,NaturalMotion ART/NMutils,baja,212,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6b70,0x001d6b70,NaturalMotion ART/NMutils,media,215,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d6c50,0x001d6c50,NaturalMotion ART/NMutils,media,110,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d6cd0,0x001d6cd0,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005d6d00,0x001d6d00,NaturalMotion ART/NMutils,baja,73,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6d50,0x001d6d50,NaturalMotion ART/NMutils,media,85,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d6db0,0x001d6db0,NaturalMotion ART/NMutils,baja,96,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6e10,0x001d6e10,NaturalMotion ART/NMutils,alta,96,1,,RTTI/vtable ART o NMutils
+0x005d6e70,0x001d6e70,NaturalMotion ART/NMutils,baja,158,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6f20,0x001d6f20,NaturalMotion ART/NMutils,baja,71,0,,dentro del bloque ART sin prueba de llamadas
+0x005d6f70,0x001d6f70,NaturalMotion ART/NMutils,media,69,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d6fc0,0x001d6fc0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d6ff0,0x001d6ff0,NaturalMotion ART/NMutils,media,31,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7010,0x001d7010,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d7040,0x001d7040,NaturalMotion ART/NMutils,baja,65,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7090,0x001d7090,NaturalMotion ART/NMutils,alta,85,1,,RTTI/vtable ART o NMutils
+0x005d70f0,0x001d70f0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d7160,0x001d7160,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d71b0,0x001d71b0,NaturalMotion ART/NMutils,media,909,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7540,0x001d7540,NaturalMotion ART/NMutils,baja,96,0,,dentro del bloque ART sin prueba de llamadas
+0x005d75b0,0x001d75b0,NaturalMotion ART/NMutils,media,96,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7610,0x001d7610,NaturalMotion ART/NMutils,baja,80,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7670,0x001d7670,NaturalMotion ART/NMutils,baja,121,0,,dentro del bloque ART sin prueba de llamadas
+0x005d76f0,0x001d76f0,NaturalMotion ART/NMutils,media,119,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7770,0x001d7770,NaturalMotion ART/NMutils,baja,119,0,,dentro del bloque ART sin prueba de llamadas
+0x005d77f0,0x001d77f0,NaturalMotion ART/NMutils,baja,129,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7880,0x001d7880,NaturalMotion ART/NMutils,baja,121,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7900,0x001d7900,NaturalMotion ART/NMutils,media,119,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7980,0x001d7980,NaturalMotion ART/NMutils,baja,121,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7a00,0x001d7a00,NaturalMotion ART/NMutils,media,119,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7a80,0x001d7a80,NaturalMotion ART/NMutils,media,55,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7ac0,0x001d7ac0,NaturalMotion ART/NMutils,baja,202,0,,dentro del bloque ART sin prueba de llamadas
+0x005d7b90,0x001d7b90,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005d7bc0,0x001d7bc0,NaturalMotion ART/NMutils,media,128,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d7c40,0x001d7c40,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d7cb0,0x001d7cb0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005d7d10,0x001d7d10,NaturalMotion ART/NMutils,baja,1042,0,,dentro del bloque ART sin prueba de llamadas
+0x005d8130,0x001d8130,NaturalMotion ART/NMutils,media,818,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8470,0x001d8470,NaturalMotion ART/NMutils,baja,197,0,,dentro del bloque ART sin prueba de llamadas
+0x005d8540,0x001d8540,NaturalMotion ART/NMutils,baja,391,0,,dentro del bloque ART sin prueba de llamadas
+0x005d86d0,0x001d86d0,NaturalMotion ART/NMutils,media,118,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8750,0x001d8750,NaturalMotion ART/NMutils,baja,650,0,,dentro del bloque ART sin prueba de llamadas
+0x005d89e0,0x001d89e0,NaturalMotion ART/NMutils,media,30,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8a00,0x001d8a00,NaturalMotion ART/NMutils,media,86,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8a60,0x001d8a60,NaturalMotion ART/NMutils,baja,69,0,,dentro del bloque ART sin prueba de llamadas
+0x005d8ab0,0x001d8ab0,NaturalMotion ART/NMutils,media,99,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8b20,0x001d8b20,NaturalMotion ART/NMutils,media,121,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8ba0,0x001d8ba0,NaturalMotion ART/NMutils,media,23,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8bc0,0x001d8bc0,NaturalMotion ART/NMutils,media,8,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8bd0,0x001d8bd0,NaturalMotion ART/NMutils,baja,438,0,,dentro del bloque ART sin prueba de llamadas
+0x005d8d90,0x001d8d90,NaturalMotion ART/NMutils,alta,52,1,,RTTI/vtable ART o NMutils
+0x005d8dd0,0x001d8dd0,NaturalMotion ART/NMutils,media,357,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d8f40,0x001d8f40,NaturalMotion ART/NMutils,media,421,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d90f0,0x001d90f0,NaturalMotion ART/NMutils,media,556,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9320,0x001d9320,NaturalMotion ART/NMutils,media,564,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9560,0x001d9560,NaturalMotion ART/NMutils,baja,1161,0,,dentro del bloque ART sin prueba de llamadas
+0x005d99f0,0x001d99f0,NaturalMotion ART/NMutils,baja,201,0,,dentro del bloque ART sin prueba de llamadas
+0x005d9ae0,0x001d9ae0,NaturalMotion ART/NMutils,media,802,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9e10,0x001d9e10,NaturalMotion ART/NMutils,media,181,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9ed0,0x001d9ed0,NaturalMotion ART/NMutils,media,62,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9f10,0x001d9f10,NaturalMotion ART/NMutils,media,171,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005d9fc0,0x001d9fc0,NaturalMotion ART/NMutils,media,134,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da050,0x001da050,NaturalMotion ART/NMutils,media,156,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da0f0,0x001da0f0,NaturalMotion ART/NMutils,media,203,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da1c0,0x001da1c0,NaturalMotion ART/NMutils,media,27,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da1e0,0x001da1e0,NaturalMotion ART/NMutils,media,36,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da210,0x001da210,NaturalMotion ART/NMutils,media,36,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da240,0x001da240,NaturalMotion ART/NMutils,baja,466,0,,dentro del bloque ART sin prueba de llamadas
+0x005da420,0x001da420,NaturalMotion ART/NMutils,media,34,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da450,0x001da450,NaturalMotion ART/NMutils,media,110,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da4c0,0x001da4c0,NaturalMotion ART/NMutils,media,1292,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da8f0,0x001da8f0,NaturalMotion ART/NMutils,media,220,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005da9d0,0x001da9d0,NaturalMotion ART/NMutils,baja,837,0,,dentro del bloque ART sin prueba de llamadas
+0x005dad20,0x001dad20,NaturalMotion ART/NMutils,media,101,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dad90,0x001dad90,NaturalMotion ART/NMutils,media,98,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dae00,0x001dae00,NaturalMotion ART/NMutils,media,42,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dae30,0x001dae30,NaturalMotion ART/NMutils,baja,42,0,,dentro del bloque ART sin prueba de llamadas
+0x005dae60,0x001dae60,NaturalMotion ART/NMutils,media,42,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dae90,0x001dae90,NaturalMotion ART/NMutils,media,52,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005daed0,0x001daed0,NaturalMotion ART/NMutils,media,52,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005daf10,0x001daf10,NaturalMotion ART/NMutils,media,52,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005daf50,0x001daf50,NaturalMotion ART/NMutils,baja,42,0,,dentro del bloque ART sin prueba de llamadas
+0x005daf80,0x001daf80,NaturalMotion ART/NMutils,media,58,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dafc0,0x001dafc0,NaturalMotion ART/NMutils,media,44,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005daff0,0x001daff0,NaturalMotion ART/NMutils,media,82,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005db050,0x001db050,NaturalMotion ART/NMutils,media,17,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005db070,0x001db070,NaturalMotion ART/NMutils,baja,53,0,,dentro del bloque ART sin prueba de llamadas
+0x005db0b0,0x001db0b0,NaturalMotion ART/NMutils,media,3343,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dbdc0,0x001dbdc0,NaturalMotion ART/NMutils,media,206,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dbe90,0x001dbe90,NaturalMotion ART/NMutils,media,594,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc0f0,0x001dc0f0,NaturalMotion ART/NMutils,media,85,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc150,0x001dc150,NaturalMotion ART/NMutils,media,560,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc390,0x001dc390,NaturalMotion ART/NMutils,baja,352,0,,dentro del bloque ART sin prueba de llamadas
+0x005dc4f0,0x001dc4f0,NaturalMotion ART/NMutils,media,46,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc520,0x001dc520,NaturalMotion ART/NMutils,media,379,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc6a0,0x001dc6a0,NaturalMotion ART/NMutils,media,337,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005dc800,0x001dc800,NaturalMotion ART/NMutils,baja,16871,0,,dentro del bloque ART sin prueba de llamadas
+0x005e0a30,0x001e0a30,NaturalMotion ART/NMutils,baja,5,0,,dentro del bloque ART sin prueba de llamadas
+0x005e0a40,0x001e0a40,NaturalMotion ART/NMutils,media,5,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e0a50,0x001e0a50,NaturalMotion ART/NMutils,media,5,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e0a60,0x001e0a60,NaturalMotion ART/NMutils,media,5,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e0a70,0x001e0a70,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e0aa0,0x001e0aa0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e0ad0,0x001e0ad0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e0b00,0x001e0b00,NaturalMotion ART/NMutils,baja,387,0,,dentro del bloque ART sin prueba de llamadas
+0x005e0c90,0x001e0c90,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005e0cc0,0x001e0cc0,NaturalMotion ART/NMutils,media,240,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e0db0,0x001e0db0,NaturalMotion ART/NMutils,alta,120,1,,RTTI/vtable ART o NMutils
+0x005e0e30,0x001e0e30,NaturalMotion ART/NMutils,alta,106,1,,RTTI/vtable ART o NMutils
+0x005e0ea0,0x001e0ea0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e0fa0,0x001e0fa0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1050,0x001e1050,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e10a0,0x001e10a0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e10f0,0x001e10f0,NaturalMotion ART/NMutils,alta,296,1,,RTTI/vtable ART o NMutils
+0x005e1220,0x001e1220,NaturalMotion ART/NMutils,alta,76,1,,RTTI/vtable ART o NMutils
+0x005e1280,0x001e1280,NaturalMotion ART/NMutils,alta,311,1,,RTTI/vtable ART o NMutils
+0x005e13c0,0x001e13c0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e13f0,0x001e13f0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1410,0x001e1410,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1430,0x001e1430,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1470,0x001e1470,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e14b0,0x001e14b0,NaturalMotion ART/NMutils,media,82,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1510,0x001e1510,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1520,0x001e1520,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1530,0x001e1530,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1540,0x001e1540,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e1550,0x001e1550,NaturalMotion ART/NMutils,media,170,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1600,0x001e1600,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005e1630,0x001e1630,NaturalMotion ART/NMutils,media,196,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1700,0x001e1700,NaturalMotion ART/NMutils,media,78,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1750,0x001e1750,NaturalMotion ART/NMutils,media,114,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e17d0,0x001e17d0,NaturalMotion ART/NMutils,media,74,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1820,0x001e1820,NaturalMotion ART/NMutils,alta,56,1,,RTTI/vtable ART o NMutils
+0x005e1860,0x001e1860,NaturalMotion ART/NMutils,media,22,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1880,0x001e1880,NaturalMotion ART/NMutils,media,223,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1960,0x001e1960,NaturalMotion ART/NMutils,media,223,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1a40,0x001e1a40,NaturalMotion ART/NMutils,media,264,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1b50,0x001e1b50,NaturalMotion ART/NMutils,media,264,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1c60,0x001e1c60,NaturalMotion ART/NMutils,media,264,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1d70,0x001e1d70,NaturalMotion ART/NMutils,media,382,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e1ef0,0x001e1ef0,NaturalMotion ART/NMutils,media,330,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2040,0x001e2040,NaturalMotion ART/NMutils,media,275,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2160,0x001e2160,NaturalMotion ART/NMutils,media,278,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2280,0x001e2280,NaturalMotion ART/NMutils,media,462,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2450,0x001e2450,NaturalMotion ART/NMutils,media,256,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e25b0,0x001e25b0,NaturalMotion ART/NMutils,baja,64,0,,dentro del bloque ART sin prueba de llamadas
+0x005e25f0,0x001e25f0,NaturalMotion ART/NMutils,media,278,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2710,0x001e2710,NaturalMotion ART/NMutils,media,609,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2790,0x001e2790,NaturalMotion ART/NMutils,media,497,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2980,0x001e2980,NaturalMotion ART/NMutils,media,117,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2a00,0x001e2a00,NaturalMotion ART/NMutils,baja,288,0,,dentro del bloque ART sin prueba de llamadas
+0x005e2b20,0x001e2b20,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e2b50,0x001e2b50,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e2ca0,0x001e2ca0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e2cf0,0x001e2cf0,NaturalMotion ART/NMutils,media,426,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2ea0,0x001e2ea0,NaturalMotion ART/NMutils,media,150,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e2f40,0x001e2f40,NaturalMotion ART/NMutils,media,346,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e30a0,0x001e30a0,NaturalMotion ART/NMutils,media,413,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3240,0x001e3240,NaturalMotion ART/NMutils,baja,95,0,,dentro del bloque ART sin prueba de llamadas
+0x005e32a0,0x001e32a0,NaturalMotion ART/NMutils,media,217,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3380,0x001e3380,NaturalMotion ART/NMutils,media,437,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3540,0x001e3540,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3570,0x001e3570,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3580,0x001e3580,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3590,0x001e3590,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e35a0,0x001e35a0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e35b0,0x001e35b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e35c0,0x001e35c0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e35e0,0x001e35e0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e35f0,0x001e35f0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3610,0x001e3610,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3620,0x001e3620,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3640,0x001e3640,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3650,0x001e3650,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3670,0x001e3670,NaturalMotion ART/NMutils,media,142,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3700,0x001e3700,NaturalMotion ART/NMutils,media,626,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3980,0x001e3980,NaturalMotion ART/NMutils,alta,87,1,,RTTI/vtable ART o NMutils
+0x005e39e0,0x001e39e0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e39f0,0x001e39f0,NaturalMotion ART/NMutils,media,209,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3ad0,0x001e3ad0,NaturalMotion ART/NMutils,media,185,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e3b90,0x001e3b90,NaturalMotion ART/NMutils,alta,1033,1,,RTTI/vtable ART o NMutils
+0x005e3fa0,0x001e3fa0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e3fb0,0x001e3fb0,NaturalMotion ART/NMutils,baja,325,0,,dentro del bloque ART sin prueba de llamadas
+0x005e4100,0x001e4100,NaturalMotion ART/NMutils,alta,181,1,,RTTI/vtable ART o NMutils
+0x005e41c0,0x001e41c0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e4200,0x001e4200,NaturalMotion ART/NMutils,alta,176,1,,RTTI/vtable ART o NMutils
+0x005e42b0,0x001e42b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e4360,0x001e4360,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e43b0,0x001e43b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e43d0,0x001e43d0,NaturalMotion ART/NMutils,alta,136,1,,RTTI/vtable ART o NMutils
+0x005e4460,0x001e4460,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e4490,0x001e4490,NaturalMotion ART/NMutils,media,257,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e45a0,0x001e45a0,NaturalMotion ART/NMutils,alta,95,1,,RTTI/vtable ART o NMutils
+0x005e4600,0x001e4600,NaturalMotion ART/NMutils,baja,337,0,,dentro del bloque ART sin prueba de llamadas
+0x005e4760,0x001e4760,NaturalMotion ART/NMutils,baja,248,0,,dentro del bloque ART sin prueba de llamadas
+0x005e4860,0x001e4860,NaturalMotion ART/NMutils,media,184,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4920,0x001e4920,NaturalMotion ART/NMutils,media,110,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4990,0x001e4990,NaturalMotion ART/NMutils,baja,57,0,,dentro del bloque ART sin prueba de llamadas
+0x005e49d0,0x001e49d0,NaturalMotion ART/NMutils,media,207,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4aa0,0x001e4aa0,NaturalMotion ART/NMutils,media,294,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4bd0,0x001e4bd0,NaturalMotion ART/NMutils,media,198,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4ca0,0x001e4ca0,NaturalMotion ART/NMutils,baja,78,0,,dentro del bloque ART sin prueba de llamadas
+0x005e4cf0,0x001e4cf0,NaturalMotion ART/NMutils,media,225,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4de0,0x001e4de0,NaturalMotion ART/NMutils,media,116,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e4e60,0x001e4e60,NaturalMotion ART/NMutils,media,475,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5040,0x001e5040,NaturalMotion ART/NMutils,media,159,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e50e0,0x001e50e0,NaturalMotion ART/NMutils,media,452,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e52b0,0x001e52b0,NaturalMotion ART/NMutils,media,195,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5380,0x001e5380,NaturalMotion ART/NMutils,baja,174,0,,dentro del bloque ART sin prueba de llamadas
+0x005e5430,0x001e5430,NaturalMotion ART/NMutils,media,173,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e54e0,0x001e54e0,NaturalMotion ART/NMutils,baja,120,0,,dentro del bloque ART sin prueba de llamadas
+0x005e5560,0x001e5560,NaturalMotion ART/NMutils,media,88,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e55c0,0x001e55c0,NaturalMotion ART/NMutils,media,44,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e55f0,0x001e55f0,NaturalMotion ART/NMutils,media,44,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5620,0x001e5620,NaturalMotion ART/NMutils,media,105,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5690,0x001e5690,NaturalMotion ART/NMutils,media,127,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5710,0x001e5710,NaturalMotion ART/NMutils,media,187,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e57d0,0x001e57d0,NaturalMotion ART/NMutils,media,343,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5930,0x001e5930,NaturalMotion ART/NMutils,baja,368,0,,dentro del bloque ART sin prueba de llamadas
+0x005e5aa0,0x001e5aa0,NaturalMotion ART/NMutils,media,92,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5b00,0x001e5b00,NaturalMotion ART/NMutils,media,85,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e5b60,0x001e5b60,NaturalMotion ART/NMutils,media,1337,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e60a0,0x001e60a0,NaturalMotion ART/NMutils,media,278,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e61c0,0x001e61c0,NaturalMotion ART/NMutils,media,382,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6340,0x001e6340,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005e6350,0x001e6350,NaturalMotion ART/NMutils,media,48,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6380,0x001e6380,NaturalMotion ART/NMutils,media,48,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e63b0,0x001e63b0,NaturalMotion ART/NMutils,media,1401,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6930,0x001e6930,NaturalMotion ART/NMutils,media,99,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e69a0,0x001e69a0,NaturalMotion ART/NMutils,media,126,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6a20,0x001e6a20,NaturalMotion ART/NMutils,baja,120,0,,dentro del bloque ART sin prueba de llamadas
+0x005e6aa0,0x001e6aa0,NaturalMotion ART/NMutils,media,338,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6c00,0x001e6c00,NaturalMotion ART/NMutils,media,338,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e6d60,0x001e6d60,NaturalMotion ART/NMutils,media,1127,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e71d0,0x001e71d0,NaturalMotion ART/NMutils,media,402,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e7370,0x001e7370,NaturalMotion ART/NMutils,baja,604,0,,dentro del bloque ART sin prueba de llamadas
+0x005e75d0,0x001e75d0,NaturalMotion ART/NMutils,media,552,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e7800,0x001e7800,NaturalMotion ART/NMutils,media,441,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e79c0,0x001e79c0,NaturalMotion ART/NMutils,baja,306,0,,dentro del bloque ART sin prueba de llamadas
+0x005e7b00,0x001e7b00,NaturalMotion ART/NMutils,baja,799,0,,dentro del bloque ART sin prueba de llamadas
+0x005e7e20,0x001e7e20,NaturalMotion ART/NMutils,baja,2184,0,,dentro del bloque ART sin prueba de llamadas
+0x005e86b0,0x001e86b0,NaturalMotion ART/NMutils,baja,1040,0,,dentro del bloque ART sin prueba de llamadas
+0x005e8ac0,0x001e8ac0,NaturalMotion ART/NMutils,media,71,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e8b10,0x001e8b10,NaturalMotion ART/NMutils,media,277,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e8c30,0x001e8c30,NaturalMotion ART/NMutils,media,244,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e8d30,0x001e8d30,NaturalMotion ART/NMutils,media,105,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e8da0,0x001e8da0,NaturalMotion ART/NMutils,baja,178,0,,dentro del bloque ART sin prueba de llamadas
+0x005e8e60,0x001e8e60,NaturalMotion ART/NMutils,media,271,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e8f70,0x001e8f70,NaturalMotion ART/NMutils,media,298,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e90a0,0x001e90a0,NaturalMotion ART/NMutils,baja,242,0,,dentro del bloque ART sin prueba de llamadas
+0x005e91a0,0x001e91a0,NaturalMotion ART/NMutils,baja,150,0,,dentro del bloque ART sin prueba de llamadas
+0x005e9240,0x001e9240,NaturalMotion ART/NMutils,media,138,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e92d0,0x001e92d0,NaturalMotion ART/NMutils,media,68,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9320,0x001e9320,NaturalMotion ART/NMutils,media,297,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9450,0x001e9450,NaturalMotion ART/NMutils,media,465,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9630,0x001e9630,NaturalMotion ART/NMutils,baja,331,0,,dentro del bloque ART sin prueba de llamadas
+0x005e9780,0x001e9780,NaturalMotion ART/NMutils,baja,514,0,,dentro del bloque ART sin prueba de llamadas
+0x005e9990,0x001e9990,NaturalMotion ART/NMutils,baja,295,0,,dentro del bloque ART sin prueba de llamadas
+0x005e9ac0,0x001e9ac0,NaturalMotion ART/NMutils,media,265,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9bd0,0x001e9bd0,NaturalMotion ART/NMutils,media,160,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9c70,0x001e9c70,NaturalMotion ART/NMutils,media,356,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9de0,0x001e9de0,NaturalMotion ART/NMutils,baja,262,0,,dentro del bloque ART sin prueba de llamadas
+0x005e9ef0,0x001e9ef0,NaturalMotion ART/NMutils,media,127,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005e9f70,0x001e9f70,NaturalMotion ART/NMutils,baja,226,0,,dentro del bloque ART sin prueba de llamadas
+0x005ea060,0x001ea060,NaturalMotion ART/NMutils,baja,959,0,,dentro del bloque ART sin prueba de llamadas
+0x005ea420,0x001ea420,NaturalMotion ART/NMutils,media,29,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ea440,0x001ea440,NaturalMotion ART/NMutils,baja,971,0,,dentro del bloque ART sin prueba de llamadas
+0x005ea810,0x001ea810,NaturalMotion ART/NMutils,baja,464,0,,dentro del bloque ART sin prueba de llamadas
+0x005ea9e0,0x001ea9e0,NaturalMotion ART/NMutils,baja,139,0,,dentro del bloque ART sin prueba de llamadas
+0x005eaa70,0x001eaa70,NaturalMotion ART/NMutils,baja,151,0,,dentro del bloque ART sin prueba de llamadas
+0x005eab10,0x001eab10,NaturalMotion ART/NMutils,media,49,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eab50,0x001eab50,NaturalMotion ART/NMutils,baja,55,0,,dentro del bloque ART sin prueba de llamadas
+0x005eab90,0x001eab90,NaturalMotion ART/NMutils,baja,66,0,,dentro del bloque ART sin prueba de llamadas
+0x005eabe0,0x001eabe0,NaturalMotion ART/NMutils,baja,64,0,,dentro del bloque ART sin prueba de llamadas
+0x005eac20,0x001eac20,NaturalMotion ART/NMutils,baja,392,0,,dentro del bloque ART sin prueba de llamadas
+0x005eadb0,0x001eadb0,NaturalMotion ART/NMutils,baja,400,0,,dentro del bloque ART sin prueba de llamadas
+0x005eaf40,0x001eaf40,NaturalMotion ART/NMutils,baja,1047,0,,dentro del bloque ART sin prueba de llamadas
+0x005eb360,0x001eb360,NaturalMotion ART/NMutils,media,1290,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eb870,0x001eb870,NaturalMotion ART/NMutils,media,112,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eb8e0,0x001eb8e0,NaturalMotion ART/NMutils,media,50,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eb920,0x001eb920,NaturalMotion ART/NMutils,media,298,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eba50,0x001eba50,NaturalMotion ART/NMutils,baja,339,0,,dentro del bloque ART sin prueba de llamadas
+0x005ebbb0,0x001ebbb0,NaturalMotion ART/NMutils,media,452,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ebd80,0x001ebd80,NaturalMotion ART/NMutils,baja,157,0,,dentro del bloque ART sin prueba de llamadas
+0x005ebe20,0x001ebe20,NaturalMotion ART/NMutils,media,1951,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ec5c0,0x001ec5c0,NaturalMotion ART/NMutils,media,828,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ec900,0x001ec900,NaturalMotion ART/NMutils,baja,5,0,,dentro del bloque ART sin prueba de llamadas
+0x005ec910,0x001ec910,NaturalMotion ART/NMutils,media,5,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ec920,0x001ec920,NaturalMotion ART/NMutils,baja,5,0,,dentro del bloque ART sin prueba de llamadas
+0x005ec930,0x001ec930,NaturalMotion ART/NMutils,baja,5,0,,dentro del bloque ART sin prueba de llamadas
+0x005ec940,0x001ec940,NaturalMotion ART/NMutils,baja,5,0,,dentro del bloque ART sin prueba de llamadas
+0x005ec950,0x001ec950,NaturalMotion ART/NMutils,baja,241,0,,dentro del bloque ART sin prueba de llamadas
+0x005eca50,0x001eca50,NaturalMotion ART/NMutils,baja,182,0,,dentro del bloque ART sin prueba de llamadas
+0x005ecb10,0x001ecb10,NaturalMotion ART/NMutils,media,2745,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ed5d0,0x001ed5d0,NaturalMotion ART/NMutils,media,1652,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005edc50,0x001edc50,NaturalMotion ART/NMutils,media,217,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005edd30,0x001edd30,NaturalMotion ART/NMutils,media,2882,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ee880,0x001ee880,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee890,0x001ee890,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee8a0,0x001ee8a0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee8b0,0x001ee8b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee8c0,0x001ee8c0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee8e0,0x001ee8e0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee8f0,0x001ee8f0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee910,0x001ee910,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee920,0x001ee920,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee940,0x001ee940,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee950,0x001ee950,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ee970,0x001ee970,NaturalMotion ART/NMutils,media,324,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eeac0,0x001eeac0,NaturalMotion ART/NMutils,alta,47,1,,RTTI/vtable ART o NMutils
+0x005eeaf0,0x001eeaf0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eeb10,0x001eeb10,NaturalMotion ART/NMutils,media,173,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005eebc0,0x001eebc0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eed20,0x001eed20,NaturalMotion ART/NMutils,alta,48,1,,RTTI/vtable ART o NMutils
+0x005eed50,0x001eed50,NaturalMotion ART/NMutils,alta,82,1,,RTTI/vtable ART o NMutils
+0x005eedb0,0x001eedb0,NaturalMotion ART/NMutils,alta,136,1,,RTTI/vtable ART o NMutils
+0x005eee40,0x001eee40,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eee70,0x001eee70,NaturalMotion ART/NMutils,alta,149,1,,RTTI/vtable ART o NMutils
+0x005eef10,0x001eef10,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eef70,0x001eef70,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eefc0,0x001eefc0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005eefe0,0x001eefe0,NaturalMotion ART/NMutils,alta,116,1,,RTTI/vtable ART o NMutils
+0x005ef060,0x001ef060,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ef080,0x001ef080,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ef0e0,0x001ef0e0,NaturalMotion ART/NMutils,baja,1304,0,,dentro del bloque ART sin prueba de llamadas
+0x005ef600,0x001ef600,NaturalMotion ART/NMutils,baja,1029,0,,dentro del bloque ART sin prueba de llamadas
+0x005efa10,0x001efa10,NaturalMotion ART/NMutils,baja,64,0,,dentro del bloque ART sin prueba de llamadas
+0x005efa60,0x001efa60,NaturalMotion ART/NMutils,baja,62,0,,dentro del bloque ART sin prueba de llamadas
+0x005efaa0,0x001efaa0,NaturalMotion ART/NMutils,media,337,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efc00,0x001efc00,NaturalMotion ART/NMutils,media,48,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efc30,0x001efc30,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efc50,0x001efc50,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efc60,0x001efc60,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efc70,0x001efc70,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efc80,0x001efc80,NaturalMotion ART/NMutils,media,111,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efcf0,0x001efcf0,NaturalMotion ART/NMutils,media,73,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efd40,0x001efd40,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efd50,0x001efd50,NaturalMotion ART/NMutils,media,134,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efde0,0x001efde0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005efdf0,0x001efdf0,NaturalMotion ART/NMutils,media,166,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005efea0,0x001efea0,NaturalMotion ART/NMutils,alta,28,1,,RTTI/vtable ART o NMutils
+0x005efec0,0x001efec0,NaturalMotion ART/NMutils,alta,1250,1,,RTTI/vtable ART o NMutils
+0x005f03b0,0x001f03b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f03c0,0x001f03c0,NaturalMotion ART/NMutils,media,77,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f0410,0x001f0410,NaturalMotion ART/NMutils,media,172,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f04c0,0x001f04c0,NaturalMotion ART/NMutils,baja,1252,0,,dentro del bloque ART sin prueba de llamadas
+0x005f09b0,0x001f09b0,NaturalMotion ART/NMutils,alta,68,1,,RTTI/vtable ART o NMutils
+0x005f0a00,0x001f0a00,NaturalMotion ART/NMutils,alta,2620,1,,RTTI/vtable ART o NMutils
+0x005f1440,0x001f1440,NaturalMotion ART/NMutils,media,124,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f14c0,0x001f14c0,NaturalMotion ART/NMutils,media,240,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f15b0,0x001f15b0,NaturalMotion ART/NMutils,media,2198,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f1e50,0x001f1e50,NaturalMotion ART/NMutils,media,31,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f1e70,0x001f1e70,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f1e80,0x001f1e80,NaturalMotion ART/NMutils,media,31,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f1ea0,0x001f1ea0,NaturalMotion ART/NMutils,media,110,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f1f10,0x001f1f10,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f1f40,0x001f1f40,NaturalMotion ART/NMutils,media,228,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f2030,0x001f2030,NaturalMotion ART/NMutils,media,980,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f2410,0x001f2410,NaturalMotion ART/NMutils,media,592,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f2660,0x001f2660,NaturalMotion ART/NMutils,alta,300,1,,RTTI/vtable ART o NMutils
+0x005f2790,0x001f2790,NaturalMotion ART/NMutils,alta,4912,1,,RTTI/vtable ART o NMutils
+0x005f3ac0,0x001f3ac0,NaturalMotion ART/NMutils,media,27,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3ae0,0x001f3ae0,NaturalMotion ART/NMutils,media,144,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3b70,0x001f3b70,NaturalMotion ART/NMutils,media,44,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3ba0,0x001f3ba0,NaturalMotion ART/NMutils,media,134,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3c30,0x001f3c30,NaturalMotion ART/NMutils,media,39,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3c60,0x001f3c60,NaturalMotion ART/NMutils,media,13,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3c70,0x001f3c70,NaturalMotion ART/NMutils,baja,101,0,,dentro del bloque ART sin prueba de llamadas
+0x005f3ce0,0x001f3ce0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f3cf0,0x001f3cf0,NaturalMotion ART/NMutils,media,69,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3d40,0x001f3d40,NaturalMotion ART/NMutils,media,245,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f3e40,0x001f3e40,NaturalMotion ART/NMutils,media,1065,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f4270,0x001f4270,NaturalMotion ART/NMutils,alta,311,1,,RTTI/vtable ART o NMutils
+0x005f43b0,0x001f43b0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f44e0,0x001f44e0,NaturalMotion ART/NMutils,baja,1907,0,,dentro del bloque ART sin prueba de llamadas
+0x005f4c60,0x001f4c60,NaturalMotion ART/NMutils,media,5903,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f6370,0x001f6370,NaturalMotion ART/NMutils,media,285,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f6490,0x001f6490,NaturalMotion ART/NMutils,media,538,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f66b0,0x001f66b0,NaturalMotion ART/NMutils,media,3477,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f7450,0x001f7450,NaturalMotion ART/NMutils,baja,64,0,,dentro del bloque ART sin prueba de llamadas
+0x005f74a0,0x001f74a0,NaturalMotion ART/NMutils,baja,37,0,,dentro del bloque ART sin prueba de llamadas
+0x005f74d0,0x001f74d0,NaturalMotion ART/NMutils,baja,108,0,,dentro del bloque ART sin prueba de llamadas
+0x005f7540,0x001f7540,NaturalMotion ART/NMutils,baja,66,0,,dentro del bloque ART sin prueba de llamadas
+0x005f7590,0x001f7590,NaturalMotion ART/NMutils,baja,189,0,,dentro del bloque ART sin prueba de llamadas
+0x005f7650,0x001f7650,NaturalMotion ART/NMutils,baja,73,0,,dentro del bloque ART sin prueba de llamadas
+0x005f76a0,0x001f76a0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f76b0,0x001f76b0,NaturalMotion ART/NMutils,media,184,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f7770,0x001f7770,NaturalMotion ART/NMutils,alta,44,1,,RTTI/vtable ART o NMutils
+0x005f77a0,0x001f77a0,NaturalMotion ART/NMutils,media,137,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f7830,0x001f7830,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005f7910,0x001f7910,NaturalMotion ART/NMutils,alta,275,1,,RTTI/vtable ART o NMutils
+0x005f7a30,0x001f7a30,NaturalMotion ART/NMutils,alta,116,1,,RTTI/vtable ART o NMutils
+0x005f7ab0,0x001f7ab0,NaturalMotion ART/NMutils,alta,113,1,,RTTI/vtable ART o NMutils
+0x005f7b30,0x001f7b30,NaturalMotion ART/NMutils,media,545,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f7d60,0x001f7d60,NaturalMotion ART/NMutils,media,210,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f7e40,0x001f7e40,NaturalMotion ART/NMutils,media,863,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f81a0,0x001f81a0,NaturalMotion ART/NMutils,media,323,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f82f0,0x001f82f0,NaturalMotion ART/NMutils,media,176,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f83a0,0x001f83a0,NaturalMotion ART/NMutils,media,474,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f8580,0x001f8580,NaturalMotion ART/NMutils,media,1757,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f8c60,0x001f8c60,NaturalMotion ART/NMutils,media,817,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f8fa0,0x001f8fa0,NaturalMotion ART/NMutils,media,472,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f9180,0x001f9180,NaturalMotion ART/NMutils,media,121,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f9200,0x001f9200,NaturalMotion ART/NMutils,media,703,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f94c0,0x001f94c0,NaturalMotion ART/NMutils,media,169,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f9570,0x001f9570,NaturalMotion ART/NMutils,baja,91,0,,dentro del bloque ART sin prueba de llamadas
+0x005f95d0,0x001f95d0,NaturalMotion ART/NMutils,media,244,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f96d0,0x001f96d0,NaturalMotion ART/NMutils,media,2324,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005f9ff0,0x001f9ff0,NaturalMotion ART/NMutils,baja,40,0,,dentro del bloque ART sin prueba de llamadas
+0x005fa020,0x001fa020,NaturalMotion ART/NMutils,media,2160,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fa890,0x001fa890,NaturalMotion ART/NMutils,baja,243,0,,dentro del bloque ART sin prueba de llamadas
+0x005fa990,0x001fa990,NaturalMotion ART/NMutils,baja,63,0,,dentro del bloque ART sin prueba de llamadas
+0x005fa9d0,0x001fa9d0,NaturalMotion ART/NMutils,baja,672,0,,dentro del bloque ART sin prueba de llamadas
+0x005fac70,0x001fac70,NaturalMotion ART/NMutils,baja,49,0,,dentro del bloque ART sin prueba de llamadas
+0x005facb0,0x001facb0,NaturalMotion ART/NMutils,baja,1570,0,,dentro del bloque ART sin prueba de llamadas
+0x005fb300,0x001fb300,NaturalMotion ART/NMutils,baja,114,0,,dentro del bloque ART sin prueba de llamadas
+0x005fb380,0x001fb380,NaturalMotion ART/NMutils,media,89,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fb3e0,0x001fb3e0,NaturalMotion ART/NMutils,media,72,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fb430,0x001fb430,NaturalMotion ART/NMutils,baja,8098,0,,dentro del bloque ART sin prueba de llamadas
+0x005fd3e0,0x001fd3e0,NaturalMotion ART/NMutils,media,222,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fd4c0,0x001fd4c0,NaturalMotion ART/NMutils,media,2001,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fdca0,0x001fdca0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005fdd10,0x001fdd10,NaturalMotion ART/NMutils,alta,69,1,,RTTI/vtable ART o NMutils
+0x005fdd60,0x001fdd60,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005fdd70,0x001fdd70,NaturalMotion ART/NMutils,media,87,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fde30,0x001fde30,NaturalMotion ART/NMutils,media,302,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fdf60,0x001fdf60,NaturalMotion ART/NMutils,media,727,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005fe240,0x001fe240,NaturalMotion ART/NMutils,baja,2732,0,,dentro del bloque ART sin prueba de llamadas
+0x005fecf0,0x001fecf0,NaturalMotion ART/NMutils,baja,388,0,,dentro del bloque ART sin prueba de llamadas
+0x005fee80,0x001fee80,NaturalMotion ART/NMutils,baja,262,0,,dentro del bloque ART sin prueba de llamadas
+0x005fef90,0x001fef90,NaturalMotion ART/NMutils,media,1154,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ff420,0x001ff420,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ff430,0x001ff430,NaturalMotion ART/NMutils,media,65,1,,dentro del bloque ART y llamada solo desde el bloque
+0x005ff480,0x001ff480,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ff660,0x001ff660,NaturalMotion ART/NMutils,alta,181,1,,RTTI/vtable ART o NMutils
+0x005ff720,0x001ff720,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x005ff8c0,0x001ff8c0,NaturalMotion ART/NMutils,alta,1703,1,,RTTI/vtable ART o NMutils
+0x005fff70,0x001fff70,NaturalMotion ART/NMutils,media,451,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00600140,0x00200140,NaturalMotion ART/NMutils,media,122,1,,dentro del bloque ART y llamada solo desde el bloque
+0x006001c0,0x002001c0,NaturalMotion ART/NMutils,baja,61,0,,dentro del bloque ART sin prueba de llamadas
+0x00600200,0x00200200,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00600210,0x00200210,NaturalMotion ART/NMutils,media,66,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00600260,0x00200260,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00600320,0x00200320,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x006004b0,0x002004b0,NaturalMotion ART/NMutils,alta,165,1,,RTTI/vtable ART o NMutils
+0x00600560,0x00200560,NaturalMotion ART/NMutils,alta,601,1,,RTTI/vtable ART o NMutils
+0x006007c0,0x002007c0,NaturalMotion ART/NMutils,media,1494,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00600da0,0x00200da0,NaturalMotion ART/NMutils,media,1487,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00601370,0x00201370,NaturalMotion ART/NMutils,media,2899,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00601ed0,0x00201ed0,NaturalMotion ART/NMutils,media,177,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00601f90,0x00201f90,NaturalMotion ART/NMutils,media,220,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00602070,0x00202070,NaturalMotion ART/NMutils,media,959,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00602430,0x00202430,NaturalMotion ART/NMutils,media,5,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00602440,0x00202440,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00602450,0x00202450,NaturalMotion ART/NMutils,media,127,1,,dentro del bloque ART y llamada solo desde el bloque
+0x006024d0,0x002024d0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00602540,0x00202540,NaturalMotion ART/NMutils,alta,602,1,,RTTI/vtable ART o NMutils
+0x006027a0,0x002027a0,NaturalMotion ART/NMutils,alta,43,1,,RTTI/vtable ART o NMutils
+0x006027d0,0x002027d0,NaturalMotion ART/NMutils,alta,4362,1,,RTTI/vtable ART o NMutils
+0x006038e0,0x002038e0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x006038f0,0x002038f0,NaturalMotion ART/NMutils,media,65,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00603940,0x00203940,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00603a30,0x00203a30,NaturalMotion ART/NMutils,alta,627,1,,RTTI/vtable ART o NMutils
+0x00603cb0,0x00203cb0,NaturalMotion ART/NMutils,alta,82,1,,RTTI/vtable ART o NMutils
+0x00603d10,0x00203d10,NaturalMotion ART/NMutils,alta,753,1,,RTTI/vtable ART o NMutils
+0x00604010,0x00204010,NaturalMotion ART/NMutils,media,71,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00604060,0x00204060,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00604070,0x00204070,NaturalMotion ART/NMutils,media,134,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00604100,0x00204100,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00604170,0x00204170,NaturalMotion ART/NMutils,alta,1059,1,,RTTI/vtable ART o NMutils
+0x006045a0,0x002045a0,NaturalMotion ART/NMutils,alta,51,1,,RTTI/vtable ART o NMutils
+0x006045e0,0x002045e0,NaturalMotion ART/NMutils,alta,3408,1,,RTTI/vtable ART o NMutils
+0x00605330,0x00205330,NaturalMotion ART/NMutils,media,1341,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00605870,0x00205870,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00605880,0x00205880,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x006058d0,0x002058d0,NaturalMotion ART/NMutils,alta,761,1,,RTTI/vtable ART o NMutils
+0x00605bd0,0x00205bd0,NaturalMotion ART/NMutils,alta,47,1,,RTTI/vtable ART o NMutils
+0x00605c00,0x00205c00,NaturalMotion ART/NMutils,alta,982,1,,RTTI/vtable ART o NMutils
+0x00605fe0,0x00205fe0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00605ff0,0x00205ff0,NaturalMotion ART/NMutils,media,114,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00606070,0x00206070,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x006060d0,0x002060d0,NaturalMotion ART/NMutils,alta,572,1,,RTTI/vtable ART o NMutils
+0x00606310,0x00206310,NaturalMotion ART/NMutils,alta,47,1,,RTTI/vtable ART o NMutils
+0x00606340,0x00206340,NaturalMotion ART/NMutils,alta,1334,1,,RTTI/vtable ART o NMutils
+0x00606880,0x00206880,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00606890,0x00206890,NaturalMotion ART/NMutils,media,124,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00606910,0x00206910,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00606960,0x00206960,NaturalMotion ART/NMutils,alta,1121,1,,RTTI/vtable ART o NMutils
+0x00606dd0,0x00206dd0,NaturalMotion ART/NMutils,alta,51,1,,RTTI/vtable ART o NMutils
+0x00606e10,0x00206e10,NaturalMotion ART/NMutils,alta,1121,1,,RTTI/vtable ART o NMutils
+0x00607280,0x00207280,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00607370,0x00207370,NaturalMotion ART/NMutils,alta,754,1,,RTTI/vtable ART o NMutils
+0x00607670,0x00207670,NaturalMotion ART/NMutils,alta,69,1,,RTTI/vtable ART o NMutils
+0x006076c0,0x002076c0,NaturalMotion ART/NMutils,alta,389,1,,RTTI/vtable ART o NMutils
+0x00607850,0x00207850,NaturalMotion ART/NMutils,media,3602,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00608670,0x00208670,NaturalMotion ART/NMutils,baja,227,0,,dentro del bloque ART sin prueba de llamadas
+0x00608760,0x00208760,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x00608770,0x00208770,NaturalMotion ART/NMutils,media,238,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00608860,0x00208860,NaturalMotion ART/NMutils,media,63,1,,dentro del bloque ART y llamada solo desde el bloque
+0x006088a0,0x002088a0,NaturalMotion ART/NMutils,alta,103,1,,RTTI/vtable ART o NMutils
+0x00608910,0x00208910,NaturalMotion ART/NMutils,alta,91,1,,RTTI/vtable ART o NMutils
+0x00608970,0x00208970,NaturalMotion ART/NMutils,alta,259,1,,RTTI/vtable ART o NMutils
+0x00608a80,0x00208a80,NaturalMotion ART/NMutils,alta,465,1,,RTTI/vtable ART o NMutils
+0x00608c60,0x00208c60,NaturalMotion ART/NMutils,media,270,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00608d70,0x00208d70,NaturalMotion ART/NMutils,media,2124,1,,dentro del bloque ART y llamada solo desde el bloque
+0x006095c0,0x002095c0,NaturalMotion ART/NMutils,media,1403,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00609b40,0x00209b40,NaturalMotion ART/NMutils,media,255,1,,dentro del bloque ART y llamada solo desde el bloque
+0x00609c40,0x00209c40,NaturalMotion ART/NMutils,media,995,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060a030,0x0020a030,NaturalMotion ART/NMutils,media,670,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060a2d0,0x0020a2d0,NaturalMotion ART/NMutils,media,3361,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060b000,0x0020b000,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060b010,0x0020b010,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060b0f0,0x0020b0f0,NaturalMotion ART/NMutils,alta,751,1,,RTTI/vtable ART o NMutils
+0x0060b3e0,0x0020b3e0,NaturalMotion ART/NMutils,alta,66,1,,RTTI/vtable ART o NMutils
+0x0060b430,0x0020b430,NaturalMotion ART/NMutils,media,265,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060b540,0x0020b540,NaturalMotion ART/NMutils,media,345,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060b6a0,0x0020b6a0,NaturalMotion ART/NMutils,media,992,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060ba80,0x0020ba80,NaturalMotion ART/NMutils,alta,1850,1,,RTTI/vtable ART o NMutils
+0x0060c1c0,0x0020c1c0,NaturalMotion ART/NMutils,media,87,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060c220,0x0020c220,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060c250,0x0020c250,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060c270,0x0020c270,NaturalMotion ART/NMutils,alta,1453,1,,RTTI/vtable ART o NMutils
+0x0060c820,0x0020c820,NaturalMotion ART/NMutils,alta,166,1,,RTTI/vtable ART o NMutils
+0x0060c8d0,0x0020c8d0,NaturalMotion ART/NMutils,alta,10175,1,,RTTI/vtable ART o NMutils
+0x0060f090,0x0020f090,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060f0a0,0x0020f0a0,NaturalMotion ART/NMutils,media,273,1,,dentro del bloque ART y llamada solo desde el bloque
+0x0060f1c0,0x0020f1c0,NaturalMotion ART/NMutils,alta,0,1,,RTTI/vtable ART o NMutils
+0x0060f220,0x0020f220,NaturalMotion ART/NMutils,alta,100,1,,RTTI/vtable ART o NMutils
+0x0060f290,0x0020f290,NaturalMotion ART/NMutils,alta,80,1,,RTTI/vtable ART o NMutils
+0x0060f2e0,0x0020f2e0,NaturalMotion ART/NMutils,alta,5418,1,,RTTI/vtable ART o NMutils
+0x00655cd0,0x00255cd0,libjpeg 6b (IJG),media,201,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00655da0,0x00255da0,libjpeg 6b (IJG),media,457,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00655f70,0x00255f70,libjpeg 6b (IJG),media,148,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656010,0x00256010,libjpeg 6b (IJG),media,159,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006560c4,0x002560c4,libjpeg 6b (IJG),media,11,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006560d0,0x002560d0,libjpeg 6b (IJG),media,232,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006561c0,0x002561c0,libjpeg 6b (IJG),media,106,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656230,0x00256230,libjpeg 6b (IJG),media,192,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006562f0,0x002562f0,libjpeg 6b (IJG),media,245,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006563f0,0x002563f0,libjpeg 6b (IJG),media,200,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006564c0,0x002564c0,libjpeg 6b (IJG),media,145,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656560,0x00256560,libjpeg 6b (IJG),media,396,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006566f0,0x002566f0,libjpeg 6b (IJG),media,93,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656750,0x00256750,libjpeg 6b (IJG),media,183,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656810,0x00256810,libjpeg 6b (IJG),media,84,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656870,0x00256870,libjpeg 6b (IJG),media,1034,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656980,0x00256980,libjpeg 6b (IJG),media,673,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656c40,0x00256c40,libjpeg 6b (IJG),media,715,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656f30,0x00256f30,libjpeg 6b (IJG),media,54,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656f70,0x00256f70,libjpeg 6b (IJG),media,55,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656fb0,0x00256fb0,libjpeg 6b (IJG),media,58,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00656ff0,0x00256ff0,libjpeg 6b (IJG),media,167,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006570a0,0x002570a0,libjpeg 6b (IJG),media,17,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x006570c0,0x002570c0,libjpeg 6b (IJG),media,72,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657110,0x00257110,libjpeg 6b (IJG),media,117,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657190,0x00257190,libjpeg 6b (IJG),media,99,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657200,0x00257200,libjpeg 6b (IJG),media,323,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657350,0x00257350,libjpeg 6b (IJG),media,170,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657400,0x00257400,libjpeg 6b (IJG),media,808,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657730,0x00257730,libjpeg 6b (IJG),media,789,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657a50,0x00257a50,libjpeg 6b (IJG),media,790,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00657d70,0x00257d70,libjpeg 6b (IJG),media,644,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658000,0x00258000,libjpeg 6b (IJG),media,255,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658100,0x00258100,libjpeg 6b (IJG),media,594,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658360,0x00258360,libjpeg 6b (IJG),media,173,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658410,0x00258410,libjpeg 6b (IJG),media,356,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658580,0x00258580,libjpeg 6b (IJG),media,173,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658630,0x00258630,libjpeg 6b (IJG),media,294,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658760,0x00258760,libjpeg 6b (IJG),media,167,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658810,0x00258810,libjpeg 6b (IJG),media,575,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658b90,0x00258b90,libjpeg 6b (IJG),media,141,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658d20,0x00258d20,libjpeg 6b (IJG),media,43,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00658d50,0x00258d50,libjpeg 6b (IJG),media,130,1,,API/adaptadores alcanzados desde jpeg_std_error; puede incluir gestores propios de RAGE
+0x00671140,0x00271140,libjpeg 6b (IJG),alta,512,1,,bloque libjpeg; solo se entra por su API
+0x00671340,0x00271340,libjpeg 6b (IJG),alta,412,1,,bloque libjpeg; solo se entra por su API
+0x006714f0,0x002714f0,libjpeg 6b (IJG),alta,165,1,,bloque libjpeg; solo se entra por su API
+0x006715a0,0x002715a0,libjpeg 6b (IJG),alta,60,1,,bloque libjpeg; solo se entra por su API
+0x006715e0,0x002715e0,libjpeg 6b (IJG),alta,17,1,helper,bloque libjpeg; solo se entra por su API
+0x00671600,0x00271600,libjpeg 6b (IJG),alta,183,1,,bloque libjpeg; solo se entra por su API
+0x006716c0,0x002716c0,libjpeg 6b (IJG),alta,63,1,,bloque libjpeg; solo se entra por su API
+0x00671700,0x00271700,libjpeg 6b (IJG),alta,350,1,,bloque libjpeg; solo se entra por su API
+0x00671860,0x00271860,libjpeg 6b (IJG),alta,203,1,,bloque libjpeg; solo se entra por su API
+0x00671930,0x00271930,libjpeg 6b (IJG),alta,168,1,,bloque libjpeg; solo se entra por su API
+0x006719e0,0x002719e0,libjpeg 6b (IJG),alta,171,1,,bloque libjpeg; solo se entra por su API
+0x00671a90,0x00271a90,libjpeg 6b (IJG),alta,106,1,,bloque libjpeg; solo se entra por su API
+0x00671b00,0x00271b00,libjpeg 6b (IJG),alta,106,1,,bloque libjpeg; solo se entra por su API
+0x00671b70,0x00271b70,libjpeg 6b (IJG),alta,369,1,,bloque libjpeg; solo se entra por su API
+0x00671cf0,0x00271cf0,libjpeg 6b (IJG),alta,147,1,,bloque libjpeg; solo se entra por su API
+0x00671d90,0x00271d90,libjpeg 6b (IJG),alta,150,1,,bloque libjpeg; solo se entra por su API
+0x00671e30,0x00271e30,libjpeg 6b (IJG),alta,318,1,,bloque libjpeg; solo se entra por su API
+0x00671f70,0x00271f70,libjpeg 6b (IJG),alta,331,1,,bloque libjpeg; solo se entra por su API
+0x006720c0,0x002720c0,libjpeg 6b (IJG),alta,254,1,,bloque libjpeg; solo se entra por su API
+0x006721c0,0x002721c0,libjpeg 6b (IJG),alta,63,1,,bloque libjpeg; solo se entra por su API
+0x00672210,0x00272210,libjpeg 6b (IJG),alta,183,1,,bloque libjpeg; solo se entra por su API
+0x006722d0,0x002722d0,libjpeg 6b (IJG),alta,163,1,,bloque libjpeg; solo se entra por su API
+0x00672380,0x00272380,libjpeg 6b (IJG),alta,117,1,,bloque libjpeg; solo se entra por su API
+0x00672400,0x00272400,libjpeg 6b (IJG),alta,534,1,,bloque libjpeg; solo se entra por su API
+0x00672630,0x00272630,libjpeg 6b (IJG),alta,150,1,,bloque libjpeg; solo se entra por su API
+0x006726d0,0x002726d0,libjpeg 6b (IJG),alta,444,1,,bloque libjpeg; solo se entra por su API
+0x00672890,0x00272890,libjpeg 6b (IJG),alta,344,1,,bloque libjpeg; solo se entra por su API
+0x006729f0,0x002729f0,libjpeg 6b (IJG),alta,38,1,,bloque libjpeg; solo se entra por su API
+0x00672a20,0x00272a20,libjpeg 6b (IJG),alta,102,1,,bloque libjpeg; solo se entra por su API
+0x00672a90,0x00272a90,libjpeg 6b (IJG),alta,108,1,,bloque libjpeg; solo se entra por su API
+0x00672b00,0x00272b00,libjpeg 6b (IJG),alta,384,1,,bloque libjpeg; solo se entra por su API
+0x00672c90,0x00272c90,libjpeg 6b (IJG),alta,344,1,,bloque libjpeg; solo se entra por su API
+0x00672df0,0x00272df0,libjpeg 6b (IJG),alta,383,1,,bloque libjpeg; solo se entra por su API
+0x00672f70,0x00272f70,libjpeg 6b (IJG),alta,455,1,,bloque libjpeg; solo se entra por su API
+0x00673140,0x00273140,libjpeg 6b (IJG),alta,519,1,,bloque libjpeg; solo se entra por su API
+0x00673350,0x00273350,libjpeg 6b (IJG),alta,351,1,,bloque libjpeg; solo se entra por su API
+0x006734b0,0x002734b0,libjpeg 6b (IJG),alta,62,1,,bloque libjpeg; solo se entra por su API
+0x006734f0,0x002734f0,libjpeg 6b (IJG),alta,59,1,,bloque libjpeg; solo se entra por su API
+0x00673530,0x00273530,libjpeg 6b (IJG),alta,68,1,,bloque libjpeg; solo se entra por su API
+0x00673580,0x00273580,libjpeg 6b (IJG),alta,245,1,,bloque libjpeg; solo se entra por su API
+0x00673680,0x00273680,libjpeg 6b (IJG),alta,223,1,,bloque libjpeg; solo se entra por su API
+0x00673760,0x00273760,libjpeg 6b (IJG),alta,20,1,,bloque libjpeg; solo se entra por su API
+0x00673780,0x00273780,libjpeg 6b (IJG),alta,145,1,,bloque libjpeg; solo se entra por su API
+0x00673820,0x00273820,libjpeg 6b (IJG),alta,77,1,,bloque libjpeg; solo se entra por su API
+0x00673870,0x00273870,libjpeg 6b (IJG),alta,65,1,,bloque libjpeg; solo se entra por su API
+0x006752d0,0x002752d0,libjpeg 6b (IJG),alta,203,1,,bloque libjpeg; solo se entra por su API
+0x006753b0,0x002753b0,libjpeg 6b (IJG),alta,274,1,,bloque libjpeg; solo se entra por su API
+0x006754d0,0x002754d0,libjpeg 6b (IJG),alta,160,1,,bloque libjpeg; solo se entra por su API
+0x00675580,0x00275580,libjpeg 6b (IJG),alta,328,1,,bloque libjpeg; solo se entra por su API
+0x006756d0,0x002756d0,libjpeg 6b (IJG),alta,92,1,,bloque libjpeg; solo se entra por su API
+0x00675730,0x00275730,libjpeg 6b (IJG),alta,128,1,,bloque libjpeg; solo se entra por su API
+0x006757b0,0x002757b0,libjpeg 6b (IJG),alta,499,1,,bloque libjpeg; solo se entra por su API
+0x006759d0,0x002759d0,libjpeg 6b (IJG),alta,76,1,,bloque libjpeg; solo se entra por su API
+0x00675a20,0x00275a20,libjpeg 6b (IJG),alta,162,1,,bloque libjpeg; solo se entra por su API
+0x00675ad0,0x00275ad0,libjpeg 6b (IJG),alta,108,1,,bloque libjpeg; solo se entra por su API
+0x00675b40,0x00275b40,libjpeg 6b (IJG),alta,471,1,,bloque libjpeg; solo se entra por su API
+0x00675d20,0x00275d20,libjpeg 6b (IJG),alta,968,1,,bloque libjpeg; solo se entra por su API
+0x006760f0,0x002760f0,libjpeg 6b (IJG),alta,231,1,,bloque libjpeg; solo se entra por su API
+0x006761e0,0x002761e0,libjpeg 6b (IJG),alta,455,1,,bloque libjpeg; solo se entra por su API
+0x006763b0,0x002763b0,libjpeg 6b (IJG),alta,421,1,,bloque libjpeg; solo se entra por su API
+0x00676560,0x00276560,libjpeg 6b (IJG),alta,44,1,,bloque libjpeg; solo se entra por su API
+0x00676590,0x00276590,libjpeg 6b (IJG),alta,106,1,,bloque libjpeg; solo se entra por su API
+0x00676600,0x00276600,libjpeg 6b (IJG),alta,149,1,,bloque libjpeg; solo se entra por su API
+0x006766a0,0x002766a0,libjpeg 6b (IJG),alta,70,1,,bloque libjpeg; solo se entra por su API
+0x006766f0,0x002766f0,libjpeg 6b (IJG),alta,172,1,,bloque libjpeg; solo se entra por su API
+0x006767a0,0x002767a0,libjpeg 6b (IJG),alta,663,1,,bloque libjpeg; solo se entra por su API
+0x00676a40,0x00276a40,libjpeg 6b (IJG),alta,526,1,,bloque libjpeg; solo se entra por su API
+0x00676c70,0x00276c70,libjpeg 6b (IJG),alta,503,1,,bloque libjpeg; solo se entra por su API
+0x00676e70,0x00276e70,libjpeg 6b (IJG),alta,286,1,,bloque libjpeg; solo se entra por su API
+0x00676f90,0x00276f90,libjpeg 6b (IJG),alta,72,1,,bloque libjpeg; solo se entra por su API
+0x00676fe0,0x00276fe0,libjpeg 6b (IJG),alta,522,1,,bloque libjpeg; solo se entra por su API
+0x00677090,0x00277090,libjpeg 6b (IJG),alta,485,1,,bloque libjpeg; solo se entra por su API
+0x00677200,0x00277200,libjpeg 6b (IJG),alta,501,1,,bloque libjpeg; solo se entra por su API
+0x00677400,0x00277400,libjpeg 6b (IJG),alta,285,1,,bloque libjpeg; solo se entra por su API
+0x00677520,0x00277520,libjpeg 6b (IJG),alta,146,1,,bloque libjpeg; solo se entra por su API
+0x006775c0,0x002775c0,libjpeg 6b (IJG),alta,825,1,,bloque libjpeg; solo se entra por su API
+0x00677900,0x00277900,libjpeg 6b (IJG),alta,1027,1,,bloque libjpeg; solo se entra por su API
+0x00677d10,0x00277d10,libjpeg 6b (IJG),alta,1773,1,,bloque libjpeg; solo se entra por su API
+0x00678400,0x00278400,libjpeg 6b (IJG),alta,140,1,,bloque libjpeg; solo se entra por su API
+0x00678490,0x00278490,libjpeg 6b (IJG),alta,76,1,,bloque libjpeg; solo se entra por su API
+0x006784e0,0x002784e0,libjpeg 6b (IJG),alta,137,1,,bloque libjpeg; solo se entra por su API
+0x00678570,0x00278570,libjpeg 6b (IJG),alta,289,1,,bloque libjpeg; solo se entra por su API
+0x006785f0,0x002785f0,libjpeg 6b (IJG),alta,169,1,,bloque libjpeg; solo se entra por su API
+0x006786a0,0x002786a0,libjpeg 6b (IJG),alta,71,1,,bloque libjpeg; solo se entra por su API
+0x006786f0,0x002786f0,libjpeg 6b (IJG),alta,164,1,,bloque libjpeg; solo se entra por su API
+0x006787a0,0x002787a0,libjpeg 6b (IJG),alta,202,1,,bloque libjpeg; solo se entra por su API
+0x00678870,0x00278870,libjpeg 6b (IJG),alta,638,1,,bloque libjpeg; solo se entra por su API
+0x00678af0,0x00278af0,libjpeg 6b (IJG),alta,397,1,,bloque libjpeg; solo se entra por su API
+0x00678c80,0x00278c80,libjpeg 6b (IJG),alta,375,1,,bloque libjpeg; solo se entra por su API
+0x00678e00,0x00278e00,libjpeg 6b (IJG),alta,379,1,,bloque libjpeg; solo se entra por su API
+0x00678f90,0x00278f90,libjpeg 6b (IJG),alta,58,1,,bloque libjpeg; solo se entra por su API
+0x00678fd0,0x00278fd0,libjpeg 6b (IJG),alta,307,1,,bloque libjpeg; solo se entra por su API
+0x00679110,0x00279110,libjpeg 6b (IJG),alta,47,1,,bloque libjpeg; solo se entra por su API
+0x00679140,0x00279140,libjpeg 6b (IJG),alta,161,1,,bloque libjpeg; solo se entra por su API
+0x006791f0,0x002791f0,libjpeg 6b (IJG),alta,157,1,,bloque libjpeg; solo se entra por su API
+0x00679290,0x00279290,libjpeg 6b (IJG),alta,361,1,,bloque libjpeg; solo se entra por su API
+0x00679400,0x00279400,libjpeg 6b (IJG),alta,493,1,,bloque libjpeg; solo se entra por su API
+0x006795f0,0x002795f0,libjpeg 6b (IJG),alta,183,1,,bloque libjpeg; solo se entra por su API
+0x006796b0,0x002796b0,libjpeg 6b (IJG),alta,638,1,,bloque libjpeg; solo se entra por su API
+0x00679940,0x00279940,libjpeg 6b (IJG),alta,76,1,,bloque libjpeg; solo se entra por su API
+0x00679990,0x00279990,libjpeg 6b (IJG),alta,217,1,,bloque libjpeg; solo se entra por su API
+0x00679a70,0x00279a70,libjpeg 6b (IJG),alta,57,1,,bloque libjpeg; solo se entra por su API
+0x00679ab0,0x00279ab0,libjpeg 6b (IJG),alta,389,1,,bloque libjpeg; solo se entra por su API
+0x00679c40,0x00279c40,libjpeg 6b (IJG),alta,469,1,,bloque libjpeg; solo se entra por su API
+0x00679e20,0x00279e20,libjpeg 6b (IJG),alta,226,1,,bloque libjpeg; solo se entra por su API
+0x00679f10,0x00279f10,libjpeg 6b (IJG),alta,384,1,,bloque libjpeg; solo se entra por su API
+0x0067a090,0x0027a090,libjpeg 6b (IJG),alta,185,1,,bloque libjpeg; solo se entra por su API
+0x0067a150,0x0027a150,libjpeg 6b (IJG),alta,328,1,,bloque libjpeg; solo se entra por su API
+0x0067a2a0,0x0027a2a0,libjpeg 6b (IJG),alta,179,1,,bloque libjpeg; solo se entra por su API
+0x0067a360,0x0027a360,libjpeg 6b (IJG),alta,228,1,,bloque libjpeg; solo se entra por su API
+0x0067a450,0x0027a450,libjpeg 6b (IJG),alta,110,1,,bloque libjpeg; solo se entra por su API
+0x0067a4c0,0x0027a4c0,libjpeg 6b (IJG),alta,87,1,,bloque libjpeg; solo se entra por su API
+0x0067a520,0x0027a520,libjpeg 6b (IJG),alta,586,1,,bloque libjpeg; solo se entra por su API
+0x0067a610,0x0027a610,libjpeg 6b (IJG),alta,490,1,,bloque libjpeg; solo se entra por su API
+0x0067a790,0x0027a790,libjpeg 6b (IJG),alta,258,1,,bloque libjpeg; solo se entra por su API
+0x0067a8a0,0x0027a8a0,libjpeg 6b (IJG),alta,78,1,,bloque libjpeg; solo se entra por su API
+0x0067a8f0,0x0027a8f0,libjpeg 6b (IJG),alta,794,1,,bloque libjpeg; solo se entra por su API
+0x0067ac30,0x0027ac30,libjpeg 6b (IJG),alta,107,1,,bloque libjpeg; solo se entra por su API
+0x0067aca0,0x0027aca0,libjpeg 6b (IJG),alta,26,1,,bloque libjpeg; solo se entra por su API
+0x0067acc0,0x0027acc0,libjpeg 6b (IJG),alta,204,1,,bloque libjpeg; solo se entra por su API
+0x0067ad90,0x0027ad90,libjpeg 6b (IJG),alta,11,1,,bloque libjpeg; solo se entra por su API
+0x0067ada0,0x0027ada0,libjpeg 6b (IJG),alta,11,1,,bloque libjpeg; solo se entra por su API
+0x0067adb0,0x0027adb0,libjpeg 6b (IJG),alta,222,1,,bloque libjpeg; solo se entra por su API
+0x0067ae90,0x0027ae90,libjpeg 6b (IJG),alta,90,1,,bloque libjpeg; solo se entra por su API
+0x0067aef0,0x0027aef0,libjpeg 6b (IJG),alta,111,1,,bloque libjpeg; solo se entra por su API
+0x0067af60,0x0027af60,libjpeg 6b (IJG),alta,186,1,,bloque libjpeg; solo se entra por su API
+0x0067b030,0x0027b030,libjpeg 6b (IJG),alta,316,1,,bloque libjpeg; solo se entra por su API
+0x0067b170,0x0027b170,libjpeg 6b (IJG),alta,498,1,,bloque libjpeg; solo se entra por su API
+0x0067b370,0x0027b370,libjpeg 6b (IJG),alta,610,1,,bloque libjpeg; solo se entra por su API
+0x0067b5e0,0x0027b5e0,libjpeg 6b (IJG),alta,124,1,,bloque libjpeg; solo se entra por su API
+0x0067b670,0x0027b670,libjpeg 6b (IJG),alta,556,1,,bloque libjpeg; solo se entra por su API
+0x0067b8a0,0x0027b8a0,libjpeg 6b (IJG),alta,574,1,,bloque libjpeg; solo se entra por su API
+0x0067bae0,0x0027bae0,libjpeg 6b (IJG),alta,229,1,,bloque libjpeg; solo se entra por su API
+0x0067bbd0,0x0027bbd0,libjpeg 6b (IJG),alta,1010,1,,bloque libjpeg; solo se entra por su API
+0x0067bfd0,0x0027bfd0,libjpeg 6b (IJG),alta,109,1,,bloque libjpeg; solo se entra por su API
+0x0067c040,0x0027c040,libjpeg 6b (IJG),alta,196,1,,bloque libjpeg; solo se entra por su API
+0x0067c110,0x0027c110,libjpeg 6b (IJG),alta,287,1,,bloque libjpeg; solo se entra por su API
+0x0067c230,0x0027c230,libjpeg 6b (IJG),alta,76,1,,bloque libjpeg; solo se entra por su API
+0x0067c270,0x0027c270,libjpeg 6b (IJG),alta,86,1,,bloque libjpeg; solo se entra por su API
+0x0067c2c0,0x0027c2c0,libjpeg 6b (IJG),alta,39,1,,bloque libjpeg; solo se entra por su API
+0x0067c2f0,0x0027c2f0,libjpeg 6b (IJG),alta,88,1,,bloque libjpeg; solo se entra por su API
+0x0067c350,0x0027c350,libjpeg 6b (IJG),alta,328,1,,bloque libjpeg; solo se entra por su API
+0x0067c4b0,0x0027c4b0,libjpeg 6b (IJG),alta,360,1,,bloque libjpeg; solo se entra por su API
+0x0067c630,0x0027c630,libjpeg 6b (IJG),alta,73,1,,bloque libjpeg; solo se entra por su API
+0x0067c680,0x0027c680,libjpeg 6b (IJG),alta,19,1,,bloque libjpeg; solo se entra por su API
+0x0067c6a0,0x0027c6a0,libjpeg 6b (IJG),alta,73,1,,bloque libjpeg; solo se entra por su API
+0x0067c6f0,0x0027c6f0,libjpeg 6b (IJG),alta,633,1,,bloque libjpeg; solo se entra por su API
+0x0067c970,0x0027c970,libjpeg 6b (IJG),alta,550,1,,bloque libjpeg; solo se entra por su API
+0x0067cba0,0x0027cba0,libjpeg 6b (IJG),alta,399,1,,bloque libjpeg; solo se entra por su API
+0x0067cd30,0x0027cd30,libjpeg 6b (IJG),alta,350,1,,bloque libjpeg; solo se entra por su API
+0x0067ce90,0x0027ce90,libjpeg 6b (IJG),alta,1545,1,,bloque libjpeg; solo se entra por su API
+0x0067d4a0,0x0027d4a0,libjpeg 6b (IJG),alta,359,1,,bloque libjpeg; solo se entra por su API
+0x0067d610,0x0027d610,libjpeg 6b (IJG),alta,120,1,,bloque libjpeg; solo se entra por su API
+0x0067d690,0x0027d690,libjpeg 6b (IJG),alta,1003,1,,bloque libjpeg; solo se entra por su API
+0x0067da90,0x0027da90,libjpeg 6b (IJG),alta,379,1,,bloque libjpeg; solo se entra por su API
+0x0067dc10,0x0027dc10,libjpeg 6b (IJG),alta,371,1,,bloque libjpeg; solo se entra por su API
+0x0067dd90,0x0027dd90,libjpeg 6b (IJG),alta,136,1,,bloque libjpeg; solo se entra por su API
+0x0067de20,0x0027de20,libjpeg 6b (IJG),alta,455,1,,bloque libjpeg; solo se entra por su API
+0x0067dff0,0x0027dff0,libjpeg 6b (IJG),alta,370,1,,bloque libjpeg; solo se entra por su API
+0x0067e170,0x0027e170,libjpeg 6b (IJG),alta,285,1,,bloque libjpeg; solo se entra por su API
+0x0067e290,0x0027e290,libjpeg 6b (IJG),alta,200,1,,bloque libjpeg; solo se entra por su API
+0x0067e360,0x0027e360,libjpeg 6b (IJG),alta,699,1,,bloque libjpeg; solo se entra por su API
+0x0067e620,0x0027e620,libjpeg 6b (IJG),alta,166,1,,bloque libjpeg; solo se entra por su API
+0x0067e6d0,0x0027e6d0,libjpeg 6b (IJG),alta,37,1,,bloque libjpeg; solo se entra por su API
+0x0067e700,0x0027e700,libjpeg 6b (IJG),alta,251,1,,bloque libjpeg; solo se entra por su API
+0x0067e800,0x0027e800,libjpeg 6b (IJG),alta,38,1,,bloque libjpeg; solo se entra por su API
+0x0067e830,0x0027e830,libjpeg 6b (IJG),alta,15,1,helper,bloque libjpeg; solo se entra por su API
+0x0067e840,0x0027e840,libjpeg 6b (IJG),alta,308,1,,bloque libjpeg; solo se entra por su API
+0x0067e980,0x0027e980,libjpeg 6b (IJG),alta,196,1,,bloque libjpeg; solo se entra por su API
+0x0067ea50,0x0027ea50,libjpeg 6b (IJG),alta,21,1,,bloque libjpeg; solo se entra por su API
+0x0067ea70,0x0027ea70,libjpeg 6b (IJG),alta,183,1,,bloque libjpeg; solo se entra por su API
+0x0067eb30,0x0027eb30,libjpeg 6b (IJG),alta,56,1,,bloque libjpeg; solo se entra por su API
+0x0067eb70,0x0027eb70,libjpeg 6b (IJG),alta,336,1,,bloque libjpeg; solo se entra por su API
+0x0067ecc0,0x0027ecc0,libjpeg 6b (IJG),alta,538,1,,bloque libjpeg; solo se entra por su API
+0x0067eee0,0x0027eee0,libjpeg 6b (IJG),alta,121,1,,bloque libjpeg; solo se entra por su API
+0x0067ef60,0x0027ef60,libjpeg 6b (IJG),alta,170,1,,bloque libjpeg; solo se entra por su API
+0x0067f010,0x0027f010,libjpeg 6b (IJG),alta,322,1,,bloque libjpeg; solo se entra por su API
+0x0067f160,0x0027f160,libjpeg 6b (IJG),alta,212,1,,bloque libjpeg; solo se entra por su API
+0x0067f240,0x0027f240,libjpeg 6b (IJG),alta,154,1,,bloque libjpeg; solo se entra por su API
+0x0067f2e0,0x0027f2e0,libjpeg 6b (IJG),alta,120,1,,bloque libjpeg; solo se entra por su API
+0x0067f360,0x0027f360,libjpeg 6b (IJG),alta,111,1,,bloque libjpeg; solo se entra por su API
+0x0067f3d0,0x0027f3d0,libjpeg 6b (IJG),alta,319,1,,bloque libjpeg; solo se entra por su API
+0x0067f510,0x0027f510,libjpeg 6b (IJG),alta,41,1,,bloque libjpeg; solo se entra por su API
+0x0067f540,0x0027f540,libjpeg 6b (IJG),alta,192,1,,bloque libjpeg; solo se entra por su API
+0x0067f600,0x0027f600,libjpeg 6b (IJG),alta,255,1,,bloque libjpeg; solo se entra por su API
+0x0067f700,0x0027f700,libjpeg 6b (IJG),alta,120,1,,bloque libjpeg; solo se entra por su API
+0x0067f780,0x0027f780,libjpeg 6b (IJG),alta,161,1,,bloque libjpeg; solo se entra por su API
+0x0067f830,0x0027f830,libjpeg 6b (IJG),alta,149,1,,bloque libjpeg; solo se entra por su API
+0x0067f8d0,0x0027f8d0,libjpeg 6b (IJG),alta,135,1,,bloque libjpeg; solo se entra por su API
+0x0067f960,0x0027f960,libjpeg 6b (IJG),alta,324,1,,bloque libjpeg; solo se entra por su API
+0x0067fab0,0x0027fab0,libjpeg 6b (IJG),alta,697,1,,bloque libjpeg; solo se entra por su API
+0x0067fd80,0x0027fd80,libjpeg 6b (IJG),alta,299,1,,bloque libjpeg; solo se entra por su API
+0x0067feb0,0x0027feb0,libjpeg 6b (IJG),alta,204,1,,bloque libjpeg; solo se entra por su API
+0x0067ff80,0x0027ff80,libjpeg 6b (IJG),alta,117,1,,bloque libjpeg; solo se entra por su API
+0x00680000,0x00280000,libjpeg 6b (IJG),alta,1044,1,,bloque libjpeg; solo se entra por su API
+0x00680420,0x00280420,libjpeg 6b (IJG),alta,64,1,,bloque libjpeg; solo se entra por su API
+0x00680460,0x00280460,libjpeg 6b (IJG),alta,226,1,,bloque libjpeg; solo se entra por su API
+0x00680550,0x00280550,libjpeg 6b (IJG),alta,361,1,,bloque libjpeg; solo se entra por su API
+0x006806c0,0x002806c0,libjpeg 6b (IJG),alta,336,1,,bloque libjpeg; solo se entra por su API
+0x00680790,0x00280790,libjpeg 6b (IJG),alta,224,1,,bloque libjpeg; solo se entra por su API
+0x00680830,0x00280830,libjpeg 6b (IJG),alta,104,1,,bloque libjpeg; solo se entra por su API
+0x006808b0,0x002808b0,libjpeg 6b (IJG),alta,85,1,,bloque libjpeg; solo se entra por su API
+0x00680910,0x00280910,libjpeg 6b (IJG),alta,169,1,,bloque libjpeg; solo se entra por su API
+0x006809c0,0x002809c0,libjpeg 6b (IJG),alta,184,1,,bloque libjpeg; solo se entra por su API
+0x00680a80,0x00280a80,libjpeg 6b (IJG),alta,275,1,,bloque libjpeg; solo se entra por su API
+0x00680ba0,0x00280ba0,libjpeg 6b (IJG),alta,292,1,,bloque libjpeg; solo se entra por su API
+0x00680cd0,0x00280cd0,libjpeg 6b (IJG),alta,411,1,,bloque libjpeg; solo se entra por su API
+0x00680e80,0x00280e80,libjpeg 6b (IJG),alta,64,1,,bloque libjpeg; solo se entra por su API
+0x00680ec0,0x00280ec0,libjpeg 6b (IJG),alta,231,1,,bloque libjpeg; solo se entra por su API
+0x00680fb0,0x00280fb0,libjpeg 6b (IJG),alta,23,1,,bloque libjpeg; solo se entra por su API
+0x00680fd0,0x00280fd0,libjpeg 6b (IJG),alta,148,1,,bloque libjpeg; solo se entra por su API
+0x00681070,0x00281070,libjpeg 6b (IJG),alta,6269,1,,bloque libjpeg; solo se entra por su API
+0x006828f0,0x002828f0,libjpeg 6b (IJG),alta,786,1,,bloque libjpeg; solo se entra por su API
+0x00682c10,0x00282c10,libjpeg 6b (IJG),alta,1737,1,,bloque libjpeg; solo se entra por su API
+0x006832e0,0x002832e0,libjpeg 6b (IJG),alta,790,1,,bloque libjpeg; solo se entra por su API
+0x00683600,0x00283600,libjpeg 6b (IJG),alta,1136,1,,bloque libjpeg; solo se entra por su API
+0x00683a70,0x00283a70,libjpeg 6b (IJG),alta,59,1,,bloque libjpeg; solo se entra por su API
+0x00683ab0,0x00283ab0,libjpeg 6b (IJG),alta,1086,1,,bloque libjpeg; solo se entra por su API
+0x00683f00,0x00283f00,libjpeg 6b (IJG),alta,985,1,,bloque libjpeg; solo se entra por su API
+0x006842e0,0x002842e0,libjpeg 6b (IJG),alta,72,1,,bloque libjpeg; solo se entra por su API
+0x00684330,0x00284330,libjpeg 6b (IJG),alta,1228,1,,bloque libjpeg; solo se entra por su API
+0x007668e0,0x003668e0,GameSpy SDK,media,25,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00766900,0x00366900,GameSpy SDK,media,21,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007669b0,0x003669b0,GameSpy SDK,media,98,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00766a20,0x00366a20,GameSpy SDK,media,75,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00766a70,0x00366a70,GameSpy SDK,media,222,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00767040,0x00367040,GameSpy SDK,media,60,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007670a0,0x003670a0,GameSpy SDK,media,20,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077a060,0x0037a060,GameSpy SDK,media,163,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077a280,0x0037a280,GameSpy SDK,media,63,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077a2c0,0x0037a2c0,GameSpy SDK,alta,261,1,,cadena propia de GameSpy
+0x0077b8f0,0x0037b8f0,GameSpy SDK,media,114,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077b970,0x0037b970,GameSpy SDK,media,143,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077ba10,0x0037ba10,GameSpy SDK,media,66,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077ba60,0x0037ba60,GameSpy SDK,media,134,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077baf0,0x0037baf0,GameSpy SDK,media,114,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077bb70,0x0037bb70,GameSpy SDK,media,123,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077bbf0,0x0037bbf0,GameSpy SDK,media,82,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077bc50,0x0037bc50,GameSpy SDK,media,48,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077cd20,0x0037cd20,GameSpy SDK,media,86,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077cd80,0x0037cd80,GameSpy SDK,media,174,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077ce30,0x0037ce30,GameSpy SDK,media,78,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077ce80,0x0037ce80,GameSpy SDK,media,60,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077cec0,0x0037cec0,GameSpy SDK,media,91,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077cf20,0x0037cf20,GameSpy SDK,media,80,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d000,0x0037d000,GameSpy SDK,media,69,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d2c0,0x0037d2c0,GameSpy SDK,media,65,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d310,0x0037d310,GameSpy SDK,media,61,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d350,0x0037d350,GameSpy SDK,media,114,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d3d0,0x0037d3d0,GameSpy SDK,media,414,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d570,0x0037d570,GameSpy SDK,media,75,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d5c0,0x0037d5c0,GameSpy SDK,media,334,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d780,0x0037d780,GameSpy SDK,media,107,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d840,0x0037d840,GameSpy SDK,media,181,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d900,0x0037d900,GameSpy SDK,media,88,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d960,0x0037d960,GameSpy SDK,media,63,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077d9a0,0x0037d9a0,GameSpy SDK,media,96,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077fa30,0x0037fa30,GameSpy SDK,media,96,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x0077faa0,0x0037faa0,GameSpy SDK,alta,482,1,,cadena propia de GameSpy
+0x0077fc20,0x0037fc20,GameSpy SDK,media,106,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780410,0x00380410,GameSpy SDK,alta,41,1,,cadena propia de GameSpy
+0x00780440,0x00380440,GameSpy SDK,alta,657,1,,cadena propia de GameSpy
+0x007806e0,0x003806e0,GameSpy SDK,alta,99,1,,cadena propia de GameSpy
+0x00780750,0x00380750,GameSpy SDK,media,57,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780790,0x00380790,GameSpy SDK,media,189,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780850,0x00380850,GameSpy SDK,alta,167,1,,cadena propia de GameSpy
+0x00780900,0x00380900,GameSpy SDK,media,38,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780930,0x00380930,GameSpy SDK,media,67,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780980,0x00380980,GameSpy SDK,media,138,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780a10,0x00380a10,GameSpy SDK,media,180,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780a50,0x00380a50,GameSpy SDK,media,124,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780ad0,0x00380ad0,GameSpy SDK,media,371,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780c50,0x00380c50,GameSpy SDK,alta,671,1,,cadena propia de GameSpy
+0x00780f70,0x00380f70,GameSpy SDK,media,82,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00780fd0,0x00380fd0,GameSpy SDK,alta,132,1,,cadena propia de GameSpy
+0x00781060,0x00381060,GameSpy SDK,alta,85,1,,cadena propia de GameSpy
+0x007810c0,0x003810c0,GameSpy SDK,alta,69,1,,cadena propia de GameSpy
+0x00781130,0x00381130,GameSpy SDK,alta,37,1,,cadena propia de GameSpy
+0x00781160,0x00381160,GameSpy SDK,alta,69,1,,cadena propia de GameSpy
+0x007811b0,0x003811b0,GameSpy SDK,alta,94,1,,cadena propia de GameSpy
+0x00781210,0x00381210,GameSpy SDK,alta,36,1,,cadena propia de GameSpy
+0x00781270,0x00381270,GameSpy SDK,alta,100,1,,cadena propia de GameSpy
+0x007812e0,0x003812e0,GameSpy SDK,alta,170,1,,cadena propia de GameSpy
+0x00781390,0x00381390,GameSpy SDK,alta,170,1,,cadena propia de GameSpy
+0x00781440,0x00381440,GameSpy SDK,alta,1332,1,,cadena propia de GameSpy
+0x00781ae0,0x00381ae0,GameSpy SDK,alta,243,1,,cadena propia de GameSpy
+0x00781c50,0x00381c50,GameSpy SDK,alta,55,1,,cadena propia de GameSpy
+0x00781d10,0x00381d10,GameSpy SDK,alta,69,1,,cadena propia de GameSpy
+0x00781dc0,0x00381dc0,GameSpy SDK,alta,110,1,,cadena propia de GameSpy
+0x00781f20,0x00381f20,GameSpy SDK,alta,872,1,,cadena propia de GameSpy
+0x007822d0,0x003822d0,GameSpy SDK,alta,54,1,,cadena propia de GameSpy
+0x00782310,0x00382310,GameSpy SDK,alta,36,1,,cadena propia de GameSpy
+0x00782380,0x00382380,GameSpy SDK,alta,75,1,,cadena propia de GameSpy
+0x007823d0,0x003823d0,GameSpy SDK,alta,63,1,,cadena propia de GameSpy
+0x00782410,0x00382410,GameSpy SDK,media,68,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782460,0x00382460,GameSpy SDK,alta,535,1,,cadena propia de GameSpy
+0x00782800,0x00382800,GameSpy SDK,alta,107,1,,cadena propia de GameSpy
+0x00782ad0,0x00382ad0,GameSpy SDK,media,132,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782b60,0x00382b60,GameSpy SDK,media,146,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782c00,0x00382c00,GameSpy SDK,media,123,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782c80,0x00382c80,GameSpy SDK,alta,159,1,,cadena propia de GameSpy
+0x00782d20,0x00382d20,GameSpy SDK,media,95,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782d80,0x00382d80,GameSpy SDK,media,113,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782e00,0x00382e00,GameSpy SDK,media,115,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782e80,0x00382e80,GameSpy SDK,media,154,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00782f20,0x00382f20,GameSpy SDK,alta,145,1,,cadena propia de GameSpy
+0x00782fc0,0x00382fc0,GameSpy SDK,media,67,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783010,0x00383010,GameSpy SDK,media,130,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007830a0,0x003830a0,GameSpy SDK,media,202,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783170,0x00383170,GameSpy SDK,alta,256,1,,cadena propia de GameSpy
+0x00783270,0x00383270,GameSpy SDK,media,91,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007832d0,0x003832d0,GameSpy SDK,media,110,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783340,0x00383340,GameSpy SDK,media,136,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007833d0,0x003833d0,GameSpy SDK,media,222,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007834b0,0x003834b0,GameSpy SDK,media,140,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783540,0x00383540,GameSpy SDK,media,146,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007835e0,0x003835e0,GameSpy SDK,alta,221,1,,cadena propia de GameSpy
+0x007836c0,0x003836c0,GameSpy SDK,media,140,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783750,0x00383750,GameSpy SDK,media,122,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007837d0,0x003837d0,GameSpy SDK,media,95,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783bc0,0x00383bc0,GameSpy SDK,media,122,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783c40,0x00383c40,GameSpy SDK,media,142,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783cd0,0x00383cd0,GameSpy SDK,media,65,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783d20,0x00383d20,GameSpy SDK,media,204,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783df0,0x00383df0,GameSpy SDK,media,81,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783e50,0x00383e50,GameSpy SDK,media,70,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783ea0,0x00383ea0,GameSpy SDK,media,55,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783ee0,0x00383ee0,GameSpy SDK,media,74,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783f30,0x00383f30,GameSpy SDK,media,97,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00783fa0,0x00383fa0,GameSpy SDK,media,161,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00784050,0x00384050,GameSpy SDK,media,149,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007840f0,0x003840f0,GameSpy SDK,media,74,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00784140,0x00384140,GameSpy SDK,media,71,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00784190,0x00384190,GameSpy SDK,media,58,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007841d0,0x003841d0,GameSpy SDK,media,101,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00784240,0x00384240,GameSpy SDK,media,334,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007843a0,0x003843a0,GameSpy SDK,media,61,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007843e0,0x003843e0,GameSpy SDK,media,84,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x00784440,0x00384440,GameSpy SDK,media,81,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007844a0,0x003844a0,GameSpy SDK,media,117,1,,alcanzada por llamadas desde funciones con cadenas GameSpy
+0x007845c0,0x003845c0,Steinberg ASIO SDK (host),media,199,1,,cadenas de la lista de controladores ASIO del registro
+0x00784800,0x00384800,Steinberg ASIO SDK (host),media,61,1,,cadenas de la lista de controladores ASIO del registro
+0x00784aa0,0x00384aa0,Steinberg ASIO SDK (host),media,493,1,,cadenas de la lista de controladores ASIO del registro
+0x00784ca0,0x00384ca0,Steinberg ASIO SDK (host),media,469,1,,cadenas de la lista de controladores ASIO del registro
+0x00784ec0,0x00384ec0,Steinberg ASIO SDK (host),media,204,1,,cadenas de la lista de controladores ASIO del registro
+0x00c70e40,0x00870e40,NaturalMotion ART/NMutils,baja,0,0,,RTTI ART fuera del bloque (interfaz que implementa el juego)
+0x00d33254,0x00933254,NVIDIA NvAPI,alta,6,1,helper,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d3325a,0x0093325a,NVIDIA NvAPI,alta,154,1,,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33300,0x00933300,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33312,0x00933312,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33318,0x00933318,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33342,0x00933342,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d333ba,0x009333ba,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d333fc,0x009333fc,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33444,0x00933444,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d334d4,0x009334d4,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d335d3,0x009335d3,NVIDIA NvAPI,media,26,1,,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33693,0x00933693,NVIDIA NvAPI,media,26,1,,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33753,0x00933753,NVIDIA NvAPI,media,26,1,,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d337d4,0x009337d4,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d337e0,0x009337e0,NVIDIA NvAPI,alta,6,1,generado,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)
+0x00d33813,0x00933813,NVIDIA NvAPI,media,26,1,,stub del cargador nvapi.dll (tabla 0xfc6cxx-0xfc73xx)

@@ -13,6 +13,18 @@ Este documento es una **clasificación de funciones binarias** (*Binary Function
 - Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra, los destinos de vtables y el recorrido estático de `ReIV.Tools gaps`.
 - Las **candidatas estáticas** (`static_entry_candidate`) están **sin validar**. Las que son código generado (thunks y fragmentos o manejadores de excepciones) figuran en el CSV con `counted=0` y **no** entran en las tablas de estado y procedencia.
 
+## Alcance: qué se reconstruye
+
+La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalog_review.csv](catalog_review.csv), [ProvenanceClasses.csv](ProvenanceClasses.csv) y [thirdparty_ranges.csv](thirdparty_ranges.csv). Solo excluye lo identificado con evidencia; `owner_candidate` y `name_candidate` son candidatos, no validados. Las tablas siguientes a esta no aplican la exclusión.
+
+| Alcance | Entradas |
+| --- | ---: |
+| `reconstruir` | 40,991 |
+| `generado` | 3,170 |
+| `terceros` | 869 |
+| `no_es_funcion` | 415 |
+| `crt` | 164 |
+
 ## Origen de las entradas
 
 | Estado de la entrada | Fuerte | Media | Débil | Total | De ellas, no contadas |
@@ -29,38 +41,38 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 154/45,165 · 0.34% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 162/45,165 · 0.36% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
 | Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,070/45,165 · 22.30% |
-| Desconocido | `███████████████░░░░░` | 34,941/45,165 · 77.36% |
+| Desconocido | `███████████████░░░░░` | 34,933/45,165 · 77.35% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 141 | 0 | 5,441 | 0 | 5,582 |
+| GTA IV (juego) | 149 | 0 | 5,441 | 0 | 5,590 |
 | RAGE (motor) | 1 | 0 | 4,033 | 0 | 4,034 |
 | ART (NaturalMotion) | 0 | 0 | 187 | 0 | 187 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
 | Compartida entre varios origenes | 12 | 0 | 406 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,941 | 34,941 |
-| **Total** | 154 | 0 | 10,070 | 34,941 | 45,165 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,933 | 34,933 |
+| **Total** | 162 | 0 | 10,070 | 34,933 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,941 |
-| RTTI/vtable, referencia o catalogo con propietario | 10,015 |
+| ninguna | 34,933 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,023 |
 | solo nombre de referencia (SDK) | 209 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 154 entradas
+### Completamente revertidas · 162 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 154 |
+| `.text` | 162 |
 
 ### Parcialmente revertidas · 0 entradas
 
@@ -72,11 +84,11 @@ Ninguna entrada en esta categoría.
 | --- | ---: |
 | `.text` | 10,070 |
 
-### Desconocido · 34,941 entradas
+### Desconocido · 34,933 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,941 |
+| `.text` | 34,933 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

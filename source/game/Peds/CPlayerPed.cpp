@@ -1008,3 +1008,524 @@ void CPlayerPed::SetInfoFlag400(void* object, std::uint8_t enable, const PlayerP
     deps.call009BF0D0(deps.context, object, 0, 0, 1);
 }
 }
+
+// ======================================================================
+// NearbyScan
+// ======================================================================
+namespace reiv { namespace game {
+void CPlayerPed::ScanNearbyEntries(void* object, const PlayerPedScanDependencies& deps) {
+    const auto read = [](const void* base, std::uint32_t offset) {
+        std::uint32_t value;
+        std::memcpy(&value, static_cast<const std::uint8_t*>(base) + offset, 4);
+        return value;
+    };
+    const auto pointer = [read](const void* base, std::uint32_t offset) {
+        return reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(read(base, offset)));
+    };
+    const auto scalar = [](const void* base, std::uint32_t offset) {
+        return _mm_load_ss(reinterpret_cast<const float*>(static_cast<const std::uint8_t*>(base) + offset));
+    };
+    const std::uint8_t* matrix = nullptr;
+    if ((static_cast<const std::uint8_t*>(object)[0x26C] & 4) && read(object, 0xB40))
+        matrix = pointer(pointer(object, 0xB40), 0x20);
+    else
+        matrix = pointer(object, 0x20);
+    // The fourth component of both vectors is never computed by the original.
+    __declspec(align(16)) float origin[4] = {};
+    std::memcpy(origin, matrix + 0x30, 12);
+    const float radius = core::x87::Load(*deps.g00D50960);
+    __declspec(align(16)) float position[4] = {};
+    std::memcpy(position, pointer(object, 0x20) + 0x30, 12);
+    std::int32_t count = 0;
+    void* entries[6] = {};
+    deps.call0081CA00(deps.context, position, radius, 1, &count, 6, entries, 0, 1, 0, 0, 0);
+    for (std::int32_t i = 0; i < count; ++i) {
+        std::uint8_t* const entry = static_cast<std::uint8_t*>(entries[i]);
+        if (entry[0x1108] == 2) continue;
+        const std::uint32_t kind = (read(entry, 0x28) >> 10) & 0x1F;
+        if (kind == 0 || kind == 4) continue;
+        const std::uint8_t* const other = pointer(entry, 0x20);
+        const __m128 dz = _mm_sub_ss(scalar(other, 0x38), _mm_load_ss(&origin[2]));
+        const __m128 x = _mm_load_ss(&origin[0]);
+        const __m128 y = _mm_load_ss(&origin[1]);
+        const __m128 dx = _mm_sub_ss(scalar(other, 0x30), x);
+        const __m128 dy = _mm_sub_ss(scalar(other, 0x34), y);
+        const __m128 distance = _mm_add_ss(_mm_add_ss(_mm_mul_ss(dz, dz), _mm_mul_ss(dx, dx)), _mm_mul_ss(dy, dy));
+        std::uint8_t state;
+        std::uint32_t delay;
+        if (_mm_comigt_ss(distance, _mm_load_ss(deps.g00D5A154))) {
+            state = 1;
+            delay = 0x1388;
+        } else {
+            const std::uint8_t* const again = pointer(entry, 0x20);
+            const __m128 along = _mm_mul_ss(_mm_sub_ss(x, scalar(again, 0x30)), scalar(again, 0x10));
+            const __m128 across = _mm_mul_ss(_mm_sub_ss(y, scalar(again, 0x34)), scalar(again, 0x14));
+            state = _mm_comigt_ss(_mm_add_ss(across, along), _mm_load_ss(deps.g00DECD60)) ? 3 : 9;
+            delay = 0x7D0;
+        }
+        std::uint8_t* const record = static_cast<std::uint8_t*>(deps.call00A26FC0(deps.context, entry));
+        if (!record) continue;
+        record[0x2A] = state;
+        const std::uint32_t until = *deps.g011DDE74 + delay;
+        std::memcpy(record + 0x10, &until, 4);
+    }
+}
+} }
+
+// ======================================================================
+// Update / Adjust / Select
+// ======================================================================
+// Shared accessors for the three large callers. Raw offsets only: no layout is
+// claimed, and a null base stays a null-relative address so faults are kept.
+namespace reiv::game::player_raw {
+namespace {
+__forceinline std::uint32_t Address(const void* p) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(p)); }
+__forceinline std::uint8_t& U8(std::uint32_t address) { return *reinterpret_cast<std::uint8_t*>(address); }
+__forceinline std::uint32_t& U32(std::uint32_t address) { return *reinterpret_cast<std::uint32_t*>(address); }
+__forceinline std::int32_t S32(std::uint32_t address) { return *reinterpret_cast<std::int32_t*>(address); }
+__forceinline float& F32(std::uint32_t address) { return *reinterpret_cast<float*>(address); }
+__forceinline float& G32(std::uint32_t& global) { return reinterpret_cast<float&>(global); }
+__forceinline std::uint32_t Bits(float value) { std::uint32_t bits; std::memcpy(&bits, &value, 4); return bits; }
+// [player+228]+0x60, reloaded on every use like the original.
+__forceinline std::uint32_t Block(std::uint32_t self) { const std::uint32_t member = U32(self + 0x228); return member ? member + 0x60 : 0; }
+}
+}
+
+namespace reiv::game::player_update {
+using namespace player_raw;
+
+__declspec(safebuffers) std::uint8_t __fastcall Update(void* object, void*) {
+    using Cdecl0 = std::uint32_t(__cdecl*)();
+    using CdeclBool = std::uint8_t(__cdecl*)();
+    using Random = std::int32_t(__cdecl*)(std::int32_t low, std::int32_t high);
+    using This0 = std::uint32_t(__thiscall*)(std::uint32_t);
+    using ThisBool = std::uint8_t(__thiscall*)(std::uint32_t);
+    using Load = float(__cdecl*)(const float&);
+    const Load load = reinterpret_cast<Load>(helperF0000001); // FLD: quiets signaling NaNs
+    const std::uint32_t self = Address(object);
+
+    if ((U8(self + 0x218) != 0 && U8(self + 0x219) != 0) || g010D0170 == 1 || g010E1984 != g00E3447C || g00F0E4A0 == 0x12) {
+        reinterpret_cast<This0>(call008AADC0)(self);
+        return 1;
+    }
+
+    U32(self + 0x28) |= 0x10000000;
+    U8(self + 0xE71) = 0;
+    if (U8(Block(self) + 0x3BC) != 0) U8(Block(self) + 0x3BC) += 0xFF;
+    if (U8(Block(self) + 0x3BC) == 0) U32(Block(self) + 0x3CC) = 0;
+    if (U8(self + 0x219) != 0) {
+        U8(Block(self) + 0x415) = 0;
+        if (U8(Block(self) + 0x416) != 0) U8(Block(self) + 0x415) = 1;
+    }
+
+    if (g016180E8 != 1 && static_cast<std::int32_t>(g016180EC) < static_cast<std::int32_t>(g011DDE74)) {
+        if (g016180F0 == 0) {
+            if (reinterpret_cast<Random>(call00401950)(0, 100) > 90) {
+                using Create = std::uint32_t(__thiscall*)(std::uint32_t, std::uint32_t);
+                const std::uint32_t source = reinterpret_cast<Create>(call0088F5D0)(g01618020, g00F21A70);
+                std::uint32_t delay;
+                if (!(U8(Address(&g01618110)) & 1)) {
+                    g01618110 |= 1;
+                    delay = static_cast<std::uint32_t>(reinterpret_cast<Random>(call00401950)(45, 90)) * 1000u;
+                    g0161810C = delay;
+                } else {
+                    delay = g0161810C;
+                }
+                using Build = std::uint32_t(__thiscall*)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
+                using Submit = void(__thiscall*)(void*, std::uint32_t);
+                const std::uint32_t built = reinterpret_cast<Build>(call00AFE160)(object0168F910, source, Bits(load(G32(g00F317B8))), delay);
+                reinterpret_cast<Submit>(call00AFEA00)(object0168F910, built);
+                g016180F4 = g011DDE74 + g0161810C;
+                g016180F0 = 1;
+            }
+        } else if (static_cast<std::int32_t>(g016180F4) < static_cast<std::int32_t>(g011DDE74)) {
+            if (reinterpret_cast<Random>(call00401950)(0, 100) > 90) g016180F0 = 0;
+        }
+    }
+
+    if (U8(Block(self) + 0x3DD) != 0) {
+        if (static_cast<std::int32_t>(U8(Block(self) + 0x3DC)) - 1 <= 0) {
+            U8(Block(self) + 0x3DC) = 0;
+            U8(Block(self) + 0x3DD) = 0;
+        } else {
+            U8(Block(self) + 0x3DC) += 0xFF;
+        }
+    }
+
+    if (U8(self + 0x118) & 1) {
+        const std::uint32_t transform = U32(self + 0x20);
+        const __m128 y = _mm_load_ss(&F32(transform + 0x34));
+        const __m128 z = _mm_load_ss(&F32(transform + 0x38));
+        const __m128 x = _mm_load_ss(&F32(transform + 0x30));
+        const __m128 sum = _mm_add_ss(_mm_add_ss(_mm_mul_ss(y, y), _mm_mul_ss(z, z)), _mm_mul_ss(x, x));
+        U32(self + 0xB38) = (_mm_cvtss_f32(sum) > G32(g00D819B8)) ? g00D81944 : g00D582A0;
+    }
+    {
+        const float timer = F32(self + 0xEE4);
+        if (timer > 0.0f) F32(self + 0xEE4) = timer - G32(g011DDE7C);
+    }
+    {
+        const float timer = F32(self + 0xEE0);
+        if (timer > 0.0f) {
+            const __m128 step = _mm_mul_ss(_mm_load_ss(&G32(g011DDE7C)), _mm_load_ss(&G32(g00DC9290)));
+            _mm_store_ss(&F32(self + 0xEE0), _mm_sub_ss(_mm_set_ss(timer), step));
+        }
+    }
+
+    reinterpret_cast<This0>(call008AADC0)(self);
+    U32(self + 0x29C) |= 0x20;
+    const std::uint32_t related = reinterpret_cast<This0>(call009BE5D0)(self);
+    {
+        const std::uint32_t entity = U32(self + 0xAC0);
+        if (entity && (U32(entity + 0x28) & 0x3C0) == 0x80 && U32(entity + 0x1354) == 0 && (U8(entity + 0xF6F) & 0x40)) {
+            const std::uint32_t nested = U32(entity + 0xFA0);
+            if (nested && U32(U32(nested + 0x21C) + 0x12C) == 2 && !(U8(Address(&g011DDF38)) & 0x3F)) {
+                using Notify = void(__cdecl*)(std::uint32_t, std::uint32_t, std::uint32_t);
+                reinterpret_cast<Notify>(call00AB3B60)(10, entity, self);
+            }
+        }
+    }
+    {
+        const std::uint32_t vehicle = (U8(self + 0x26C) & 4) ? U32(self + 0xB40) : 0;
+        using Move = void(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t);
+        reinterpret_cast<Move>(call00922850)(Block(self), U32(self + 0x20) + 0x30, vehicle);
+    }
+    reinterpret_cast<This0>(call009E6630)(self);
+
+    if (U32(self + 0x3A8) != 0) {
+        const std::uint32_t tasks = self + 0x2B0;
+        if (reinterpret_cast<This0>(call009A9CF0)(tasks)) {
+            const std::uint32_t action = reinterpret_cast<This0>(call009A9CF0)(tasks);
+            using Info = std::uint32_t(__cdecl*)(std::uint32_t);
+            const std::uint32_t info = reinterpret_cast<Info>(call00924E80)(U32(action + 0x18));
+            if (U32(info + 0xC) != 1) {
+                // The original leaves this local uninitialized; the callee builds it.
+                alignas(16) std::uint32_t event[8] = {};
+                using Construct = void(__thiscall*)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
+                reinterpret_cast<Construct>(call0091A050)(event, self, U32(self + 0x3A8), 0);
+                // 00AA83F0 takes no arguments; the three words pushed before it in the original belong to 00AA80D0.
+                const std::uint32_t queue = reinterpret_cast<Cdecl0>(call00AA83F0)();
+                using Add = void(__thiscall*)(std::uint32_t, void*, std::uint32_t, std::uint32_t);
+                reinterpret_cast<Add>(call00AA80D0)(queue, event, 0, 1);
+                using Destroy = void(__thiscall*)(void*);
+                reinterpret_cast<Destroy>(call0091A0A0)(event);
+            }
+        }
+        reinterpret_cast<This0>(call009BEED0)(self);
+    }
+
+    if (related) {
+        const std::uint32_t current = U32(self + 0x38);
+        if (current && current == U32(self + 0x7C4)) {
+            const std::uint32_t link = U32(self + 0x2DC);
+            const std::uint32_t animation = link ? U32(link + 0x25C) : 0;
+            if (animation && reinterpret_cast<ThisBool>(call004269B0)(animation) &&
+                static_cast<std::uint8_t>(U8(related + 0x26DE) ^ U8(related + 0x26DC)) > 0x7F) {
+                const std::uint32_t task = reinterpret_cast<This0>(call0089EA80)(U32(self + 0x224));
+                if (!task || reinterpret_cast<This0>(U32(U32(task) + 0xC))(task) != 0x841) {
+                    {
+                        alignas(16) std::uint32_t first[4] = {}, second[4] = {}; // outputs, never read back
+                        const std::uint32_t target = U32(self + 0x2DC);
+                        using Prepare = void(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t, void*, void*);
+                        reinterpret_cast<Prepare>(call00976E90)(U32(target + 0x25C), target, U32(target + 0x20), first, second);
+                    }
+                    const std::uint32_t ratio = Bits(load(G32(g00EBDED4)));
+                    const std::uint32_t target = U32(self + 0x2DC);
+                    using Play = void(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t,
+                                                   std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+                    reinterpret_cast<Play>(call0097D7C0)(U32(target + 0x25C), self, U32(target + 0x20), 0, 0, 0, 0, 0, 0, ratio);
+                }
+            }
+        }
+    }
+
+    {
+        const std::uint32_t mode = U32(self + 0xB90);
+        bool apply = false;
+        std::uint32_t speed = 0x3F800000; // FLD1
+        if (mode == 3) {
+            apply = true;
+            if (g016180E8 != 1 && static_cast<std::int32_t>(g016180EC) < static_cast<std::int32_t>(g011DDE74)) speed = Bits(load(G32(g00DCB2AC)));
+            else speed = Bits(load(G32(g00D796E4)));
+        } else if (mode != 4 && (mode != 0 || ((U8(self + 0x26C) & 4) && U32(self + 0xB40) != 0))) {
+            apply = true;
+            if (g016180E8 != 1 && static_cast<std::int32_t>(g016180EC) < static_cast<std::int32_t>(g011DDE74)) speed = Bits(load(G32(g00DCB2AC)));
+        }
+        if (apply) {
+            using Apply = void(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t);
+            reinterpret_cast<Apply>(call009BFD80)(self, 0, speed);
+        }
+    }
+
+    if (U32(self + 0xA84) == 1 || U32(self + 0xA84) == 2) {
+        reinterpret_cast<This0>(call009BEE70)(self);
+        return 1;
+    }
+
+    {
+        alignas(16) std::uint32_t buffer[8] = {};
+        using Velocity = std::uint32_t(__thiscall*)(std::uint32_t, void*);
+        const std::uint32_t velocity = reinterpret_cast<Velocity>(U32(U32(self) + 0xEC))(self, buffer);
+        const __m128 y = _mm_load_ss(&F32(velocity + 4));
+        const __m128 x = _mm_load_ss(&F32(velocity));
+        const std::uint32_t member = U32(self + 0x228);
+        const __m128 squared = _mm_add_ss(_mm_mul_ss(y, y), _mm_mul_ss(x, x));
+        const float length = _mm_cvtss_f32(_mm_sqrt_ss(squared));
+        if (G32(g00DC9290) > length) {
+            if (U32((member ? member + 0x60 : 0) + 0x3C0) == 0) {
+                const std::uint32_t until = g011DDE74 + 0x1F4;
+                const std::uint32_t data = reinterpret_cast<This0>(call004389D0)(self);
+                U32(data + 0x3C0) = until;
+            } else {
+                std::uint32_t data = reinterpret_cast<This0>(call004389D0)(self);
+                if (g011DDE74 > U32(data + 0x3C0)) {
+                    data = reinterpret_cast<This0>(call004389D0)(self);
+                    U32(data + 0x3D0) |= 1;
+                }
+            }
+        } else {
+            U32((member ? member + 0x60 : 0) + 0x3C0) = 0;
+            U32(Block(self) + 0x3D0) &= 0xFFFFFFFE;
+        }
+    }
+
+    {
+        const std::uint32_t tasks = self + 0x2B0;
+        if (reinterpret_cast<This0>(call009A9CF0)(tasks)) {
+            const std::uint32_t action = reinterpret_cast<This0>(call009A9CF0)(tasks);
+            if (U32(action + 0x1C) == 1) {
+                const std::uint32_t data = reinterpret_cast<This0>(call004389D0)(self);
+                U32(data + 0x3F8) = g011DDE74;
+            }
+        }
+    }
+
+    {
+        const std::uint32_t vehicle = U32(self + 0xB40);
+        if (vehicle && g016180E8 != 1 && static_cast<std::int32_t>(g016180EC) < static_cast<std::int32_t>(g011DDE74)) {
+            U32(vehicle + 0x10C8) = g00D50398;
+            if (reinterpret_cast<Random>(call00401950)(0, 100) > 95) U8(U32(self + 0xB40) + 0xF64) |= 0x80;
+            const std::uint32_t last = g016180F8;
+            if (!last || U32(self + 0xB40) != last) {
+                const std::uint32_t next = U32(self + 0xB40);
+                const std::uint32_t amount = Bits(load(G32(g00D8F340)));
+                g016180F8 = next;
+                using Set = void(__thiscall*)(std::uint32_t, std::uint32_t);
+                reinterpret_cast<Set>(call008AE670)(U32(self + 0xB40) + 0x1120, amount);
+            }
+        }
+    }
+
+    if (U8(Address(&g01724286)) == 0 || reinterpret_cast<CdeclBool>(call00462F90)()) reinterpret_cast<This0>(call009BE7D0)(self);
+
+    using Emit = void(__cdecl*)(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    if (U32(self + 0xB0) != 0 && S32(self + 0xB8) > 0) {
+        const std::uint32_t entity = U32(self + 0xAC0);
+        if (entity && (U32(entity + 0x28) & 0x3C0) == 0x100) {
+            const float timer = F32(self + 0xEE8) - G32(g011DDE7C);
+            F32(self + 0xEE8) = timer;
+            if (timer <= 0.0f) {
+                reinterpret_cast<Emit>(call00987730)(2, U32(self + 0x20) + 0x30, self, 0, 0, 0);
+                U32(self + 0xEE8) = g00D81958;
+            }
+        }
+    }
+    {
+        float timer = F32(self + 0xEEC);
+        if (timer > 0.0f) {
+            timer = timer - G32(g011DDE7C);
+            F32(self + 0xEEC) = timer;
+            if (timer <= 0.0f) reinterpret_cast<Emit>(call00987730)(0x15, U32(self + 0x20) + 0x30, self, 0, 0, 0);
+        }
+    }
+    {
+        const std::int32_t remaining = S32(self + 0xEF4);
+        if (remaining > 0) U32(self + 0xEF4) = static_cast<std::uint32_t>(remaining - 1);
+    }
+    return 1;
+}
+}
+
+namespace reiv::game::player_adjustment {
+using namespace player_raw;
+
+__declspec(safebuffers) std::uint8_t __fastcall Adjust(void* object, void*, std::uint32_t flag, float value) {
+    using CdeclBool = std::uint8_t(__cdecl*)();
+    using Lookup = std::uint32_t(__thiscall*)(std::uint32_t);
+    // ST0 result of 00962B20 (the original loads it from a single, so a double keeps it).
+    using Cap = double(__cdecl*)(std::uint32_t);
+    using Greater = bool(__cdecl*)(const double&, const float&);
+    const std::uint32_t self = Address(object);
+    const __m128 k = _mm_load_ss(&G32(g00DCEA38));
+    float step;
+    _mm_store_ss(&step, _mm_mul_ss(_mm_mul_ss(_mm_load_ss(&G32(g011DDE7C)), _mm_load_ss(&value)), k));
+
+    if (static_cast<std::uint8_t>(flag) != 0) {
+        if (reinterpret_cast<CdeclBool>(call00462F90)()) return 1;
+        const std::uint32_t member = U32(self + 0x228);
+        if (U8(member + 0x546) != 0) return 1;
+        if (U8((member ? member + 0x60 : 0) + 0x3D0) & 2) return 1;
+        if (!(value != G32(g00DECD60))) return 1;
+        if (U8(Address(&g01618104)) != 0) return 1;
+        std::uint32_t data = reinterpret_cast<Lookup>(call004389D0)(self);
+        if (!(F32(data + 0x3B4) > G32(g00D819B4))) return 0;
+        data = reinterpret_cast<Lookup>(call004389D0)(self);
+        const float reduced = F32(data + 0x3B4) - step;
+        // Bit copies, not a float ternary: MAXSS would turn a denormal into zero under DAZ.
+        const std::uint32_t result = G32(g00D819B4) > reduced ? g00D819B4 : Bits(reduced);
+        data = reinterpret_cast<Lookup>(call004389D0)(self);
+        U32(data + 0x3B4) = result;
+        return 1;
+    }
+
+    const std::uint32_t captured = Block(self); // latched before the callee
+    const double cap = reinterpret_cast<Cap>(call00962B20)(7);
+    if (reinterpret_cast<Greater>(helperF0000002)(cap, F32(captured + 0x3B4))) {
+        const std::uint32_t data = Block(self);
+        const __m128 gain = _mm_mul_ss(_mm_mul_ss(_mm_load_ss(&G32(g011DDE7C)), _mm_load_ss(&value)), _mm_load_ss(&G32(g00D5A154)));
+        _mm_store_ss(&F32(data + 0x3B4), _mm_add_ss(gain, _mm_load_ss(&F32(data + 0x3B4))));
+    }
+    return 0;
+}
+}
+
+namespace reiv::game::player_input {
+using namespace player_raw;
+
+__declspec(safebuffers) void __fastcall Select(void* object, void*) {
+    using Cdecl0 = std::uint32_t(__cdecl*)();
+    using CdeclBool = std::uint8_t(__cdecl*)();
+    using Cdecl1 = std::uint32_t(__cdecl*)(std::uint32_t);
+    using CdeclBool1 = std::uint8_t(__cdecl*)(std::uint32_t);
+    using This0 = std::uint32_t(__thiscall*)(std::uint32_t);
+    using ThisBool = std::uint8_t(__thiscall*)(std::uint32_t);
+    using ThisBool1 = std::uint8_t(__thiscall*)(std::uint32_t, std::uint32_t);
+    using Request = void(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    using Emit = void(__cdecl*)(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    const std::uint32_t self = Address(object);
+    const ThisBool pressed = reinterpret_cast<ThisBool>(call00426780);
+    const std::uint32_t input = reinterpret_cast<This0>(call009BE5D0)(self);
+    // A button is active when its two bytes differ in the top bit.
+    const auto changed = [input](std::uint32_t current, std::uint32_t previous) {
+        return static_cast<std::uint8_t>(U8(input + current) ^ U8(input + previous)) > 0x7F;
+    };
+
+    if (!(U8(self + 0x2A0) & 0x10) && !(U32(self + 0x264) & 0x80000000)) {
+        // Task request (00 9AA330 arguments), filled by the branch that selects one.
+        std::uint32_t first = 0, second = 0, third = 0, fourth = 0, wanted = 0;
+        if (!input) goto queries;
+        {
+            const std::uint32_t tick = g011DDF38;
+            if (U32(Block(self) + 0x3C4) == tick) goto queries;
+            U32(Block(self) + 0x3C4) = tick;
+        }
+        if (U32(self + 0xB40) != 0 && (U8(self + 0x26C) & 4)) {
+            if (reinterpret_cast<Cdecl0>(call008FF470)()) goto queries;
+            const std::uint8_t enabled = U8(input + 0x328D);
+            const bool forward = enabled && pressed(input + 0x2D98);
+            const bool backward = enabled && pressed(input + 0x2DA8);
+            bool primary = forward;
+            if (!primary && U8(input + 0x328C) != 0) {
+                const std::uint32_t vehicle = U32(self + 0xB40);
+                bool ready = false;
+                if (!reinterpret_cast<ThisBool>(call009BE4A0)(vehicle) && U32(vehicle + 0x1354) != 2) {
+                    using Allowed = std::uint8_t(__thiscall*)(std::uint32_t, std::uint32_t);
+                    ready = reinterpret_cast<Allowed>(call009C5D60)(vehicle, self) != 0;
+                }
+                if (ready) primary = reinterpret_cast<ThisBool>(call00785EB0)(input + 0x2938) && !(U8(U32(self + 0xB40) + 0xF71) & 1);
+                else primary = pressed(input + 0x2938) != 0;
+            }
+            // Jump tables 009BEE54 (primary: modes 2..5) and 009BEE44 (backward: modes 20..23).
+            std::uint32_t base;
+            if (primary) base = 2;
+            else if (backward) base = 20;
+            else goto weapons;
+            const std::uint32_t state = reinterpret_cast<This0>(call0089E300)(self) - 0xB;
+            if (state > 3) goto queries;
+            first = base + state; second = 4; third = 0; fourth = self;
+            goto request;
+        weapons:
+            if (pressed(input + 0x2CF8) && S32(self + 0x304) > 0) wanted = 2;
+            else if (pressed(input + 0x2D18) && S32(self + 0x31C) > 0) wanted = 4;
+            else if (pressed(input + 0x2D58) && S32(self + 0x34C) > 0) wanted = 8;
+            else {
+                if (U32(U32(self + 0xB40) + 0x1350) != 1) goto queries;
+                if (!pressed(input + 0x2D08)) goto queries;
+                const std::uint32_t slot = U32(self + 0x310);
+                if (!reinterpret_cast<Cdecl1>(call00924E80)(slot)) goto queries;
+                if (!reinterpret_cast<ThisBool1>(call009252D0)(reinterpret_cast<Cdecl1>(call00924E80)(slot), self)) goto queries;
+                if (slot != 0x16 && slot != 0x1A) goto queries;
+                wanted = 3;
+            }
+            if (wanted == U32(self + 0x2C8)) goto queries;
+            first = 0; second = wanted; third = 0; fourth = 0;
+            goto request;
+        }
+
+        if (U8(input + 0x328C) != 0 && changed(0x280E, 0x280C)) {
+            if (changed(0x271E, 0x271C) && S32(self + 0x34C) > 0) wanted = 8;
+            else if (changed(0x272E, 0x272C) && S32(self + 0x304) > 0) wanted = 2;
+            else if (changed(0x27EE, 0x27EC) && (S32(self + 0x328) > 0 || S32(self + 0x31C) > 0)) {
+                reinterpret_cast<Cdecl1>(call004255A0)(0x40);
+                if (!pressed(input + 0x27E8)) goto queries;
+                wanted = 4;
+                if (S32(self + 0x328) > 0) {
+                    if (U32(self + 0x2C8) != 5) { wanted = 5; goto chosen; }
+                    if (U32(self + 0x31C) == 0) wanted = 5;
+                }
+            } else {
+                if (!changed(0x27FE, 0x27FC) || S32(self + 0x310) <= 0) goto queries;
+                wanted = 3;
+            }
+        } else {
+            if (reinterpret_cast<CdeclBool1>(call009B3B00)(1)) goto queries;
+            if (reinterpret_cast<CdeclBool>(call009ADB90)()) goto queries;
+            if (pressed(input + 0x2718)) { first = 1; second = 0; third = 1; fourth = 0; goto request; }
+            if (pressed(input + 0x2728)) { first = 6; second = 0; third = 1; fourth = 0; goto request; }
+            if (pressed(input + 0x2CD8)) wanted = 0;
+            else if (pressed(input + 0x2CE8) && S32(self + 0x2F8) > 0) wanted = 1;
+            else if (pressed(input + 0x2CF8) && S32(self + 0x304) > 0) wanted = 2;
+            else if (pressed(input + 0x2D08) && S32(self + 0x310) > 0) wanted = 3;
+            else if (pressed(input + 0x2D18) && S32(self + 0x31C) > 0) wanted = 4;
+            else if (pressed(input + 0x2D28) && S32(self + 0x328) > 0) wanted = 5;
+            else if (pressed(input + 0x2D38) && S32(self + 0x334) > 0) wanted = 6;
+            else if (pressed(input + 0x2D48) && S32(self + 0x340) > 0) wanted = 7;
+            else if (pressed(input + 0x2D58) && S32(self + 0x34C) > 0) wanted = 8;
+            else if (pressed(input + 0x2D68) && S32(self + 0x358) > 0) wanted = 9;
+            else goto queries;
+        }
+        if (wanted == U32(self + 0x2C8)) goto queries;
+    chosen:
+        first = 0; second = wanted; third = 1; fourth = 0;
+    request:
+        reinterpret_cast<Request>(call009AA330)(self + 0x2B0, first, second, third, fourth);
+    queries:
+        if (reinterpret_cast<CdeclBool>(call00462F90)()) {
+            const std::uint32_t tasks = self + 0x2B0;
+            if (!reinterpret_cast<This0>(call009A9CF0)(tasks) && !(U8(self + 0x26C) & 4)) {
+                const std::uint32_t animations = U32(self + 0x224) + 0x2E0;
+                using Playing = std::uint8_t(__thiscall*)(std::uint32_t, std::uint32_t, std::uint32_t);
+                if (!reinterpret_cast<Playing>(call00426910)(animations, 8, 0) &&
+                    !reinterpret_cast<Playing>(call00426910)(animations, 0x13F, 0)) {
+                    using Find = std::uint32_t(__thiscall*)(std::uint32_t, std::uint32_t, std::int32_t, std::uint32_t);
+                    if (reinterpret_cast<Find>(call009AC110)(tasks, self, -1, 0)) {
+                        const std::uint32_t entry = U32(tasks + (U32(tasks + 0x18) + 5) * 12);
+                        reinterpret_cast<Emit>(call00987730)(3, U32(self + 0x20) + 0x30, self, 0, entry, 0);
+                    }
+                }
+            }
+        }
+    }
+
+    if (static_cast<std::int32_t>(g010F8044) >= 2) {
+        bool notify = false;
+        if (U8(input + 0x328D) == 0) {
+            notify = changed(0x27FE, 0x27FC) && !changed(0x27FF, 0x27FC) &&
+                     ((U32(self + 0xB40) != 0 && (U8(self + 0x26C) & 4)) || !changed(0x280E, 0x280C));
+        } else {
+            notify = changed(0x321E, 0x321C) && !changed(0x321F, 0x321C);
+        }
+        if (notify) reinterpret_cast<Cdecl1>(call0099C5E0)(self);
+    }
+}
+}

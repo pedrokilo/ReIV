@@ -103,11 +103,26 @@ plugin_IV e IV-SDK.Net aportan nombres por dirección con el mismo criterio: `co
 | [SdkNetInventory.md](SdkNetInventory.md) | Clases, `VALIDATE_SIZE`/`VALIDATE_OFFSET` de IV-SDK.Net ([clases](sdknet_classes.csv), [offsets](sdknet_offsets.csv)) y [clasificación de sus direcciones fuera del mapa](sdknet_unmapped_addresses.csv), con `tools/ReIV.Tools sdknet` |
 | [FunctionClassification.md](FunctionClassification.md) | Clasificación de funciones binarias por procedencia y estado de reversión ([CSV](function_classification.csv), `tools/ReIV.Tools`) |
 | [DependencyProvenance.md](DependencyProvenance.md) | Procedencia de las dependencias externas de los cuerpos de CPlayerPed ([CSV](dependency_provenance.csv)) |
-| [SdkCrossReference.md](SdkCrossReference.md) | Cruce de offsets de campos entre IV-SDK, plugin_IV e IV-SDK.Net y el layout observado de CPlayerPed || [historical_references.csv](historical_references.csv) | Direcciones del documento, línea, contexto y versión cuando aparece en esa misma línea |
+| [SdkCrossReference.md](SdkCrossReference.md) | Cruce de offsets de campos entre IV-SDK, plugin_IV e IV-SDK.Net y el layout observado de CPlayerPed |
+| [historical_references.csv](historical_references.csv) | Direcciones del documento, línea, contexto y versión cuando aparece en esa misma línea |
 | [sections.json](sections.json) | Rangos y permisos de las secciones del PE |
 | [summary.json](summary.json) | Recuentos y hash del binario |
 
 El [catálogo de reconstrucción](../functions.csv) permanece separado. Añadir una dirección al mapa no marca una función como reconstruida, hookeada, validada o independiente del EXE.
+
+## Informes de análisis
+
+| Informe | Contenido |
+| --- | --- |
+| [Progreso](../ReversedClasses.md) | Cifra vigente de funciones por reconstruir y avance |
+| [ClassAnalysis](ClassAnalysis.md) | Clase asignada a funciones sin propietario y clases baratas ([clases](class_analysis.csv), [objetivos](class_targets.csv)). De las desconocidas, 3.226 recibieron clase; ya cuentan dentro de las funciones por reconstruir, no se suman |
+| [Layouts](Layouts.md) · [Fields_CPed](Fields_CPed.md) | Tamaños, bases y campos contrastados con el EXE ([CSV](layouts.csv), [campos](fields_cped.csv)) |
+| [Inventory_CPed](Inventory_CPed.md) | Inventario estático de `CPed`/`CPlayerPed` |
+| [CatalogValidation](CatalogValidation.md) · [CatalogReview](CatalogReview.md) | Validación y revisión de las candidatas ([CSV](catalog_validation.csv), [revisión](catalog_review.csv)) |
+| [ProvenanceClasses](ProvenanceClasses.md) · [ThirdParty](ThirdParty.md) | CRT, código generado, helpers y librerías de terceros |
+| [Build](../Build.md) · [Hooks](../Hooks.md) | Compilación y sustituciones por función |
+
+Los totales de ClassAnalysis (12.538 con clase, sobre 44.766) usan otro universo que los de Progreso (12.311, sobre 40.991 por reconstruir).
 
 ## Procedencia y comprobaciones
 

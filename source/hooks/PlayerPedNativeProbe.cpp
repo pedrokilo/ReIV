@@ -1,8 +1,13 @@
 #include "PlayerPedNativeProbe.h"
+#include "../game/Peds/CPlayerPed.h"
 // Se compila dentro de core/ReIV.cpp (despues de IVSDK.cpp): el IV-SDK solo admite una unidad de compilacion.
 
 namespace playernativeprobe {
-unsigned Resolve(reiv::player_clone::Kind kind,unsigned va) {return resolver.Resolve(kind,va);}
+unsigned Resolve(reiv::player_clone::Kind kind,unsigned va) {
+ // 0xF0000001 is the clone's FLD helper (reiv::core::x87::Load), not a game address.
+ if(kind==reiv::player_clone::Kind::Call&&va==0xF0000001)return static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(reiv::game::player_update::helperF0000001));
+ return resolver.Resolve(kind,va);
+}
 
 void Report() {
  FILE* file=nullptr;if(fopen_s(&file,hashprobe::GameFile("ReIV-CPlayerPed-native.json").c_str(),"w")||!file)return;

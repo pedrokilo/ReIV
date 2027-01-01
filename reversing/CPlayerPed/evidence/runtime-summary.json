@@ -1,76 +1,78 @@
-{
-  "passed": true,
-  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "asi_sha256": "7c1fc75ae6a6bffa9b5690840a9da2715aba8187c67db09d6f069f8a453906ef",
-  "implementation_sha256": "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8",
-  "probe_sha256": "ab1dfbde5dc210a39d18058ea304aad3f8919014a4d927eda11f4850e3ed9563",
-  "additional_source_sha256": {
-    "source/game/Peds/CPlayerPed.cpp": "52fd3747d046168cbdf079bb62cf632e2b8ab7b2430f5f87a62817c74dcaa5df",
-    "source/game/Peds/CPlayerPed.h": "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8",
-    "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
-    "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39"
-  },
-  "result": {
-    "passed": true,
-    "samples_per_method": 64,
-    "comparisons": 768,
-    "method_count": 12,
-    "accumulator_scope": "isolated-buffer-only",
-    "extra_fields_scope": "isolated-buffer-only",
-    "failures": 0,
-    "exceptions": 0,
-    "player": "0x065C5E60",
-    "live_writes": "same-value only",
-    "replacement_installed": false
-  },
-  "baseline": {
-    "date": "2026-12-31T18:28:57.992158-06:00",
-    "passed": true,
-    "forced_stop": false,
-    "exit_code": 0,
-    "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256": "7c1fc75ae6a6bffa9b5690840a9da2715aba8187c67db09d6f069f8a453906ef",
-    "wrapper_sha256": "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
-    "probe_sha256": "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
-    "result": {
-      "phase": "passed",
-      "rva": "0x005c7710",
-      "bone_index": 0,
-      "calls": 64,
-      "failures": 0,
-      "exceptions": 0,
-      "ticks": 252,
-      "entity": "0x065C5E60",
-      "matrix": "0x07BDE3A0",
-      "position": [
-        -0.000623114232,
-        -0.000944815751,
-        -0.0100730527
-      ],
-      "game_loaded": true,
-      "ingame_started": false
-    },
-    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-182818",
-    "console": {
-      "console_window": "0x006F00AC",
-      "visible": true,
-      "writable": true,
-      "always_enabled": true
-    },
-    "atStringHash": {
-      "phase": "process_detach",
-      "rva": "0x1b1c30",
-      "bank_pairs": 8320,
-      "bank_failures": 0,
-      "hooked": true,
-      "hook_calls": 368411,
-      "runtime_pairs": 4096,
-      "runtime_failures": 0,
-      "game_loaded": true,
-      "ingame_started": true,
-      "script_ticks": 253
-    },
-    "atStringHash_passed": true
-  },
-  "scope": "Twelve methods, 64 samples each. Live reads and same-value setters; varied writes, float copies, accumulator and extra fields on isolated buffers. Float routines use real read-only globals with full memory and MXCSR comparison; no replacement installed."
+﻿{
+    "passed":  true,
+    "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+    "asi_sha256":  "a208a88f6c447d6e86015b80c1108c11ca4c99b200c7a01177f06cf188edd46d",
+    "implementation_sha256":  "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
+    "probe_sha256":  "ab1dfbde5dc210a39d18058ea304aad3f8919014a4d927eda11f4850e3ed9563",
+    "additional_source_sha256":  {
+                                     "source/game/Peds/CPlayerPed.cpp":  "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
+                                     "source/game/Peds/CPlayerPed.h":  "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
+                                     "source/core/X87.h":  "6b824e14fe0e22a999dca26cf8b443030eb999277c223566449b928be92dbb8b",
+                                     "source/core/X87.cpp":  "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
+                                     "source/core/X87Compare.h":  "30dffb27de314063988c9faa833937783c7ea73aebe9d72a2127a62483bbe92b",
+                                     "source/core/X87Compare.cpp":  "7169b20bab69c36262ad52a81ce171fed82a0232ba15dc2233d13a367d9c3ea9"
+                                 },
+    "result":  {
+                   "passed":  true,
+                   "samples_per_method":  64,
+                   "comparisons":  768,
+                   "method_count":  12,
+                   "accumulator_scope":  "isolated-buffer-only",
+                   "extra_fields_scope":  "isolated-buffer-only",
+                   "failures":  0,
+                   "exceptions":  0,
+                   "player":  "0x064BDE80",
+                   "live_writes":  "same-value only",
+                   "replacement_installed":  false
+               },
+    "baseline":  {
+                     "date":  "2026-12-31T19:56:38.0857064-06:00",
+                     "passed":  true,
+                     "forced_stop":  false,
+                     "exit_code":  0,
+                     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+                     "asi_sha256":  "a208a88f6c447d6e86015b80c1108c11ca4c99b200c7a01177f06cf188edd46d",
+                     "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
+                     "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
+                     "result":  {
+                                    "phase":  "passed",
+                                    "rva":  "0x005c7710",
+                                    "bone_index":  0,
+                                    "calls":  64,
+                                    "failures":  0,
+                                    "exceptions":  0,
+                                    "ticks":  253,
+                                    "entity":  "0x064BDE80",
+                                    "matrix":  "0x07AD6400",
+                                    "position":  [
+                                                     -0.000785272918,
+                                                     -0.000992077054,
+                                                     -0.0100205233
+                                                 ],
+                                    "game_loaded":  true,
+                                    "ingame_started":  false
+                                },
+                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261231-195559",
+                     "console":  {
+                                     "console_window":  "0x00490B8A",
+                                     "visible":  true,
+                                     "writable":  true,
+                                     "always_enabled":  true
+                                 },
+                     "atStringHash":  {
+                                          "phase":  "process_detach",
+                                          "rva":  "0x1b1c30",
+                                          "bank_pairs":  8320,
+                                          "bank_failures":  0,
+                                          "hooked":  true,
+                                          "hook_calls":  370327,
+                                          "runtime_pairs":  4096,
+                                          "runtime_failures":  0,
+                                          "game_loaded":  true,
+                                          "ingame_started":  true,
+                                          "script_ticks":  254
+                                      },
+                     "atStringHash_passed":  true
+                 },
+    "scope":  "Twelve methods, 64 samples each. Live reads and same-value setters; varied writes, float copies, accumulator and extra fields on isolated buffers. Float routines use real read-only globals with full memory and MXCSR comparison; no replacement installed."
 }

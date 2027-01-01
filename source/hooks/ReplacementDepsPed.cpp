@@ -340,6 +340,76 @@ game::PedMethodDependencies MakePedMethodDependencies() {
     return d;
 }
 
+game::PedRoutineDependencies MakePedRoutineDependencies() {
+    game::PedRoutineDependencies d = {};
+    d.g00DCB2AC = static_cast<const float*>(Map(0xDCB2AC));
+    d.g00D50398 = static_cast<const float*>(Map(0xD50398));
+    d.g00DCD0EC = static_cast<const float*>(Map(0xDCD0EC));
+    d.g00DCB2A8 = static_cast<const float*>(Map(0xDCB2A8));
+    d.g016394E4 = static_cast<const float*>(Map(0x16394E4));
+    d.g0108A340 = static_cast<const std::uint32_t*>(Map(0x108A340));
+    d.g00F36DB0 = static_cast<const std::uint32_t*>(Map(0xF36DB0));
+    d.table015F73B0 = static_cast<const void*>(Map(0x15F73B0));
+    d.g00EBE008 = static_cast<const float*>(Map(0xEBE008));
+    d.g00F27A40 = static_cast<const std::uint8_t*>(Map(0xF27A40));
+    d.g018A82AC = static_cast<const std::uint8_t* const*>(Map(0x18A82AC));
+    d.g00E998B0 = static_cast<const float*>(Map(0xE998B0));
+    d.g011DDE84 = static_cast<const std::uint32_t*>(Map(0x11DDE84));
+    d.address00E93B80 = static_cast<const void*>(Map(0xE93B80));
+    d.address00E93B8C = static_cast<const void*>(Map(0xE93B8C));
+    d.call00A58E00 = [](void*, void* m) -> u32 { return At<u32(__thiscall*)(void*)>(0xA58E00)(m); };
+    d.call00A58E60 = [](void*, void* m, void** l) { At<void(__thiscall*)(void*, void**)>(0xA58E60)(m, l); };
+    d.call008A0540 = [](void*, void* p, void* e, float f, u32 i) { At<void(__thiscall*)(void*, void*, float, u32)>(0x8A0540)(p, e, f, i); };
+    d.call009E86F0 = [](void*, void* p) -> void* { return At<void*(__thiscall*)(void*)>(0x9E86F0)(p); };
+    d.call00A47C30 = [](void*, void* p, const float* v) { At<void(__thiscall*)(void*, const float*)>(0xA47C30)(p, v); };
+    d.call0089E1F0 = [](void*, void* p) -> std::uint8_t { return At<std::uint8_t(__thiscall*)(void*)>(0x89E1F0)(p); };
+    d.call0089E250 = [](void*, void* p) -> std::int32_t { return At<std::int32_t(__thiscall*)(void*)>(0x89E250)(p); };
+    d.call009E3000 = [](void*, void* p, u32 a) -> std::int32_t { return At<std::int32_t(__cdecl*)(void*, u32)>(0x9E3000)(p, a); };
+    d.call009E3020 = [](void*, void* p, u32 a) -> u32 { return At<u32(__cdecl*)(void*, u32)>(0x9E3020)(p, a); };
+    d.call008A57E0 = [](void*, void* p, u32 a, u32 b) { At<void(__thiscall*)(void*, u32, u32)>(0x8A57E0)(p, a, b); };
+    d.call008AB9C0 = [](void*, void* p, float* a, float* b) { At<void(__thiscall*)(void*, float*, float*)>(0x8AB9C0)(p, a, b); };
+    d.call008A5780 = [](void*, void* p, u32 a) -> u32 { return At<u32(__thiscall*)(void*, u32)>(0x8A5780)(p, a); };
+    d.call009E30F0 = [](void*, void* p) -> std::uint8_t { return At<std::uint8_t(__cdecl*)(void*)>(0x9E30F0)(p); };
+    d.call009E3540 = [](void*, void* p, u32 a, u32 b, u32 c, u32 e, const float* f, const float* g) {
+        At<void(__cdecl*)(void*, u32, u32, u32, u32, const float*, const float*)>(0x9E3540)(p, a, b, c, e, f, g); };
+    d.call008A5700 = [](void*, void* p) -> std::uint8_t { return At<std::uint8_t(__thiscall*)(void*)>(0x8A5700)(p); };
+    d.call00A4B8D0 = [](void*, u32 a, u32 b) -> u32 { return At<u32(__cdecl*)(u32, u32)>(0xA4B8D0)(a, b); };
+    d.call0089E980 = [](void*, void* p, u32 a) -> const void* { return At<const void*(__thiscall*)(void*, u32)>(0x89E980)(p, a); };
+    d.call0089D1B0 = [](void*, void* p, u32 a) { At<void(__thiscall*)(void*, u32)>(0x89D1B0)(p, a); };
+    d.call0089F9C0 = [](void*, void* p) { At<void(__thiscall*)(void*)>(0x89F9C0)(p); };
+    d.call00A28660 = [](void*, float f) -> u32 { return At<u32(__cdecl*)(float)>(0xA28660)(f); };
+    d.call00426850 = [](void*, void* l, u32 a) -> u32 { return At<u32(__thiscall*)(void*, u32)>(0x426850)(l, a); };
+    d.call00987730 = [](void*, u32 a, void* v, void* p, u32 b, u32 c, float f) {
+        At<void(__cdecl*)(u32, void*, void*, u32, u32, float)>(0x987730)(a, v, p, b, c, f); };
+    d.call009EBFF0 = [](void*, void* o, u32 a, u32 b) -> void* { return At<void*(__thiscall*)(void*, u32, u32)>(0x9EBFF0)(o, a, b); };
+    d.call00426910 = [](void*, void* o, u32 a, u32 b) -> std::uint8_t { return At<std::uint8_t(__thiscall*)(void*, u32, u32)>(0x426910)(o, a, b); };
+    d.call0089C780 = [](void*, void* p) -> std::uint8_t { return At<std::uint8_t(__thiscall*)(void*)>(0x89C780)(p); };
+    d.call00A4DBC0 = [](void*, void* o, float f) { At<void(__thiscall*)(void*, float)>(0xA4DBC0)(o, f); };
+    d.call00444410 = [](void*, void* p) -> std::uint8_t { return At<std::uint8_t(__thiscall*)(void*)>(0x444410)(p); };
+    d.call00445FD0 = [](void*) -> std::uint8_t { return At<std::uint8_t(__cdecl*)()>(0x445FD0)(); };
+    d.call0080E600 = [](void*, u32 a) -> std::uint8_t { return At<std::uint8_t(__cdecl*)(u32)>(0x80E600)(a); };
+    d.call00812700 = [](void*, u32 a, u32 b, u32 c, u32 e, const void* f) -> u32 {
+        return At<u32(__cdecl*)(u32, u32, u32, u32, const void*)>(0x812700)(a, b, c, e, f); };
+    d.call00810DC0 = [](void*, u32 a, u32 b, u32 c) { At<void(__cdecl*)(u32, u32, u32)>(0x810DC0)(a, b, c); };
+    d.call0080E720 = [](void*, u32 a, u32 b, float f) { At<void(__cdecl*)(u32, u32, float)>(0x80E720)(a, b, f); };
+    d.call007E6DF0 = [](void*, const void* t, void* w) { At<void(__cdecl*)(const void*, void*)>(0x7E6DF0)(t, w); };
+    d.call00811200 = [](void*, u32 a, u32 b, void* w) { At<void(__cdecl*)(u32, u32, void*)>(0x811200)(a, b, w); };
+    d.call0080E620 = [](void*, u32 a, u32 b) { At<void(__cdecl*)(u32, u32)>(0x80E620)(a, b); };
+    return d;
+}
+
+game::PlayerPedScanDependencies MakeScanDependencies() {
+    game::PlayerPedScanDependencies d = {};
+    d.g00D50960 = static_cast<const float*>(Map(0xD50960));
+    d.g00D5A154 = static_cast<const float*>(Map(0xD5A154));
+    d.g00DECD60 = static_cast<const float*>(Map(0xDECD60));
+    d.g011DDE74 = static_cast<const std::uint32_t*>(Map(0x11DDE74));
+    d.call0081CA00 = [](void*, const float* p, float r, u32 a, std::int32_t* n, u32 l, void** e, u32 b, u32 c, u32 f, u32 g, u32 h) {
+        At<void(__cdecl*)(const float*, float, u32, std::int32_t*, u32, void**, u32, u32, u32, u32, u32)>(0x81CA00)(p, r, a, n, l, e, b, c, f, g, h); };
+    d.call00A26FC0 = [](void*, void* e) -> void* { return At<void*(__cdecl*)(void*)>(0xA26FC0)(e); };
+    return d;
+}
+
 game::PlayerPedInfoFlagDependencies MakeInfoFlagDependencies() {
     return { nullptr, [](void*, void* p, u32 a, u32 b, u32 c) { At<void(__thiscall*)(void*, u32, u32, u32)>(0x9BF0D0)(p, a, b, c); } };
 }

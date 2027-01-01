@@ -74,6 +74,7 @@
     <ClCompile Include="..\source\hooks\ReplacementDetoursPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\hooks\ReplacementStartup.cpp" />
     <ClCompile Include="..\source\core\X87.cpp"><EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet></ClCompile>
+    <ClCompile Include="..\source\core\X87Compare.cpp"><Optimization>MaxSpeed</Optimization><EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet></ClCompile>
     <ClCompile Include="..\source\game\scene\CDynamicEntity.cpp" />
     <ClCompile Include="..\source\game\Peds\CPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\game\Peds\CPlayerPed.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>

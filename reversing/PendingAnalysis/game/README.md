@@ -10,4 +10,4 @@ El banco usa memoria aislada de 4.096 bytes y 64 valores distintos por destino. 
 
 `run.ps1` guarda el reporte, registro y hashes de la ejecución en `evidence`. El resultado efectivo debe consultarse en `runtime-summary.json`: generar los candidatos no demuestra que la prueba haya pasado. Las entradas complejas permanecen deshabilitadas y conservan una razón explícita de investigación pendiente.
 
-**Aviso al regenerar:** `prepare_probe.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.
+**Regeneración desactivada:** `prepare_probe.py` está desactivado: termina con un aviso sin escribir nada, porque sobrescribiría fuentes ya separadas en `.h`/`.cpp`. Las sondas se mantienen en `source/hooks`.

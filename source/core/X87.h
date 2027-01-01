@@ -25,4 +25,7 @@ void MultiplyInto(const float& left, const float& right, float& stored);
 double MultiplyWide(double left, const float& right);
 // FSTP of an ST0 value to a single, under the current rounding control.
 void NarrowInto(double value, float& stored);
+// FILD of value as signed, FADD 2^32 when its top bit is set (unsigned conversion
+// under the current precision control), FMUL right, FSTP to stored.
+void UnsignedMultiplyInto(std::uint32_t value, const float& right, float& stored);
 }

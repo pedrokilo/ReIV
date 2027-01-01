@@ -1,0 +1,95 @@
+# Banco de la segunda tanda de rutinas no virtuales (check-routines.cpp): 8 cuerpos
+# originales contra CPed.cpp/CPlayerPed.cpp, y una mutación de la fuente por función,
+# que debe fallar. No lanza el juego ni escribe en su carpeta.
+param([string]$GameExe = 'D:\GTA IV\Grand Theft Auto IV - copia\GTAIV.exe')
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+Set-Location $repoRoot
+$canonical = 'ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c'
+if ((Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash.ToLower() -ne $canonical) { throw 'EXE distinto del canónico' }
+$vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+$tool = (Get-ChildItem "$vs/VC/Tools/MSVC" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$root = 'C:/Program Files (x86)/Windows Kits/10'
+$sdk = (Get-ChildItem "$root/Include" -Directory | Sort-Object Name -Descending | Select-Object -First 1).Name
+$env:INCLUDE = "$tool/include;$root/Include/$sdk/ucrt;$root/Include/$sdk/shared;$root/Include/$sdk/um"
+$env:LIB = "$tool/lib/x86;$root/Lib/$sdk/ucrt/x86;$root/Lib/$sdk/um/x86"
+$env:PATH = "$tool/bin/Hostx64/x86;$env:PATH"
+
+$out = 'build/checks/routines'
+New-Item -ItemType Directory -Force "$out/obj", "$out/mutant" | Out-Null
+$ped = 'source/game/Peds/CPed.cpp'
+$player = 'source/game/Peds/CPlayerPed.cpp'
+$others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
+    'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp',
+    'source/game/renderer/DrawLists/CBaseDC.cpp', 'source/game/renderer/DrawLists/CDrawRectDC.cpp',
+    'source/game/renderer/DrawLists/CDrawSpriteDC.cpp', 'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp')
+cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
+if ($LASTEXITCODE) { throw 'X87' }
+$log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1
+if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compila' }
+$log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source /I reversing/CPlayerPed /I reversing/CPed reversing/CPed/check-routines.cpp "/Fo$out/obj/check-routines.obj" 2>&1
+if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compila el banco' }
+
+function New-Bank($exe, $replaced, $object) {
+    $objects = Get-ChildItem "$out/obj/*.obj" | Where-Object Name -ne $replaced | ForEach-Object FullName
+    if ($object) { $objects = @($objects) + $object }
+    $log = link /nologo /OUT:$exe @objects 2>&1
+    if ($LASTEXITCODE) { $log | Select-Object -First 10; throw "No enlaza $exe" }
+}
+New-Bank "$out/check-routines.exe" '' $null
+$output = & "$out/check-routines.exe" $GameExe
+if ($LASTEXITCODE) { $output; throw 'El banco falló' }
+$comparisons = [int]([regex]::Match(($output -join "`n"), 'PASS comparisons=(\d+)').Groups[1].Value)
+$bodies = [ordered]@{}
+foreach ($line in $output) {
+    if ($line -match '^body (\S+) va=(0x[0-9a-f]+) cases=(\d+)') { $bodies[$matches[1]] = [ordered]@{ va = $matches[2]; cases = [int]$matches[3] } }
+}
+$output | Select-Object -Last 2
+
+# función = archivo, texto original, texto mutado (primera aparición).
+$mutations = [ordered]@{
+    UpdateFloatD38 = $ped, 'time + 0x32', 'time + 0x31'
+    ApplyScaledVectorA90 = $ped, '(Field(PointerAt(object, 0xA90), 0x50) >> 6) & 1', '(Field(PointerAt(object, 0xA90), 0x50) >> 5) & 1'
+    SetState264 = $ped, 'SetField(object, 0xE50, 0);', 'SetField(object, 0xE54, 0);'
+    CopyMatrix = $ped, 'return ByteAt(object, 0x29F) & 1;', 'return ByteAt(object, 0x29F) & 2;'
+    UpdateStateB90 = $ped, '== 0x390', '== 0x391'
+    UpdateVectorBE0 = $ped, '? 0x45 : 0x46', '? 0x46 : 0x45'
+    UpdateHandle7A8 = $ped, '(time / 500) & 1', '(time / 501) & 1'
+    ScanNearbyEntries = $player, 'delay = 0x1388;', 'delay = 0x1389;'
+}
+$detected = [ordered]@{}
+$failed = @()
+foreach ($name in $mutations.Keys) {
+    $file, $from, $to = $mutations[$name]
+    $text = Get-Content -LiteralPath $file -Raw
+    $mark = if ($file -eq $ped) { $text.IndexOf('// Routines (non-virtual, second group)') } else { $text.IndexOf('// NearbyScan') }
+    if ($mark -lt 0) { throw 'Sin marca de sección' }
+    $at = $text.IndexOf($from, $mark)
+    if ($at -lt 0) { throw "Mutación sin texto: $name" }
+    $base = Split-Path $file -Leaf
+    Set-Content -LiteralPath "$out/mutant/$base" -Value ($text.Remove($at, $from.Length).Insert($at, $to)) -NoNewline
+    $object = "$out/mutant/$([IO.Path]::GetFileNameWithoutExtension($base)).obj"
+    $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source "$out/mutant/$base" "/Fo$object" 2>&1
+    if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 5; throw "No compila la mutación $name" }
+    New-Bank "$out/mutant/mutant.exe" ([IO.Path]::GetFileName($object)) $object
+    $result = & "$out/mutant/mutant.exe" $GameExe $name
+    $caught = $LASTEXITCODE -ne 0 -and [bool]($result -match "^FAIL direct \S+\.$name ")
+    $detected[$name] = $caught
+    if (!$caught) { $failed += $name }
+}
+"mutaciones detectadas: $(@($detected.Values | Where-Object { $_ }).Count)/$($mutations.Count)"
+if ($failed) { throw "Mutaciones no detectadas: $($failed -join ', ')" }
+
+$hashes = [ordered]@{}
+foreach ($file in 'source/game/Peds/CPed.h', 'source/game/Peds/CPed.cpp', 'source/game/Peds/CPlayerPed.h', 'source/game/Peds/CPlayerPed.cpp',
+    'source/core/X87.h', 'source/core/X87.cpp', 'source/hooks/ReplacementDepsPed.cpp', 'reversing/CPed/check-routines.cpp') {
+    $hashes[$file] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
+}
+$report = [ordered]@{
+    schema = 1; passed = $true; exe_sha256 = $canonical; comparisons = $comparisons; failures = 0; runtime_checked = $false
+    scope = 'Isolated Win32 bank: 8 complete original bodies of non-virtual CPed routines and CPlayerPed 0x9BFAF0, run in place in a private mapping of GTAIV.exe with only their callees replaced by deterministic stubs (some write to the object and globals to check re-reads); same production dependency bindings as the hooks. Whole synthetic arena and globals, call trace, return value in AL, access violations, x87 status and MXCSR under varied MXCSR and x87 precision/rounding control. Allowed differences, explicit in the stubs: bytes the original never computes (fourth vector components, input content of callee outputs, buffers not filled) are not compared, and caller locals are compared by content, not address. Synthetic objects; no gameplay validation.'
+    source_sha256 = $hashes; bodies = $bodies; mutations = $detected
+}
+New-Item -ItemType Directory -Force "$PSScriptRoot/evidence" | Out-Null
+$report | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$PSScriptRoot/evidence/routines-validation.json" -Encoding utf8
+"PASS comparisons=$comparisons"

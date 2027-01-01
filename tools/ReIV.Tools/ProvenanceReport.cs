@@ -32,6 +32,7 @@ namespace ReIV.Tools
             public bool Counted { get { return !Candidate || Kind == "codigo" || Kind == "retorno_vacio"; } }
             public List<string> Owners = new List<string>();
             public List<string> Names = new List<string>();
+            public string Verdict = "", OwnerCandidate = "", OwnerConfidence = "", NameCandidate = "", Scope = "";
         }
 
         /// <summary>Procedencia segun el espacio de nombres del propietario.</summary>
@@ -110,6 +111,17 @@ namespace ReIV.Tools
                 entries[e.Va] = e;
             }
 
+            var merged = CatalogMerge.Load(memory);
+            foreach (var e in entries.Values)
+            {
+                CatalogMerge.Info info;
+                if (merged.TryGetValue(e.Va, out info))
+                {
+                    e.Verdict = info.Verdict; e.OwnerCandidate = info.Owner; e.OwnerConfidence = info.Confidence; e.NameCandidate = info.Name;
+                }
+                e.Scope = CatalogMerge.Scope(info, reconstructed.ContainsKey(e.Va - Repo.ImageBase), e.Counted);
+            }
+
             WriteFunctionClassification(root, entries);
             WriteDependencyProvenance(root, sections, owners, names, reconstructed, entries);
         }
@@ -161,11 +173,11 @@ namespace ReIV.Tools
             var memory = Path.Combine(root, "docs", "MemoryMap");
             var ordered = entries.Values.OrderBy(e => e.Va).ToList();
             Csv.Write(Path.Combine(memory, "function_classification.csv"),
-                new[] { "va", "rva", "section", "kind", "body_bytes", "provenance", "basis", "status", "owners", "reference_names", "source", "entry_status", "strength", "counted" },
+                new[] { "va", "rva", "section", "kind", "body_bytes", "provenance", "basis", "status", "owners", "reference_names", "source", "entry_status", "strength", "counted", "verdict", "owner_candidate", "owner_confidence", "name_candidate", "scope" },
                 ordered.Select(e => (IList<string>)new[]
                 {
                     "0x" + e.Va.ToString("x8"), "0x" + (e.Va - Repo.ImageBase).ToString("x8"), e.Section, e.Kind, e.BodyBytes.ToString(),
-                    e.Provenance, e.Basis, e.Status, Cap(e.Owners, 8), Cap(e.Names, 6), e.Source, e.Evidence, e.Strength, e.Counted ? "1" : "0"
+                    e.Provenance, e.Basis, e.Status, Cap(e.Owners, 8), Cap(e.Names, 6), e.Source, e.Evidence, e.Strength, e.Counted ? "1" : "0", e.Verdict, e.OwnerCandidate, e.OwnerConfidence, e.NameCandidate, e.Scope
                 }));
 
             var all = ordered;
@@ -186,6 +198,15 @@ namespace ReIV.Tools
             sb.AppendLine("- **Estado de reversión**, en este orden: **Completamente revertidas** (reconstruida y con prueba aprobada), **Parcialmente revertidas** (reconstruida sin prueba aprobada), **Sin revertir** (procedencia identificada, sin reconstrucción) y **Desconocido** (sin procedencia).");
             sb.AppendLine("- Una entrada de código no es una función demostrada; los límites son los detectados por Ghidra, los destinos de vtables y el recorrido estático de `ReIV.Tools gaps`.");
             sb.AppendLine("- Las **candidatas estáticas** (`static_entry_candidate`) están **sin validar**. Las que son código generado (thunks y fragmentos o manejadores de excepciones) figuran en el CSV con `counted=0` y **no** entran en las tablas de estado y procedencia.");
+            sb.AppendLine();
+            sb.AppendLine("## Alcance: qué se reconstruye");
+            sb.AppendLine();
+            sb.AppendLine("La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalog_review.csv](catalog_review.csv), [ProvenanceClasses.csv](ProvenanceClasses.csv) y [thirdparty_ranges.csv](thirdparty_ranges.csv). Solo excluye lo identificado con evidencia; `owner_candidate` y `name_candidate` son candidatos, no validados. Las tablas siguientes a esta no aplican la exclusión.");
+            sb.AppendLine();
+            sb.AppendLine("| Alcance | Entradas |");
+            sb.AppendLine("| --- | ---: |");
+            foreach (var g in all.GroupBy(e => e.Scope).OrderByDescending(g => g.Count()))
+                sb.AppendLine("| `" + g.Key + "` | " + g.Count().ToString("N0") + " |");
             sb.AppendLine();
             sb.AppendLine("## Origen de las entradas");
             sb.AppendLine();

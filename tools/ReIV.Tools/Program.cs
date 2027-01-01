@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 
 namespace ReIV.Tools
 {
@@ -15,10 +16,38 @@ namespace ReIV.Tools
     ///   drawrect    banco aislado de CDrawRectDC contra el EXE canonico y registro en el catalogo
     ///   drawsprite  banco aislado de CDrawSpriteDC contra el EXE canonico y registro en el catalogo
     ///   inventory   inventario estatico de CPed/CPlayerPed (argumentos: ruta de capstone.dll x64 [EXE] [carpeta de salida])
+    ///   catalog     valida las candidatas del catalogo, clases y nombres (catalog_validation.csv)
+    ///   review      revisa las candidatas «probable» (catalog_review.csv)
+    ///   layouts     contrasta los layouts de los SDK con el EXE (Layouts.md)
+    ///   fields      campos de la jerarquia de CPed (fields_cped.csv)
+    ///   analysis    puntua clases candidatas a reconstruir (ClassAnalysis.md)
+    ///               (estos cinco: &lt;capstone.dll x64&gt; [GTAIV.exe] [carpeta de salida])
     ///   all         ejecuta provenance y progress (por defecto)
     /// </summary>
     public static class Program
     {
+        /// <summary>Analisis estaticos que necesitan capstone: &lt;capstone.dll x64&gt; [GTAIV.exe] [carpeta de salida].</summary>
+        static int Analyze(string root, string command, string[] args)
+        {
+            if (args.Length < 2)
+            {
+                Console.Error.WriteLine("Uso: ReIV.Tools " + command + " <capstone.dll x64> [GTAIV.exe] [salida]");
+                return 2;
+            }
+            var capstone = Path.GetFullPath(args[1]);
+            var exe = Path.GetFullPath(args.Length > 2 ? args[2] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"));
+            var output = args.Length > 3 ? Path.GetFullPath(args[3]) : Path.Combine(root, "docs", "MemoryMap");
+            Directory.CreateDirectory(output);
+            switch (command)
+            {
+                case "catalog": return CatalogValidation.Run(root, exe, capstone, output);
+                case "review": return CatalogReview.Run(root, exe, capstone, output);
+                case "layouts": return ClassLayouts.Run(root, exe, capstone, output);
+                case "fields": return ClassFields.Main(new[] { root, exe, capstone, output }.Concat(args.Skip(4)).ToArray());
+                default: return ClassAnalysis.Main(new[] { root, exe, capstone, output });
+            }
+        }
+
         public static int Main(string[] args)
         {
             try
@@ -55,6 +84,12 @@ namespace ReIV.Tools
                         ProvenanceClasses.Run(root, args.Length > 2 ? args[2] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"),
                             Path.GetFullPath(args[1]), Path.Combine(root, "docs", "MemoryMap"));
                         break;
+                    case "catalog":
+                    case "review":
+                    case "layouts":
+                    case "fields":
+                    case "analysis":
+                        return Analyze(root, command, args);
                     case "drawrect":
                         return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawRectBank.Spec);
                     case "drawsprite":
@@ -64,7 +99,7 @@ namespace ReIV.Tools
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|classes|drawrect|drawsprite]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|classes|catalog|review|layouts|fields|analysis|drawrect|drawsprite]");
                         return 2;
                 }
                 return 0;

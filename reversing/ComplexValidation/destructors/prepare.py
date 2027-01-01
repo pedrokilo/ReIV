@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ que ya estan convertidos a C++.
+raise SystemExit('Desactivado: sobrescribiria source/ (ya convertido a C++). No se ha escrito nada.')
 """Exact 41-byte deleting-destructor body; tests ONLY flags bit0 clear."""
 import csv,hashlib,json,struct
 from pathlib import Path

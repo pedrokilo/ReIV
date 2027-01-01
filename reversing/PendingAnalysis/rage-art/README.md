@@ -4,6 +4,6 @@ Every pending destination in these roots is represented in `evidence/inventory.j
 
 `fixture-scope.json` recognizes exact finite scalar bodies and bit copies confined to 4096-byte isolated objects or synthetic stack arguments. Globals, TLS, pointer chasing, unknown registers, branches and calls are excluded. LEA outside the object computes an address only, never dereferences it. Pure bodies are called with synthetic x86 aliases matching exact RET stack cleanup. Only defined EAX return bits (or FLDZ) and complete object mutations are checked; EDX returns and original class ABI are not established. All classes remain unreconstructed and disabled.
 
-Run prepare.py, compile the probe, then run.ps1. Static candidates are not runtime validation. The runner preserves marker/report state and uses the protected game baseline runner. Only passed summaries can support registration.
+Compile the existing probe, then run.ps1. Static candidates are not runtime validation. The runner preserves marker/report state and uses the protected game baseline runner. Only passed summaries can support registration.
 
-**Aviso al regenerar:** `prepare.py` escribe las sondas como un solo header y es anterior a la separación actual en `.h`/`.cpp` de `source/hooks`. Ejecutarlo sobrescribe el header y puede duplicar cuerpos del `.cpp`; después hay que volver a separarlo (`ReIV.Tools split <header>`), repetir las pruebas y vincular la evidencia.
+**Regeneración desactivada:** `prepare.py` está desactivado: termina con un aviso sin escribir nada, porque sobrescribiría fuentes ya separadas en `.h`/`.cpp`. Las sondas se mantienen en `source/hooks`.

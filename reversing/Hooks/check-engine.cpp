@@ -312,7 +312,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 154 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 162 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());
@@ -328,7 +328,7 @@ int main(int count, char** argument) {
     Configure("CPed.GetField7C4 = shadow ; comentario\n# otro\nCPed=replace\nNada=off\nCPed.No=off\nbasura\n", errors);
     unsigned replaced = 0, shadowed = 0;
     for (const Site* s : Sites()) { replaced += s->requested == Mode::Replace; shadowed += s->requested == Mode::Shadow; }
-    Check(replaced == 97 && shadowed == 1 && errors.size() == 3, *Sites()[0], "configuraciÃ³n");
+    Check(replaced == 104 && shadowed == 1 && errors.size() == 3, *Sites()[0], "configuraciÃ³n");
     Configure("", errors);
     for (const Site* s : Sites()) Check(s->requested == Mode::Off && s->mode == Mode::Off, *s, "sin configuraciÃ³n no es off");
 

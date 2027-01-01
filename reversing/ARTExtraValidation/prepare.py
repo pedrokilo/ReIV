@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ mantenidos a mano.
+raise SystemExit('Desactivado: sobrescribiria source/. No se ha escrito nada.')
 """Complete ART bit accessors/local writes; synthetic buffers, no class ABI claim."""
 import csv, hashlib, json, pathlib, struct
 ROOT=pathlib.Path(__file__).resolve().parents[2]

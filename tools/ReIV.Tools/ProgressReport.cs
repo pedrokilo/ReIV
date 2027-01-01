@@ -99,6 +99,11 @@ namespace ReIV.Tools
             }
 
             // Una clase solo es "completamente revertida" si figura con inventario exhaustivo y todo lo conocido esta reconstruido.
+            // Las clases de librerias de terceros y de la biblioteca estandar (por su espacio de nombres RTTI) no se cuentan.
+            var excludedClasses = classes.Values.Where(c => c.Reconstructed.Count == 0 && ForeignClass(c.Name)).ToList();
+            foreach (var c in excludedClasses) classes.Remove(c.Name);
+            var scope = ReadScope(memory);
+
             var exhaustive = new HashSet<string>(StringComparer.Ordinal);
             var exhaustivePath = Path.Combine(root, "reversing", "HookRegistry", "exhaustive-classes.txt");
             if (File.Exists(exhaustivePath))
@@ -144,6 +149,27 @@ namespace ReIV.Tools
             line("");
             line("> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** " + DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " UTC por `tools/ReIV.Tools`");
             line("");
+            line("## Cuántas funciones hay que reconstruir");
+            line("");
+            line("**" + N(scope.Total) + " funciones** (entradas de código del EXE que quedan tras quitar lo identificado que no se reconstruye; RAGE es motor del juego y cuenta).");
+            line("");
+            line("| Medida | Cantidad |");
+            line("| --- | ---: |");
+            line("| Hay que reconstruir (total) | **" + N(scope.Total) + "** |");
+            line("| Ya reconstruidas | " + N(scope.Reconstructed) + " · " + Pct(scope.Reconstructed, scope.Total) + " |");
+            line("| Pendientes | " + N(scope.Total - scope.Reconstructed) + " |");
+            line("| Con clase asignada (del total) | " + N(scope.WithClass) + " · " + Pct(scope.WithClass, scope.Total) + " |");
+            line("| De ellas, solo con asignación candidata de confianza baja | " + N(scope.LowOnly) + " |");
+            line("| Sin clase asignada | " + N(scope.Total - scope.WithClass) + " |");
+            line("");
+            line("**No se reconstruye (" + N(scope.Excluded.Values.Sum()) + " de " + N(scope.Total + scope.Excluded.Values.Sum()) + " entradas):** CRT " + N(scope.Count(CatalogMerge.Crt)) +
+                " · generado por el compilador " + N(scope.Count(CatalogMerge.Generated)) + " · librerías de terceros " + N(scope.Count(CatalogMerge.ThirdParty)) +
+                " · no son una función (rechazadas) " + N(scope.Count(CatalogMerge.NotFunction)) + ".");
+            line("");
+            line("- El total es una cota superior: lo no identificado cuenta, incluidas las candidatas «probable» y las helper. Solo se quita lo identificado con evidencia ([ProvenanceClasses](MemoryMap/ProvenanceClasses.md), [terceros](MemoryMap/ThirdParty.md), [validación](MemoryMap/CatalogValidation.md), [revisión](MemoryMap/CatalogReview.md)).");
+            line("- La clase asignada combina RTTI/vtables, referencias y [catalog_validation.csv](MemoryMap/catalog_validation.csv); las asignaciones de este último son candidatas, no validadas.");
+            line("- `thirdparty_ranges.csv` no tiene todavía una herramienta que lo regenere.");
+            line("");
             line("## Objetivo y dimensiones de progreso");
             line("");
             line("Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una dirección o llamar al original acredita ese alcance de prueba; no cuenta como código revertido.");
@@ -154,7 +180,8 @@ namespace ReIV.Tools
             line("| --- | --- | --- |");
             line("| Clases completamente revertidas | `" + Bar(complete.Count, totalClasses) + "` | " + N(complete.Count) + "/" + N(totalClasses) + " · " + Pct(complete.Count, totalClasses) + " |");
             line("| Clases parcialmente revertidas | `" + Bar(partial.Count, totalClasses) + "` | " + N(partial.Count) + "/" + N(totalClasses) + " · " + Pct(partial.Count, totalClasses) + " |");
-            line("| Funciones reconstruidas | `" + Bar(reversedEntries, entries) + "` | " + N(reversedEntries) + "/" + N(entries) + " · " + Pct(reversedEntries, entries) + " |");
+            line("| Funciones reconstruidas (sobre las que hay que reconstruir) | `" + Bar(scope.Reconstructed, scope.Total) + "` | " + N(scope.Reconstructed) + "/" + N(scope.Total) + " · " + Pct(scope.Reconstructed, scope.Total) + " |");
+            line("| Entradas del catálogo de clases reconstruidas | `" + Bar(reversedEntries, entries) + "` | " + N(reversedEntries) + "/" + N(entries) + " · " + Pct(reversedEntries, entries) + " |");
             line("| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `" + Bar(validatedEntries, reversedEntries) + "` | " + N(validatedEntries) + "/" + N(reversedEntries) + " · " + Pct(validatedEntries, reversedEntries) + " |");
             line("| Entradas cuya fuente coincide con su evidencia | `" + Bar(matching, entries) + "` | " + N(matching) + "/" + N(entries) + " · " + Pct(matching, entries) + " |");
             line("");
@@ -164,7 +191,7 @@ namespace ReIV.Tools
             line("");
             line("| Dimensión | Estado actual | Qué hay que hacer |");
             line("| --- | --- | --- |");
-            line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas (" + N(candidates) + " candidatas estáticas sin validar); " + N(unidentified) + " sin procedencia identificada | Separar CRT, código generado y helpers dentro de las entradas sin procedencia (exige desensamblado). [Detalle](MemoryMap/FunctionClassification.md) |");
+            line("| Clasificación de funciones por procedencia | " + N(classifiedFunctions) + " entradas de código clasificadas (" + N(candidates) + " candidatas estáticas sin validar); " + N(unidentified) + " sin procedencia identificada | Identificar más entradas sin procedencia; lo ya identificado que no se reconstruye se resta arriba. [Detalle](MemoryMap/FunctionClassification.md) |");
             line("| Dependencias de funciones originales eliminadas | " + N(dependencyCount) + " direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |");
             int asmBlocks = 0, nakedFunctions = 0, asmFiles = 0;
             foreach (var r in Csv.Read(Path.Combine(root, "docs", "source_audit.csv")))
@@ -184,6 +211,8 @@ namespace ReIV.Tools
             line("| " + Pct(complete.Count, totalClasses) + " | " + Pct(partial.Count, totalClasses) + " | " + Pct(unreversed.Count, totalClasses) + " | " + Pct(unknown.Count, totalClasses) + " |");
             line("");
             line("Reconstrucción por clases: " + N(complete.Count) + " completamente revertidas, " + N(partial.Count) + " parcialmente revertidas, " + N(unreversed.Count) + " sin revertir y " + N(unknown.Count) + " de procedencia desconocida, de " + N(totalClasses) + ".");
+            line("");
+            line("No se reconstruye: " + N(excludedClasses.Count) + " clases de librerías de terceros (`ART::`, `NMutils::`) o de la biblioteca estándar (`std::`, `type_info`), fuera de estas cifras.");
             line("");
             line("**Ir a:** [Completamente revertidas](#completas) · [Parcialmente revertidas](#parciales) · [Sin revertir](#sin-revertir) · [Desconocido](#desconocido) · [Cómo leer y actualizar](#metodo)");
             line("");
@@ -235,6 +264,40 @@ namespace ReIV.Tools
 
             Repo.WriteText(Path.Combine(root, "docs", "ReversedClasses.md"), sb.ToString());
             Console.WriteLine("ReversedClasses: completas " + complete.Count + ", parciales " + partial.Count + ", sin revertir " + unreversed.Count + ", desconocido " + unknown.Count + " de " + totalClasses);
+        }
+
+        static bool ForeignClass(string name)
+        {
+            return name.StartsWith("ART::", StringComparison.Ordinal) || name.StartsWith("NMutils::", StringComparison.Ordinal)
+                || name.StartsWith("std::", StringComparison.Ordinal) || name == "type_info";
+        }
+
+        sealed class ScopeCounts
+        {
+            public int Total, Reconstructed, WithClass, LowOnly;
+            public Dictionary<string, int> Excluded = new Dictionary<string, int>(StringComparer.Ordinal);
+            public int Count(string kind) { int n; return Excluded.TryGetValue(kind, out n) ? n : 0; }
+        }
+
+        /// <summary>Cuenta por la columna `scope` de function_classification.csv (la escribe `provenance`).</summary>
+        static ScopeCounts ReadScope(string memory)
+        {
+            var result = new ScopeCounts();
+            foreach (var r in Csv.Read(Path.Combine(memory, "function_classification.csv")))
+            {
+                var kind = r.Get("scope");
+                if (kind.Length == 0) throw new InvalidOperationException("function_classification.csv sin columna scope: ejecute primero `provenance`.");
+                if (kind != CatalogMerge.Rebuild) { result.Excluded[kind] = result.Count(kind) + 1; continue; }
+                result.Total++;
+                if (r.Get("status") == "Completamente revertidas" || r.Get("status") == "Parcialmente revertidas") result.Reconstructed++;
+                if (r.Get("owners").Length > 0) result.WithClass++;
+                else if (r.Get("owner_candidate").Length > 0)
+                {
+                    result.WithClass++;
+                    if (r.Get("owner_confidence") == "baja") result.LowOnly++;
+                }
+            }
+            return result;
         }
 
         static string Cell(ClassInfo c)

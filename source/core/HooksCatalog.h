@@ -16141,5 +16141,13 @@ inline constexpr CatalogEntry catalog[] = {
     {"CPed", "ApplyHeadingAB0", 0x004A28B0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/methods-validation.json"},
     {"CPlayerPed", "SetInfoFlag200", 0x005BFCC0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/methods-validation.json"},
     {"CPlayerPed", "SetInfoFlag400", 0x005BFD20u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/methods-validation.json"},
+    {"CPed", "UpdateFloatD38", 0x004A0720u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "ApplyScaledVectorA90", 0x0049D270u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "SetState264", 0x004AC9D0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "CopyMatrix", 0x004A4D00u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "UpdateStateB90", 0x004A08A0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "UpdateVectorBE0", 0x0049FE30u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPed", "UpdateHandle7A8", 0x00046970u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
+    {"CPlayerPed", "ScanNearbyEntries", 0x005BFAF0u, true, true, "isolated_reconstruction_comparison", "reversing/CPed/evidence/routines-validation.json"},
 };
 }

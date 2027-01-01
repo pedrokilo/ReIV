@@ -10,7 +10,7 @@ $additionalSources=[ordered]@{}
 Get-ChildItem -Path (Join-Path (Join-Path $repoRoot 'source/game/Peds') '*') -Include 'CPlayerPed.h','CPlayerPed.cpp' | ForEach-Object {
     $additionalSources[('source/game/Peds/'+$_.Name)]=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
 }
-foreach($name in 'X87.h','X87.cpp'){$additionalSources['source/core/'+$name]=(Get-FileHash -LiteralPath (Join-Path $repoRoot ('source/core/'+$name)) -Algorithm SHA256).Hash.ToLower()}
+foreach($name in 'X87.h','X87.cpp','X87Compare.h','X87Compare.cpp'){$additionalSources['source/core/'+$name]=(Get-FileHash -LiteralPath (Join-Path $repoRoot ('source/core/'+$name)) -Algorithm SHA256).Hash.ToLower()}
 $started=Get-Date
 $marker=Join-Path $GameDirectory 'ReIV.player-ped-test'
 $report=Join-Path $GameDirectory 'ReIV-CPlayerPed.json'

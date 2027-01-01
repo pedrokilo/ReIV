@@ -61,4 +61,10 @@ La capa `core/OriginalCall.h/.cpp` resuelve RVA para el EXE canónico con compro
 
 Como en ReSA, cada clase o módulo con código tiene su `.h` (declaraciones) y su `.cpp` (cuerpos) en la misma carpeta. Los tipos RTTI generados no tienen código y no necesitan `.cpp` hasta que se reconstruyen. Los headers de solo datos (`HooksCatalog.h`, `PendingHook.h`, tablas `*Bindings.h`) no llevan cuerpos de función. Excepciones: `core/ReIV.cpp` es el punto de entrada y las sondas que usan el IV-SDK se compilan dentro de esa unidad. Estado actual en [SourceAudit.md](../docs/SourceAudit.md), generado con `tools/ReIV.Tools audit`; `ReIV.Tools split <header>` mueve los cuerpos de un header a su `.cpp`.
 
-**Objetivo de lenguaje:** todo `source/` debe estar escrito en C++ y no en ensamblador. A 31 de diciembre de 2026, según [SourceAudit.md](../docs/SourceAudit.md), queda un archivo con ensamblador en línea (`game/Peds/CPlayerPed.h`), pendiente de migrar.
+**Objetivo de lenguaje:** todo `source/` debe estar escrito en C++ y no en ensamblador. A 31 de diciembre de 2026, según [SourceAudit.md](../docs/SourceAudit.md), no queda ningún archivo con ensamblador en línea.
+
+## Compilación y estado
+
+`source/` se compila con MSBuild (`cmake/ReIV.vcxproj`, lista única de fuentes) o con CMake, que la lee de ahí ([Build.md](../docs/Build.md)); la versión de CMake no se ha probado en el juego. Las sustituciones de `hooks/` están apagadas por defecto y nunca se han probado jugando ([Hooks.md](../docs/Hooks.md)).
+
+Lo siguiente: clases pequeñas de [ClassAnalysis](../docs/MemoryMap/ClassAnalysis.md), bases de RAGE, los 18 métodos pendientes de `CPed`, nombres de campos ([Layouts](../docs/MemoryMap/Layouts.md), [Fields_CPed](../docs/MemoryMap/Fields_CPed.md)) y prueba en `shadow`. Detalle en el [README principal](../README.md#siguientes-pasos).

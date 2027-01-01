@@ -4,7 +4,7 @@ La vtable conocida contiene **82 slots** y **77 destinos distintos**. Frente a C
 
 Se recuperó pseudocódigo previo para 71 slots. Se incluye íntegro en `evidence/method-inventory.json`; las entradas restantes conservan sus bytes iniciales para localizar sus cuerpos completos. El pseudocódigo y las primeras 48 posiciones de bytes no constituyen una reconstrucción validada.
 
-Estado actual (31 de diciembre de 2026): 101 de 101 destinos conocidos reconstruidos, incluidos los heredados de CPed, con pruebas acotadas; los complejos conservan dependencias explícitas. La clase no está completa (no virtuales pendientes). Ver [README.md](README.md). La tabla siguiente conserva el estado inicial del descubrimiento, no el estado actual de validación.
+Estado actual (31 de diciembre de 2026): 104 de 104 destinos conocidos reconstruidos, incluidos los heredados de CPed, con pruebas acotadas; los complejos conservan dependencias explícitas. La clase no está completa (no virtuales pendientes). Ver [README.md](README.md). La tabla siguiente conserva el estado inicial del descubrimiento, no el estado actual de validación.
 
 | Slot | Dirección | Dependencias directas candidatas | Estado de inventario |
 | --- | --- | --- | --- |

@@ -51,7 +51,7 @@ $banks = [ordered]@{
     constructor = '447610:89E5A0'; nonvirtual = ''; initialization = ''; modelreset = '8A92C0:8A07E0'
     referenceclear = ''; relatedflags = ''; accumulation = 'D81948:D81950'; extrafields = ''
     statehelpers = 'D50398:F1D9D8'; protected = ''; receivers = ''; drawrect = 'F1023C:EBE030'
-    drawsprite = '852540:852570'; methods = '11DDE74:DCEA38'
+    drawsprite = '852540:852570'; methods = '11DDE74:DCEA38'; routines = 'D50398:EBE030'
 }
 $used = @{}
 $failed = @()

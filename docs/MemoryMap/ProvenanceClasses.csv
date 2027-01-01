@@ -31419,7 +31419,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d0c8e4,0x0090c8e4,sin_identificar,,,,ningun criterio concluyente,125,ghidra_candidate
 0x00d0c961,0x0090c961,sin_identificar,,,,ningun criterio concluyente,196,ghidra_candidate
 0x00d0ca25,0x0090ca25,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,49,static_entry_candidate
-0x00d0ca56,0x0090ca56,sin_identificar,,,,ningun criterio concluyente,54,ghidra_candidate
+0x00d0ca56,0x0090ca56,crt,biblioteca_c,media,__onexit,firma COFF: 36 bytes fijos de 60; onexit.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,54,ghidra_candidate
 0x00d0ca8c,0x0090ca8c,sin_identificar,,,,ningun criterio concluyente,6,ghidra_candidate
 0x00d0ca92,0x0090ca92,crt,biblioteca_c,alta,_atexit (sin firma),forma de atexit (neg/sbb/neg/dec sobre el resultado de _onexit); recibe punteros a codigo en 628 inicializadores estaticos,23,ghidra_candidate
 0x00d0caa9,0x0090caa9,sin_identificar,,,,ningun criterio concluyente,36,ghidra_candidate
@@ -31441,7 +31441,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d0cd76,0x0090cd76,sin_identificar,,,,ningun criterio concluyente,66,ghidra_candidate
 0x00d0cdb8,0x0090cdb8,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
 0x00d0cdcf,0x0090cdcf,sin_identificar,,,,ningun criterio concluyente,41,ghidra_candidate
-0x00d0cdf8,0x0090cdf8,sin_identificar,,,,ningun criterio concluyente,65,ghidra_candidate
+0x00d0cdf8,0x0090cdf8,crt,biblioteca_c,media,_check_managed_app,firma COFF: 41 bytes fijos de 65; crt0.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,65,ghidra_candidate
 0x00d0ce39,0x0090ce39,sin_identificar,,,,ningun criterio concluyente,400,ghidra_candidate
 0x00d0cff8,0x0090cff8,sin_identificar,,,,ningun criterio concluyente,4,static_entry_candidate
 0x00d0d011,0x0090d011,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
@@ -31453,7 +31453,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d0d1f8,0x0090d1f8,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d0d1fd,0x0090d1fd,sin_identificar,,,,ningun criterio concluyente,11,ghidra_candidate
 0x00d0d208,0x0090d208,sin_identificar,,,,ningun criterio concluyente,18,ghidra_candidate
-0x00d0d21a,0x0090d21a,sin_identificar,,,,ningun criterio concluyente,34,ghidra_candidate
+0x00d0d21a,0x0090d21a,crt,biblioteca_c,media,_rand,firma COFF: 30 bytes fijos de 34; rand.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,34,ghidra_candidate
 0x00d0d23c,0x0090d23c,sin_identificar,,,,ningun criterio concluyente,351,ghidra_candidate
 0x00d0d39b,0x0090d39b,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d0d3a0,0x0090d3a0,sin_identificar,,,,ningun criterio concluyente,11,ghidra_candidate
@@ -31465,43 +31465,43 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d0d6f0,0x0090d6f0,sin_identificar,,,,ningun criterio concluyente,251,ghidra_candidate
 0x00d0d7eb,0x0090d7eb,crt,biblioteca_c,media,__Strftime | __Wcsftime | __ui64toa_s | __ui64tow_s,firma COFF: 28 bytes fijos de 32; xtoa.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
 0x00d0d80b,0x0090d80b,sin_identificar,,,,ningun criterio concluyente,119,ghidra_candidate
-0x00d0d882,0x0090d882,sin_identificar,,,,ningun criterio concluyente,113,ghidra_candidate
+0x00d0d882,0x0090d882,crt,biblioteca_c,alta,_fclose,firma COFF: 92 bytes fijos de 124; fclose.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,113,ghidra_candidate
 0x00d0d8f6,0x0090d8f6,sin_identificar,,,,ningun criterio concluyente,8,ghidra_candidate
 0x00d0d8fe,0x0090d8fe,sin_identificar,,,,ningun criterio concluyente,137,ghidra_candidate
-0x00d0d987,0x0090d987,sin_identificar,,,,ningun criterio concluyente,123,ghidra_candidate
+0x00d0d987,0x0090d987,crt,biblioteca_c,alta,_fseek,firma COFF: 101 bytes fijos de 133; fseek.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,123,ghidra_candidate
 0x00d0da02,0x0090da02,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
 0x00d0da0c,0x0090da0c,sin_identificar,,,,ningun criterio concluyente,408,ghidra_candidate
 0x00d0dba4,0x0090dba4,sin_identificar,,,,ningun criterio concluyente,189,ghidra_candidate
 0x00d0dc61,0x0090dc61,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
 0x00d0dc6b,0x0090dc6b,crt,biblioteca_c,media,__fread_nolock | _fread,firma COFF: 25 bytes fijos de 29; fread.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,29,ghidra_candidate
 0x00d0dc88,0x0090dc88,sin_identificar,,,,ningun criterio concluyente,410,ghidra_candidate
-0x00d0de22,0x0090de22,sin_identificar,,,,ningun criterio concluyente,100,ghidra_candidate
+0x00d0de22,0x0090de22,crt,biblioteca_c,alta,_ftell,firma COFF: 78 bytes fijos de 110; ftell.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,100,ghidra_candidate
 0x00d0de86,0x0090de86,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
-0x00d0dea0,0x0090dea0,sin_identificar,,,,ningun criterio concluyente,711,ghidra_candidate
+0x00d0dea0,0x0090dea0,crt,biblioteca_c,alta,_memcpy | _memmove,firma COFF: 677 bytes fijos de 869; memcpy.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,711,ghidra_candidate
 0x00d0df58,0x0090df58,sin_identificar,,,,ningun criterio concluyente,67,static_entry_candidate
 0x00d0e205,0x0090e205,sin_identificar,,,,ningun criterio concluyente,856,ghidra_candidate
 0x00d0e4d0,0x0090e4d0,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d0e4d5,0x0090e4d5,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d0e56b,0x0090e56b,sin_identificar,,,,ningun criterio concluyente,503,ghidra_candidate
 0x00d0e762,0x0090e762,sin_identificar,,,,ningun criterio concluyente,432,ghidra_candidate
-0x00d0e912,0x0090e912,sin_identificar,,,,ningun criterio concluyente,70,ghidra_candidate
+0x00d0e912,0x0090e912,crt,biblioteca_c,media,___tzset,firma COFF: 43 bytes fijos de 79; tzset.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,70,ghidra_candidate
 0x00d0e958,0x0090e958,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d0e961,0x0090e961,crt,biblioteca_c,media,__tzset,firma COFF: 32 bytes fijos de 56; tzset.obj (VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,47,ghidra_candidate
+0x00d0e961,0x0090e961,crt,biblioteca_c,media,__tzset,firma COFF: 32 bytes fijos de 56; tzset.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,47,ghidra_candidate
 0x00d0e990,0x0090e990,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d0e999,0x0090e999,sin_identificar,,,,ningun criterio concluyente,56,ghidra_candidate
+0x00d0e999,0x0090e999,crt,biblioteca_c,media,__isindst,firma COFF: 41 bytes fijos de 65; tzset.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,56,ghidra_candidate
 0x00d0e9d1,0x0090e9d1,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d0e9e0,0x0090e9e0,sin_identificar,,,,ningun criterio concluyente,139,ghidra_candidate
+0x00d0e9e0,0x0090e9e0,crt,biblioteca_c,alta,_strstr,firma COFF: 130 bytes fijos de 134; strstr.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,139,ghidra_candidate
 0x00d0ea66,0x0090ea66,sin_identificar,,,,ningun criterio concluyente,175,ghidra_candidate
 0x00d0eb15,0x0090eb15,sin_identificar,,,,ningun criterio concluyente,62,ghidra_candidate
 0x00d0eb53,0x0090eb53,sin_identificar,,,,ningun criterio concluyente,193,ghidra_candidate
 0x00d0ec14,0x0090ec14,sin_identificar,,,,ningun criterio concluyente,99,ghidra_candidate
 0x00d0ec77,0x0090ec77,sin_identificar,,,,ningun criterio concluyente,28,ghidra_candidate
-0x00d0eca0,0x0090eca0,crt,biblioteca_c,alta,_strncpy,firma COFF: 292 bytes fijos de 292; strncpy.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,292,ghidra_candidate
+0x00d0eca0,0x0090eca0,crt,biblioteca_c,alta,_strncpy,firma COFF: 292 bytes fijos de 292; strncpy.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,292,ghidra_candidate
 0x00d0edc4,0x0090edc4,generado,destructor_borrador,media,,"prueba el bit 1 del indicador, llama y devuelve this (ret 4)",34,ghidra_candidate
 0x00d0ede6,0x0090ede6,sin_identificar,,,,ningun criterio concluyente,34,ghidra_candidate
 0x00d0ee08,0x0090ee08,sin_identificar,,,,ningun criterio concluyente,11,ghidra_candidate
 0x00d0ee13,0x0090ee13,sin_identificar,,,,ningun criterio concluyente,34,ghidra_candidate
-0x00d0ee40,0x0090ee40,crt,biblioteca_c,alta,_strncat,firma COFF: 309 bytes fijos de 309; strncat.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,309,ghidra_candidate
+0x00d0ee40,0x0090ee40,crt,biblioteca_c,alta,_strncat,firma COFF: 309 bytes fijos de 309; strncat.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,309,ghidra_candidate
 0x00d0ef75,0x0090ef75,sin_identificar,,,,ningun criterio concluyente,676,ghidra_candidate
 0x00d0f219,0x0090f219,sin_identificar,,,,ningun criterio concluyente,39,ghidra_candidate
 0x00d0f240,0x0090f240,sin_identificar,,,,ningun criterio concluyente,248,ghidra_candidate
@@ -31528,80 +31528,80 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d0fdd0,0x0090fdd0,helper,retorno_vacio,alta,,estructura: ret,1,ghidra_candidate
 0x00d0fdd1,0x0090fdd1,sin_identificar,,,,ningun criterio concluyente,96,ghidra_candidate
 0x00d0fe31,0x0090fe31,sin_identificar,,,,ningun criterio concluyente,25,ghidra_candidate
-0x00d0fe50,0x0090fe50,sin_identificar,,,,ningun criterio concluyente,500,ghidra_candidate
-0x00d0fe90,0x0090fe90,crt,biblioteca_c,alta,__floor_pentium4,firma COFF: 197 bytes fijos de 225; floor_pentium4.obj (VC11.0/libcmt.lib); coincidencia completa larga,225,static_entry_candidate
-0x00d0ff80,0x0090ff80,sin_identificar,,,,ningun criterio concluyente,122,ghidra_candidate
-0x00d10000,0x00910000,sin_identificar,,,,ningun criterio concluyente,72,static_entry_candidate
-0x00d10040,0x00910040,sin_identificar,,,,ningun criterio concluyente,84,ghidra_candidate
+0x00d0fe50,0x0090fe50,crt,biblioteca_c,alta,_ceil | _floor | _modf,firma COFF: 52 bytes fijos de 64; modf_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,500,ghidra_candidate
+0x00d0fe90,0x0090fe90,crt,biblioteca_c,alta,__floor_pentium4,firma COFF: 197 bytes fijos de 225; floor_pentium4.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,225,static_entry_candidate
+0x00d0ff80,0x0090ff80,crt,biblioteca_c,alta,_memset,firma COFF: 114 bytes fijos de 122; memset.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,122,ghidra_candidate
+0x00d10000,0x00910000,crt,biblioteca_c,alta,_pow,firma COFF: 55 bytes fijos de 63; pow.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,72,static_entry_candidate
+0x00d10040,0x00910040,crt,biblioteca_c,alta,__CIacos | __CIasin | __CIatan | __CIcos | +5,firma COFF: 51 bytes fijos de 59; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,84,ghidra_candidate
 0x00d1009d,0x0091009d,sin_identificar,,,,ningun criterio concluyente,453,ghidra_candidate
 0x00d10262,0x00910262,sin_identificar,,,,ningun criterio concluyente,40,ghidra_candidate
-0x00d1028a,0x0091028a,crt,biblioteca_c,alta,___libm_sse2_pow,firma COFF: 2468 bytes fijos de 2680; pow_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,2680,ghidra_candidate
-0x00d10d10,0x00910d10,sin_identificar,,,,ningun criterio concluyente,711,ghidra_candidate
+0x00d1028a,0x0091028a,crt,biblioteca_c,alta,___libm_sse2_pow,firma COFF: 2468 bytes fijos de 2680; pow_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,2680,ghidra_candidate
+0x00d10d10,0x00910d10,crt,biblioteca_c,alta,_memcpy | _memmove,firma COFF: 677 bytes fijos de 869; memcpy.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,711,ghidra_candidate
 0x00d10dc8,0x00910dc8,sin_identificar,,,,ningun criterio concluyente,67,static_entry_candidate
 0x00d11080,0x00911080,sin_identificar,,,,ningun criterio concluyente,28,ghidra_candidate
-0x00d110b6,0x009110b6,crt,biblioteca_c,alta,__ftol2,firma COFF: 117 bytes fijos de 117; ftol2.obj (VC11.0/libcmt.lib); coincidencia completa larga,117,ghidra_candidate
-0x00d1112b,0x0091112b,sin_identificar,,,,ningun criterio concluyente,440,ghidra_candidate
-0x00d112e3,0x009112e3,sin_identificar,,,,ningun criterio concluyente,427,ghidra_candidate
+0x00d110b6,0x009110b6,crt,biblioteca_c,alta,__ftol2,firma COFF: 117 bytes fijos de 117; ftol2.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,117,ghidra_candidate
+0x00d1112b,0x0091112b,crt,biblioteca_c,alta,___libm_sse2_sin,firma COFF: 380 bytes fijos de 440; sin_sse2.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,440,ghidra_candidate
+0x00d112e3,0x009112e3,crt,biblioteca_c,alta,___libm_sse2_cos,firma COFF: 375 bytes fijos de 427; cos_sse2.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,427,ghidra_candidate
 0x00d1148e,0x0091148e,sin_identificar,,,,ningun criterio concluyente,175,ghidra_candidate
 0x00d1153d,0x0091153d,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
 0x00d11576,0x00911576,sin_identificar,,,,ningun criterio concluyente,269,ghidra_candidate
-0x00d11683,0x00911683,sin_identificar,,,,ningun criterio concluyente,64,ghidra_candidate
+0x00d11683,0x00911683,crt,biblioteca_c,alta,__getcwd | __wgetcwd,firma COFF: 49 bytes fijos de 73; getcwd.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,64,ghidra_candidate
 0x00d116c3,0x009116c3,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d116d0,0x009116d0,sin_identificar,,,,ningun criterio concluyente,40,ghidra_candidate
+0x00d116d0,0x009116d0,crt,biblioteca_c,media,_swap | _swap_c,firma COFF: 40 bytes fijos de 40; qsort.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,40,ghidra_candidate
 0x00d11700,0x00911700,sin_identificar,,,,ningun criterio concluyente,129,ghidra_candidate
 0x00d11790,0x00911790,sin_identificar,,,,ningun criterio concluyente,610,ghidra_candidate
-0x00d119f8,0x009119f8,sin_identificar,,,,ningun criterio concluyente,597,ghidra_candidate
-0x00d11c50,0x00911c50,crt,biblioteca_c,media,__alloca_probe | __chkstk,firma COFF: 43 bytes fijos de 43; chkstk.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,43,ghidra_candidate
-0x00d11c80,0x00911c80,crt,biblioteca_c,media,__allshl,firma COFF: 31 bytes fijos de 31; llshl.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,31,ghidra_candidate
+0x00d119f8,0x009119f8,crt,biblioteca_c,alta,___libm_sse2_tan,firma COFF: 533 bytes fijos de 597; tan_sse2.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,597,ghidra_candidate
+0x00d11c50,0x00911c50,crt,biblioteca_c,media,__alloca_probe | __chkstk,firma COFF: 43 bytes fijos de 43; chkstk.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,43,ghidra_candidate
+0x00d11c80,0x00911c80,crt,biblioteca_c,media,__allshl,firma COFF: 31 bytes fijos de 31; llshl.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,31,ghidra_candidate
 0x00d11c9f,0x00911c9f,sin_identificar,,,,ningun criterio concluyente,212,ghidra_candidate
 0x00d11d73,0x00911d73,sin_identificar,,,,ningun criterio concluyente,29,ghidra_candidate
-0x00d11dd0,0x00911dd0,sin_identificar,,,,ningun criterio concluyente,79,ghidra_candidate
+0x00d11dd0,0x00911dd0,crt,biblioteca_c,alta,__CIacos | __CIasin | __CIatan | __CIcos | +5,firma COFF: 51 bytes fijos de 59; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,79,ghidra_candidate
 0x00d11e28,0x00911e28,sin_identificar,,,,ningun criterio concluyente,174,ghidra_candidate
-0x00d11ed6,0x00911ed6,crt,biblioteca_c,alta,___libm_sse2_acos,firma COFF: 1067 bytes fijos de 1187; acos_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,1187,ghidra_candidate
-0x00d12380,0x00912380,crt,biblioteca_c,alta,__alloca_probe_16,firma COFF: 18 bytes fijos de 22; alloca16.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,22,ghidra_candidate
-0x00d12396,0x00912396,crt,biblioteca_c,alta,__alloca_probe_8,firma COFF: 18 bytes fijos de 22; alloca16.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,22,ghidra_candidate
-0x00d123ac,0x009123ac,crt,biblioteca_c,alta,___libm_sse2_atan2,firma COFF: 1190 bytes fijos de 1302; atan2_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,1302,ghidra_candidate
+0x00d11ed6,0x00911ed6,crt,biblioteca_c,alta,___libm_sse2_acos,firma COFF: 1067 bytes fijos de 1187; acos_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,1187,ghidra_candidate
+0x00d12380,0x00912380,crt,biblioteca_c,alta,__alloca_probe_16,firma COFF: 18 bytes fijos de 22; alloca16.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,22,ghidra_candidate
+0x00d12396,0x00912396,crt,biblioteca_c,alta,__alloca_probe_8,firma COFF: 18 bytes fijos de 22; alloca16.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,22,ghidra_candidate
+0x00d123ac,0x009123ac,crt,biblioteca_c,alta,___libm_sse2_atan2,firma COFF: 1190 bytes fijos de 1302; atan2_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,1302,ghidra_candidate
 0x00d128c2,0x009128c2,sin_identificar,,,,ningun criterio concluyente,68,ghidra_candidate
 0x00d12906,0x00912906,sin_identificar,,,,ningun criterio concluyente,42,ghidra_candidate
 0x00d12930,0x00912930,sin_identificar,,,,ningun criterio concluyente,242,ghidra_candidate
 0x00d12a22,0x00912a22,sin_identificar,,,,ningun criterio concluyente,94,ghidra_candidate
-0x00d12a80,0x00912a80,sin_identificar,,,,ningun criterio concluyente,496,ghidra_candidate
-0x00d12ac0,0x00912ac0,crt,biblioteca_c,alta,__ceil_pentium4,firma COFF: 193 bytes fijos de 221; ceil_pentium4.obj (VC11.0/libcmt.lib); coincidencia completa larga,221,static_entry_candidate
+0x00d12a80,0x00912a80,crt,biblioteca_c,alta,_ceil | _floor | _modf,firma COFF: 52 bytes fijos de 64; modf_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,496,ghidra_candidate
+0x00d12ac0,0x00912ac0,crt,biblioteca_c,alta,__ceil_pentium4,firma COFF: 193 bytes fijos de 221; ceil_pentium4.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,221,static_entry_candidate
 0x00d12b9d,0x00912b9d,sin_identificar,,,,ningun criterio concluyente,569,ghidra_candidate
 0x00d12dd6,0x00912dd6,sin_identificar,,,,ningun criterio concluyente,179,ghidra_candidate
 0x00d12e89,0x00912e89,crt,biblioteca_c,media,__Strftime | __Wcsftime | __ui64toa_s | __ui64tow_s,firma COFF: 28 bytes fijos de 32; xtoa.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
 0x00d12ea9,0x00912ea9,sin_identificar,,,,ningun criterio concluyente,26,ghidra_candidate
-0x00d12ed0,0x00912ed0,crt,biblioteca_c,alta,__allmul,firma COFF: 52 bytes fijos de 52; llmul.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,52,ghidra_candidate
+0x00d12ed0,0x00912ed0,crt,biblioteca_c,alta,__allmul,firma COFF: 52 bytes fijos de 52; llmul.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,52,ghidra_candidate
 0x00d12f04,0x00912f04,sin_identificar,,,,ningun criterio concluyente,179,ghidra_candidate
 0x00d12fb7,0x00912fb7,sin_identificar,,,,ningun criterio concluyente,29,ghidra_candidate
 0x00d12fd4,0x00912fd4,sin_identificar,,,,ningun criterio concluyente,48,ghidra_candidate
-0x00d13010,0x00913010,sin_identificar,,,,ningun criterio concluyente,72,static_entry_candidate
-0x00d13050,0x00913050,sin_identificar,,,,ningun criterio concluyente,79,ghidra_candidate
+0x00d13010,0x00913010,crt,biblioteca_c,alta,_acos | _asin | _atan | _cos | +4,firma COFF: 55 bytes fijos de 63; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,72,static_entry_candidate
+0x00d13050,0x00913050,crt,biblioteca_c,alta,__CIacos | __CIasin | __CIatan | __CIcos | +5,firma COFF: 51 bytes fijos de 59; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,79,ghidra_candidate
 0x00d130a8,0x009130a8,sin_identificar,,,,ningun criterio concluyente,174,ghidra_candidate
-0x00d13156,0x00913156,crt,biblioteca_c,alta,___libm_sse2_asin,firma COFF: 981 bytes fijos de 1097; asin_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,1097,ghidra_candidate
+0x00d13156,0x00913156,crt,biblioteca_c,alta,___libm_sse2_asin,firma COFF: 981 bytes fijos de 1097; asin_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,1097,ghidra_candidate
 0x00d1359f,0x0091359f,sin_identificar,,,,ningun criterio concluyente,132,ghidra_candidate
 0x00d13623,0x00913623,sin_identificar,,,,ningun criterio concluyente,1018,ghidra_candidate
 0x00d13a1d,0x00913a1d,sin_identificar,,,,ningun criterio concluyente,178,ghidra_candidate
 0x00d13acf,0x00913acf,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
-0x00d13af0,0x00913af0,crt,biblioteca_c,alta,__alldiv,firma COFF: 170 bytes fijos de 170; lldiv.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,170,ghidra_candidate
+0x00d13af0,0x00913af0,crt,biblioteca_c,alta,__alldiv,firma COFF: 170 bytes fijos de 170; lldiv.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,170,ghidra_candidate
 0x00d13ba0,0x00913ba0,helper,reenvio,alta,,"estructura: mov edx, 0xf43f80; jmp 0xd230eb",10,static_entry_candidate
-0x00d13baa,0x00913baa,helper,reenvio,alta,,"estructura: mov edx, 0xf43f80; jmp 0xd23070",10,ghidra_candidate
+0x00d13baa,0x00913baa,crt,biblioteca_c,alta,__CIfmod,firma COFF: 16 bytes fijos de 24; 87fmod.obj (VC11.0/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,10,ghidra_candidate
 0x00d13bb4,0x00913bb4,sin_identificar,,,,ningun criterio concluyente,14,static_entry_candidate
-0x00d13bd0,0x00913bd0,sin_identificar,,,,ningun criterio concluyente,596,ghidra_candidate
-0x00d13c10,0x00913c10,crt,biblioteca_c,alta,__modf_pentium4,firma COFF: 244 bytes fijos de 264; modf_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,264,static_entry_candidate
-0x00d13d20,0x00913d20,sin_identificar,,,,ningun criterio concluyente,45,ghidra_candidate
-0x00d13d50,0x00913d50,crt,biblioteca_c,media,__aullshr,firma COFF: 31 bytes fijos de 31; ullshr.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,31,ghidra_candidate
+0x00d13bd0,0x00913bd0,crt,biblioteca_c,alta,_ceil | _floor | _modf,firma COFF: 52 bytes fijos de 64; modf_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,596,ghidra_candidate
+0x00d13c10,0x00913c10,crt,biblioteca_c,alta,__modf_pentium4,firma COFF: 244 bytes fijos de 264; modf_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,264,static_entry_candidate
+0x00d13d20,0x00913d20,crt,biblioteca_c,media,_strrchr,firma COFF: 45 bytes fijos de 45; strrchr.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,45,ghidra_candidate
+0x00d13d50,0x00913d50,crt,biblioteca_c,media,__aullshr,firma COFF: 31 bytes fijos de 31; ullshr.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,31,ghidra_candidate
 0x00d13d6f,0x00913d6f,sin_identificar,,,,ningun criterio concluyente,569,ghidra_candidate
 0x00d13fa8,0x00913fa8,sin_identificar,,,,ningun criterio concluyente,46,ghidra_candidate
 0x00d13fd6,0x00913fd6,crt,biblioteca_c,media,__Strftime | __Wcsftime | __ui64toa_s | __ui64tow_s,firma COFF: 28 bytes fijos de 32; xtoa.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
 0x00d13ff7,0x00913ff7,sin_identificar,,,,ningun criterio concluyente,43,ghidra_candidate
 0x00d14022,0x00914022,sin_identificar,,,,ningun criterio concluyente,44,ghidra_candidate
-0x00d14050,0x00914050,crt,biblioteca_c,alta,__aulldiv,firma COFF: 104 bytes fijos de 104; ulldiv.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,104,ghidra_candidate
+0x00d14050,0x00914050,crt,biblioteca_c,alta,__aulldiv,firma COFF: 104 bytes fijos de 104; ulldiv.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,104,ghidra_candidate
 0x00d140b8,0x009140b8,sin_identificar,,,,ningun criterio concluyente,194,ghidra_candidate
 0x00d1417a,0x0091417a,sin_identificar,,,,ningun criterio concluyente,282,ghidra_candidate
 0x00d14294,0x00914294,sin_identificar,,,,ningun criterio concluyente,44,ghidra_candidate
-0x00d142c0,0x009142c0,crt,biblioteca_c,alta,___libm_sse2_atan,firma COFF: 462 bytes fijos de 530; atan_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,530,ghidra_candidate
-0x00d144d2,0x009144d2,crt,biblioteca_c,alta,___libm_sse2_log10,firma COFF: 494 bytes fijos de 574; log10_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,574,ghidra_candidate
+0x00d142c0,0x009142c0,crt,biblioteca_c,alta,___libm_sse2_atan,firma COFF: 462 bytes fijos de 530; atan_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,530,ghidra_candidate
+0x00d144d2,0x009144d2,crt,biblioteca_c,alta,___libm_sse2_log10,firma COFF: 494 bytes fijos de 574; log10_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,574,ghidra_candidate
 0x00d14710,0x00914710,sin_identificar,,,,ningun criterio concluyente,52,ghidra_candidate
 0x00d14744,0x00914744,sin_identificar,,,,ningun criterio concluyente,273,ghidra_candidate
 0x00d14855,0x00914855,sin_identificar,,,,ningun criterio concluyente,147,ghidra_candidate
@@ -31614,10 +31614,10 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d14e13,0x00914e13,sin_identificar,,,,ningun criterio concluyente,46,ghidra_candidate
 0x00d14e41,0x00914e41,crt,biblioteca_c,media,__Strftime | __Wcsftime | __ui64toa_s | __ui64tow_s,firma COFF: 28 bytes fijos de 32; xtoa.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
 0x00d14e61,0x00914e61,sin_identificar,,,,ningun criterio concluyente,44,ghidra_candidate
-0x00d14e8d,0x00914e8d,sin_identificar,,,,ningun criterio concluyente,524,ghidra_candidate
+0x00d14e8d,0x00914e8d,crt,biblioteca_c,alta,_realloc,firma COFF: 391 bytes fijos de 539; realloc.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,524,ghidra_candidate
 0x00d14fd1,0x00914fd1,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d150a8,0x009150a8,sin_identificar,,,,ningun criterio concluyente,73,ghidra_candidate
-0x00d150f1,0x009150f1,sin_identificar,,,,ningun criterio concluyente,133,ghidra_candidate
+0x00d150f1,0x009150f1,crt,biblioteca_c,alta,_free,firma COFF: 90 bytes fijos de 142; free.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,133,ghidra_candidate
 0x00d15147,0x00915147,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d1517f,0x0091517f,sin_identificar,,,,ningun criterio concluyente,55,ghidra_candidate
 0x00d151b6,0x009151b6,sin_identificar,,,,ningun criterio concluyente,181,ghidra_candidate
@@ -31638,11 +31638,11 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d15853,0x00915853,sin_identificar,,,,ningun criterio concluyente,183,ghidra_candidate
 0x00d1590a,0x0091590a,sin_identificar,,,,ningun criterio concluyente,126,ghidra_candidate
 0x00d15988,0x00915988,sin_identificar,,,,ningun criterio concluyente,26,ghidra_candidate
-0x00d159a2,0x009159a2,sin_identificar,,,,ningun criterio concluyente,272,ghidra_candidate
+0x00d159a2,0x009159a2,crt,biblioteca_c,alta,__calloc_impl,firma COFF: 226 bytes fijos de 286; calloc.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,272,ghidra_candidate
 0x00d15a99,0x00915a99,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d15a9e,0x00915a9e,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d15ac0,0x00915ac0,sin_identificar,,,,ningun criterio concluyente,65,ghidra_candidate
-0x00d15b01,0x00915b01,sin_identificar,,,,ningun criterio concluyente,70,ghidra_candidate
+0x00d15b01,0x00915b01,crt,biblioteca_c,alta,_V6_HeapAlloc,firma COFF: 51 bytes fijos de 79; malloc.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,70,ghidra_candidate
 0x00d15b47,0x00915b47,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d15b50,0x00915b50,sin_identificar,,,,ningun criterio concluyente,202,ghidra_candidate
 0x00d15c1a,0x00915c1a,sin_identificar,,,,ningun criterio concluyente,153,ghidra_candidate
@@ -31653,7 +31653,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d15d78,0x00915d78,sin_identificar,,,,ningun criterio concluyente,32,ghidra_candidate
 0x00d15d98,0x00915d98,helper,retorno_constante,alta,,"estructura: mov eax, 0xf43fd0; ret",6,static_entry_candidate
 0x00d15d9e,0x00915d9e,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,177,static_entry_candidate
-0x00d15e4f,0x00915e4f,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f510-0x00d4f51c,32,static_entry_candidate
+0x00d15e4f,0x00915e4f,crt,biblioteca_c,media,___endstdio,firma COFF: 12 bytes fijos de 32; _file.obj (VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,32,static_entry_candidate
 0x00d15e6f,0x00915e6f,sin_identificar,,,,ningun criterio concluyente,53,ghidra_candidate
 0x00d15ea4,0x00915ea4,sin_identificar,,,,ningun criterio concluyente,40,ghidra_candidate
 0x00d15ecc,0x00915ecc,sin_identificar,,,,ningun criterio concluyente,53,ghidra_candidate
@@ -31666,8 +31666,8 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d161c7,0x009161c7,sin_identificar,,,,ningun criterio concluyente,329,ghidra_candidate
 0x00d16310,0x00916310,sin_identificar,,,,ningun criterio concluyente,143,ghidra_candidate
 0x00d1639f,0x0091639f,sin_identificar,,,,ningun criterio concluyente,153,ghidra_candidate
-0x00d16438,0x00916438,sin_identificar,,,,ningun criterio concluyente,62,ghidra_candidate
-0x00d16476,0x00916476,sin_identificar,,,,ningun criterio concluyente,106,ghidra_candidate
+0x00d16438,0x00916438,crt,biblioteca_c,media,__updatetlocinfoEx_nolock,firma COFF: 46 bytes fijos de 62; setlocal.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,62,ghidra_candidate
+0x00d16476,0x00916476,crt,biblioteca_c,alta,___updatetlocinfo,firma COFF: 74 bytes fijos de 118; setlocal.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,106,ghidra_candidate
 0x00d164e0,0x009164e0,sin_identificar,,,,ningun criterio concluyente,12,ghidra_candidate
 0x00d164ec,0x009164ec,sin_identificar,,,,ningun criterio concluyente,116,ghidra_candidate
 0x00d16560,0x00916560,sin_identificar,,,,ningun criterio concluyente,196,ghidra_candidate
@@ -31684,10 +31684,10 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d16b39,0x00916b39,sin_identificar,,,,ningun criterio concluyente,598,ghidra_candidate
 0x00d16d8f,0x00916d8f,sin_identificar,,,,ningun criterio concluyente,39,ghidra_candidate
 0x00d16db6,0x00916db6,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,57,ghidra_candidate
-0x00d16df0,0x00916df0,crt,biblioteca_c,alta,_strcspn,firma COFF: 70 bytes fijos de 70; strcspn.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,70,ghidra_candidate
+0x00d16df0,0x00916df0,crt,biblioteca_c,alta,_strcspn,firma COFF: 70 bytes fijos de 70; strcspn.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,70,ghidra_candidate
 0x00d16e36,0x00916e36,sin_identificar,,,,ningun criterio concluyente,50,ghidra_candidate
-0x00d16e70,0x00916e70,crt,biblioteca_c,alta,_strspn,firma COFF: 70 bytes fijos de 70; strspn.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,70,ghidra_candidate
-0x00d16eb6,0x00916eb6,sin_identificar,,,,ningun criterio concluyente,67,static_entry_candidate
+0x00d16e70,0x00916e70,crt,biblioteca_c,alta,_strspn,firma COFF: 70 bytes fijos de 70; strspn.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,70,ghidra_candidate
+0x00d16eb6,0x00916eb6,crt,biblioteca_c,alta,___DestructExceptionObject,firma COFF: 64 bytes fijos de 84; frame.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,67,static_entry_candidate
 0x00d16ef9,0x00916ef9,sin_identificar,,,,ningun criterio concluyente,9,static_entry_candidate
 0x00d16f0a,0x00916f0a,sin_identificar,,,,ningun criterio concluyente,83,ghidra_candidate
 0x00d16f5d,0x00916f5d,sin_identificar,,,,ningun criterio concluyente,24,ghidra_candidate
@@ -31695,70 +31695,70 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d16fb6,0x00916fb6,sin_identificar,,,,ningun criterio concluyente,145,ghidra_candidate
 0x00d17047,0x00917047,sin_identificar,,,,ningun criterio concluyente,483,ghidra_candidate
 0x00d1722a,0x0091722a,sin_identificar,,,,ningun criterio concluyente,189,ghidra_candidate
-0x00d172e7,0x009172e7,sin_identificar,,,,ningun criterio concluyente,47,ghidra_candidate
+0x00d172e7,0x009172e7,crt,biblioteca_cxx,media,?CPtoLCID@@YAHH@Z,firma COFF: 47 bytes fijos de 47; mbctype.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,47,ghidra_candidate
 0x00d17316,0x00917316,sin_identificar,,,,ningun criterio concluyente,90,ghidra_candidate
 0x00d17370,0x00917370,sin_identificar,,,,ningun criterio concluyente,403,ghidra_candidate
-0x00d17503,0x00917503,sin_identificar,,,,ningun criterio concluyente,152,ghidra_candidate
+0x00d17503,0x00917503,crt,biblioteca_c,alta,___updatetmbcinfo,firma COFF: 104 bytes fijos de 164; mbctype.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,152,ghidra_candidate
 0x00d1759e,0x0091759e,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d175a7,0x009175a7,sin_identificar,,,,ningun criterio concluyente,124,ghidra_candidate
 0x00d17623,0x00917623,sin_identificar,,,,ningun criterio concluyente,429,ghidra_candidate
-0x00d177d0,0x009177d0,sin_identificar,,,,ningun criterio concluyente,399,ghidra_candidate
+0x00d177d0,0x009177d0,crt,biblioteca_c,alta,__setmbcp,firma COFF: 290 bytes fijos de 410; mbctype.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,399,ghidra_candidate
 0x00d17931,0x00917931,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d1796a,0x0091796a,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,30,ghidra_candidate
+0x00d1796a,0x0091796a,crt,biblioteca_c,alta,___initmbctable,firma COFF: 18 bytes fijos de 30; mbctype.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,30,ghidra_candidate
 0x00d17988,0x00917988,sin_identificar,,,,ningun criterio concluyente,331,ghidra_candidate
-0x00d17ad3,0x00917ad3,sin_identificar,,,,ningun criterio concluyente,51,ghidra_candidate
+0x00d17ad3,0x00917ad3,crt,biblioteca_c,media,_write_char,firma COFF: 47 bytes fijos de 51; output.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,51,ghidra_candidate
 0x00d17b06,0x00917b06,sin_identificar,,,,ningun criterio concluyente,38,ghidra_candidate
 0x00d17b2c,0x00917b2c,sin_identificar,,,,ningun criterio concluyente,77,ghidra_candidate
 0x00d17b79,0x00917b79,sin_identificar,,,,ningun criterio concluyente,3081,ghidra_candidate
 0x00d187a5,0x009187a5,sin_identificar,,,,ningun criterio concluyente,166,ghidra_candidate
 0x00d1884b,0x0091884b,sin_identificar,,,,ningun criterio concluyente,11,ghidra_candidate
 0x00d18856,0x00918856,sin_identificar,,,,ningun criterio concluyente,66,ghidra_candidate
-0x00d18898,0x00918898,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
-0x00d188ab,0x009188ab,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
-0x00d188be,0x009188be,sin_identificar,,,,ningun criterio concluyente,35,ghidra_candidate
+0x00d18898,0x00918898,crt,biblioteca_c,alta,__errno,firma COFF: 11 bytes fijos de 19; dosmap.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de _fclose y firma del mismo simbolo,19,ghidra_candidate
+0x00d188ab,0x009188ab,crt,biblioteca_c,alta,___doserrno,firma COFF: 11 bytes fijos de 19; dosmap.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de ___acrt_errno_map_os_error y firma del mismo simbolo,19,ghidra_candidate
+0x00d188be,0x009188be,crt,biblioteca_c,alta,___acrt_errno_map_os_error,firma COFF: 23 bytes fijos de 35; errno.obj (UCRT10.0.26100.0/libucrt.lib); sus referencias apuntan a simbolos CRT ya identificados,35,ghidra_candidate
 0x00d188e1,0x009188e1,sin_identificar,,,,ningun criterio concluyente,102,ghidra_candidate
-0x00d18947,0x00918947,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
+0x00d18947,0x00918947,crt,biblioteca_c,alta,__encoded_null,firma COFF: 5 bytes fijos de 9; tidtable.obj (VC8.0SP1/libcmt.lib); destino de _raise y firma del mismo simbolo,9,ghidra_candidate
 0x00d18950,0x00918950,sin_identificar,,,,ningun criterio concluyente,102,ghidra_candidate
 0x00d189b6,0x009189b6,sin_identificar,,,,ningun criterio concluyente,9,static_entry_candidate
 0x00d189bf,0x009189bf,sin_identificar,,,,ningun criterio concluyente,42,ghidra_candidate
-0x00d189e9,0x009189e9,sin_identificar,,,,ningun criterio concluyente,61,ghidra_candidate
+0x00d189e9,0x009189e9,crt,biblioteca_c,media,__mtterm,firma COFF: 29 bytes fijos de 61; tidtable.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,61,ghidra_candidate
 0x00d18a26,0x00918a26,sin_identificar,,,,ningun criterio concluyente,171,ghidra_candidate
 0x00d18ad1,0x00918ad1,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d18ada,0x00918ada,sin_identificar,,,,ningun criterio concluyente,124,ghidra_candidate
 0x00d18b56,0x00918b56,sin_identificar,,,,ningun criterio concluyente,26,ghidra_candidate
 0x00d18b70,0x00918b70,sin_identificar,,,,ningun criterio concluyente,307,static_entry_candidate
 0x00d18cbb,0x00918cbb,sin_identificar,,,,ningun criterio concluyente,383,ghidra_candidate
-0x00d18e3a,0x00918e3a,sin_identificar,,,,ningun criterio concluyente,146,ghidra_candidate
+0x00d18e3a,0x00918e3a,crt,biblioteca_c,alta,__msize,firma COFF: 119 bytes fijos de 163; msize.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,146,ghidra_candidate
 0x00d18ecc,0x00918ecc,sin_identificar,,,,ningun criterio concluyente,8,static_entry_candidate
 0x00d18ed4,0x00918ed4,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d18ee0,0x00918ee0,crt,biblioteca_c,alta,__SEH_prolog4,firma COFF: 61 bytes fijos de 69; sehprolg4.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,69,ghidra_candidate
-0x00d18f25,0x00918f25,sin_identificar,,,,ningun criterio concluyente,20,ghidra_candidate
+0x00d18ee0,0x00918ee0,crt,biblioteca_c,alta,__SEH_prolog4,firma COFF: 61 bytes fijos de 69; sehprolg4.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,69,ghidra_candidate
+0x00d18f25,0x00918f25,crt,biblioteca_c,alta,__SEH_epilog4,firma COFF: 20 bytes fijos de 20; sehprolg4.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de _fclose y firma del mismo simbolo,20,ghidra_candidate
 0x00d18f40,0x00918f40,sin_identificar,,,,ningun criterio concluyente,396,ghidra_candidate
 0x00d190cc,0x009190cc,sin_identificar,,,,ningun criterio concluyente,448,ghidra_candidate
-0x00d1928c,0x0091928c,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
+0x00d1928c,0x0091928c,crt,biblioteca_c,media,__FF_MSGBANNER,firma COFF: 37 bytes fijos de 57; crt0msg.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,57,ghidra_candidate
 0x00d192c5,0x009192c5,sin_identificar,,,,ningun criterio concluyente,81,ghidra_candidate
 0x00d19316,0x00919316,sin_identificar,,,,ningun criterio concluyente,87,ghidra_candidate
 0x00d1936d,0x0091936d,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
-0x00d19384,0x00919384,sin_identificar,,,,ningun criterio concluyente,186,ghidra_candidate
+0x00d19384,0x00919384,crt,biblioteca_c,alta,__mtinitlocknum,firma COFF: 131 bytes fijos de 195; mlock.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,186,ghidra_candidate
 0x00d1943e,0x0091943e,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
 0x00d19447,0x00919447,sin_identificar,,,,ningun criterio concluyente,51,ghidra_candidate
 0x00d1947a,0x0091947a,sin_identificar,,,,ningun criterio concluyente,33,ghidra_candidate
 0x00d194a0,0x009194a0,sin_identificar,,,,ningun criterio concluyente,47,ghidra_candidate
 0x00d194d0,0x009194d0,sin_identificar,,,,ningun criterio concluyente,70,ghidra_candidate
 0x00d19516,0x00919516,sin_identificar,,,,ningun criterio concluyente,85,ghidra_candidate
-0x00d19582,0x00919582,crt,biblioteca_cxx,media,?terminate@@YAXXZ,firma COFF: 35 bytes fijos de 51; hooks.obj (VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,50,ghidra_candidate
+0x00d19582,0x00919582,crt,biblioteca_cxx,media,?terminate@@YAXXZ,firma COFF: 37 bytes fijos de 57; hooks.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,50,ghidra_candidate
 0x00d195a2,0x009195a2,sin_identificar,,,,ningun criterio concluyente,4,static_entry_candidate
 0x00d195bb,0x009195bb,sin_identificar,,,,ningun criterio concluyente,17,ghidra_candidate
 0x00d195cc,0x009195cc,sin_identificar,,,,ningun criterio concluyente,369,ghidra_candidate
 0x00d1973d,0x0091973d,sin_identificar,,,,ningun criterio concluyente,30,ghidra_candidate
 0x00d1975b,0x0091975b,sin_identificar,,,,ningun criterio concluyente,55,ghidra_candidate
 0x00d19792,0x00919792,sin_identificar,,,,ningun criterio concluyente,13,ghidra_candidate
-0x00d1979f,0x0091979f,sin_identificar,,,,ningun criterio concluyente,411,ghidra_candidate
+0x00d1979f,0x0091979f,crt,biblioteca_c,alta,_raise,firma COFF: 340 bytes fijos de 432; winsig.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,411,ghidra_candidate
 0x00d19913,0x00919913,sin_identificar,,,,ningun criterio concluyente,15,ghidra_candidate
 0x00d1994f,0x0091994f,sin_identificar,,,,ningun criterio concluyente,15,ghidra_candidate
 0x00d1995e,0x0091995e,sin_identificar,,,,ningun criterio concluyente,15,ghidra_candidate
 0x00d1996d,0x0091996d,sin_identificar,,,,ningun criterio concluyente,21,ghidra_candidate
-0x00d19982,0x00919982,sin_identificar,,,,ningun criterio concluyente,150,ghidra_candidate
+0x00d19982,0x00919982,crt,biblioteca_c,alta,___crtInitCritSecAndSpinCount,firma COFF: 137 bytes fijos de 197; initcrit.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,150,ghidra_candidate
 0x00d19a47,0x00919a47,sin_identificar,,,,ningun criterio concluyente,20,ghidra_candidate
 0x00d19a5b,0x00919a5b,sin_identificar,,,,ningun criterio concluyente,15,ghidra_candidate
 0x00d19a6a,0x00919a6a,sin_identificar,,,,ningun criterio concluyente,40,ghidra_candidate
@@ -31773,16 +31773,16 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1a107,0x0091a107,sin_identificar,,,,ningun criterio concluyente,87,ghidra_candidate
 0x00d1a14a,0x0091a14a,sin_identificar,,,,ningun criterio concluyente,4,static_entry_candidate
 0x00d1a165,0x0091a165,sin_identificar,,,,ningun criterio concluyente,58,ghidra_candidate
-0x00d1a1a0,0x0091a1a0,crt,biblioteca_c,alta,__SEH_prolog4_GS,firma COFF: 64 bytes fijos de 72; sehprolg4gs.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,72,ghidra_candidate
+0x00d1a1a0,0x0091a1a0,crt,biblioteca_c,alta,__SEH_prolog4_GS,firma COFF: 64 bytes fijos de 72; sehprolg4gs.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,72,ghidra_candidate
 0x00d1a1e8,0x0091a1e8,sin_identificar,,,,ningun criterio concluyente,15,ghidra_candidate
 0x00d1a1f7,0x0091a1f7,sin_identificar,,,,ningun criterio concluyente,118,ghidra_candidate
 0x00d1a26d,0x0091a26d,sin_identificar,,,,ningun criterio concluyente,648,ghidra_candidate
 0x00d1a4f5,0x0091a4f5,sin_identificar,,,,ningun criterio concluyente,282,ghidra_candidate
 0x00d1a612,0x0091a612,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d1a61c,0x0091a61c,crt,biblioteca_c,alta,__local_unwind4,firma COFF: 128 bytes fijos de 144; exsup4.obj (VC11.0/libcmt.lib); coincidencia completa larga,144,ghidra_candidate
-0x00d1a6ac,0x0091a6ac,crt,biblioteca_c,alta,__unwind_handler4,firma COFF: 66 bytes fijos de 70; exsup4.obj (VC11.0/libcmt.lib); coincidencia completa larga,70,static_entry_candidate
+0x00d1a61c,0x0091a61c,crt,biblioteca_c,alta,__local_unwind4,firma COFF: 128 bytes fijos de 144; exsup4.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,144,ghidra_candidate
+0x00d1a6ac,0x0091a6ac,crt,biblioteca_c,alta,__unwind_handler4,firma COFF: 66 bytes fijos de 70; exsup4.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,70,static_entry_candidate
 0x00d1a70e,0x0091a70e,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
-0x00d1a725,0x0091a725,crt,biblioteca_c,alta,@_EH4_TransferToHandler@8,firma COFF: 21 bytes fijos de 25; exsup4.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,25,ghidra_candidate
+0x00d1a725,0x0091a725,crt,biblioteca_c,alta,@_EH4_TransferToHandler@8,firma COFF: 21 bytes fijos de 25; exsup4.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,25,ghidra_candidate
 0x00d1a73e,0x0091a73e,sin_identificar,,,,ningun criterio concluyente,26,ghidra_candidate
 0x00d1a758,0x0091a758,crt,biblioteca_c,alta,@_EH4_LocalUnwind@16,firma COFF: 19 bytes fijos de 23; exsup4.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib); sus referencias apuntan a simbolos CRT ya identificados,23,ghidra_candidate
 0x00d1a76f,0x0091a76f,sin_identificar,,,,ningun criterio concluyente,147,ghidra_candidate
@@ -31791,7 +31791,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1a86b,0x0091a86b,sin_identificar,,,,ningun criterio concluyente,45,ghidra_candidate
 0x00d1a898,0x0091a898,sin_identificar,,,,ningun criterio concluyente,82,ghidra_candidate
 0x00d1a8ea,0x0091a8ea,sin_identificar,,,,ningun criterio concluyente,3030,ghidra_candidate
-0x00d1b4f0,0x0091b4f0,crt,biblioteca_c,alta,__aulldvrm,firma COFF: 149 bytes fijos de 149; ulldvrm.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,149,ghidra_candidate
+0x00d1b4f0,0x0091b4f0,crt,biblioteca_c,alta,__aulldvrm,firma COFF: 149 bytes fijos de 149; ulldvrm.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,149,ghidra_candidate
 0x00d1b585,0x0091b585,sin_identificar,,,,ningun criterio concluyente,56,ghidra_candidate
 0x00d1b5bd,0x0091b5bd,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
 0x00d1b5d0,0x0091b5d0,sin_identificar,,,,ningun criterio concluyente,153,ghidra_candidate
@@ -31800,7 +31800,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1b775,0x0091b775,sin_identificar,,,,ningun criterio concluyente,49,ghidra_candidate
 0x00d1b7a6,0x0091b7a6,sin_identificar,,,,ningun criterio concluyente,103,ghidra_candidate
 0x00d1b80d,0x0091b80d,sin_identificar,,,,ningun criterio concluyente,71,ghidra_candidate
-0x00d1b854,0x0091b854,sin_identificar,,,,ningun criterio concluyente,187,ghidra_candidate
+0x00d1b854,0x0091b854,crt,biblioteca_c,alta,_flsall,firma COFF: 166 bytes fijos de 218; fflush.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,187,ghidra_candidate
 0x00d1b8f1,0x0091b8f1,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d1b8f6,0x0091b8f6,sin_identificar,,,,ningun criterio concluyente,17,ghidra_candidate
 0x00d1b925,0x0091b925,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
@@ -31813,17 +31813,17 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1c14d,0x0091c14d,sin_identificar,,,,ningun criterio concluyente,210,ghidra_candidate
 0x00d1c21f,0x0091c21f,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
 0x00d1c229,0x0091c229,sin_identificar,,,,ningun criterio concluyente,125,ghidra_candidate
-0x00d1c2a6,0x0091c2a6,sin_identificar,,,,ningun criterio concluyente,129,ghidra_candidate
-0x00d1c32d,0x0091c32d,sin_identificar,,,,ningun criterio concluyente,227,ghidra_candidate
-0x00d1c410,0x0091c410,sin_identificar,,,,ningun criterio concluyente,45,ghidra_candidate
+0x00d1c2a6,0x0091c2a6,crt,biblioteca_c,alta,_fastcopy_I,firma COFF: 135 bytes fijos de 135; p4_memcpy.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,129,ghidra_candidate
+0x00d1c32d,0x0091c32d,crt,biblioteca_c,alta,__VEC_memcpy,firma COFF: 219 bytes fijos de 227; p4_memcpy.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,227,ghidra_candidate
+0x00d1c410,0x0091c410,crt,biblioteca_c,alta,_has_osfxsr_set,firma COFF: 68 bytes fijos de 80; cpu_disp.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,45,ghidra_candidate
 0x00d1c460,0x0091c460,sin_identificar,,,,ningun criterio concluyente,98,ghidra_candidate
 0x00d1c4c2,0x0091c4c2,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,13,static_entry_candidate
 0x00d1c4cf,0x0091c4cf,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
 0x00d1c508,0x0091c508,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
 0x00d1c541,0x0091c541,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
 0x00d1c57a,0x0091c57a,sin_identificar,,,,ningun criterio concluyente,104,ghidra_candidate
-0x00d1c5e2,0x0091c5e2,sin_identificar,,,,ningun criterio concluyente,38,ghidra_candidate
-0x00d1c608,0x0091c608,sin_identificar,,,,ningun criterio concluyente,51,ghidra_candidate
+0x00d1c5e2,0x0091c5e2,crt,biblioteca_c,alta,____lc_codepage_func,firma COFF: 22 bytes fijos de 38; initctyp.obj (VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,38,ghidra_candidate
+0x00d1c608,0x0091c608,crt,biblioteca_c,media,_write_char,firma COFF: 47 bytes fijos de 51; output.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,51,ghidra_candidate
 0x00d1c63b,0x0091c63b,sin_identificar,,,,ningun criterio concluyente,38,ghidra_candidate
 0x00d1c661,0x0091c661,sin_identificar,,,,ningun criterio concluyente,77,ghidra_candidate
 0x00d1c6ae,0x0091c6ae,sin_identificar,,,,ningun criterio concluyente,175,ghidra_candidate
@@ -31832,10 +31832,10 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1d31a,0x0091d31a,sin_identificar,,,,ningun criterio concluyente,174,ghidra_candidate
 0x00d1d3c8,0x0091d3c8,sin_identificar,,,,ningun criterio concluyente,672,ghidra_candidate
 0x00d1d668,0x0091d668,sin_identificar,,,,ningun criterio concluyente,43,ghidra_candidate
-0x00d1d6a0,0x0091d6a0,crt,biblioteca_c,alta,__allrem,firma COFF: 178 bytes fijos de 178; llrem.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,178,ghidra_candidate
+0x00d1d6a0,0x0091d6a0,crt,biblioteca_c,alta,__allrem,firma COFF: 178 bytes fijos de 178; llrem.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,178,ghidra_candidate
 0x00d1d752,0x0091d752,sin_identificar,,,,ningun criterio concluyente,76,ghidra_candidate
 0x00d1d79e,0x0091d79e,sin_identificar,,,,ningun criterio concluyente,92,ghidra_candidate
-0x00d1d862,0x0091d862,sin_identificar,,,,ningun criterio concluyente,22,ghidra_candidate
+0x00d1d862,0x0091d862,crt,biblioteca_cxx,media,??1exception@std@@UAE@XZ,firma COFF: 14 bytes fijos de 22; stdexcpt.obj (VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,22,ghidra_candidate
 0x00d1d878,0x0091d878,sin_identificar,,,,ningun criterio concluyente,13,static_entry_candidate
 0x00d1d8ad,0x0091d8ad,sin_identificar,,,,ningun criterio concluyente,30,ghidra_candidate
 0x00d1d8e8,0x0091d8e8,sin_identificar,,,,ningun criterio concluyente,29,ghidra_candidate
@@ -31861,7 +31861,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1f09a,0x0091f09a,sin_identificar,,,,ningun criterio concluyente,28,ghidra_candidate
 0x00d1f0b6,0x0091f0b6,sin_identificar,,,,ningun criterio concluyente,66,ghidra_candidate
 0x00d1f0f8,0x0091f0f8,sin_identificar,,,,ningun criterio concluyente,26,ghidra_candidate
-0x00d1f112,0x0091f112,sin_identificar,,,,ningun criterio concluyente,29,ghidra_candidate
+0x00d1f112,0x0091f112,crt,biblioteca_c,alta,__shift,firma COFF: 21 bytes fijos de 29; cvt.obj (VC8.0SP1/libcmt.lib); sus referencias apuntan a simbolos CRT ya identificados,29,ghidra_candidate
 0x00d1f12f,0x0091f12f,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
 0x00d1f142,0x0091f142,sin_identificar,,,,ningun criterio concluyente,19,ghidra_candidate
 0x00d1f155,0x0091f155,sin_identificar,,,,ningun criterio concluyente,367,ghidra_candidate
@@ -31876,45 +31876,45 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d1fa7e,0x0091fa7e,sin_identificar,,,,ningun criterio concluyente,18,ghidra_candidate
 0x00d1fa90,0x0091fa90,sin_identificar,,,,ningun criterio concluyente,636,ghidra_candidate
 0x00d1fd40,0x0091fd40,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,10,static_entry_candidate
-0x00d1fe1d,0x0091fe1d,sin_identificar,,,,ningun criterio concluyente,79,ghidra_candidate
-0x00d1fe74,0x0091fe74,sin_identificar,,,,ningun criterio concluyente,143,ghidra_candidate
-0x00d1ff10,0x0091ff10,crt,biblioteca_c,media,__CIpow_pentium4,firma COFF: 25 bytes fijos de 25; pow_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,25,ghidra_candidate
-0x00d1ff29,0x0091ff29,crt,biblioteca_c,alta,__pow_pentium4,firma COFF: 2646 bytes fijos de 2886; pow_pentium4.obj (VC11.0/libcmt.lib); coincidencia completa larga,2872,ghidra_candidate
+0x00d1fe1d,0x0091fe1d,crt,biblioteca_c,alta,_fastzero_I,firma COFF: 87 bytes fijos de 87; p4_memset.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,79,ghidra_candidate
+0x00d1fe74,0x0091fe74,crt,biblioteca_c,alta,__VEC_memzero,firma COFF: 135 bytes fijos de 143; p4_memset.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,143,ghidra_candidate
+0x00d1ff10,0x0091ff10,crt,biblioteca_c,media,__CIpow_pentium4,firma COFF: 25 bytes fijos de 25; pow_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,25,ghidra_candidate
+0x00d1ff29,0x0091ff29,crt,biblioteca_c,alta,__pow_pentium4,firma COFF: 2646 bytes fijos de 2886; pow_pentium4.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,2872,ghidra_candidate
 0x00d20a81,0x00920a81,crt,biblioteca_c,alta,__fFEXP,firma COFF: 75 bytes fijos de 87; 87tran.obj (VC11.0/libcmt.lib); coincidencia completa larga,58,static_entry_candidate
-0x00d20ba1,0x00920ba1,crt,biblioteca_c,alta,__rtinfnpop,firma COFF: 21 bytes fijos de 29; 87tran.obj (VC11.0/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,16,static_entry_candidate
-0x00d20bbe,0x00920bbe,crt,biblioteca_c,alta,__ffexpm1,firma COFF: 153 bytes fijos de 169; 87tran.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,119,static_entry_candidate
-0x00d20c70,0x00920c70,crt,biblioteca_c,alta,__trandisp1,firma COFF: 99 bytes fijos de 103; 87disp.obj (VC11.0/libcmt.lib); coincidencia completa larga,103,ghidra_candidate
-0x00d20cd7,0x00920cd7,crt,biblioteca_c,alta,__trandisp2,firma COFF: 136 bytes fijos de 140; 87disp.obj (VC11.0/libcmt.lib); coincidencia completa larga,140,ghidra_candidate
+0x00d20ba1,0x00920ba1,crt,biblioteca_c,alta,__rtinfnpop,firma COFF: 21 bytes fijos de 29; 87tran.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,16,static_entry_candidate
+0x00d20bbe,0x00920bbe,crt,biblioteca_c,alta,__ffexpm1,firma COFF: 153 bytes fijos de 169; 87tran.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,119,static_entry_candidate
+0x00d20c70,0x00920c70,crt,biblioteca_c,alta,__trandisp1,firma COFF: 99 bytes fijos de 103; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,103,ghidra_candidate
+0x00d20cd7,0x00920cd7,crt,biblioteca_c,alta,__trandisp2,firma COFF: 136 bytes fijos de 140; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,140,ghidra_candidate
 0x00d20d74,0x00920d74,sin_identificar,,,,ningun criterio concluyente,7,static_entry_candidate
-0x00d20d7d,0x00920d7d,crt,biblioteca_c,alta,__rtonenpop,firma COFF: 5 bytes fijos de 5; 87disp.obj (VC11.0/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,5,static_entry_candidate
-0x00d20d82,0x00920d82,crt,biblioteca_c,media,__tosnan1,firma COFF: 39 bytes fijos de 43; 87disp.obj (VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,43,static_entry_candidate
+0x00d20d7d,0x00920d7d,crt,biblioteca_c,alta,__rtonenpop,firma COFF: 5 bytes fijos de 5; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,5,static_entry_candidate
+0x00d20d82,0x00920d82,crt,biblioteca_c,media,__tosnan1,firma COFF: 39 bytes fijos de 43; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,43,static_entry_candidate
 0x00d20dad,0x00920dad,sin_identificar,,,,ningun criterio concluyente,2,static_entry_candidate
-0x00d20daf,0x00920daf,crt,biblioteca_c,media,__tosnan2,firma COFF: 40 bytes fijos de 40; 87disp.obj (VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,40,static_entry_candidate
-0x00d20dd7,0x00920dd7,crt,biblioteca_c,alta,__nan2,firma COFF: 63 bytes fijos de 63; 87disp.obj (VC11.0/libcmt.lib); coincidencia completa larga,63,static_entry_candidate
+0x00d20daf,0x00920daf,crt,biblioteca_c,media,__tosnan2,firma COFF: 40 bytes fijos de 40; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,40,static_entry_candidate
+0x00d20dd7,0x00920dd7,crt,biblioteca_c,alta,__nan2,firma COFF: 63 bytes fijos de 63; 87disp.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,63,static_entry_candidate
 0x00d20e16,0x00920e16,sin_identificar,,,,ningun criterio concluyente,29,static_entry_candidate
-0x00d20e33,0x00920e33,crt,biblioteca_c,alta,__rtchsifneg,firma COFF: 7 bytes fijos de 7; 87disp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,7,static_entry_candidate
-0x00d20e40,0x00920e40,crt,biblioteca_c,alta,__startTwoArgErrorHandling,firma COFF: 23 bytes fijos de 23; genexcep.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); destino de __check_range_exit y firma del mismo simbolo,23,ghidra_candidate
-0x00d20e57,0x00920e57,crt,biblioteca_c,alta,__startOneArgErrorHandling,firma COFF: 56 bytes fijos de 60; genexcep.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,60,ghidra_candidate
+0x00d20e33,0x00920e33,crt,biblioteca_c,alta,__rtchsifneg,firma COFF: 7 bytes fijos de 7; 87disp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __fFCOSH y firma del mismo simbolo,7,static_entry_candidate
+0x00d20e40,0x00920e40,crt,biblioteca_c,alta,__startTwoArgErrorHandling,firma COFF: 23 bytes fijos de 23; genexcep.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __check_range_exit y firma del mismo simbolo,23,ghidra_candidate
+0x00d20e57,0x00920e57,crt,biblioteca_c,alta,__startOneArgErrorHandling,firma COFF: 56 bytes fijos de 60; genexcep.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,60,ghidra_candidate
 0x00d20eb0,0x00920eb0,sin_identificar,,,,ningun criterio concluyente,21,ghidra_candidate
 0x00d20ec5,0x00920ec5,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
-0x00d20edc,0x00920edc,crt,biblioteca_c,alta,__convertTOStoQNaN,firma COFF: 21 bytes fijos de 25; common.obj (VC11.0/libcmt.lib); destino de __sin_default y firma del mismo simbolo,25,ghidra_candidate
-0x00d20ef5,0x00920ef5,crt,biblioteca_c,alta,__fload_withFB,firma COFF: 67 bytes fijos de 67; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,67,ghidra_candidate
+0x00d20edc,0x00920edc,crt,biblioteca_c,alta,__convertTOStoQNaN,firma COFF: 21 bytes fijos de 25; common.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __sin_default y firma del mismo simbolo,25,ghidra_candidate
+0x00d20ef5,0x00920ef5,crt,biblioteca_c,alta,__fload_withFB,firma COFF: 67 bytes fijos de 67; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,67,ghidra_candidate
 0x00d20f38,0x00920f38,sin_identificar,,,,ningun criterio concluyente,22,ghidra_candidate
-0x00d20f4e,0x00920f4e,crt,biblioteca_c,alta,__fast_exit,firma COFF: 13 bytes fijos de 13; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); destino de __sin_default y firma del mismo simbolo,13,ghidra_candidate
-0x00d20f5b,0x00920f5b,crt,biblioteca_c,media,__math_exit,firma COFF: 38 bytes fijos de 42; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,42,ghidra_candidate
-0x00d20f99,0x00920f99,crt,biblioteca_c,alta,__check_range_exit,firma COFF: 131 bytes fijos de 163; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,163,ghidra_candidate
+0x00d20f4e,0x00920f4e,crt,biblioteca_c,alta,__fast_exit,firma COFF: 13 bytes fijos de 13; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __sin_default y firma del mismo simbolo,13,ghidra_candidate
+0x00d20f5b,0x00920f5b,crt,biblioteca_c,media,__math_exit,firma COFF: 38 bytes fijos de 42; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,42,ghidra_candidate
+0x00d20f99,0x00920f99,crt,biblioteca_c,alta,__check_range_exit,firma COFF: 131 bytes fijos de 163; common.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,163,ghidra_candidate
 0x00d2103c,0x0092103c,sin_identificar,,,,ningun criterio concluyente,102,ghidra_candidate
 0x00d210a2,0x009210a2,sin_identificar,,,,ningun criterio concluyente,320,ghidra_candidate
-0x00d211f0,0x009211f0,sin_identificar,,,,ningun criterio concluyente,63,ghidra_candidate
-0x00d2127f,0x0092127f,crt,biblioteca_c,alta,__sin_default,firma COFF: 102 bytes fijos de 154; sin.obj (VC11.0/libcmt.lib); coincidencia completa larga,154,ghidra_candidate
-0x00d21320,0x00921320,sin_identificar,,,,ningun criterio concluyente,63,ghidra_candidate
-0x00d213af,0x009213af,crt,biblioteca_c,alta,__cos_default,firma COFF: 102 bytes fijos de 154; cos.obj (VC11.0/libcmt.lib); coincidencia completa larga,154,ghidra_candidate
-0x00d21450,0x00921450,sin_identificar,,,,ningun criterio concluyente,63,ghidra_candidate
-0x00d214df,0x009214df,crt,biblioteca_c,alta,__tan_default,firma COFF: 106 bytes fijos de 158; tan.obj (VC11.0/libcmt.lib); coincidencia completa larga,158,ghidra_candidate
-0x00d21580,0x00921580,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
+0x00d211f0,0x009211f0,crt,biblioteca_c,alta,_acos | _asin | _atan | _cos | +4,firma COFF: 55 bytes fijos de 63; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,63,ghidra_candidate
+0x00d2127f,0x0092127f,crt,biblioteca_c,alta,__sin_default,firma COFF: 102 bytes fijos de 154; sin.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,154,ghidra_candidate
+0x00d21320,0x00921320,crt,biblioteca_c,alta,_acos | _asin | _atan | _cos | +4,firma COFF: 55 bytes fijos de 63; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,63,ghidra_candidate
+0x00d213af,0x009213af,crt,biblioteca_c,alta,__cos_default,firma COFF: 102 bytes fijos de 154; cos.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,154,ghidra_candidate
+0x00d21450,0x00921450,crt,biblioteca_c,alta,_acos | _asin | _atan | _cos | +4,firma COFF: 55 bytes fijos de 63; asin.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,63,ghidra_candidate
+0x00d214df,0x009214df,crt,biblioteca_c,alta,__tan_default,firma COFF: 106 bytes fijos de 158; tan.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,158,ghidra_candidate
+0x00d21580,0x00921580,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
 0x00d2159e,0x0092159e,sin_identificar,,,,ningun criterio concluyente,1334,ghidra_candidate
-0x00d21ae0,0x00921ae0,crt,biblioteca_c,alta,___ascii_strnicmp,firma COFF: 97 bytes fijos de 97; _strnicm.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,97,ghidra_candidate
-0x00d21c20,0x00921c20,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
+0x00d21ae0,0x00921ae0,crt,biblioteca_c,alta,___ascii_strnicmp,firma COFF: 97 bytes fijos de 97; _strnicm.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,97,ghidra_candidate
+0x00d21c20,0x00921c20,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
 0x00d21c3e,0x00921c3e,sin_identificar,,,,ningun criterio concluyente,1378,ghidra_candidate
 0x00d221a0,0x009221a0,sin_identificar,,,,ningun criterio concluyente,266,ghidra_candidate
 0x00d222aa,0x009222aa,sin_identificar,,,,ningun criterio concluyente,189,ghidra_candidate
@@ -31928,13 +31928,13 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d22900,0x00922900,sin_identificar,,,,ningun criterio concluyente,184,ghidra_candidate
 0x00d229b8,0x009229b8,sin_identificar,,,,ningun criterio concluyente,1578,ghidra_candidate
 0x00d23014,0x00923014,sin_identificar,,,,ningun criterio concluyente,89,ghidra_candidate
-0x00d23070,0x00923070,sin_identificar,,,,ningun criterio concluyente,62,ghidra_candidate
-0x00d230ae,0x009230ae,sin_identificar,,,,ningun criterio concluyente,61,ghidra_candidate
-0x00d230eb,0x009230eb,sin_identificar,,,,ningun criterio concluyente,72,ghidra_candidate
+0x00d23070,0x00923070,crt,biblioteca_c,alta,__cintrindisp2,firma COFF: 54 bytes fijos de 62; 87cdisp.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,62,ghidra_candidate
+0x00d230ae,0x009230ae,crt,biblioteca_c,alta,__cintrindisp1,firma COFF: 53 bytes fijos de 61; 87cdisp.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,61,ghidra_candidate
+0x00d230eb,0x009230eb,crt,biblioteca_c,alta,__ctrandisp2,firma COFF: 370 bytes fijos de 406; 87cdisp.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,72,ghidra_candidate
 0x00d23133,0x00923133,sin_identificar,,,,ningun criterio concluyente,7,ghidra_candidate
 0x00d2313a,0x0092313a,sin_identificar,,,,ningun criterio concluyente,327,ghidra_candidate
-0x00d23281,0x00923281,crt,biblioteca_c,media,__ctrandisp1,firma COFF: 47 bytes fijos de 51; 87cdisp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,51,ghidra_candidate
-0x00d232b4,0x009232b4,crt,biblioteca_c,alta,__fload,firma COFF: 60 bytes fijos de 60; 87cdisp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,60,ghidra_candidate
+0x00d23281,0x00923281,crt,biblioteca_c,media,__ctrandisp1,firma COFF: 47 bytes fijos de 51; 87cdisp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,51,ghidra_candidate
+0x00d232b4,0x009232b4,crt,biblioteca_c,alta,__fload,firma COFF: 60 bytes fijos de 60; 87cdisp.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,60,ghidra_candidate
 0x00d233fc,0x009233fc,sin_identificar,,,,ningun criterio concluyente,175,ghidra_candidate
 0x00d234ab,0x009234ab,sin_identificar,,,,ningun criterio concluyente,393,ghidra_candidate
 0x00d23634,0x00923634,sin_identificar,,,,ningun criterio concluyente,132,ghidra_candidate
@@ -31942,7 +31942,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d23728,0x00923728,sin_identificar,,,,ningun criterio concluyente,78,ghidra_candidate
 0x00d23776,0x00923776,sin_identificar,,,,ningun criterio concluyente,48,ghidra_candidate
 0x00d237a6,0x009237a6,sin_identificar,,,,ningun criterio concluyente,790,ghidra_candidate
-0x00d23abc,0x00923abc,sin_identificar,,,,ningun criterio concluyente,176,ghidra_candidate
+0x00d23abc,0x00923abc,crt,biblioteca_c,alta,___sbh_alloc_new_region,firma COFF: 116 bytes fijos de 176; sbheap.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,176,ghidra_candidate
 0x00d23b6c,0x00923b6c,sin_identificar,,,,ningun criterio concluyente,264,ghidra_candidate
 0x00d23c74,0x00923c74,sin_identificar,,,,ningun criterio concluyente,737,ghidra_candidate
 0x00d23f58,0x00923f58,sin_identificar,,,,ningun criterio concluyente,741,ghidra_candidate
@@ -31965,7 +31965,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d254cb,0x009254cb,sin_identificar,,,,ningun criterio concluyente,17,ghidra_candidate
 0x00d254dc,0x009254dc,sin_identificar,,,,ningun criterio concluyente,41,ghidra_candidate
 0x00d25505,0x00925505,sin_identificar,,,,ningun criterio concluyente,88,ghidra_candidate
-0x00d2555d,0x0092555d,sin_identificar,,,,ningun criterio concluyente,68,ghidra_candidate
+0x00d2555d,0x0092555d,crt,biblioteca_c,alta,___set_fpsr_sse2,firma COFF: 90 bytes fijos de 114; fpctrl.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,68,ghidra_candidate
 0x00d255cf,0x009255cf,sin_identificar,,,,ningun criterio concluyente,69,ghidra_candidate
 0x00d25614,0x00925614,sin_identificar,,,,ningun criterio concluyente,38,ghidra_candidate
 0x00d2563a,0x0092563a,sin_identificar,,,,ningun criterio concluyente,81,ghidra_candidate
@@ -31979,11 +31979,11 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d26479,0x00926479,sin_identificar,,,,ningun criterio concluyente,21,ghidra_candidate
 0x00d2648e,0x0092648e,sin_identificar,,,,ningun criterio concluyente,47,ghidra_candidate
 0x00d264bd,0x009264bd,sin_identificar,,,,ningun criterio concluyente,4228,ghidra_candidate
-0x00d27541,0x00927541,sin_identificar,,,,ningun criterio concluyente,150,static_entry_candidate
+0x00d27541,0x00927541,crt,biblioteca_c,alta,__fcloseall,firma COFF: 107 bytes fijos de 159; closeall.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,150,static_entry_candidate
 0x00d275d7,0x009275d7,sin_identificar,,,,ningun criterio concluyente,9,static_entry_candidate
-0x00d275e0,0x009275e0,crt,biblioteca_c,alta,__fFSINH,firma COFF: 78 bytes fijos de 82; 87trigh.obj (VC11.0/libcmt.lib); coincidencia completa larga,48,static_entry_candidate
+0x00d275e0,0x009275e0,crt,biblioteca_c,alta,__fFSINH,firma COFF: 78 bytes fijos de 82; 87trigh.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,48,static_entry_candidate
 0x00d275f9,0x009275f9,sin_identificar,,,,ningun criterio concluyente,76,static_entry_candidate
-0x00d27632,0x00927632,crt,biblioteca_c,alta,__fFCOSH,firma COFF: 130 bytes fijos de 170; 87trigh.obj (VC11.0/libcmt.lib); coincidencia completa larga,39,static_entry_candidate
+0x00d27632,0x00927632,crt,biblioteca_c,alta,__fFCOSH,firma COFF: 130 bytes fijos de 170; 87trigh.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,39,static_entry_candidate
 0x00d27654,0x00927654,sin_identificar,,,,ningun criterio concluyente,13,static_entry_candidate
 0x00d27661,0x00927661,crt,biblioteca_c,alta,__rtforcshinf,firma COFF: 16 bytes fijos de 32; 87trigh.obj (UCRT10.0.26100.0/libucrt.lib); sus referencias apuntan a simbolos CRT ya identificados,9,static_entry_candidate
 0x00d27688,0x00927688,sin_identificar,,,,ningun criterio concluyente,49,static_entry_candidate
@@ -31994,7 +31994,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d278b6,0x009278b6,sin_identificar,,,,ningun criterio concluyente,142,ghidra_candidate
 0x00d27944,0x00927944,sin_identificar,,,,ningun criterio concluyente,442,ghidra_candidate
 0x00d27afe,0x00927afe,sin_identificar,,,,ningun criterio concluyente,66,ghidra_candidate
-0x00d27b40,0x00927b40,crt,biblioteca_c,alta,_strpbrk,firma COFF: 64 bytes fijos de 64; strpbrk.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,64,ghidra_candidate
+0x00d27b40,0x00927b40,crt,biblioteca_c,alta,_strpbrk,firma COFF: 64 bytes fijos de 64; strpbrk.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,64,ghidra_candidate
 0x00d27b80,0x00927b80,sin_identificar,,,,ningun criterio concluyente,212,ghidra_candidate
 0x00d27c54,0x00927c54,sin_identificar,,,,ningun criterio concluyente,189,ghidra_candidate
 0x00d27d11,0x00927d11,sin_identificar,,,,ningun criterio concluyente,144,ghidra_candidate
@@ -32010,8 +32010,8 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d281a6,0x009281a6,sin_identificar,,,,ningun criterio concluyente,113,ghidra_candidate
 0x00d28217,0x00928217,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f4e4-0x00d4f504,33,static_entry_candidate
 0x00d28238,0x00928238,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f520-0x00d4f528,36,static_entry_candidate
-0x00d28260,0x00928260,crt,biblioteca_c,media,__CallSettingFrame@12,firma COFF: 35 bytes fijos de 39; lowhelpr.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,76,ghidra_candidate
-0x00d282ac,0x009282ac,sin_identificar,,,,ningun criterio concluyente,7,ghidra_candidate
+0x00d28260,0x00928260,crt,biblioteca_c,media,__CallSettingFrame@12,firma COFF: 35 bytes fijos de 39; lowhelpr.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,76,ghidra_candidate
+0x00d282ac,0x009282ac,crt,biblioteca_cxx,alta,?_CallMemberFunction0@@YGXPAX0@Z,firma COFF: 7 bytes fijos de 7; _trnsctrl_.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de ___DestructExceptionObject y firma del mismo simbolo,7,ghidra_candidate
 0x00d282b3,0x009282b3,sin_identificar,,,,ningun criterio concluyente,18,ghidra_candidate
 0x00d282c5,0x009282c5,sin_identificar,,,,ningun criterio concluyente,540,ghidra_candidate
 0x00d284e1,0x009284e1,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
@@ -32039,11 +32039,11 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d295e6,0x009295e6,sin_identificar,,,,ningun criterio concluyente,5,static_entry_candidate
 0x00d295eb,0x009295eb,sin_identificar,,,,ningun criterio concluyente,46,ghidra_candidate
 0x00d29619,0x00929619,crt,biblioteca_c,media,__sopen_s | __wsopen_s,firma COFF: 28 bytes fijos de 32; open.obj (UCRT10.0.26100.0/libucrt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
-0x00d2963c,0x0092963c,crt,biblioteca_c,media,__global_unwind2,firma COFF: 24 bytes fijos de 32; exsup.obj (VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
-0x00d2965c,0x0092965c,crt,biblioteca_c,alta,__unwind_handler,firma COFF: 65 bytes fijos de 69; exsup.obj (VC11.0/libcmt.lib); coincidencia completa larga,69,static_entry_candidate
-0x00d296a1,0x009296a1,crt,biblioteca_c,alta,__local_unwind2,firma COFF: 124 bytes fijos de 132; exsup.obj (VC11.0/libcmt.lib); coincidencia completa larga,132,ghidra_candidate
+0x00d2963c,0x0092963c,crt,biblioteca_c,media,__global_unwind2,firma COFF: 24 bytes fijos de 32; exsup.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,32,ghidra_candidate
+0x00d2965c,0x0092965c,crt,biblioteca_c,alta,__unwind_handler,firma COFF: 65 bytes fijos de 69; exsup.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,69,static_entry_candidate
+0x00d296a1,0x009296a1,crt,biblioteca_c,alta,__local_unwind2,firma COFF: 124 bytes fijos de 132; exsup.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,132,ghidra_candidate
 0x00d29748,0x00929748,sin_identificar,,,,ningun criterio concluyente,9,ghidra_candidate
-0x00d29751,0x00929751,crt,biblioteca_c,alta,__NLG_Notify,firma COFF: 19 bytes fijos de 23; exsup.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib); destino de __local_unwind4 y firma del mismo simbolo,31,ghidra_candidate
+0x00d29751,0x00929751,crt,biblioteca_c,alta,__NLG_Notify,firma COFF: 19 bytes fijos de 23; exsup.obj (MSVC14.44.35207/libvcruntime.lib+MSVC14.51.36231/libvcruntime.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); destino de __local_unwind4 y firma del mismo simbolo,31,ghidra_candidate
 0x00d29770,0x00929770,sin_identificar,,,,ningun criterio concluyente,3,ghidra_candidate
 0x00d29773,0x00929773,sin_identificar,,,,ningun criterio concluyente,52,ghidra_candidate
 0x00d297a7,0x009297a7,sin_identificar,,,,ningun criterio concluyente,480,ghidra_candidate
@@ -32053,29 +32053,29 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d29b8d,0x00929b8d,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
 0x00d29b97,0x00929b97,sin_identificar,,,,ningun criterio concluyente,356,ghidra_candidate
 0x00d29cfb,0x00929cfb,sin_identificar,,,,ningun criterio concluyente,289,ghidra_candidate
-0x00d29e1c,0x00929e1c,sin_identificar,,,,ningun criterio concluyente,104,ghidra_candidate
+0x00d29e1c,0x00929e1c,crt,biblioteca_c,alta,_ungetc,firma COFF: 82 bytes fijos de 114; ungetc.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,104,ghidra_candidate
 0x00d29e84,0x00929e84,sin_identificar,,,,ningun criterio concluyente,10,ghidra_candidate
 0x00d29e8e,0x00929e8e,sin_identificar,,,,ningun criterio concluyente,73,ghidra_candidate
 0x00d29ed7,0x00929ed7,sin_identificar,,,,ningun criterio concluyente,442,ghidra_candidate
 0x00d2a091,0x0092a091,sin_identificar,,,,ningun criterio concluyente,315,ghidra_candidate
 0x00d2a1cc,0x0092a1cc,sin_identificar,,,,ningun criterio concluyente,168,ghidra_candidate
 0x00d2a274,0x0092a274,sin_identificar,,,,ningun criterio concluyente,168,ghidra_candidate
-0x00d2a320,0x0092a320,crt,biblioteca_c,alta,_strlen,firma COFF: 139 bytes fijos de 139; strlen.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,139,ghidra_candidate
-0x00d2a3b0,0x0092a3b0,crt,biblioteca_c,alta,__alldvrm,firma COFF: 223 bytes fijos de 223; lldvrm.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib); coincidencia completa larga,223,ghidra_candidate
-0x00d2a48f,0x0092a48f,sin_identificar,,,,ningun criterio concluyente,142,ghidra_candidate
-0x00d2a51d,0x0092a51d,sin_identificar,,,,ningun criterio concluyente,160,ghidra_candidate
+0x00d2a320,0x0092a320,crt,biblioteca_c,alta,_strlen,firma COFF: 139 bytes fijos de 139; strlen.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,139,ghidra_candidate
+0x00d2a3b0,0x0092a3b0,crt,biblioteca_c,alta,__alldvrm,firma COFF: 223 bytes fijos de 223; lldvrm.obj (MSVC14.44.35207/libcmt.lib+MSVC14.51.36231/libcmt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,223,ghidra_candidate
+0x00d2a48f,0x0092a48f,crt,biblioteca_c,alta,__hw_cw,firma COFF: 142 bytes fijos de 142; ieee87.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,142,ghidra_candidate
+0x00d2a51d,0x0092a51d,crt,biblioteca_c,alta,___hw_cw_sse2,firma COFF: 160 bytes fijos de 160; ieee87.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,160,ghidra_candidate
 0x00d2a5bd,0x0092a5bd,sin_identificar,,,,ningun criterio concluyente,775,ghidra_candidate
 0x00d2a8c4,0x0092a8c4,helper,retorno_constante,alta,,"estructura: xor eax, eax; ret",3,ghidra_candidate
 0x00d2a8c7,0x0092a8c7,sin_identificar,,,,ningun criterio concluyente,20,ghidra_candidate
 0x00d2a8db,0x0092a8db,sin_identificar,,,,ningun criterio concluyente,319,ghidra_candidate
-0x00d2aa20,0x0092aa20,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
-0x00d2aa38,0x0092aa38,sin_identificar,,,,ningun criterio concluyente,6,ghidra_candidate
+0x00d2aa20,0x0092aa20,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
+0x00d2aa38,0x0092aa38,crt,biblioteca_c,alta,__sin_pentium4,firma COFF: 375 bytes fijos de 431; sin_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,6,ghidra_candidate
 0x00d2aa3e,0x0092aa3e,sin_identificar,,,,ningun criterio concluyente,425,ghidra_candidate
-0x00d2abf0,0x0092abf0,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
-0x00d2ac08,0x0092ac08,sin_identificar,,,,ningun criterio concluyente,6,ghidra_candidate
+0x00d2abf0,0x0092abf0,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
+0x00d2ac08,0x0092ac08,crt,biblioteca_c,alta,__cos_pentium4,firma COFF: 356 bytes fijos de 404; cos_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,6,ghidra_candidate
 0x00d2ac0e,0x0092ac0e,sin_identificar,,,,ningun criterio concluyente,395,ghidra_candidate
-0x00d2ada0,0x0092ada0,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
-0x00d2adb8,0x0092adb8,sin_identificar,,,,ningun criterio concluyente,6,ghidra_candidate
+0x00d2ada0,0x0092ada0,crt,biblioteca_c,media,__CIacos_pentium4 | __CIasin_pentium4 | __CIcos_pentium4 | __CIexp_pentium4 | +4,firma COFF: 24 bytes fijos de 24; acos_pentium4.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,24,ghidra_candidate
+0x00d2adb8,0x0092adb8,crt,biblioteca_c,alta,__tan_pentium4,firma COFF: 528 bytes fijos de 584; tan_pentium4.obj (VC8.0SP1/libcmt.lib); coincidencia completa larga,6,ghidra_candidate
 0x00d2adbe,0x0092adbe,sin_identificar,,,,ningun criterio concluyente,564,ghidra_candidate
 0x00d2b000,0x0092b000,sin_identificar,,,,ningun criterio concluyente,194,ghidra_candidate
 0x00d2b0c2,0x0092b0c2,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
@@ -32109,7 +32109,7 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d2e216,0x0092e216,sin_identificar,,,,ningun criterio concluyente,57,ghidra_candidate
 0x00d2e24f,0x0092e24f,sin_identificar,,,,ningun criterio concluyente,359,ghidra_candidate
 0x00d2e3b6,0x0092e3b6,sin_identificar,,,,ningun criterio concluyente,31,ghidra_candidate
-0x00d2e3d5,0x0092e3d5,generado,inicializador_estatico,alta,,puntero en la tabla de _initterm 0x00d4f510-0x00d4f51c,45,static_entry_candidate
+0x00d2e3d5,0x0092e3d5,crt,biblioteca_c,media,___termcon,firma COFF: 33 bytes fijos de 45; initcon.obj (VC8.0SP1/libcmt.lib); coincidencia completa sin otra corroboracion,45,static_entry_candidate
 0x00d2e402,0x0092e402,sin_identificar,,,,ningun criterio concluyente,188,ghidra_candidate
 0x00d2e4be,0x0092e4be,sin_identificar,,,,ningun criterio concluyente,23,ghidra_candidate
 0x00d2e4d5,0x0092e4d5,sin_identificar,,,,ningun criterio concluyente,311,ghidra_candidate
@@ -32404,12 +32404,12 @@ va,rva,group,subtype,confidence,library_names,evidence,body_bytes,entry_status
 0x00d356d0,0x009356d0,sin_identificar,,,,ningun criterio concluyente,239,ghidra_candidate
 0x00d357c2,0x009357c2,sin_identificar,,,,ningun criterio concluyente,5632,ghidra_candidate
 0x00d36e50,0x00936e50,sin_identificar,,,,ningun criterio concluyente,7,ghidra_candidate
-0x00d36e60,0x00936e60,crt,biblioteca_c,alta,_strcat,firma COFF: 232 bytes fijos de 232; strcat.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,232,ghidra_candidate
+0x00d36e60,0x00936e60,crt,biblioteca_c,alta,_strcat,firma COFF: 232 bytes fijos de 232; strcat.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,232,ghidra_candidate
 0x00d36f48,0x00936f48,sin_identificar,,,,ningun criterio concluyente,137,ghidra_candidate
 0x00d36fd1,0x00936fd1,sin_identificar,,,,ningun criterio concluyente,24,ghidra_candidate
-0x00d36fe9,0x00936fe9,crt,biblioteca_c,alta,___libm_sse2_exp,firma COFF: 474 bytes fijos de 534; exp_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib); coincidencia completa larga,534,static_entry_candidate
+0x00d36fe9,0x00936fe9,crt,biblioteca_c,alta,___libm_sse2_exp,firma COFF: 474 bytes fijos de 534; exp_sse2.obj (UCRT10.0.26100.0/libucrt.lib+VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,534,static_entry_candidate
 0x00d37200,0x00937200,sin_identificar,,,,ningun criterio concluyente,8,static_entry_candidate
-0x00d37208,0x00937208,crt,biblioteca_c,alta,__except_handler3,firma COFF: 230 bytes fijos de 254; exsup3.obj (VC11.0/libcmt.lib); coincidencia completa larga,254,static_entry_candidate
+0x00d37208,0x00937208,crt,biblioteca_c,alta,__except_handler3,firma COFF: 230 bytes fijos de 254; exsup3.obj (VC11.0/libcmt.lib+VC8.0SP1/libcmt.lib); coincidencia completa larga,254,static_entry_candidate
 0x00d37321,0x00937321,sin_identificar,,,,ningun criterio concluyente,56,ghidra_candidate
 0x00d37360,0x00937360,sin_identificar,,,,ningun criterio concluyente,178,ghidra_candidate
 0x00d37420,0x00937420,sin_identificar,,,,ningun criterio concluyente,855,ghidra_candidate

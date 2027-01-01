@@ -15,6 +15,7 @@ namespace ReIV.Tools
     {
         const string ExeSha = "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c";
         const string Unidentified = "Sin procedencia identificada";
+        const string Vc2005 = "VC8.0SP1/";
         const int StrongBytes = 48, MediumBytes = 24, ReferencedBytes = 8;
 
         // ---------------------------------------------------------------- capstone
@@ -578,6 +579,15 @@ namespace ReIV.Tools
                         if (File.Exists(path)) libs.Add(new Lib { Label = "UCRT" + Path.GetFileName(kit) + "/libucrt.lib", Path = path });
                     }
             }
+            // CRT de Visual C++ 2005 SP1 extraido aparte (no esta en el repositorio); se omite si no existe.
+            var vc8 = Environment.GetEnvironmentVariable("REIV_VC2005_LIB");
+            if (string.IsNullOrEmpty(vc8))
+                vc8 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Tools", "MSVC2005-SP1", "lib", "x86");
+            foreach (var name in new[] { "libcmt.lib", "libcpmt.lib" })
+            {
+                var path = Path.Combine(vc8, name);
+                if (File.Exists(path)) libs.Add(new Lib { Label = Vc2005 + name, Path = path });
+            }
             return libs.OrderBy(l => l.Label, StringComparer.Ordinal).ToList();
         }
 
@@ -651,15 +661,23 @@ namespace ReIV.Tools
 
             md.Append("\n## Criterios\n\n### CRT\n\n");
             md.AppendFormat("Cada función de las bibliotecas COFF es una firma: sus bytes con los 4 bytes de cada relocación enmascarados. Debe coincidir entera desde la entrada y las relocaciones DIR32 deben ser también relocaciones del EXE. Con {0} bytes fijos o más: alta; de {1} a {2}: media; de {3} a {1} bytes fijos sólo se acepta si alguna referencia con nombre apunta a un símbolo CRT ya identificado y ninguna lo contradice. Los bytes iguales prueban que el código es el de la biblioteca, no el nombre: con varios símbolos idénticos se listan todos. Las plantillas de `libcpmt` pueden haberse instanciado desde código del juego; siguen siendo código de la biblioteca estándar.\n\n", StrongBytes, MediumBytes, StrongBytes - 1, ReferencedBytes);
-            md.Append("**Versiones.** La cabecera *Rich* y el enlazador 8.0 del EXE indican Visual C++ 2005 (compilación 50727), que **no está instalado** en esta máquina. Se usaron versiones posteriores, así que sólo coinciden las funciones cuyo código no cambió (sobre todo ensamblador y rutinas pequeñas): **la cobertura CRT es un mínimo** y gran parte del CRT real sigue como sin identificar. Como control, todas las coincidencias se comprueban contra su posición: véase el rango de direcciones más abajo. Las columnas de coincidencias se solapan entre bibliotecas.\n\n");
+            var vc8 = libs.Where(l => l.Label.StartsWith(Vc2005)).ToList();
+            md.Append("**Versiones.** La cabecera *Rich* y el enlazador 8.0 del EXE indican Visual C++ 2005 (compilación 50727). ");
+            if (vc8.Count > 0)
+            {
+                md.Append("Se comparan las bibliotecas estáticas x86 de Visual C++ 2005 SP1 (compilador 14.00.50727), extraídas sin instalar nada del parche oficial `VS80sp1-KB2538218-v2-X86-INTL.exe` (versión 1.0.866.2297), además de las versiones posteriores instaladas. **Las bibliotecas de 2005 no están en el repositorio**: se buscan en `REIV_VC2005_LIB` o en `%USERPROFILE%\\Tools\\MSVC2005-SP1\\lib\\x86` y se omiten si faltan. El juego puede haber enlazado otra revisión de 2005 (RTM, SP1 sin parche), así que la cobertura CRT sigue siendo un mínimo.");
+                foreach (var l in vc8) md.AppendFormat(" SHA-256 de `{0}`: `{1}`.", l.Label, l.Sha);
+            }
+            else md.Append("Sus bibliotecas **no se encontraron**. Se usaron versiones posteriores, así que sólo coinciden las funciones cuyo código no cambió: **la cobertura CRT es un mínimo**.");
+            md.Append(" Las columnas de coincidencias se solapan entre bibliotecas.\n\n");
             md.Append("| Biblioteca | Ruta | SHA-256 | Funciones firmadas | Entradas coincidentes |\n| --- | --- | --- | ---: | ---: |\n");
-            foreach (var l in libs) md.AppendFormat("| `{0}` | `{1}` | `{2}` | {3:N0} | {4:N0} |\n", l.Label, l.Path, l.Sha.Substring(0, 16) + "…", l.Functions, l.Matched.Count);
+            foreach (var l in libs) md.AppendFormat("| `{0}` | `{1}` | `{2}` | {3:N0} | {4:N0} |\n", l.Label, l.Path.Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "%USERPROFILE%"), l.Sha.Substring(0, 16) + "…", l.Functions, l.Matched.Count);
             var crt = all.Where(e => e.Group == "crt").ToList();
             if (crt.Count > 0)
             {
                 long low = crt.Min(e => e.Va);
                 var after = all.Where(e => e.Va >= low).ToList();
-                md.AppendFormat("\nLas {0} entradas CRT están entre `{1}` y `{2}`, agrupadas al final de `.text`. En ese tramo quedan {3:N0} de {4:N0} entradas sin identificar: probablemente incluyen CRT de 2005, pero la posición no se usa como evidencia.\n", crt.Count, Hx(low), Hx(crt.Max(e => e.Va)), after.Count(e => e.Group == "sin_identificar"), after.Count);
+                md.AppendFormat("\nLas {0} entradas CRT están entre `{1}` y `{2}`, agrupadas al final de `.text`. En ese tramo quedan {3:N0} de {4:N0} entradas sin identificar: pueden incluir más CRT, pero la posición no se usa como evidencia.\n", crt.Count, Hx(low), Hx(crt.Max(e => e.Va)), after.Count(e => e.Group == "sin_identificar"), after.Count);
             }
             md.Append("\n### Generado por compilador o enlazador\n\n");
             md.Append("- **Funclets y manejadores EH:** leídos de las estructuras `FuncInfo` (`0x1993052x`). Los `catch` son código de origen extraído por el compilador a una entrada propia.\n");
@@ -667,7 +685,7 @@ namespace ReIV.Tools
             md.AppendFormat("- Estructuras `FuncInfo` de C++ EH encontradas con funciones asociadas en el catálogo: {0} entradas. Un 0 indica que no se hallaron (compatible con un juego compilado sin excepciones de C++); los fragmentos `fragmento_eh`/`manejador_eh` de [CatalogGaps.md](CatalogGaps.md) son una heurística por bytes, ya vienen excluidos del recuento y no se reclasifican aquí.\n", all.Count(e => e.Subtype.StartsWith("funclet_") || e.Subtype == "manejador_eh"));
             md.Append("- **Destructores borradores:** prueba del indicador oculto, llamada, devuelve `this` y `ret 4`; alta si además está en una vtable.\n- **Thunks:** `jmp` de importación (alta), ajuste de `this` (alta si el ajuste coincide con `object_offset` de la vtable) y `jmp` único (media: también puede ser un reenvío escrito en el código).\n\n");
             md.Append("### Helper\n\nDefinición estricta y **sólo estructural**: hasta 7 instrucciones contiguas, sin ramas ni llamadas, que sean exactamente una de: retorno vacío; retorno de constante o argumento; consultor (lee un campo o global y retorna); asignador (escribe campo o global y retorna); dirección de miembro (`lea eax, [ecx+n]`); reenvío (hasta 3 cargas y un `jmp`). **No dice nada de la procedencia**: un helper puede ser del juego, de RAGE o de una biblioteca. La confianza se refiere a la forma, no al origen. Cualquier otra cosa, aunque sea pequeña, queda sin identificar.\n\n");
-            md.Append("## Límites\n\n- Los límites de las entradas son los del catálogo y no están validados.\n- No se buscó código de terceros (zlib, DirectX, etc.).\n- Para ampliar CRT hacen falta las bibliotecas de Visual C++ 2005 SP1 (no descargadas).\n");
+            md.Append("## Límites\n\n- Los límites de las entradas son los del catálogo y no están validados.\n- No se buscó código de terceros (zlib, DirectX, etc.).\n");
             Repo.WriteText(Path.Combine(outDir, "ProvenanceClasses.md"), md.ToString());
             Console.WriteLine("firmas: " + signatures + "; atexit: " + initEvidence);
             foreach (var g in all.GroupBy(e => e.Group + "/" + e.Subtype + "/" + e.Confidence).OrderBy(g => g.Key, StringComparer.Ordinal)) Console.WriteLine(g.Key + " " + g.Count());

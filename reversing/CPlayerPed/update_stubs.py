@@ -2,7 +2,7 @@ import json,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 data=json.loads((ROOT/'reversing/CPlayerPed/evidence/rea-update-callee-instructions.json').read_text())
-cdecl={0x401950:2,0x462F90:0,0x924E80:1,0x987730:6,0xAA83F0:3,0xAB3B60:3}
+cdecl={0x401950:2,0x462F90:0,0x924E80:1,0x987730:6,0xAA83F0:0,0xAB3B60:3}
 pop_overrides={0x91A0A0:0,0x9E6630:0}
 lines=['#pragma once'];contracts=[]
 for entry in data:

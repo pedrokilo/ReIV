@@ -18,6 +18,8 @@ extern Resolver Map;
 game::PedSlotDependencies MakePedSlotDependencies();
 game::PedMethodDependencies MakePedMethodDependencies();
 game::PlayerPedInfoFlagDependencies MakeInfoFlagDependencies();
+game::PedRoutineDependencies MakePedRoutineDependencies();
+game::PlayerPedScanDependencies MakeScanDependencies();
 game::PlayerPedDestructionDependencies MakeDestructionDependencies();
 game::PlayerPedControlDependencies MakeControlDependencies();
 game::PlayerPedCounterDependencies MakeCounterDependencies();

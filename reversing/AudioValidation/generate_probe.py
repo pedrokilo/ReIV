@@ -1,3 +1,5 @@
+# Desactivado: este script sobrescribiria archivos de source/ mantenidos a mano.
+raise SystemExit('Desactivado: sobrescribiria source/. No se ha escrito nada.')
 import json,pathlib
 p=pathlib.Path(__file__).resolve().parent
 items=json.loads((p/'evidence/candidates.json').read_text())
