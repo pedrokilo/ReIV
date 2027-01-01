@@ -1,8 +1,8 @@
 {
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
-    "sites=298 installable=256 shadow=67 blocked=42",
-    "PASS checks=56604 hooked_calls=268000 failures=0"
+    "sites=353 installable=296 shadow=74 blocked=57",
+    "PASS checks=76122 hooked_calls=296000 failures=0"
   ],
   "banks": {
     "virtual": {
@@ -172,6 +172,30 @@
     "skydome": {
       "summary": "PASS hooked",
       "exit": 0
+    },
+    "userdata": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "eventgroup": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "ptxdomain": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "ptxchildren": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "pedintelligence": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "fragtune": {
+      "summary": "PASS hooked",
+      "exit": 0
     }
   },
   "mutations": {
@@ -294,6 +318,30 @@
     "skydome": {
       "mutation": "DC4D64:D52950",
       "detected": true
+    },
+    "userdata": {
+      "mutation": "18A8794:670C10",
+      "detected": true
+    },
+    "eventgroup": {
+      "mutation": "D90084:D90080",
+      "detected": true
+    },
+    "ptxdomain": {
+      "mutation": "E93650:18A8484",
+      "detected": true
+    },
+    "ptxchildren": {
+      "mutation": "18A8574:18A8578",
+      "detected": true
+    },
+    "pedintelligence": {
+      "mutation": "E9F3C8:D52950",
+      "detected": true
+    },
+    "fragtune": {
+      "mutation": "EB78F8:D52950",
+      "detected": true
     }
   },
   "sites_exercised_through_hooks": [
@@ -315,6 +363,24 @@
     "CDrawSpriteDC.Draw",
     "CDrawSpriteDC.GetSize",
     "CDrawSpriteDC.GetSlot5Value",
+    "CEventGroup.Add",
+    "CEventGroup.Contains",
+    "CEventGroup.Destruct",
+    "CEventGroup.Flush",
+    "CEventGroup.GetEventOfType",
+    "CEventGroup.GetHighestPriorityEvent",
+    "CEventGroup.GetLowestPriorityEvent",
+    "CEventGroup.GetSoundLevel",
+    "CEventGroup.HasEventMatching",
+    "CEventGroup.HasEventOfSameType",
+    "CEventGroup.HasScriptCommandOfTaskType",
+    "CEventGroup.Remove",
+    "CEventGroup.RemoveEventsOfType",
+    "CEventGroup.RemoveInvalidEvents",
+    "CEventGroup.RemoveType62Matching",
+    "CEventGroup.Reorganise",
+    "CEventGroup.ScalarDeletingDestructor",
+    "CEventGroup.TickEvents",
     "CHtmlNode.Construct",
     "CHtmlNode.Destruct",
     "CHtmlNode.ScalarDeletingDestructor",
@@ -434,6 +500,13 @@
     "CPed.UpdateSlot29",
     "CPed.UpdateStateB90",
     "CPed.UpdateVectorBE0",
+    "CPedIntelligence.Construct",
+    "CPedIntelligence.Destruct",
+    "CPedIntelligenceNY.GetField2F0",
+    "CPedIntelligenceNY.GetField330",
+    "CPedIntelligenceNY.ScalarDeletingDestructor",
+    "CPedIntelligenceNY.Slot3",
+    "CPedIntelligenceNY.Slot6",
     "CPlayerPed.AddProtectedAndFlags",
     "CPlayerPed.AdvanceFieldEE0",
     "CPlayerPed.ApplyModel",
@@ -522,12 +595,26 @@
     "ExpressionFilter.ScalarDeletingDestructor",
     "ExpressionFilter.Slot3",
     "ExpressionFilter.Slot4",
+    "fragTuneStruct.Construct",
+    "fragTuneStruct.Destruct",
+    "fragTuneStruct.ScalarDeletingDestructor",
+    "fragTuneStruct.Slot1",
     "grmShaderPreset.Construct",
     "grmShaderPreset.DeletingDestructor",
     "grmShaderPreset.Destruct",
+    "ptxDomain.Slot1",
+    "ptxDomain.Slot2",
+    "ptxDomain.Slot3",
+    "ptxDomain.Slot4",
+    "ptxDomain.Slot5",
+    "ptxDomain.Slot6",
+    "ptxModelRulePropList.Slot1",
+    "ptxModelRulePropList.Slot2",
     "ptxRulePropList.ScalarDeletingDestructor",
     "ptxRulePropList.Slot1",
     "ptxRulePropList.Slot2",
+    "ptxSpriteRulePropList.Slot1",
+    "ptxSpriteRulePropList.Slot2",
     "ptxTimeLine.Destruct",
     "ptxTimeLine.GetGlobal18A857C",
     "ptxTimeLine.ScalarDeletingDestructor",
@@ -535,6 +622,7 @@
     "rageShaderMaterialTemplate.DeletingDestructor",
     "rageShaderMaterialTemplate.Destruct",
     "rageShaderMaterialTemplate.Slot1",
+    "rageShaderMaterialUserData.Slot1",
     "rmPtfxShader.Create",
     "rmPtfxShader.Destruct",
     "rmPtfxShader.ScalarDeletingDestructor",
@@ -547,7 +635,7 @@
     "source/core/Hooks.cpp": "068bf3b682ac7483a2cfa9ad92b2f63da0e53cf29627edff610bb3749d03426b",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "57d3e8e198ca6094be22f371b5f221f9b18de0c872f067944e9de1c010c52251",
+    "source/hooks/ReplacementDetours.cpp": "e458c3efacd41df91564b086538a41b392eb37dc8ba66d075b94b49d5f3e4be1",
     "source/hooks/ReplacementDetoursPed.cpp": "890a4c338c375188b9afee12f977b7a0473960d7a900174189a6191b00366c07",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
@@ -594,6 +682,15 @@
     "source/rage/suite/src/crmotiontree/crmtRequestBlend.cpp": "86910041c6c4866446c80e7b052edac75a54e853bdb67d2244b77d31485729a5",
     "source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp": "7f4c562d9aa6f7a41ae3dc3f6d34c2e1bc1a8d0eb945663f4e21c6935f860fc8",
     "source/rage/suite/src/shadercontrollers/SkyDome.cpp": "634053b552c4ced5656ca22cfbe64f21e068ca70f0b0956b2a67d815b4219c9a",
+    "source/hooks/ReplacementDepsBatch5.cpp": "ef2dfa4f87fff2d152ba1a5be782b33e6ac38cec34dccd40634f1c099d3764ac",
+    "source/hooks/ReplacementDetoursBatch5.cpp": "b0fa8b90b6244bf55d90948809fee02e9589bcbecca67aa0f09fb8f305a8420c",
+    "source/rage/base/src/shaderMaterial/rageShaderMaterialUserData.cpp": "09aeec3bde51180ea9921b1b1f5b0e86e82666481564e4b69b03d13cf3f2712e",
+    "source/game/event/CEventGroup.cpp": "7de2139b790c7da6024e12cc8d1e8285d3d702414a1d630f603a7ac4888cbd81",
+    "source/rage/suite/src/rmptfx/ptxDomain.cpp": "816b472bd30dade59e9c128e99e76da808b7af064d8ac05227727218da5e03fb",
+    "source/rage/suite/src/rmptfx/ptxSpriteRulePropList.cpp": "673b733a8c88a1b75378ea499e08170336d4a27723a7649425f869b535a05923",
+    "source/rage/suite/src/rmptfx/ptxModelRulePropList.cpp": "3e6070e4f02f11c9b839c876e5923b6f43ea8e796823d33fe5206dd05dd8fbff",
+    "source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp": "35889e59002e0e7ff35185d36932aa94f22859d25309a38c2a3bcc65937f2c94",
+    "source/rage/suite/src/fragment/fragTuneStruct.cpp": "54c758b5538310f526f890aad1b2da75e8ddfd8980d4a40e11413118b9a72830",
     "source/core/Hooks.h": "48f6e585e5e2279924f28543d5713dcc4d1b831e98e50668c581e3f57fe0a2d7",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
     "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44"

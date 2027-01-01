@@ -19,12 +19,12 @@ Este documento es un **análisis de procedencia de dependencias** (*Dependency P
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 34 | 0 | 43 | 0 | 77 |
+| GTA IV (juego) | 38 | 0 | 43 | 0 | 81 |
 | RAGE (motor) | 1 | 0 | 0 | 0 | 1 |
 | ART (NaturalMotion) | 0 | 0 | 0 | 0 | 0 |
 | NMutils | 0 | 0 | 0 | 0 | 0 |
 | Compartida entre varios origenes | 1 | 0 | 1 | 0 | 2 |
-| Sin procedencia identificada | 0 | 0 | 0 | 231 | 231 |
+| Sin procedencia identificada | 0 | 0 | 0 | 227 | 227 |
 
 Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equivalente ni código generado: esa separación exige desensamblar cada destino y queda pendiente.
 
@@ -108,6 +108,10 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00a4a320` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | CPed |
 | `0x00a4a890` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+5) | — | Sin revertir | 1 | CPed |
 | `0x00a4af20` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | IV-SDK.Net:CPhysical::_ProcessWater;IV-SDK:CPhysical::_ProcessWater | Sin revertir | 1 | CPed |
+| `0x00aa7d70` | GTA IV (juego) | CEventGroup | — | Completamente revertidas | 1 | CPed |
+| `0x00aa7da0` | GTA IV (juego) | CEventGroup | — | Completamente revertidas | 1 | CPed |
+| `0x00aa7e00` | GTA IV (juego) | CEventGroup | — | Completamente revertidas | 1 | CPed |
+| `0x00aa80d0` | GTA IV (juego) | CEventGroup | — | Completamente revertidas | 1 | Update |
 | `0x00afea00` | GTA IV (juego) | CCamScriptInstruction | plugin_IV:CCamScriptInstruction::SetInstruction | Sin revertir | 1 | Update |
 | `0x005b1c30` | RAGE (motor) | rage | IV-SDK.Net:rage::atStringHash;IV-SDK:rage::atStringHash | Completamente revertidas | 1 | CPed |
 | `0x00c28820` | Compartida entre varios origenes | CAddModelInfoReferenceDC;CAddTxdReferenceDC;CAlterWantedLevelEvent;(+173) | — | Sin revertir | 3 | ActionRange, ActionSelection, CPed |
@@ -324,10 +328,6 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00a66860` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00a66c40` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00a72220` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00aa7d70` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00aa7da0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00aa7e00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00aa80d0` | Sin procedencia identificada | — | — | Desconocido | 1 | Update |
 | `0x00aa83f0` | Sin procedencia identificada | — | — | Desconocido | 1 | Update |
 | `0x00aae360` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00aaf6f0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |

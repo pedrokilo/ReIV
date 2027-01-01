@@ -1,0 +1,130 @@
+# Analisis por semillas
+
+[Mapa de memoria](README.md)
+
+> Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
+
+Semillas: 298 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+
+| Resultado | Alta | Media | Baja |
+| --- | ---: | ---: | ---: |
+| Atribuidas por primera vez | 0 | 1240 | 599 |
+| Promovidas (a esta confianza) | 60 | 1103 | 0 |
+
+Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
+
+## Precision medida
+
+Se ocultan funciones virtuales cuya clase es segura por RTTI (3655, pliegues no usados para calibrar) y se vuelven a deducir. «Linea» = la clase deducida es la correcta, una base o una derivada. Un nivel media solo asegura la linea de herencia.
+
+| Metodo | Nivel | Deducidas | Exacta | Linea |
+| --- | --- | ---: | ---: | ---: |
+| antes | alta | 0 | - | - |
+| antes | media | 17 | 47 % | 100 % |
+| antes | baja | 23 | 74 % | 87 % |
+| antes | total | 40 | 63 % | 93 % |
+| despues | alta | 174 | 86 % | 100 % |
+| despues | media | 309 | 10 % | 96 % |
+| despues | baja | 33 | 76 % | 94 % |
+| despues | total | 516 | 40 % | 97 % |
+
+Limite: las funciones virtuales casi nunca se llaman directamente, asi que la cobertura sobre ellas es baja y la precision puede no trasladarse igual a las no virtuales.
+
+## Reglas
+
+Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, punteros globales, objetos recien construidos), tipos de miembro escritos por constructores, this en ECX u otro registro, y rondas hasta punto fijo. Se descarta la clase si la funcion accede mas alla de su tamano. El nivel de cada regla sale de la calibracion: alta >= 92 % en linea y >= 75 % exacta (20 casos o mas), media >= 75 % en linea (8 o mas).
+
+| Regla | Casos | Exacta | Linea | Nivel |
+| --- | ---: | ---: | ---: | --- |
+| `reenvia1_1` | 259 | 5 % | 95 % | media |
+| `constructor` | 231 | 90 % | 100 % | alta |
+| `this_1` | 82 | 15 % | 96 % | media |
+| `this_hermanas_3` | 27 | 89 % | 100 % | alta |
+| `this_linea_3_mixta` | 17 | 12 % | 100 % | media |
+| `this_hermanas_2` | 15 | 87 % | 100 % | media |
+| `reenvia1_linea_2_mixta` | 13 | 0 % | 100 % | media |
+| `objeto_global_linea_2_mixta` | 11 | 0 % | 100 % | media |
+| `reenvia2_1` | 7 | 71 % | 100 % | baja |
+| `this_linea_2` | 4 | 25 % | 100 % | baja |
+| `objeto_local_1` | 4 | 100 % | 100 % | baja |
+| `this_hermanas_3_mixta` | 3 | 33 % | 100 % | baja |
+| `this_linea_3` | 3 | 100 % | 100 % | baja |
+| `reenvia1_hermanas_2_mixta` | 2 | 0 % | 100 % | baja |
+| `objeto_global_1` | 2 | 50 % | 100 % | baja |
+| `miembro_embebido_2` | 1 | 0 % | 0 % | baja |
+| `objeto_local_hermanas_2` | 1 | 0 % | 0 % | baja |
+| `objeto_local_3` | 1 | 100 % | 100 % | baja |
+| `this_2` | 1 | 100 % | 100 % | baja |
+| `reenvia1_1_generica` | 1 | 0 % | 100 % | baja |
+| `objeto_local_linea_3_mixta` | 1 | 100 % | 100 % | baja |
+
+Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtable en `[EAX/ESI/EDI]`): media, revisada por muestreo. No se asignan nombres. Los registros de entrada son una sobreaproximacion.
+
+## Externas con registro llamadas por codigo reconstruido
+
+30 externas, llamadas por 31 funciones reconstruidas.
+
+| VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |
+| --- | --- | --- | ---: | ---: | ---: |
+| `0x00510d50` |  | EAX/EDI | 157 | 4 | 5 |
+| `0x0058cab0` |  | EDI | 518 | 3 | 2 |
+| `0x0058e1f0` |  | EDI | 303 | 3 | 2 |
+| `0x009e9440` |  | EAX | 159 | 2 | 39 |
+| `0x0050cb00` |  | EAX | 53 | 2 | 3 |
+| `0x00510cc0` |  | EAX | 139 | 2 | 3 |
+| `0x00592200` |  | EAX | 206 | 2 | 3 |
+| `0x005922d0` |  | EAX | 669 | 2 | 3 |
+| `0x00524c80` |  | EAX | 86 | 2 | 2 |
+| `0x00a4dbc0` |  | EAX | 142 | 1 | 57 |
+| `0x005d3060` |  | EDI | 33 | 1 | 16 |
+| `0x005802a0` | rage::rmPtfxKeyframe | ESI | 93 | 1 | 8 |
+| `0x005803b0` | rage::rmPtfxKeyframe | EAX | 177 | 1 | 8 |
+| `0x009e77f0` |  | EAX | 142 | 1 | 6 |
+| `0x004967c0` |  | EAX | 50 | 1 | 4 |
+| `0x0050c890` |  | ESI | 89 | 1 | 4 |
+| `0x00510df0` |  | ESI/EDI | 71 | 1 | 4 |
+| `0x00a48a40` | CPhysical | EAX | 1023 | 1 | 4 |
+| `0x0055ccf0` | rage::rmPtfxKeyframe | ESI | 108 | 1 | 3 |
+| `0x00584610` | rage::rmPtfxKeyframe | EDI | 74 | 1 | 3 |
+
+## Auxiliares compartidas sin reconstruir
+
+| VA | Clase | Registros | Bytes | Clases que la llaman | Funciones que la llaman |
+| --- | --- | --- | ---: | ---: | ---: |
+| `0x00439cb0` |  | ECX | 93 | 443 | 1009 |
+| `0x00448300` |  | ECX | 34 | 351 | 352 |
+| `0x009e6580` |  |  | 72 | 236 | 513 |
+| `0x005b1c10` |  |  | 29 | 220 | 731 |
+| `0x009e6550` |  |  | 45 | 215 | 397 |
+| `0x00c28820` |  |  | 1 | 147 | 571 |
+| `0x00c79660` |  | ECX | 38 | 101 | 132 |
+| `0x00426910` |  | ECX | 81 | 93 | 214 |
+| `0x00462f90` |  |  | 70 | 80 | 442 |
+| `0x004011d0` |  |  | 28 | 76 | 704 |
+| `0x00d0cdb8` |  | ECX | 23 | 71 | 882 |
+| `0x00441ed0` |  | ECX | 79 | 64 | 261 |
+| `0x00924e80` |  |  | 27 | 61 | 278 |
+| `0x00a4dbc0` |  | EAX/ECX | 142 | 57 | 146 |
+| `0x0043b540` |  | ECX | 79 | 50 | 199 |
+
+## Siguientes objetivos
+
+Sin red, terceros ni audio; base pendiente <= 400 B; maximo 2 por base. Puntos = bytes + 25*x87 + 20*externas + bases/4 + 150*registros.
+
+| # | Clase | Funciones | Alta | Bytes | x87 | Externas | Con registro | Bases pend. (B) | Puntos |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | rage::miniheapAllocator | 4 | 4 | 155 | 0 | 1 | 0 | 103 | 200 |
+| 2 | rage::crAnimChannelStaticInt | 4 | 4 | 153 | 0 | 0 | 0 | 237 | 212 |
+| 3 | CIntermezzoEvent | 4 | 4 | 158 | 0 | 3 | 0 | 0 | 218 |
+| 4 | rage::ShaderFragment | 4 | 4 | 244 | 0 | 0 | 0 | 41 | 254 |
+| 5 | CCamCinematography | 4 | 3 | 171 | 0 | 4 | 0 | 33 | 259 |
+| 6 | CEventDeath | 5 | 5 | 154 | 0 | 4 | 0 | 109 | 261 |
+| 7 | CSetCurrentViewportDC | 3 | 3 | 174 | 0 | 5 | 0 | 41 | 284 |
+| 8 | CParseNetworkObject | 3 | 3 | 208 | 0 | 4 | 0 | 0 | 288 |
+| 9 | rage::crmtNodeFrame | 5 | 5 | 216 | 0 | 1 | 0 | 229 | 293 |
+| 10 | CCustomShaderEffectPedProp | 6 | 6 | 171 | 0 | 6 | 0 | 30 | 298 |
+| 11 | CTaskSimpleTogglePedThreatScanner | 4 | 4 | 205 | 0 | 4 | 0 | 128 | 317 |
+| 12 | CEventSwitch2NM | 6 | 5 | 212 | 0 | 4 | 0 | 109 | 319 |
+| 13 | rage::fiDevice | 8 | 8 | 323 | 0 | 0 | 0 | 0 | 323 |
+| 14 | rage::VerletWaterSurface | 5 | 5 | 201 | 0 | 4 | 0 | 177 | 325 |
+| 15 | CCamCutscene | 6 | 5 | 219 | 0 | 5 | 0 | 33 | 327 |

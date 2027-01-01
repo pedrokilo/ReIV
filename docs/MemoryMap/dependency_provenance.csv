@@ -288,10 +288,10 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x00a66860,0x00666860,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00a66c40,0x00666c40,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00a72220,0x00672220,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00aa7d70,0x006a7d70,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00aa7da0,0x006a7da0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00aa7e00,0x006a7e00,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00aa80d0,0x006a80d0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Update
+0x00aa7d70,0x006a7d70,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CEventGroup,,1,CPed
+0x00aa7da0,0x006a7da0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CEventGroup,,1,CPed
+0x00aa7e00,0x006a7e00,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CEventGroup,,1,CPed
+0x00aa80d0,0x006a80d0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CEventGroup,,1,Update
 0x00aa83f0,0x006a83f0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Update
 0x00aae360,0x006ae360,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00aaf6f0,0x006af6f0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed

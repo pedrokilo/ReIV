@@ -1,13 +1,30 @@
 #pragma once
 #include <cstdint>
+#include "ptxRulePropList.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::ptxModelRulePropList
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class ptxModelRulePropList;
+// Deriva de ptxRulePropList (0x31C bytes). Objeto de 0x524 bytes: 10 miembros
+// rage::rmPtfxKeyframe de 0x34 bytes desde +0x31C. Nombres de función descriptivos.
+struct ptxModelRulePropListDependencies {
+    ptxRulePropListDependencies base;   // su context sirve a todos los externos
+    std::uint32_t vtable00EB8924;
+    const std::uint32_t* global018A8578;
+    void (*call0056A8F0)(void* context, void* self);   // this en EDI, Destruct
+};
+class ptxModelRulePropList {
+public:
+    static void* Construct(void* self, const ptxModelRulePropListDependencies& deps);                        // 0x0056A530
+    static void* ResourceConstruct(void* self, void* resource, const ptxModelRulePropListDependencies& deps); // 0x005847E0
+    static void Destruct(void* self, const ptxModelRulePropListDependencies& deps);                          // 0x0056A8F0
+    static void Slot1(void* self, const ptxModelRulePropListDependencies& deps);                             // 0x0056A5C0
+    static std::uint32_t Slot2(const ptxModelRulePropListDependencies& deps);                                // 0x0056A8B0
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const ptxModelRulePropListDependencies& deps); // 0x0056A8C0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_9f340607b45a6f4a {

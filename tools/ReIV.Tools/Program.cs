@@ -21,7 +21,8 @@ namespace ReIV.Tools
     ///   layouts     contrasta los layouts de los SDK con el EXE (Layouts.md)
     ///   fields      campos de la jerarquia de CPed (fields_cped.csv)
     ///   analysis    puntua clases candidatas a reconstruir (ClassAnalysis.md)
-    ///               (estos cinco: &lt;capstone.dll x64&gt; [GTAIV.exe] [carpeta de salida])
+    ///   seeds       atribuye clases a partir de lo reconstruido (SeedAnalysis.md; sin carpeta de salida)
+    ///               (estos seis: &lt;capstone.dll x64&gt; [GTAIV.exe] [carpeta de salida])
     ///   all         ejecuta provenance y progress (por defecto)
     /// </summary>
     public static class Program
@@ -44,6 +45,8 @@ namespace ReIV.Tools
                 case "review": return CatalogReview.Run(root, exe, capstone, output);
                 case "layouts": return ClassLayouts.Run(root, exe, capstone, output);
                 case "fields": return ClassFields.Main(new[] { root, exe, capstone, output }.Concat(args.Skip(4)).ToArray());
+                // Lee y escribe siempre en docs/MemoryMap.
+                case "seeds": return SeedAnalysis.Main(new[] { root, exe, capstone });
                 default: return ClassAnalysis.Main(new[] { root, exe, capstone, output });
             }
         }
@@ -89,6 +92,7 @@ namespace ReIV.Tools
                     case "layouts":
                     case "fields":
                     case "analysis":
+                    case "seeds":
                         return Analyze(root, command, args);
                     case "drawrect":
                         return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawRectBank.Spec);
@@ -99,7 +103,7 @@ namespace ReIV.Tools
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|classes|catalog|review|layouts|fields|analysis|drawrect|drawsprite]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|classes|catalog|review|layouts|fields|analysis|seeds|drawrect|drawsprite]");
                         return 2;
                 }
                 return 0;

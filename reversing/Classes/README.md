@@ -19,8 +19,14 @@
 | [`rage::crmtRequestBlend`](crmtRequestBlend/README.md) | 7 | 1 | |
 | [`rage::crmtRequestAnimation`](crmtRequestAnimation/README.md) | 6 | 1 | `0x00510180` compara solo `AL` |
 | [`rage::SkyDome`](SkyDome/README.md) | 3 | 1 | |
+| [`rage::rageShaderMaterialUserData`](rageShaderMaterialUserData/README.md) | 3 | 2 | |
+| [`CEventGroup`](CEventGroup/README.md) | 19 | 1 | retornos `bool` comparan solo `AL` |
+| [`rage::ptxDomain`](ptxDomain/README.md) | 7 | 1 | |
+| [`rage::ptxSpriteRulePropList`, `ptxModelRulePropList`](ptxRulePropListChildren/README.md) | 12 | 8 | |
+| [`CPedIntelligenceNY`](CPedIntelligenceNY/README.md) | 10 | 3 | incluye 2 del padre `CPedIntelligence` |
+| [`rage::fragTuneStruct`](fragTuneStruct/README.md) | 4 | 0 | `0x00534410` compartida con `atSingleton<rage::fragTuneStruct>` |
 
-Primera tanda: 23 direcciones; segunda: 47; tercera: 30. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
+Primera tanda: 23 direcciones; segunda: 47; tercera: 30; cuarta: 55. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`, `0x00534410`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
 
 Cada banco: `pwsh reversing/Classes/<clase>/run.ps1`. A través de los hooks: `pwsh reversing/Hooks/run.ps1`.
 

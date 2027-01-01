@@ -201,7 +201,7 @@ namespace ReIV.Tools
             sb.AppendLine();
             sb.AppendLine("## Alcance: qué se reconstruye");
             sb.AppendLine();
-            sb.AppendLine("La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalog_review.csv](catalog_review.csv), [ProvenanceClasses.csv](ProvenanceClasses.csv) y [thirdparty_ranges.csv](thirdparty_ranges.csv). Solo excluye lo identificado con evidencia; `owner_candidate` y `name_candidate` son candidatos, no validados. Las tablas siguientes a esta no aplican la exclusión.");
+            sb.AppendLine("La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalog_review.csv](catalog_review.csv), [ProvenanceClasses.csv](ProvenanceClasses.csv) y [thirdparty_ranges.csv](thirdparty_ranges.csv); de [seed_analysis.csv](seed_analysis.csv) toma como `owner_candidate` solo las atribuciones de confianza alta. Solo excluye lo identificado con evidencia; `owner_candidate` y `name_candidate` son candidatos, no validados. Las tablas siguientes a esta no aplican la exclusión.");
             sb.AppendLine();
             sb.AppendLine("| Alcance | Entradas |");
             sb.AppendLine("| --- | ---: |");

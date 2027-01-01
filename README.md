@@ -92,19 +92,19 @@ LibertyRecomp, Xbox 360, otras versiones PC y EFLC podrán incorporarse posterio
 
 ### Estado del trabajo
 
-**Estado a 31 de diciembre de 2026, según [docs/ReversedClasses.md](docs/ReversedClasses.md)** (generado; las cifras cambian, manda ese archivo):
+**Estado a 1 de enero de 2027, según [docs/ReversedClasses.md](docs/ReversedClasses.md)** (generado; las cifras cambian, manda ese archivo):
 
 | Medida | Funciones |
 | --- | ---: |
 | Hay que reconstruir | **40.998** |
-| Ya reconstruidas (direcciones distintas) | 298 (0,73 %) |
-| Pendientes | 40.700 |
-| Con clase asignada | 12.344 (807 solo con asignación candidata de confianza baja) |
-| Sin clase asignada | 28.654 |
+| Ya reconstruidas (direcciones distintas) | 353 (0,86 %) |
+| Pendientes | 40.645 |
+| Con clase asignada | 12.411 (797 solo con asignación candidata de confianza baja) |
+| Sin clase asignada | 28.587 |
 
 - De las 45.609 entradas de código se excluyen 4.611: CRT (164, se usa el de Visual Studio), generado por el compilador (3.170, sale al compilar), [librerías de terceros](docs/MemoryMap/ThirdParty.md) (862, se enlazan o se dejan fuera) y entradas que no son función (415). RAGE es motor del juego y sí cuenta. 40.998 es una cota superior: lo no identificado se incluye.
-- Las 298 direcciones corresponden a 361 entradas del catálogo de clases (una dirección compartida puede figurar en varias), de 16.280 en el [catálogo de hooks](docs/hooks.csv).
-- 0 clases completamente revertidas y 37 parcialmente: las 9 de la [tanda 1](reversing/Batch1/README.md), las de [reversing/Classes](reversing/Classes/README.md) (17, más 3 padres suyos), `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (105 de 111 destinos conocidos; 81 de 81 ranuras de vtable; 18 métodos no virtuales confirmados siguen pendientes) y `CPlayerPed` (104 de 104 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. Ver [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
+- Las 353 direcciones corresponden a 416 entradas del catálogo de clases (una dirección compartida puede figurar en varias), de 16.333 en el [catálogo de hooks](docs/hooks.csv).
+- 0 clases completamente revertidas y 45 parcialmente: las 9 de la [tanda 1](reversing/Batch1/README.md), las de [reversing/Classes](reversing/Classes/README.md) (24, más 4 padres suyos), `CBaseDC`, `CDrawRectDC`, `CDrawSpriteDC`, [`CPed`](reversing/CPed/README.md) (105 de 111 destinos conocidos; 81 de 81 ranuras de vtable; 18 métodos no virtuales confirmados siguen pendientes) y `CPlayerPed` (104 de 104 destinos conocidos). «Revertidas / total» cuenta destinos conocidos; no hay ninguna clase con inventario exhaustivo acreditado. Ver [Inventory_CPed.md](docs/MemoryMap/Inventory_CPed.md).
 - Las reconstruidas tienen prueba aprobada con su alcance explícito, en gran parte bancos aislados con dependencias simuladas. **Como sustitución dentro del juego solo se han probado `rage::atStringHash` y, de forma breve, `CPlayerPed::Update`.** Las [sustituciones por función](docs/Hooks.md) de `ReIV.asi` están todas apagadas por defecto y nunca se han probado jugando.
 - Las dependencias de funciones originales siguen sin eliminar ([procedencia](docs/MemoryMap/DependencyProvenance.md)). `source/` ya no tiene ensamblador en línea ([auditoría](docs/SourceAudit.md)) y compila con [MSBuild y con CMake](docs/Build.md); la versión de CMake no se ha probado en el juego.
 

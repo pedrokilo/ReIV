@@ -6,7 +6,7 @@ namespace ReIV.Tools
 {
     /// <summary>
     /// Une por direccion los resultados de catalog_validation.csv, catalog_review.csv, ProvenanceClasses.csv y
-    /// thirdparty_ranges.csv, y decide que entradas no se reconstruyen. Solo excluye lo identificado con evidencia.
+    /// thirdparty_ranges.csv (y las atribuciones de clase de confianza alta de seed_analysis.csv), y decide que entradas no se reconstruyen. Solo excluye lo identificado con evidencia.
     /// </summary>
     public static class CatalogMerge
     {
@@ -48,6 +48,14 @@ namespace ReIV.Tools
             foreach (var r in Required(memory, "ProvenanceClasses.csv")) at(r.Get("va")).Group = r.Get("group");
             foreach (var r in Required(memory, "thirdparty_ranges.csv"))
                 if (r.Get("exclude") == "1") at(r.Get("va")).ThirdParty = true;
+            // Del analisis por semillas solo se toma la confianza alta; media y baja no asignan clase.
+            foreach (var r in Required(memory, "seed_analysis.csv"))
+            {
+                if (r.Get("confianza") != "alta" || r.Get("tipo") == "contradice") continue;
+                var i = at(r.Get("va"));
+                if (i.Confidence == "alta" && i.Owner.Length > 0) continue;
+                i.Owner = r.Get("clase"); i.Confidence = "alta";
+            }
             return map;
         }
 

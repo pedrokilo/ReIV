@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "10 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 10/10",
+  "comparisons": "EAX completo (salvo el destructor void del padre), bytes desapilados por el original, traza de llamadas externas con argumentos y 12 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp": "35889e59002e0e7ff35185d36932aa94f22859d25309a38c2a3bcc65937f2c94",
+    "source/game/Peds/PedIntelligence/CPedIntelligenceNY.h": "3a91e215e578597c478954bc65c645a53dc5a7b5f2c24e21df17e1af3a090009",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "reversing/Classes/CPedIntelligenceNY/check.cpp": "367ecc5daddc667538f84012a7dec2452eb875f168fb68d6fcc826e448442c31"
+  }
+}

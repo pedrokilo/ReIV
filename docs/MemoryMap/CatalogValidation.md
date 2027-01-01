@@ -43,7 +43,7 @@ Criterios. **Confirmada:** recorrido que termina bien, sin instrucciones no vál
 | Medida | Antes | Después |
 | --- | ---: | ---: |
 | Candidatas sin validar (confirmadas quedan validadas; probables siguen abiertas) | 17574 | 1319 |
-| Entradas con clase propietaria | 10087 | 12552 (unión con las anteriores; 2465 nuevas) |
+| Entradas con clase propietaria | 10117 | 12575 (unión con las anteriores; 2458 nuevas) |
 | Entradas con nombre de referencia | 218 | 276 |
 
 ## Clases asignadas

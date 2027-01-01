@@ -21,6 +21,7 @@ bin\tools\ReIV.Tools.exe stamp      # sólo tras repetir las pruebas de las sond
 bin\tools\ReIV.Tools.exe inventory <capstone.dll x64> [GTAIV.exe] [salida]
 bin\tools\ReIV.Tools.exe classes <capstone.dll x64> [GTAIV.exe]
 bin\tools\ReIV.Tools.exe catalog|review|layouts|fields|analysis <capstone.dll x64> [GTAIV.exe] [salida]
+bin\tools\ReIV.Tools.exe seeds <capstone.dll x64> [GTAIV.exe]   # después de analysis; después, all
 ```
 
 | Comando | Genera |
@@ -39,8 +40,9 @@ bin\tools\ReIV.Tools.exe catalog|review|layouts|fields|analysis <capstone.dll x6
 | `layouts` | [Layouts.md](../docs/MemoryMap/Layouts.md) y `layouts.csv`. |
 | `fields` | [Fields_CPed.md](../docs/MemoryMap/Fields_CPed.md) y `fields_cped.csv`. Escribe además `raw_accesses.csv` y `raw_types.csv` (intermedios): usar una carpeta de salida si no se quieren en `docs`. |
 | `analysis` | [ClassAnalysis.md](../docs/MemoryMap/ClassAnalysis.md), `class_analysis.csv` y `class_targets.csv`. |
+| `seeds` | [SeedAnalysis.md](../docs/MemoryMap/SeedAnalysis.md) y `seed_analysis.csv`: parte de las funciones reconstruidas de `hooks.csv` y atribuye clases. Solo estático; siempre escribe en `docs/MemoryMap`. |
 | `drawrect`, `drawsprite` | Bancos aislados de [CDrawRectDC](../reversing/CDrawRectDC/README.md) y [CDrawSpriteDC](../reversing/CDrawSpriteDC/README.md). |
 
-`provenance` une por dirección `catalog_validation.csv`, `catalog_review.csv`, `ProvenanceClasses.csv` y `thirdparty_ranges.csv` (columnas `verdict`, `owner_candidate`, `name_candidate` y `scope`); `progress` cuenta con `scope` cuántas funciones hay que reconstruir, sin CRT, código generado, terceros ni entradas rechazadas. `thirdparty_ranges.csv` no lo regenera ninguna herramienta.
+`provenance` une por dirección `catalog_validation.csv`, `catalog_review.csv`, `ProvenanceClasses.csv`, `thirdparty_ranges.csv` y, solo con `confianza` alta, `seed_analysis.csv` (columnas `verdict`, `owner_candidate`, `name_candidate` y `scope`); `progress` cuenta con `scope` cuántas funciones hay que reconstruir, sin CRT, código generado, terceros ni entradas rechazadas. `thirdparty_ranges.csv` no lo regenera ninguna herramienta.
 
 Ejecutar siempre después de `python reversing/HookRegistry/generate.py`, que produce `docs/hooks.csv`. Una clase solo cuenta como completamente revertida si figura en `reversing/HookRegistry/exhaustive-classes.txt` (inventario exhaustivo acreditado) y todo lo conocido está reconstruido.
