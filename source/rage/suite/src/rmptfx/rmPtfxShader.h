@@ -3,11 +3,24 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::rmPtfxShader
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class rmPtfxShader;
+struct rmPtfxShaderDependencies {
+    void* context;
+    std::uint32_t vtable00EB858C;
+    const std::uint32_t* global018A847C;
+    void* const* (*threadSlots)(void* context);  // tabla TLS del hilo (fs:[0x2C])
+};
+// Objeto de 0x20 bytes. Sin nombres de fuente real: field_<desplazamiento>.
+class rmPtfxShader {
+public:
+    static void* Create(const rmPtfxShaderDependencies& deps);                                                    // 0x00556740
+    static void Destruct(void* self, const rmPtfxShaderDependencies& deps);                                       // 0x00554B30
+    static std::uint32_t Slot1(const rmPtfxShaderDependencies& deps);                                             // 0x00554BC0
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const rmPtfxShaderDependencies& deps); // 0x00554BD0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_1d616d440ec19af1 {

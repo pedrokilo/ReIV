@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 7,
+  "bank": "7 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 7/7",
+  "comparisons": "EAX en las funciones que devuelven valor, traza de llamadas con argumentos (el vector local por contenido) y resumen de memoria, y 4 KB de memoria sintética",
+  "source_sha256": {
+    "source/rage/suite/src/rmptfx/ptxRulePropList.h": "786e72f520be8d21c2e9cf64d3e03eb93063881d34d002ddc74c1daab59df4ac",
+    "source/rage/suite/src/rmptfx/ptxRulePropList.cpp": "8f012f417be1c32644247a2ccadfca15349a908f01d3c3b31a88e7f1df1e6776",
+    "reversing/Classes/ptxRulePropList/check.cpp": "b647a2070cdfce4b4bae221f9a31587655af1d06271463271bb75a082660ec16",
+    "reversing/Classes/ptxRulePropList/fixture.h": "04319f1d2c17e1eb5f834b4b3b6bfee4559eb64e818841efb8c332ca3f1b9021"
+  }
+}

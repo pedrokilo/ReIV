@@ -1,52 +1,52 @@
 {
-  "hooks_installed": false,
-  "concurrent_execution_tested": false,
-  "clone_executions": 5343936,
-  "results": [
-    {
-      "exit_code": 0,
-      "exe_sha256": "22008ee01b7d7ecfa0d764e347cd52782271241b685672027090a359ef97355b",
-      "output": "PASS loader_contract_checks=17 invalid_inputs_unpublished=1",
-      "bank": "loader-contract"
-    },
-    {
-      "exit_code": 0,
-      "exe_sha256": "92e19496def92044ec3c9cd0fcdb849e4339c61ad67fb78d3842e8ff0bbcca1f",
-      "output": "group rounding=0 denorm=0 precision=0 passed\ngroup rounding=0 denorm=0 precision=512 passed\ngroup rounding=0 denorm=0 precision=768 passed\ngroup rounding=0 denorm=1 precision=0 passed\ngroup rounding=0 denorm=1 precision=512 passed\ngroup rounding=0 denorm=1 precision=768 passed\ngroup rounding=0 denorm=2 precision=0 passed\ngroup rounding=0 denorm=2 precision=512 passed\ngroup rounding=0 denorm=2 precision=768 passed\ngroup rounding=0 denorm=3 precision=0 passed\ngroup rounding=0 denorm=3 precision=512 passed\ngroup rounding=0 denorm=3 precision=768 passed\ngroup rounding=1 denorm=0 precision=0 passed\ngroup rounding=1 denorm=0 precision=512 passed\ngroup rounding=1 denorm=0 precision=768 passed\ngroup rounding=1 denorm=1 precision=0 passed\ngroup rounding=1 denorm=1 precision=512 passed\ngroup rounding=1 denorm=1 precision=768 passed\ngroup rounding=1 denorm=2 precision=0 passed\ngroup rounding=1 denorm=2 precision=512 passed\ngroup rounding=1 denorm=2 precision=768 passed\ngroup rounding=1 denorm=3 precision=0 passed\ngroup rounding=1 denorm=3 precision=512 passed\ngroup rounding=1 denorm=3 precision=768 passed\ngroup rounding=2 denorm=0 precision=0 passed\ngroup rounding=2 denorm=0 precision=512 passed\ngroup rounding=2 denorm=0 precision=768 passed\ngroup rounding=2 denorm=1 precision=0 passed\ngroup rounding=2 denorm=1 precision=512 passed\ngroup rounding=2 denorm=1 precision=768 passed\ngroup rounding=2 denorm=2 precision=0 passed\ngroup rounding=2 denorm=2 precision=512 passed\ngroup rounding=2 denorm=2 precision=768 passed\ngroup rounding=2 denorm=3 precision=0 passed\ngroup rounding=2 denorm=3 precision=512 passed\ngroup rounding=2 denorm=3 precision=768 passed\ngroup rounding=3 denorm=0 precision=0 passed\ngroup rounding=3 denorm=0 precision=512 passed\ngroup rounding=3 denorm=0 precision=768 passed\ngroup rounding=3 denorm=1 precision=0 passed\ngroup rounding=3 denorm=1 precision=512 passed\ngroup rounding=3 denorm=1 precision=768 passed\ngroup rounding=3 denorm=2 precision=0 passed\ngroup rounding=3 denorm=2 precision=512 passed\ngroup rounding=3 denorm=2 precision=768 passed\ngroup rounding=3 denorm=3 precision=0 passed\ngroup rounding=3 denorm=3 precision=512 passed\ngroup rounding=3 denorm=3 precision=768 passed\nPASS random_cases=400000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=139920 failures=0 masked_fp_state_matched=1\ndependency 00401950 calls=573672\ndependency 004269B0 calls=520742\ndependency 004389D0 calls=369682\ndependency 00462F90 calls=366646\ndependency 0088F5D0 calls=54202\ndependency 0089EA80 calls=287060\ndependency 008AADC0 calls=1359680\ndependency 008AE670 calls=176994\ndependency 0091A050 calls=202000\ndependency 0091A0A0 calls=202000\ndependency 00922850 calls=1006644\ndependency 00924E80 calls=352784\ndependency 00976E90 calls=164016\ndependency 0097D7C0 calls=164016\ndependency 00987730 calls=245212\ndependency 009A9CF0 calls=2160382\ndependency 009BE5D0 calls=1006644\ndependency 009BE7D0 calls=603032\ndependency 009BEE70 calls=273326\ndependency 009BEED0 calls=711294\ndependency 009BFD80 calls=771432\ndependency 009E6630 calls=1006644\ndependency 00AA80D0 calls=202000\ndependency 00AA83F0 calls=202000\ndependency 00AB3B60 calls=159984\ndependency 00AFE160 calls=54202\ndependency 00AFEA00 calls=54202\nvirtual 59 calls=733318\nvirtual 3 calls=142448",
-      "bank": "update"
-    },
-    {
-      "exit_code": 0,
-      "exe_sha256": "63f3914558708a4f734e714cd9e8a6ac42518ce06683487a9eaec377e06fedb2",
-      "output": "PASS random_cases=2000000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=2457600 failures=0 return_AL_buffers_trace_x87_MXCSR_matched=1",
-      "bank": "value-adjust"
-    },
-    {
-      "exit_code": 0,
-      "exe_sha256": "c4650da6e5f95c52f98aa163de2d82b417b865dee724837f9d8309a6fef6c145",
-      "output": "PASS random_cases=1500000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=74448 failures=0 mapped_tables_full_buffers_ordered_trace_fp_state_matched=1\ndependency 004255A0 calls=76714\ndependency 00426780 calls=4143638\ndependency 00426910 calls=718028\ndependency 00462F90 calls=2614244\ndependency 00785EB0 calls=61346\ndependency 0089E300 calls=196710\ndependency 008FF470 calls=542746\ndependency 00924E80 calls=80090\ndependency 009252D0 calls=35584\ndependency 00987730 calls=129208\ndependency 0099C5E0 calls=233670\ndependency 009A9CF0 calls=1304728\ndependency 009AA330 calls=1017222\ndependency 009AC110 calls=192284\ndependency 009ADB90 calls=883936\ndependency 009B3B00 calls=1117718\ndependency 009BE4A0 calls=187160\ndependency 009BE5D0 calls=3297792\ndependency 009C5D60 calls=92182\njump_mode 2 calls=18096\njump_mode 3 calls=18380\njump_mode 4 calls=18424\njump_mode 5 calls=18502\njump_mode 20 calls=7114\njump_mode 21 calls=7410\njump_mode 22 calls=7174\njump_mode 23 calls=7260",
-      "bank": "input-select"
-    }
-  ],
-  "fixture_cases_exhaustive": false,
   "hashes": {
-    "reversing/CPlayerPed/native-clone/check-loader-contract.cpp": "5049eab8e5736eb4c52a0a3f67f71806ffe72cb4c71e0b7327f451c5bfc2b949",
-    "reversing/CPlayerPed/native-clone/check-value-adjust.cpp": "3f45524548eaeb72376fafde7e36ad27fcdfc1bf233a6619ac0464dfe75da722",
-    "reversing/CPlayerPed/generate-clone-checks.py": "494b422578da41d5fc9562eae32685de3322d25210a94261e3eee6afb01adbee",
-    "reversing/CPlayerPed/native-clone/templates.h": "a643e75cb3f76b1d8ea83a49d8045108619b05041134a85feb5ca5fbc5f1e207",
-    "reversing/CPlayerPed/CoffClone.h": "677eb1e06507744df1efea089832e512f3156fa05c97e7ed617ac93d81be5822",
     "reversing/CPlayerPed/native-clone/check-update.cpp": "b5a0d974206f5bd01f7f53b82840ccb1e1839d70b127292004bbea884cbaee7e",
-    "reversing/CPlayerPed/native-clone/check-native-resolver.cpp": "d67c56c6fe3abebc91442dd593366f3ca5e4d41ef093453a5a0ae3cc048af4c3",
     "reversing/CPlayerPed/native-clone/check-input-select.cpp": "2cebf69746b6e0ebc4bc9c81fa2d7947e11cad9517e498f6d492dd77f29747a9",
-    "reversing/CPlayerPed/native-clone/check-observer-bridge.cpp": "c71a9b6bd6acfdc7f84095bd14b5460070148ded5bb323a268b9841b117df224"
-  },
-  "scenario_counts": {
-    "Select": 74448,
-    "Adjust": 2457600,
-    "Update": 139920
+    "reversing/CPlayerPed/generate-clone-checks.py": "494b422578da41d5fc9562eae32685de3322d25210a94261e3eee6afb01adbee",
+    "reversing/CPlayerPed/native-clone/check-native-resolver.cpp": "d67c56c6fe3abebc91442dd593366f3ca5e4d41ef093453a5a0ae3cc048af4c3",
+    "reversing/CPlayerPed/native-clone/check-value-adjust.cpp": "3f45524548eaeb72376fafde7e36ad27fcdfc1bf233a6619ac0464dfe75da722",
+    "reversing/CPlayerPed/native-clone/check-observer-bridge.cpp": "c71a9b6bd6acfdc7f84095bd14b5460070148ded5bb323a268b9841b117df224",
+    "reversing/CPlayerPed/CoffClone.h": "677eb1e06507744df1efea089832e512f3156fa05c97e7ed617ac93d81be5822",
+    "reversing/CPlayerPed/native-clone/templates.h": "a643e75cb3f76b1d8ea83a49d8045108619b05041134a85feb5ca5fbc5f1e207",
+    "reversing/CPlayerPed/native-clone/check-loader-contract.cpp": "5049eab8e5736eb4c52a0a3f67f71806ffe72cb4c71e0b7327f451c5bfc2b949"
   },
   "allocations_per_body": 2,
+  "scenario_counts": {
+    "Adjust": 2457600,
+    "Update": 139920,
+    "Select": 74448
+  },
   "game_runtime_validated": false,
+  "fixture_cases_exhaustive": false,
+  "results": [
+    {
+      "exe_sha256": "aa5b2238f4023a1a7e51d5a7614f3518ad6b7c2147ffb50c9395a44a8f58853f",
+      "bank": "loader-contract",
+      "exit_code": 0,
+      "output": "PASS loader_contract_checks=17 invalid_inputs_unpublished=1"
+    },
+    {
+      "exe_sha256": "568f060c901fd8984410195719cd19de1d73d245a9411a64b982e5bbb7ab2c14",
+      "bank": "update",
+      "exit_code": 0,
+      "output": "group rounding=0 denorm=0 precision=0 passed\ngroup rounding=0 denorm=0 precision=512 passed\ngroup rounding=0 denorm=0 precision=768 passed\ngroup rounding=0 denorm=1 precision=0 passed\ngroup rounding=0 denorm=1 precision=512 passed\ngroup rounding=0 denorm=1 precision=768 passed\ngroup rounding=0 denorm=2 precision=0 passed\ngroup rounding=0 denorm=2 precision=512 passed\ngroup rounding=0 denorm=2 precision=768 passed\ngroup rounding=0 denorm=3 precision=0 passed\ngroup rounding=0 denorm=3 precision=512 passed\ngroup rounding=0 denorm=3 precision=768 passed\ngroup rounding=1 denorm=0 precision=0 passed\ngroup rounding=1 denorm=0 precision=512 passed\ngroup rounding=1 denorm=0 precision=768 passed\ngroup rounding=1 denorm=1 precision=0 passed\ngroup rounding=1 denorm=1 precision=512 passed\ngroup rounding=1 denorm=1 precision=768 passed\ngroup rounding=1 denorm=2 precision=0 passed\ngroup rounding=1 denorm=2 precision=512 passed\ngroup rounding=1 denorm=2 precision=768 passed\ngroup rounding=1 denorm=3 precision=0 passed\ngroup rounding=1 denorm=3 precision=512 passed\ngroup rounding=1 denorm=3 precision=768 passed\ngroup rounding=2 denorm=0 precision=0 passed\ngroup rounding=2 denorm=0 precision=512 passed\ngroup rounding=2 denorm=0 precision=768 passed\ngroup rounding=2 denorm=1 precision=0 passed\ngroup rounding=2 denorm=1 precision=512 passed\ngroup rounding=2 denorm=1 precision=768 passed\ngroup rounding=2 denorm=2 precision=0 passed\ngroup rounding=2 denorm=2 precision=512 passed\ngroup rounding=2 denorm=2 precision=768 passed\ngroup rounding=2 denorm=3 precision=0 passed\ngroup rounding=2 denorm=3 precision=512 passed\ngroup rounding=2 denorm=3 precision=768 passed\ngroup rounding=3 denorm=0 precision=0 passed\ngroup rounding=3 denorm=0 precision=512 passed\ngroup rounding=3 denorm=0 precision=768 passed\ngroup rounding=3 denorm=1 precision=0 passed\ngroup rounding=3 denorm=1 precision=512 passed\ngroup rounding=3 denorm=1 precision=768 passed\ngroup rounding=3 denorm=2 precision=0 passed\ngroup rounding=3 denorm=2 precision=512 passed\ngroup rounding=3 denorm=2 precision=768 passed\ngroup rounding=3 denorm=3 precision=0 passed\ngroup rounding=3 denorm=3 precision=512 passed\ngroup rounding=3 denorm=3 precision=768 passed\nPASS random_cases=400000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=139920 failures=0 masked_fp_state_matched=1\ndependency 00401950 calls=573672\ndependency 004269B0 calls=520742\ndependency 004389D0 calls=369682\ndependency 00462F90 calls=366646\ndependency 0088F5D0 calls=54202\ndependency 0089EA80 calls=287060\ndependency 008AADC0 calls=1359680\ndependency 008AE670 calls=176994\ndependency 0091A050 calls=202000\ndependency 0091A0A0 calls=202000\ndependency 00922850 calls=1006644\ndependency 00924E80 calls=352784\ndependency 00976E90 calls=164016\ndependency 0097D7C0 calls=164016\ndependency 00987730 calls=245212\ndependency 009A9CF0 calls=2160382\ndependency 009BE5D0 calls=1006644\ndependency 009BE7D0 calls=603032\ndependency 009BEE70 calls=273326\ndependency 009BEED0 calls=711294\ndependency 009BFD80 calls=771432\ndependency 009E6630 calls=1006644\ndependency 00AA80D0 calls=202000\ndependency 00AA83F0 calls=202000\ndependency 00AB3B60 calls=159984\ndependency 00AFE160 calls=54202\ndependency 00AFEA00 calls=54202\nvirtual 59 calls=733318\nvirtual 3 calls=142448"
+    },
+    {
+      "exe_sha256": "e325f37c3694acd893d35913fb6ad96a93dc6f7888d34cefd1f2b0568b95de79",
+      "bank": "value-adjust",
+      "exit_code": 0,
+      "output": "PASS random_cases=2000000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=2457600 failures=0 return_AL_buffers_trace_x87_MXCSR_matched=1"
+    },
+    {
+      "exe_sha256": "4e5e5dbde6e7b3d1bb19ccad608f4cea8c71cb7719113468a06c259aa04ba3f6",
+      "bank": "input-select",
+      "exit_code": 0,
+      "output": "PASS random_cases=1500000 failures=0\nCLONE PASS two_allocations original_source_and_clones_match immutable_bindings=1\nPASS comparisons=74448 failures=0 mapped_tables_full_buffers_ordered_trace_fp_state_matched=1\ndependency 004255A0 calls=76714\ndependency 00426780 calls=4143638\ndependency 00426910 calls=718028\ndependency 00462F90 calls=2614244\ndependency 00785EB0 calls=61346\ndependency 0089E300 calls=196710\ndependency 008FF470 calls=542746\ndependency 00924E80 calls=80090\ndependency 009252D0 calls=35584\ndependency 00987730 calls=129208\ndependency 0099C5E0 calls=233670\ndependency 009A9CF0 calls=1304728\ndependency 009AA330 calls=1017222\ndependency 009AC110 calls=192284\ndependency 009ADB90 calls=883936\ndependency 009B3B00 calls=1117718\ndependency 009BE4A0 calls=187160\ndependency 009BE5D0 calls=3297792\ndependency 009C5D60 calls=92182\njump_mode 2 calls=18096\njump_mode 3 calls=18380\njump_mode 4 calls=18424\njump_mode 5 calls=18502\njump_mode 20 calls=7114\njump_mode 21 calls=7410\njump_mode 22 calls=7174\njump_mode 23 calls=7260"
+    }
+  ],
+  "hooks_installed": false,
+  "clone_executions": 5343936,
   "native_clones_executed": true,
-  "templates_origin": "Compiled reconstructed source COFF snapshots"
+  "templates_origin": "Compiled reconstructed source COFF snapshots",
+  "concurrent_execution_tested": false
 }

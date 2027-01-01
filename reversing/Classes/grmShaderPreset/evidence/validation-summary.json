@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 4,
+  "bank": "3/3 funciones iguales, 4000 semillas cada una; liberaciones 20870, nodos 6302, hijos 6326, arrays 1982",
+  "mutations": "3/3 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX completo, bytes desapilados, traza de llamadas y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/grmodel/grmShaderPreset.cpp": "e9941bfaae6132142c2f04a317d189dd65d2bb7d5400fced142fde58e019a4ca",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/rage/base/src/grmodel/grmShaderPreset.h": "58fda9940f761617c4b7203aa8efea74a363848db15276b2f2080e3f9ca9dda0",
+    "reversing/Classes/grmShaderPreset/check.cpp": "b9a0356f590ca6fa155cce72306afbafca4f68d7776b67934b5284de26a50082",
+    "reversing/Classes/grmShaderPreset/fixture.h": "b248dbce30591c0472c0391e188204ef415d1d8a84ea2bf103e0d8a1307a60bd"
+  }
+}

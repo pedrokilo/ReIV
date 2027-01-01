@@ -40,7 +40,18 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source
     'source/rage/base/src/grpostfx/CPostFX.cpp',
     'source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp',
     'source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp',
-    'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp')
+    'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp',
+    'source/hooks/ReplacementDepsBatch3.cpp',
+    'source/hooks/ReplacementDetoursBatch3.cpp',
+    'source/rage/base/src/cranimation/crFrame.cpp',
+    'source/rage/suite/src/rmptfx/rmPtfxShader.cpp',
+    'source/rage/base/src/grmodel/grmShaderPreset.cpp',
+    'source/rage/suite/src/rmptfx/ptxRulePropList.cpp',
+    'source/rage/base/src/creature/crCreatureComponentExtraDofs.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequest.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestFrame.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

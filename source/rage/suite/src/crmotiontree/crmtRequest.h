@@ -1,13 +1,35 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequest
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtRequest;
+struct crmtRequestDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB6D64;  // rage::crmtRequest
+    std::uint32_t vtable00EB6B98;  // rage::crmtObserver (subobjeto en +4)
+    std::uint32_t vtable00D52950;  // rage::datBase
+    // 0x00510DF0: observador en ESI, sujeto en EDI. Externo sin reconstruir.
+    void (*call00510DF0)(void* observer, void* subject);
+};
+// +4: subobjeto crmtObserver (+8, +0x0C sujeto observado, +0x10 siguiente).
+// Los nombres de función son descriptivos: no hay símbolos.
+class crmtRequest {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtRequestDependencies& deps);               // 0x0050FE40
+    static std::uint32_t Slot1(void* self);                                                   // 0x0050FEA0
+    // Pide el nodo a la petición (ranura 2) y lo enlaza como sujeto, o la desenlaza.
+    static void* GenerateNode(void* oldNode, void* tree, void* request,
+                              const crmtRequestDependencies& deps);                           // 0x0050FEB0
+    // Cuerpo del destructor, en línea en el original (sin dirección propia).
+    static std::uint32_t Destruct(void* self, const crmtRequestDependencies& deps);
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_f2d437773e99b43f {

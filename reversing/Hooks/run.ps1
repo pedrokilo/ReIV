@@ -33,7 +33,18 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/rage/suite/src/crmotiontree/crmtFrameBufferDynamic.cpp', 'source/external/ART/AgentComponentsManager.cpp',
     'source/external/ART/AssetManager.cpp', 'source/game/frontend/CMediaStreamReaderCallback.cpp',
     'source/hooks/ReplacementDepsBatch2.cpp', 'source/hooks/ReplacementDetoursBatch2.cpp', 'source/rage/base/src/grpostfx/CPostFX.cpp',
-    'source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp', 'source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp', 'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp')
+    'source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp', 'source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp', 'source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp',
+    'source/hooks/ReplacementDepsBatch3.cpp',
+    'source/hooks/ReplacementDetoursBatch3.cpp',
+    'source/rage/base/src/cranimation/crFrame.cpp',
+    'source/rage/suite/src/rmptfx/rmPtfxShader.cpp',
+    'source/rage/base/src/grmodel/grmShaderPreset.cpp',
+    'source/rage/suite/src/rmptfx/ptxRulePropList.cpp',
+    'source/rage/base/src/creature/crCreatureComponentExtraDofs.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequest.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestFrame.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -62,6 +73,8 @@ $banks = [ordered]@{
     drawsprite = '852540:852570'; methods = '11DDE74:DCEA38'; routines = 'D50398:EBE030'
     batch1 = 'EB6C5C:D52950'; cpostfx = 'D50398:11E8F10'; composerdata = 'EB6B78:D52950'
     combining = 'EB6F88:EB6F70'; functor = 'EB6BAC:D52950'
+    frame = 'EB94D4:D61B88'; shader = 'EB858C:18A847C'; preset = 'EBB2F4:D52950'; ruleprops = '55CE20:55CF00'
+    extradofs = 'EB94EC:EB9550'; request = 'EB6D64:D52950'
 }
 $used = @{}
 $failed = @()

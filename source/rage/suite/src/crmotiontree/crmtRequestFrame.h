@@ -1,13 +1,31 @@
 #pragma once
 #include <cstdint>
+#include "crmtRequest.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequestFrame
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtRequestFrame;
+struct crmtRequestFrameDependencies {
+    crmtRequestDependencies request;
+    std::uint32_t vtable00EB6ED4;
+    void* (__cdecl* call005159F0)(void* tree);                               // crea el nodo
+    void (*call00510D50)(void* oldNode, void* newNode, std::uint32_t flag);  // EAX, EDI, pila
+};
+// +0x14: puntero que pasa al nodo (+0x1C); +0x18: byte que pasa al nodo (+0x20).
+class crmtRequestFrame {
+public:
+    static void* Construct(void* self, std::uint32_t value14, std::uint32_t value18,
+                           const crmtRequestFrameDependencies& deps);                          // 0x00511BE0
+    static std::uint32_t Destruct(void* self, const crmtRequestFrameDependencies& deps);       // 0x00511C20
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtRequestFrameDependencies& deps);           // 0x00511BB0
+    static std::uint32_t Slot1(void* self);                                                    // 0x00511C80
+    static void* Slot2(void* self, void* tree, void* oldNode,
+                       const crmtRequestFrameDependencies& deps);                              // 0x00511CA0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_5bfd1943eac421ef {

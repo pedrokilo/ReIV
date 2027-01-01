@@ -3,11 +3,37 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::ptxRulePropList
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class ptxRulePropList;
+// Objeto de 0x31C bytes: vtable, array en +0x04 (puntero, cuenta +0x08, capacidad +0x0A) y
+// 15 miembros rage::rmPtfxKeyframe de 0x34 bytes desde +0x10. Nombres de función descriptivos.
+struct ptxRulePropListDependencies {
+    void* context;
+    std::uint32_t vtable00EB8750;
+    std::uint32_t vtable00D52950;                 // rage::datBase
+    void* const* (*threadSlots)(void* context);
+    const std::uint32_t* global018A8570;
+    void (*call0055CCF0)(void* context, void* member);                  // this en ESI
+    void (*call005802A0)(void* context, void* member);                  // this en ESI
+    void (*call00566A00)(void* context, std::uint32_t capacity, void* elements);  // EAX + pila
+    void (*call00585000)(void* context, void* array, void* resource);   // EDI + pila
+    void (*call00584610)(void* context, void* member, void* resource);  // EDI, EAX
+    void (*call00584880)(void* context, void* self, void* member);      // stdcall
+    void (*call005803B0)(void* context, void* member, float key, const float* value);  // stdcall
+    void (*call0055CE20)(void* context, void* self);                    // thiscall, Destruct
+};
+class ptxRulePropList {
+public:
+    static void* Construct(void* self, const ptxRulePropListDependencies& deps);                        // 0x0055CD60
+    static void* ResourceConstruct(void* self, void* resource, const ptxRulePropListDependencies& deps); // 0x00584660
+    static void Destruct(void* self, const ptxRulePropListDependencies& deps);                          // 0x0055CE20
+    static void SetupProperties(void* self, const ptxRulePropListDependencies& deps);                   // 0x0055CF00
+    static void Slot1(void* self, const ptxRulePropListDependencies& deps);                             // 0x0055CEF0
+    static std::uint32_t Slot2(const ptxRulePropListDependencies& deps);                                // 0x0055D650
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const ptxRulePropListDependencies& deps); // 0x0055D660
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_70673756397289e3 {

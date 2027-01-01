@@ -1,13 +1,35 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crFrame
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crFrame;
+struct crFrameDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB94D4;  // rage::crFrame
+    std::uint32_t vtable00D61B88;  // rage::crFrameDofVector3
+    std::uint32_t vtable00D61BC4;  // rage::crFrameDofQuaternion
+    std::uint32_t vtable00DB8EEC;  // rage::crFrameDofFloat
+    std::uint32_t vtable00EB9494;  // rage::crFrameDofInt
+};
+// field_4, field_8: palabras sin nombre conocido. field_C/field_10/field_12: array
+// (punteros a rage::crFrameDof, número, capacidad). Los nombres de función son descriptivos.
+class crFrame {
+public:
+    static void* Construct(void* self, const crFrameDependencies& deps);                              // 0x0058C850
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crFrameDependencies& deps);                          // 0x0058C870
+    static std::uint32_t Destruct(void* self, const crFrameDependencies& deps);                       // 0x0058C9C0
+    static std::uint32_t ReleaseDofs(void* self);                                                     // 0x0058CA20 (this en ESI)
+    static void* Slot1(std::uint32_t type, const crFrameDependencies& deps);                          // 0x0058DA30
+    static std::uint32_t Slot2(void* dof);                                                            // 0x0058DA40
+    static void* CreateDof(std::uint32_t type, const crFrameDependencies& deps);                      // 0x0058C660 (tipo en AL)
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_90986c160192d13e {

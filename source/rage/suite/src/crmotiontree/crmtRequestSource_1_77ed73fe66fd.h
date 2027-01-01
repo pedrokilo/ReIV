@@ -1,12 +1,27 @@
 #pragma once
 #include <cstdint>
+#include "crmtRequest.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequestSource<1>
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
-// Nested/template type: declaration deferred until its owner/parameters are known.
+namespace reiv { namespace rage {
+struct crmtRequestSource1Dependencies {
+    crmtRequestDependencies request;
+    void (*call00510D50)(void* oldNode, void* newNode, std::uint32_t flag);  // EAX, EDI, pila
+    void (*call00510CC0)(void* node);                                        // EAX
+    void (*call0050CB00)(void* node);                                        // EAX
+};
+// rage::crmtRequestSource<1>. +0x14: petición de origen.
+class crmtRequestSource1 {
+public:
+    // 0x005103F0: this en EAX, árbol en EDX, nodo anterior y nodo nuevo en la pila (ret 8).
+    static void GenerateSource(void* self, void* tree, void* oldNode, void* node,
+                               const crmtRequestSource1Dependencies& deps);
+};
+} }
 
 namespace reiv { namespace memory_map { namespace type_015ba9c7d9167913 {
 inline constexpr char name[] = "rage::crmtRequestSource<1>";
