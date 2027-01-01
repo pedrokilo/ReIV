@@ -20,6 +20,12 @@ namespace ReIV.Tools
             public HashSet<long> Reconstructed = new HashSet<long>();
             public HashSet<long> Validated = new HashSet<long>();
             public int Locked, Entries;
+            // Ranuras de vtable (vtable:slot -> destino). Varias ranuras pueden compartir destino.
+            public Dictionary<string, long> Slots = new Dictionary<string, long>(StringComparer.Ordinal);
+            public string SlotCoverage
+            {
+                get { return Slots.Count == 0 ? "—" : Slots.Values.Count(Reconstructed.Contains) + " / " + Slots.Count; }
+            }
             public SortedSet<string> References = new SortedSet<string>(StringComparer.Ordinal);
             public int Total { get { return Known.Union(Reconstructed).Count(); } }
             public int Pending { get { return Total - Reconstructed.Count; } }
@@ -53,7 +59,12 @@ namespace ReIV.Tools
             foreach (var r in Csv.Read(Path.Combine(memory, "pending_hooks.csv")))
             {
                 ClassInfo c;
-                if (classes.TryGetValue(r.Get("owner"), out c)) c.Known.Add(Csv.Hex(r.Get("rva")));
+                if (!classes.TryGetValue(r.Get("owner"), out c)) continue;
+                c.Known.Add(Csv.Hex(r.Get("rva")));
+                // slot -1: referencia por nombre (SDK, patrón), no es una ranura.
+                int slot;
+                if (int.TryParse(r.Get("slot"), out slot) && slot >= 0)
+                    c.Slots[r.Get("vtable_va") + ":" + slot] = Csv.Hex(r.Get("rva"));
             }
 
             // Referencias de nombres (IV-SDK, plugin_IV, IV-SDK.Net) por clase.
@@ -262,10 +273,10 @@ namespace ReIV.Tools
             sb.Append("<a id=\"" + anchor + "\"></a>\n");
             sb.Append("## " + icon + " " + title + " · " + N(rows.Count) + " clases\n\n");
             if (rows.Count == 0) { sb.Append("Ninguna clase en esta categoría.\n\n"); return; }
-            sb.Append("Orden alfabético para localizar clases. Revertidas / total cuenta destinos distintos (conocidos más reconstruidos); el inventario no es exhaustivo.\n\n");
-            sb.Append("| Clase | Revertidas / total | Pendientes | Avance | Validated | Locked | Referencias |\n| --- | ---: | ---: | --- | ---: | ---: | --- |\n");
+            sb.Append("Orden alfabético para localizar clases. Revertidas / total cuenta destinos distintos (conocidos más reconstruidos), incluidas las funciones no virtuales conocidas por nombre; el inventario no es exhaustivo. Ranuras cuenta entradas de vtable cuyo destino está reconstruido (varias pueden compartir destino).\n\n");
+            sb.Append("| Clase | Revertidas / total | Pendientes | Ranuras de vtable | Avance | Validated | Locked | Referencias |\n| --- | ---: | ---: | ---: | --- | ---: | ---: | --- |\n");
             foreach (var c in rows)
-                sb.Append("| [" + Label(c.Name) + "](../" + c.File + ") | " + c.Reconstructed.Count + " / " + c.Total + " | " + c.Pending + " | `" + Bar(c.Reconstructed.Count, c.Total, 10) + "` " +
+                sb.Append("| [" + Label(c.Name) + "](../" + c.File + ") | " + c.Reconstructed.Count + " / " + c.Total + " | " + c.Pending + " | " + c.SlotCoverage + " | `" + Bar(c.Reconstructed.Count, c.Total, 10) + "` " +
                     Pct(c.Reconstructed.Count, c.Total) + " | " + c.Validated.Count + " | " + c.Locked + " | " + (c.References.Count > 0 ? "📚 " + string.Join(", ", c.References) : "") + " |\n");
             sb.Append("\n");
         }

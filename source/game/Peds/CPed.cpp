@@ -5,6 +5,7 @@
 #include <cstring>
 #include <initializer_list>
 #include <emmintrin.h>
+#include <intrin.h>
 #include <xmmintrin.h>
 
 // ======================================================================
@@ -2217,5 +2218,267 @@ void CPed::UpdateGroundSlot58(void* object, const float* matrix, const PedSlotDe
     if (void* const previous = PointerAt(object, 0xAC0)) deps.call009E6580(context, previous, reference);
     SetField(object, 0xAC0, Address(found));
     deps.call009E6550(context, found, reference);
+}
+} }
+
+// ======================================================================
+// NonvirtualMethods
+// ======================================================================
+namespace reiv { namespace game {
+namespace {
+void SetByte(void* object, std::uint32_t offset, std::uint8_t value) {
+    static_cast<std::uint8_t*>(object)[offset] = value;
+}
+// The object pointed to by object+0xB40 while bit 2 of object+0x26C is set.
+std::uint8_t* ObjectB40(const void* object) {
+    return (ByteAt(object, 0x26C) & 4) ? PointerAt(object, 0xB40) : nullptr;
+}
+void AttachMember(void* object, std::uint32_t offset, void* member, const PedMethodDependencies& deps) {
+    SetField(object, offset, Address(member));
+    SetField(member, 0xC, Address(object));
+    deps.call00686AD0(deps.context, PointerAt(object, offset), 0x40, 1);
+}
+void ApplyHeading(void* object) {
+    using Apply = void(__thiscall*)(void*, float);
+    const Apply apply = VirtualEntry<Apply>(object, 0xC);
+    apply(object, core::x87::Load(FloatAt(object, 0xAB0)));
+}
+}
+
+std::uint8_t CPed::GetByteA71(const void* object) { return ByteAt(object, 0xA71); }
+void CPed::SetByteA71(void* object, std::uint8_t value) { SetByte(object, 0xA71, value); }
+void CPed::SetFieldBB0To1B6(void* object) { SetField(object, 0xBB0, 0x1B6); }
+
+std::uint32_t CPed::GetBlock60Of228(const void* object) {
+    const std::uint32_t owner = Field(object, 0x228);
+    return owner ? owner + 0x60 : 0;
+}
+
+void CPed::SetFloatAB0(void* object, const float& value) { StoreScalar(object, 0xAB0, _mm_load_ss(&value)); }
+void CPed::SetFloatAB4(void* object, const float& value) { StoreScalar(object, 0xAB4, _mm_load_ss(&value)); }
+
+std::uint32_t CPed::GetFieldB40IfFlag26C(const void* object) { return Address(ObjectB40(object)); }
+
+void CPed::SetState7C8(void* object, std::uint32_t value, const PedMethodDependencies& deps) {
+    SetField(object, 0x7C8, value);
+    SetField(object, 0x7CC, *deps.g011DDE74);
+}
+
+void CPed::AttachMember7C0(void* object, void* member, const PedMethodDependencies& deps) {
+    AttachMember(object, 0x7C0, member, deps);
+}
+
+void CPed::AttachMember7C4(void* object, void* member, const PedMethodDependencies& deps) {
+    AttachMember(object, 0x7C4, member, deps);
+}
+
+std::uint8_t CPed::QueryObjectB40(void* object, const PedMethodDependencies& deps) {
+    std::uint8_t* vehicle = ObjectB40(object);
+    return vehicle ? deps.call009C5D60(deps.context, vehicle, object) : std::uint8_t{0};
+}
+
+void CPed::SetTimedFloatA74(void* object, const float& value, const PedMethodDependencies& deps) {
+    StoreScalar(object, 0xA74, _mm_load_ss(&value));
+    SetField(object, 0xA78, *deps.g011DDE74);
+    SetByte(object, 0xA7C, 1);
+}
+
+void CPed::ReleaseListD68(void* object, const PedMethodDependencies& deps) {
+    auto* slot = static_cast<std::uint8_t*>(object) + 0xD68;
+    for (unsigned i = 0; i < 4; ++i, slot += 4)
+        if (std::uint8_t* child = PointerAt(slot, 0))
+            deps.call009E6580(deps.context, child, slot);
+}
+
+void CPed::ExpireState7C8(void* object, const PedMethodDependencies& deps) {
+    if (Field(object, 0x7C8) == 6 && *deps.g011DDE74 - Field(object, 0x7CC) > 1000u)
+        deps.call008A6910(deps.context, object, 1, 1, 1);
+}
+
+std::uint32_t CPed::TestState210(const void* object) {
+    if (ByteAt(object, 0x210)) {
+        const std::uint32_t state = Field(object, 0xA84);
+        if (state == 1 || state == 2) return 1;
+    }
+    return Field(object, 0x224) == 0 ? 1u : 0u;
+}
+
+std::uint8_t CPed::CompareIndex264(void* object, const PedMethodDependencies& deps) {
+    if (!(Field(object, 0x264) & 0x8000)) return 0;
+    const std::int32_t index = deps.call0089E250(deps.context, object);
+    if (index < 0) return 0;
+    return deps.call009E3000(deps.context, object, 0) == index ? 1 : 0;
+}
+
+std::uint32_t CPed::TestFlags26C(const void* object) {
+    if (ByteAt(object, 0x26C) & 4) return 1;
+    if ((ByteAt(object, 0x1E2) & 0xF) < 2) return 0;
+    const std::uint8_t* target = PointerAt(object, 0x1BC);
+    return target && (Field(target, 0x28) & 0x3C0) == 0x80 ? 1u : 0u;
+}
+
+void CPed::ReleaseObjectD78(void* object, const PedMethodDependencies& deps) {
+    std::uint8_t* child = PointerAt(object, 0xD78);
+    if (!child) return;
+    deps.call00C68930(deps.context, child, object);
+    SetField(object, 0xD78, 0);
+    SetField(object, 0xD88, 0);
+    SetField(object, 0xD84, 0);
+    SetField(object, 0xD80, 0);
+}
+
+void CPed::ReleaseSlotD30(void* object, const PedMethodDependencies& deps) {
+    if (Field(object, 0xD34)) SetField(object, 0xD34, 0);
+    auto* slot = static_cast<std::uint8_t*>(object) + 0xD30;
+    std::uint8_t* held = PointerAt(slot, 0);
+    if (!held) return;
+    const std::uint32_t index = *deps.g017237B0;
+    // fs:[0x2C] is the thread's array of TLS blocks.
+    const std::uint8_t* const block =
+        reinterpret_cast<const std::uint8_t* const*>(static_cast<std::uintptr_t>(__readfsdword(0x2C)))[index];
+    if ((Field(block, 0x70) >> 3) & 1)
+        deps.call0089BD00(deps.context, held, slot);
+    else
+        deps.call009E6580(deps.context, held, slot);
+}
+
+void CPed::DetachObjectB40(void* object, std::uint32_t argument, const PedMethodDependencies& deps) {
+    SetField(object, 0x24, Field(object, 0x24) | 0x400);
+    if (!(ByteAt(object, 0x26C) & 4)) return;
+    auto* slot = static_cast<std::uint8_t*>(object) + 0xB40;
+    std::uint8_t* vehicle = PointerAt(object, 0xB40);
+    if (!vehicle) return;
+    if (PointerAt(vehicle, 0xFA0) == object)
+        deps.call009C5B00(deps.context, vehicle, argument);
+    else
+        deps.call009C5760(deps.context, vehicle, object);
+    vehicle = PointerAt(slot, 0);
+    SetField(object, 0x26C, Field(object, 0x26C) & 0xFFFFFFFBu);
+    if (vehicle) deps.call009E6580(deps.context, vehicle, slot);
+    SetField(slot, 0, 0);
+}
+
+void CPed::SetThresholdFlags214(void* object, const float& value, const PedMethodDependencies& deps) {
+    const __m128 first = _mm_load_ss(deps.g00DCEA38);
+    const __m128 input = _mm_load_ss(&value);
+    const std::uint8_t belowFirst = _mm_comigt_ss(first, input) ? 1 : 0;
+    const __m128 second = _mm_load_ss(deps.g00D8F340);
+    const std::uint8_t aboveSecond = _mm_comigt_ss(second, input) ? 1 : 0;
+    SetByte(object, 0x212, belowFirst);
+    SetByte(object, 0x211, aboveSecond);
+    const std::uint8_t notPositive = _mm_comige_ss(_mm_setzero_ps(), input) ? 1 : 0;
+    SetByte(object, 0x210, notPositive);
+    StoreScalar(object, 0x214, input);
+}
+
+void CPed::ReleaseState264(void* object, std::uint8_t immediate, const PedMethodDependencies& deps) {
+    // A false first query skips only the three calls; the state is cleared anyway.
+    if (deps.call008A5700(deps.context, object)) {
+        if (immediate)
+            deps.call009E3980(deps.context, object, 0, 0, 1);
+        else
+            deps.call009E30A0(deps.context, object, 0, 0);
+        const std::uint32_t first = Field(object, 0xE58);
+        if (first != 0xFFFFFFFFu) {
+            const std::uint32_t second = Field(object, 0xE5C);
+            if (second != 0xFFFFFFFFu)
+                deps.call009E3540(deps.context, object, 0, first, second, 0xFFFFFFFFu, 0, 0);
+        }
+    }
+    SetField(object, 0x264, Field(object, 0x264) & 0xFFFF7FFFu);
+    SetField(object, 0xE50, 0);
+    deps.call008A57E0(deps.context, object, 0xFFFFFFFFu, 0xFFFFFFFFu);
+}
+
+std::uint32_t CPed::DispatchTask38(void* object, const PedMethodDependencies& deps) {
+    const std::uint32_t related = Field(object, 0x38);
+    if (related && related == Field(object, 0x7C4)) {
+        const std::uint8_t* list = PointerAt(object, 0x224) + 0x44;
+        std::uint8_t* node = nullptr;
+        for (unsigned i = 0; i < 5; ++i)
+            if (Field(list, i * 4)) {
+                node = PointerAt(list, i * 4);
+                break;
+            }
+        bool handled = false;
+        if (node) {
+            while (std::uint8_t* next = PointerAt(node, 8)) node = next;
+            using Query = std::uint32_t(__thiscall*)(void*);
+            if (VirtualEntry<Query>(node, 0xC)(node) == 0xDA) {
+                deps.call00ABCFD0(deps.context, node, object, 1);
+                handled = true;
+            }
+        }
+        if (!handled) deps.call008A6910(deps.context, object, 1, 1, 1);
+    }
+    return deps.call00A476B0(deps.context, object);
+}
+
+void CPed::UpdateMember7C4(void* object, std::uint8_t release, const PedMethodDependencies& deps) {
+    std::uint8_t* member = PointerAt(object, 0x7C4);
+    if (!member) return;
+    using Apply = void(__thiscall*)(void*, void*);
+    if (release) {
+        deps.call005171A0(deps.context, member, Field(object, 0x20));
+        member = PointerAt(object, 0x7C4);
+        VirtualEntry<Apply>(member, 0x10)(member, member + 0x10);
+        SetField(object, 0x29C, Field(object, 0x29C) & 0xFBFFFFFFu);
+    } else {
+        if (!(Field(object, 0x29C) & 0x04000000u)) {
+            VirtualEntry<Apply>(member, 0x10)(member, member + 0x10);
+            SetField(object, 0x29C, Field(object, 0x29C) | 0x04000000u);
+        }
+        const std::uint32_t matrix = Field(object, 0x20);
+        deps.call005171A0(deps.context, PointerAt(object, 0x7C4), matrix);
+    }
+    const std::uint16_t id = WordAt(PointerAt(object, 0x7C4), 8);
+    if (id != 0xFFFF)
+        deps.call006A3960(deps.context, Pointer(*deps.g01666880), id, 0);
+}
+
+std::uint8_t CPed::TestAvailability(void* object, std::uint8_t first, std::uint8_t second,
+                                    const PedMethodDependencies& deps) {
+    if (second) {
+        if (std::uint8_t* related = PointerAt(object, 0x6C)) {
+            if (ByteAt(related, 0xE)) return 0;
+            using Query = std::uint8_t(__thiscall*)(void*);
+            if (!VirtualEntry<Query>(related, 0x60)(related)) return 0;
+        }
+    }
+    if ((ByteAt(object, 0x26C) & 4) && !first) return 0;
+    std::uint8_t* const player = static_cast<std::uint8_t*>(deps.call008788D0(deps.context, 0));
+    const std::uint32_t owner = Field(player, 0x228);
+    const std::int32_t index = static_cast<std::int32_t>(Field(Pointer(owner ? owner + 0x60 : 0), 0x3D4));
+    if (index >= 0 &&
+        deps.call00A66C40(deps.context, deps.address01662178 + static_cast<std::uint32_t>(index) * 0x5Cu, object))
+        return 0;
+    const std::uint8_t state = ByteAt(object, 0xA70);
+    return state == 2 || state == 3 ? 0 : 1;
+}
+
+void CPed::ApplyHeadingAB0(void* object, const PedMethodDependencies& deps) {
+    if (static_cast<std::int32_t>(Field(object, 0x7C8)) > 3) return;
+    if (!(ByteAt(object, 0x26C) & 1) &&
+        _mm_comigt_ss(Scalar(PointerAt(object, 0x20), 0x28), _mm_load_ss(deps.g00EBE034))) {
+        std::uint8_t* const data = PointerAt(object, 0x224);
+        bool apply = deps.call009C3090(deps.context, data) != 0;
+        if (!apply) {
+            const std::uint8_t* related = PointerAt(object, 0x6C);
+            if (!related || !ByteAt(related, 0xE)) {
+                std::uint8_t* member = PointerAt(object, 0xA90);
+                using Query = std::uint8_t(__thiscall*)(void*);
+                apply = VirtualEntry<Query>(member, 0x18)(member) != 0;
+            }
+        }
+        if (!apply) {
+            std::uint8_t* const entries = PointerAt(object, 0x224) + 0x2E0;
+            apply = deps.call00426910(deps.context, entries, 0x6C, 0) != 0 ||
+                    deps.call00426910(deps.context, entries, 0xFE, 0) != 0;
+        }
+        if (apply) ApplyHeading(object);
+        return;
+    }
+    if ((ByteAt(object, 0x1E2) & 0xF) >= 2 || (ByteAt(object, 0x26C) & 4)) return;
+    ApplyHeading(object);
 }
 } }

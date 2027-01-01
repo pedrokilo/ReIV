@@ -140,6 +140,10 @@ static const Shape shapes[] = {
     { "CPlayerPed.ClearState3D8", None, 0 },
     { "CDrawRectDC.Construct", Word, 2 }, { "CDrawRectDC.GetSize", Word, 0 }, { "CDrawRectDC.GetSlot5Value", Word, 0 },
     { "CDrawSpriteDC.Construct", Word, 6 }, { "CDrawSpriteDC.GetSize", Word, 0 }, { "CDrawSpriteDC.GetSlot5Value", Word, 0 },
+    { "CPed.GetByteA71", Byte, 0 }, { "CPed.SetByteA71", None, 1 }, { "CPed.SetFieldBB0To1B6", None, 0 },
+    { "CPed.GetBlock60Of228", Word, 0 }, { "CPed.SetFloatAB0", None, 1 }, { "CPed.SetFloatAB4", None, 1 },
+    { "CPed.GetFieldB40IfFlag26C", Word, 0 }, { "CPed.SetState7C8", None, 2 }, { "CPed.SetTimedFloatA74", None, 1 },
+    { "CPed.TestState210", Word, 0 }, { "CPed.TestFlags26C", Word, 0 }, { "CPed.SetThresholdFlags214", None, 1 },
     { "rage.atStringHash", Word, 0 },
 };
 
@@ -149,7 +153,8 @@ static u32 state = 0x52454956;
 static u32 Random() { state ^= state << 13; state ^= state >> 17; state ^= state << 5; return state; }
 // Globales del juego que leen o escriben estas funciones.
 static const u32 globals[] = { 0x12308B0, 0xF1023C, 0xEBE030, 0xEBE02C, 0x11DDE7C, 0xDCC5EC, 0xD81948, 0xD81950,
-                               0xDECD60, 0xD81958, 0xD50398, 0xF1D9D8 };
+                               0xDECD60, 0xD81958, 0xD50398, 0xF1D9D8,
+                               0x11DDE74, 0xDCEA38, 0xD8F340 };
 
 static u32 AnyValue() {
     const u32 floats[] = { 0, 0x80000000, 0x3F800000, 0xBF800000, 0x7F800000, 0x7FC00001, 0x7F800001, 1 };
@@ -177,6 +182,8 @@ static void Seed(const Site& site, u32 seed) {
         for (unsigned i = 0; i < (site.owner[5] == 'R' ? 1u : 4u); ++i) arguments[i] = U(input + 16 * i);
     const u32 info = U(other);
     std::memcpy(object + 0x228, &info, 4);
+    const u32 target = Random() & 1 ? info : 0;
+    std::memcpy(object + 0x1BC, &target, 4);
     if (Random() & 1) other[0x60 + 0x3D0] |= 2;
     if (!(Random() & 3)) std::memset(other + 0x60 + 0x3D8, 0, 4);
     for (unsigned i = 0; i < 63; ++i) input[0x80 + i] = static_cast<unsigned char>(Random() % 95 + 32);
@@ -305,7 +312,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 126 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 154 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());
@@ -321,7 +328,7 @@ int main(int count, char** argument) {
     Configure("CPed.GetField7C4 = shadow ; comentario\n# otro\nCPed=replace\nNada=off\nCPed.No=off\nbasura\n", errors);
     unsigned replaced = 0, shadowed = 0;
     for (const Site* s : Sites()) { replaced += s->requested == Mode::Replace; shadowed += s->requested == Mode::Shadow; }
-    Check(replaced == 71 && shadowed == 1 && errors.size() == 3, *Sites()[0], "configuraciÃ³n");
+    Check(replaced == 97 && shadowed == 1 && errors.size() == 3, *Sites()[0], "configuraciÃ³n");
     Configure("", errors);
     for (const Site* s : Sites()) Check(s->requested == Mode::Off && s->mode == Mode::Off, *s, "sin configuraciÃ³n no es off");
 

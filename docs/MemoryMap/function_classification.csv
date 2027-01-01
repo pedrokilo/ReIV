@@ -378,10 +378,10 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x004269b0,0x000269b0,.text,codigo,22,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x004269d0,0x000269d0,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00426a00,0x00026a00,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x00426a30,0x00026a30,.text,codigo,57,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x00426a30,0x00026a30,.text,codigo,57,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x00426a70,0x00026a70,.text,codigo,29,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00426a90,0x00026a90,.text,codigo,24,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x00426ab0,0x00026ab0,.text,codigo,19,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle,DEFAULT,ghidra_candidate,,1
+0x00426ab0,0x00026ab0,.text,codigo,19,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle,DEFAULT,ghidra_candidate,,1
 0x00426ad0,0x00026ad0,.text,codigo,39,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00426b00,0x00026b00,.text,codigo,42,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00426b30,0x00026b30,.text,codigo,694,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -643,7 +643,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00438930,0x00038930,.text,codigo,43,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00438960,0x00038960,.text,codigo,36,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00438990,0x00038990,.text,codigo,63,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x004389d0,0x000389d0,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x004389d0,0x000389d0,.text,codigo,17,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x004389f0,0x000389f0,.text,codigo,25,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00438a10,0x00038a10,.text,codigo,0,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CTaskComplexWander;CTaskComplexWanderCop;CTaskComplexWanderCriminal;CTaskComplexWanderFlee;CTaskComplexWanderMedic;CTaskComplexWanderStandard,,RTTI_vtable,vtable_target_candidate,,1
 0x00438a20,0x00038a20,.text,codigo,63,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -927,7 +927,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x004443c0,0x000443c0,.text,codigo,22,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x004443e0,0x000443e0,.text,codigo,9,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1
 0x004443f0,0x000443f0,.text,codigo,25,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x00444410,0x00044410,.text,codigo,43,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x00444410,0x00044410,.text,codigo,43,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x00444440,0x00044440,.text,codigo,216,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00444520,0x00044520,.text,codigo,6662,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x00445f40,0x00045f40,.text,codigo,112,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -19990,14 +19990,14 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089bff0,0x0049bff0,.text,codigo,50,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c030,0x0049c030,.text,codigo,10,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c040,0x0049c040,.text,codigo,157,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089c0e0,0x0049c0e0,.text,codigo,13,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1
-0x0089c0f0,0x0049c0f0,.text,codigo,7,Sin procedencia identificada,ninguna,Desconocido,,,salto_de_cola,static_entry_candidate,debil,1
+0x0089c0e0,0x0049c0e0,.text,codigo,13,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,llamada_directa,static_entry_candidate,media,1
+0x0089c0f0,0x0049c0f0,.text,codigo,7,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,salto_de_cola,static_entry_candidate,debil,1
 0x0089c100,0x0049c100,.text,codigo,255,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x0089c200,0x0049c200,.text,codigo,0,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,RTTI_vtable,vtable_target_candidate,,1
-0x0089c2c0,0x0049c2c0,.text,codigo,143,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089c350,0x0049c350,.text,codigo,31,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089c370,0x0049c370,.text,codigo,31,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089c390,0x0049c390,.text,codigo,25,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089c2c0,0x0049c2c0,.text,codigo,143,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
+0x0089c350,0x0049c350,.text,codigo,31,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
+0x0089c370,0x0049c370,.text,codigo,31,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
+0x0089c390,0x0049c390,.text,codigo,25,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089c3b0,0x0049c3b0,.text,codigo,166,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c460,0x0049c460,.text,codigo,191,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c520,0x0049c520,.text,codigo,61,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,DEFAULT,ghidra_candidate,,1
@@ -20014,12 +20014,12 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089c8b0,0x0049c8b0,.text,codigo,13,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c8c0,0x0049c8c0,.text,codigo,52,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089c900,0x0049c900,.text,codigo,118,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089c980,0x0049c980,.text,codigo,80,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089c980,0x0049c980,.text,codigo,80,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089c9d0,0x0049c9d0,.text,codigo,108,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089ca40,0x0049ca40,.text,codigo,488,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089cc30,0x0049cc30,.text,codigo,341,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089cd90,0x0049cd90,.text,codigo,134,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089ce20,0x0049ce20,.text,codigo,11,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089ce20,0x0049ce20,.text,codigo,11,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089ce30,0x0049ce30,.text,codigo,208,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089cf00,0x0049cf00,.text,codigo,122,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089cf80,0x0049cf80,.text,codigo,30,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20029,11 +20029,11 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089d000,0x0049d000,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d020,0x0049d020,.text,codigo,11,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1
 0x0089d030,0x0049d030,.text,codigo,11,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089d040,0x0049d040,.text,codigo,35,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089d040,0x0049d040,.text,codigo,35,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089d070,0x0049d070,.text,codigo,97,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d0e0,0x0049d0e0,.text,codigo,7,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089d0f0,0x0049d0f0,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089d110,0x0049d110,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089d0f0,0x0049d0f0,.text,codigo,17,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
+0x0089d110,0x0049d110,.text,codigo,17,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089d130,0x0049d130,.text,codigo,71,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d180,0x0049d180,.text,codigo,7,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d190,0x0049d190,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20051,13 +20051,13 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089d840,0x0049d840,.text,codigo,99,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d8b0,0x0049d8b0,.text,codigo,19,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d8d0,0x0049d8d0,.text,codigo,17,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089d8f0,0x0049d8f0,.text,codigo,92,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089d8f0,0x0049d8f0,.text,codigo,92,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089d950,0x0049d950,.text,codigo,99,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089d9c0,0x0049d9c0,.text,codigo,89,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089da20,0x0049da20,.text,codigo,216,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089db00,0x0049db00,.text,codigo,52,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089db40,0x0049db40,.text,codigo,295,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089dc70,0x0049dc70,.text,codigo,58,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089dc70,0x0049dc70,.text,codigo,58,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089dcb0,0x0049dcb0,.text,codigo,34,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089dce0,0x0049dce0,.text,codigo,0,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,RTTI_vtable,vtable_target_candidate,,1
 0x0089dd20,0x0049dd20,.text,codigo,84,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20068,11 +20068,11 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089ded0,0x0049ded0,.text,codigo,94,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089df30,0x0049df30,.text,codigo,83,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089df90,0x0049df90,.text,codigo,29,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089dfb0,0x0049dfb0,.text,codigo,31,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089dfb0,0x0049dfb0,.text,codigo,31,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089dfd0,0x0049dfd0,.text,codigo,45,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e000,0x0049e000,.text,codigo,7,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e010,0x0049e010,.text,codigo,90,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089e070,0x0049e070,.text,codigo,39,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089e070,0x0049e070,.text,codigo,39,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089e0a0,0x0049e0a0,.text,codigo,49,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e0e0,0x0049e0e0,.text,codigo,64,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e120,0x0049e120,.text,codigo,36,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20089,7 +20089,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0089e4b0,0x0049e4b0,.text,codigo,62,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x0089e4f0,0x0049e4f0,.text,codigo,124,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e570,0x0049e570,.text,codigo,44,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x0089e5a0,0x0049e5a0,.text,codigo,111,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x0089e5a0,0x0049e5a0,.text,codigo,111,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x0089e610,0x0049e610,.text,codigo,11,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e620,0x0049e620,.text,codigo,30,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x0089e640,0x0049e640,.text,codigo,22,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20126,14 +20126,14 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x008a15e0,0x004a15e0,.text,codigo,2664,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x008a2050,0x004a2050,.text,codigo,869,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a23c0,0x004a23c0,.text,codigo,1262,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x008a28b0,0x004a28b0,.text,codigo,203,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,IV-SDK.Net:CPed::ProcessHeading;IV-SDK:CPed::ProcessHeading,DEFAULT,ghidra_candidate,,1
+0x008a28b0,0x004a28b0,.text,codigo,203,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,IV-SDK.Net:CPed::ProcessHeading;IV-SDK:CPed::ProcessHeading,DEFAULT,ghidra_candidate,,1
 0x008a2980,0x004a2980,.text,codigo,878,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a2cf0,0x004a2cf0,.text,codigo,521,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a2f00,0x004a2f00,.text,codigo,510,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a3100,0x004a3100,.text,codigo,328,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a3250,0x004a3250,.text,codigo,320,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x008a3390,0x004a3390,.text,codigo,93,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x008a33f0,0x004a33f0,.text,codigo,144,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x008a33f0,0x004a33f0,.text,codigo,144,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x008a3480,0x004a3480,.text,codigo,501,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a3680,0x004a3680,.text,codigo,233,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a3770,0x004a3770,.text,codigo,104,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20163,7 +20163,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x008a5690,0x004a5690,.text,codigo,13,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a56a0,0x004a56a0,.text,codigo,42,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a56d0,0x004a56d0,.text,codigo,39,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,fuerte,1
-0x008a5700,0x004a5700,.text,codigo,55,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x008a5700,0x004a5700,.text,codigo,55,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x008a5740,0x004a5740,.text,codigo,61,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1
 0x008a5780,0x004a5780,.text,codigo,95,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a57e0,0x004a57e0,.text,codigo,76,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
@@ -20194,14 +20194,14 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x008a92c0,0x004a92c0,.text,codigo,66,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a9310,0x004a9310,.text,codigo,627,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008a9590,0x004a9590,.text,codigo,3796,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x008aa480,0x004aa480,.text,codigo,126,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CPed,plugin_IV:CPed::RemoveHelmet,DEFAULT,ghidra_candidate,,1
+0x008aa480,0x004aa480,.text,codigo,126,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,plugin_IV:CPed::RemoveHelmet,DEFAULT,ghidra_candidate,,1
 0x008aa500,0x004aa500,.text,codigo,59,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008aa540,0x004aa540,.text,codigo,46,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CTaskSimpleMoveDoNothing,,DEFAULT,ghidra_candidate,,1
 0x008aa570,0x004aa570,.text,codigo,1294,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008aaa80,0x004aaa80,.text,codigo,432,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008aac30,0x004aac30,.text,codigo,0,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed;CPlayerPed,,RTTI_vtable,vtable_target_candidate,,1
-0x008aac50,0x004aac50,.text,codigo,128,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x008aacd0,0x004aacd0,.text,codigo,39,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x008aac50,0x004aac50,.text,codigo,128,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
+0x008aacd0,0x004aacd0,.text,codigo,39,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
 0x008aad00,0x004aad00,.text,codigo,89,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008aad60,0x004aad60,.text,codigo,89,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x008aadc0,0x004aadc0,.text,codigo,1075,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,DEFAULT,ghidra_candidate,,1
@@ -24582,8 +24582,8 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x009bf710,0x005bf710,.text,codigo,557,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x009bf940,0x005bf940,.text,codigo,431,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x009bfaf0,0x005bfaf0,.text,codigo,454,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x009bfcc0,0x005bfcc0,.text,codigo,89,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
-0x009bfd20,0x005bfd20,.text,codigo,89,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
+0x009bfcc0,0x005bfcc0,.text,codigo,89,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPlayerPed,,DEFAULT,ghidra_candidate,,1
+0x009bfd20,0x005bfd20,.text,codigo,89,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x009bfd80,0x005bfd80,.text,codigo,332,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPlayerPed,,DEFAULT,ghidra_candidate,,1
 0x009bfed0,0x005bfed0,.text,codigo,1132,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1
 0x009c0340,0x005c0340,.text,codigo,156,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1

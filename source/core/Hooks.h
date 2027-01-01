@@ -20,7 +20,7 @@ struct Site {
     const char* name;
     std::uint32_t va;         // dirección original, base 0x400000
     std::uint8_t length;      // bytes de prólogo que se mueven al trampolín (>= 5)
-    std::uint8_t bytes[10];   // bytes esperados, sin reubicar
+    std::uint8_t bytes[16];   // bytes esperados, sin reubicar
     std::int8_t rel;          // posición de un rel32 de CALL/JMP dentro del prólogo, o -1
     std::int8_t reloc;        // posición de una dirección absoluta reubicable, o -1
     bool shadow;              // admite Shadow
@@ -31,7 +31,7 @@ struct Site {
     Mode mode;
     std::uint8_t* target;
     std::uint8_t* trampoline;
-    std::uint8_t saved[10];
+    std::uint8_t saved[16];
     volatile long calls, comparisons, mismatches;
 };
 

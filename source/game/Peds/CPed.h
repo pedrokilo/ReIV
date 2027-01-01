@@ -325,6 +325,44 @@ struct PedSlotDependencies {
     void (*call009E6550)(void*, void* target, void* field);
 };
 
+// External callees and globals of the non-virtual CPed methods. Callbacks take the
+// context first, then ECX (when the callee is thiscall), then the stack arguments.
+struct PedMethodDependencies {
+    void* context;
+    // Globals, addressed by their original VA (base 0x400000).
+    const std::uint32_t* g011DDE74;
+    const float* g00DCEA38;
+    const float* g00D8F340;
+    const float* g00EBE034;
+    const std::uint32_t* g017237B0; // TLS slot index
+    const std::uint32_t* g01666880;
+    std::uint8_t* address01662178;  // table with stride 0x5C
+    // Callees.
+    void (*call00686AD0)(void*, void* object, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call009C5D60)(void*, void* vehicle, void* ped);
+    void (*call009E6580)(void*, void* object, void* slot);
+    void (*call008A6910)(void*, void* ped, std::uint32_t, std::uint32_t, std::uint32_t);
+    std::int32_t (*call0089E250)(void*, void* ped);
+    std::int32_t (*call009E3000)(void*, void* ped, std::uint32_t);
+    void (*call00C68930)(void*, void* object, void* ped);
+    void (*call0089BD00)(void*, void* object, void* slot);
+    void (*call009C5B00)(void*, void* vehicle, std::uint32_t);
+    void (*call009C5760)(void*, void* vehicle, void* ped);
+    void (*call009E3980)(void*, void* ped, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call009E30A0)(void*, void* ped, std::uint32_t, std::uint32_t);
+    void (*call009E3540)(void*, void* ped, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
+    void (*call008A57E0)(void*, void* ped, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call008A5700)(void*, void* ped);
+    std::uint32_t (*call00A476B0)(void*, void* ped);
+    void (*call00ABCFD0)(void*, void* object, void* ped, std::uint32_t);
+    std::uint8_t (*call00426910)(void*, void* object, std::uint32_t, std::uint32_t);
+    std::uint8_t (*call009C3090)(void*, void* object);
+    void (*call005171A0)(void*, void* object, std::uint32_t);
+    void (*call006A3960)(void*, void* object, std::uint32_t, std::uint32_t);
+    void* (*call008788D0)(void*, std::uint32_t);
+    std::uint8_t (*call00A66C40)(void*, void* entry, void* ped);
+};
+
 // Reconstructed virtual slots of CPed (vtable 0x00D69844): those CPlayerPed
 // (0x00D819C4) inherits unchanged and, listed last, some that it overrides. Operations on an existing object: no layout,
 // inheritance or ownership is reconstructed, and no native ABI is provided.
@@ -440,6 +478,36 @@ public:
     // Slot 58. The argument points to a matrix; fourth components of local vectors
     // handed to callees are zero here.
     static void UpdateGroundSlot58(void* object, const float* matrix, const PedSlotDependencies& deps); // 0x008A15E0
+
+    // Non-virtual methods. ECX was a ped in every direct caller inspected; the
+    // declaring class is not recovered. Names describe offsets and callees.
+    static std::uint8_t GetByteA71(const void* object);                                   // 0x0089C0F0
+    static void SetByteA71(void* object, std::uint8_t value);                             // 0x0089C0E0
+    static void SetFieldBB0To1B6(void* object);                                           // 0x0089CE20
+    static std::uint32_t GetBlock60Of228(const void* object);                             // 0x004389D0
+    static void SetFloatAB0(void* object, const float& value);                            // 0x0089D0F0
+    static void SetFloatAB4(void* object, const float& value);                            // 0x0089D110
+    static std::uint32_t GetFieldB40IfFlag26C(const void* object);                        // 0x00426AB0
+    static void SetState7C8(void* object, std::uint32_t value, const PedMethodDependencies& deps);     // 0x0089C390
+    static void AttachMember7C0(void* object, void* member, const PedMethodDependencies& deps);        // 0x0089C350
+    static void AttachMember7C4(void* object, void* member, const PedMethodDependencies& deps);        // 0x0089C370
+    static std::uint8_t QueryObjectB40(void* object, const PedMethodDependencies& deps);               // 0x0089DFB0
+    static void SetTimedFloatA74(void* object, const float& value, const PedMethodDependencies& deps); // 0x0089D040
+    static void ReleaseListD68(void* object, const PedMethodDependencies& deps);                       // 0x0089E070
+    static void ExpireState7C8(void* object, const PedMethodDependencies& deps);                       // 0x008AACD0
+    static std::uint32_t TestState210(const void* object);                                             // 0x00444410
+    static std::uint8_t CompareIndex264(void* object, const PedMethodDependencies& deps);              // 0x008A5700
+    static std::uint32_t TestFlags26C(const void* object);                                             // 0x00426A30
+    static void ReleaseObjectD78(void* object, const PedMethodDependencies& deps);                     // 0x0089DC70
+    static void ReleaseSlotD30(void* object, const PedMethodDependencies& deps);                       // 0x0089C980
+    static void DetachObjectB40(void* object, std::uint32_t argument, const PedMethodDependencies& deps); // 0x0089D8F0
+    static void SetThresholdFlags214(void* object, const float& value, const PedMethodDependencies& deps); // 0x0089E5A0
+    static void ReleaseState264(void* object, std::uint8_t immediate, const PedMethodDependencies& deps);  // 0x008AA480
+    static std::uint32_t DispatchTask38(void* object, const PedMethodDependencies& deps);              // 0x008AAC50
+    static void UpdateMember7C4(void* object, std::uint8_t release, const PedMethodDependencies& deps);    // 0x0089C2C0
+    static std::uint8_t TestAvailability(void* object, std::uint8_t first, std::uint8_t second,
+                                         const PedMethodDependencies& deps);                           // 0x008A33F0
+    static void ApplyHeadingAB0(void* object, const PedMethodDependencies& deps);                      // 0x008A28B0
 };
 }
 

@@ -31,6 +31,7 @@ bin\tools\ReIV.Tools.exe inventory <capstone.dll x64> [GTAIV.exe] [salida]
 | `split` | Mueve los cuerpos de funciones libres de un header a su `.cpp`. |
 | `stamp` | Vincula la evidencia de las sondas con los hashes actuales de su `.h` y `.cpp`; no ejecuta pruebas. |
 | `inventory` | Inventario estático de CPed/CPlayerPed (por defecto en `docs/MemoryMap`). |
+| `classes` | Separa CRT, código generado y helpers entre las entradas sin procedencia (`ProvenanceClasses.md`). Argumento: ruta de capstone.dll x64. |
 | `drawrect`, `drawsprite` | Bancos aislados de [CDrawRectDC](../reversing/CDrawRectDC/README.md) y [CDrawSpriteDC](../reversing/CDrawSpriteDC/README.md). |
 
 Ejecutar siempre después de `python reversing/HookRegistry/generate.py`, que produce `docs/hooks.csv`. Una clase solo cuenta como completamente revertida si figura en `reversing/HookRegistry/exhaustive-classes.txt` (inventario exhaustivo acreditado) y todo lo conocido está reconstruido.

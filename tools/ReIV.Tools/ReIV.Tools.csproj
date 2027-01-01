@@ -39,6 +39,7 @@
     <Compile Include="SdkNetReport.cs" />
     <Compile Include="CatalogGapReport.cs" />
     <Compile Include="ClassInventory.cs" />
+    <Compile Include="ProvenanceClasses.cs" />
     <Compile Include="DrawRectBank.cs" />
     <Compile Include="DrawListBank.cs" />
     <Compile Include="DrawSpriteBank.cs" />

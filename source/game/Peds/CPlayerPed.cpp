@@ -980,3 +980,31 @@ std::uint32_t PlayerPedRelatedFlags::UpdateRaw(void* player,const PlayerPedRelat
         return result;
     }
 }
+
+// ======================================================================
+// InfoFlags
+// ======================================================================
+namespace reiv::game {
+namespace {
+// Without an info object the original reads and writes address 0x3D0 and faults;
+// the same address is used here.
+volatile std::uint32_t& InfoFlags(void* object) {
+    std::uint32_t owner;
+    std::memcpy(&owner, static_cast<const std::uint8_t*>(object) + 0x228, 4);
+    const std::uintptr_t info = owner ? static_cast<std::uintptr_t>(owner) + 0x60 : 0;
+    return *reinterpret_cast<volatile std::uint32_t*>(info + 0x3D0);
+}
+}
+
+void CPlayerPed::SetInfoFlag200(void* object, std::uint8_t enable, const PlayerPedInfoFlagDependencies& deps) {
+    if (!enable) { InfoFlags(object) &= ~0x200u; return; }
+    InfoFlags(object) |= 0x200u;
+    deps.call009BF0D0(deps.context, object, 1, 0, 1);
+}
+
+void CPlayerPed::SetInfoFlag400(void* object, std::uint8_t enable, const PlayerPedInfoFlagDependencies& deps) {
+    if (!enable) { InfoFlags(object) &= ~0x400u; return; }
+    InfoFlags(object) |= 0x400u;
+    deps.call009BF0D0(deps.context, object, 0, 0, 1);
+}
+}

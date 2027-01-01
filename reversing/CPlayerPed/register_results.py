@@ -71,6 +71,10 @@ def main():
     # Slots 51 and 58, inherited; same two approved relaxations.
     ground = 'reversing/CPed/evidence/ground-slots-validation.json'
     groups += [('CPed.h', ground, [('UpdateEffectsSlot51', '004A8340'), ('UpdateGroundSlot58', '004A15E0')])]
+    # Non-virtual methods (reversing/CPed/run-methods.ps1).
+    methods_evidence = 'reversing/CPed/evidence/methods-validation.json'
+    groups += [('CPed.h:own', methods_evidence, [('GetByteA71', '0049C0F0'), ('SetByteA71', '0049C0E0'), ('SetFieldBB0To1B6', '0049CE20'), ('GetBlock60Of228', '000389D0'), ('SetFloatAB0', '0049D0F0'), ('SetFloatAB4', '0049D110'), ('GetFieldB40IfFlag26C', '00026AB0'), ('SetState7C8', '0049C390'), ('AttachMember7C0', '0049C350'), ('AttachMember7C4', '0049C370'), ('QueryObjectB40', '0049DFB0'), ('SetTimedFloatA74', '0049D040'), ('ReleaseListD68', '0049E070'), ('ExpireState7C8', '004AACD0'), ('TestState210', '00044410'), ('CompareIndex264', '004A5700'), ('TestFlags26C', '00026A30'), ('ReleaseObjectD78', '0049DC70'), ('ReleaseSlotD30', '0049C980'), ('DetachObjectB40', '0049D8F0'), ('SetThresholdFlags214', '0049E5A0'), ('ReleaseState264', '004AA480'), ('DispatchTask38', '004AAC50'), ('UpdateMember7C4', '0049C2C0'), ('TestAvailability', '004A33F0'), ('ApplyHeadingAB0', '004A28B0')]),
+               ('CPlayerPed.h', methods_evidence, [('SetInfoFlag200', '005BFCC0'), ('SetInfoFlag400', '005BFD20')])]
     owners = {'CPed.h': ('CPlayerPed', 'CPed'), 'CPed.h:own': ('CPed',)}
     catalog_path = 'reversing/HookRegistry/catalog.json'
     catalog = read(catalog_path)
@@ -116,7 +120,7 @@ def main():
                 locked=0, validated=1, type='S', entry_kind='isolated_reconstruction_comparison',
                 address_checked=1, runtime_checked=0, reconstruction_validated=1,
                 standalone=1, source=source, evidence=evidence_path,
-                scope=evidence['scope'] if evidence_path in (residue, final, ground) else 'Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
+                scope=evidence['scope'] if evidence_path in (residue, final, ground, methods_evidence) else 'Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation.'
             ))
             catalog[-1]['class'] = catalog[-1].pop('class_')
     if '--native' in sys.argv:

@@ -17,9 +17,9 @@ SPECS = [
     ("Select", "build/privateNativeBinding/check-input-select.obj", "source/game/Peds/CPlayerPed.h"),
 ]
 SNAPSHOT_HASHES = {
-    "Update": ("c999c053cd2cf3f390c1ae214d9341a8f9f80fbb833bc0e9f0813bf7bdd54eba", "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3"),
-    "Adjust": ("a971d4eea11a6079b75e50b8e5858215e2a91fcfa73bbf42bc9d08324750e0c7", "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3"),
-    "Select": ("7f1330cc90f7578e991b3459e3cadb178263c3491bb7851f540d9b6601b204be", "45c299b8ecbf1dafc2c163e0aab4a3a9fa7e5c812e75965825e0582cc779d1c3"),
+    "Update": ("551840ddc84640a0dcc8f5294c72aa21fdc4642167a3be5d56df6463f2d17ee5", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
+    "Adjust": ("aecbf4bab47236f4a9e6ffe3a443e5c582b2e1d8ad82cb6b40775591c087ab37", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
+    "Select": ("f5e2b7fd75e1816b4654fcb2601f2b10f5b2c3256bb7d553b9d0859aa1d6b73d", "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8"),
 }
 
 

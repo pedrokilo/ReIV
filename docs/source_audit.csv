@@ -3,7 +3,7 @@ source/core/DebugLog.cpp,cpp,core,96,1,0,0,0
 source/core/DebugLog.h,h-data,core,9,1,0,0,0
 source/core/Hooks.cpp,cpp,core,201,1,0,0,0
 source/core/Hooks.h,h-manual,core,101,1,0,0,6
-source/core/HooksCatalog.h,h-data,core,16117,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16145,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -70,8 +70,8 @@ source/game/PedGroup/CPedFormation_SurroundFacingAhead.h,h-rtti,game/PedGroup,40
 source/game/PedGroup/CPedFormation_SurroundFacingInwards.h,h-rtti,game/PedGroup,40,0,0,0,0
 source/game/PedGroup/CPedFormation_V.h,h-rtti,game/PedGroup,40,0,0,0,0
 source/game/Peds/CDummyPed.h,h-rtti,game/Peds,95,0,0,0,0
-source/game/Peds/CPed.cpp,cpp,game/Peds,2221,1,0,0,0
-source/game/Peds/CPed.h,h-rtti,game/Peds,560,1,0,0,0
+source/game/Peds/CPed.cpp,cpp,game/Peds,2484,1,0,0,0
+source/game/Peds/CPed.h,h-rtti,game/Peds,628,1,0,0,0
 source/game/Peds/CPedAtmAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedDamageResponse.h,h-rtti,game/Peds,38,0,0,0,0
@@ -91,8 +91,8 @@ source/game/Peds/CPedShelterAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStepAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedStopAttractor.h,h-rtti,game/Peds,43,0,0,0,0
 source/game/Peds/CPedTriggerScriptAttractor.h,h-rtti,game/Peds,43,0,0,0,0
-source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,982,1,0,0,0
-source/game/Peds/CPlayerPed.h,h-rtti,game/Peds,2197,1,3,3,0
+source/game/Peds/CPlayerPed.cpp,cpp,game/Peds,1010,1,0,0,0
+source/game/Peds/CPlayerPed.h,h-rtti,game/Peds,2205,1,3,3,0
 source/game/Peds/PedIntelligence/CEntityScanner.h,h-rtti,game/Peds,39,0,0,0,0
 source/game/Peds/PedIntelligence/CEntitySeekPosCalculator.h,h-rtti,game/Peds,39,0,0,0,0
 source/game/Peds/PedIntelligence/CEntitySeekPosCalculatorRadiusAngleOffset.h,h-rtti,game/Peds,39,0,0,0,0
@@ -1342,12 +1342,12 @@ source/hooks/RageStubsProbe.h,h-data,hooks,20,1,0,0,0
 source/hooks/RageWriteProbe.cpp,cpp,hooks,29,1,0,0,0
 source/hooks/RageWriteProbe.h,h-data,hooks,32,1,0,0,0
 source/hooks/ReplacementDeps.cpp,cpp,hooks,177,0,0,0,0
-source/hooks/ReplacementDepsPed.cpp,cpp,hooks,307,0,0,0,0
-source/hooks/ReplacementDetours.cpp,cpp,hooks,625,0,0,0,0
-source/hooks/ReplacementDetoursPed.cpp,cpp,hooks,694,0,0,0,0
+source/hooks/ReplacementDepsPed.cpp,cpp,hooks,347,0,0,0,0
+source/hooks/ReplacementDetours.cpp,cpp,hooks,648,0,0,0,0
+source/hooks/ReplacementDetoursPed.cpp,cpp,hooks,967,0,0,0,0
 source/hooks/ReplacementStartup.cpp,cpp,hooks,68,1,0,0,0
 source/hooks/ReplacementStartup.h,h-data,hooks,10,1,0,0,0
-source/hooks/Replacements.h,h-data,hooks,38,0,0,0,0
+source/hooks/Replacements.h,h-data,hooks,40,0,0,0,0
 source/rage/AtStringHash.cpp,cpp,rage,23,1,0,0,0
 source/rage/AtStringHash.h,h-data,rage,7,1,0,0,0
 source/rage/base/src/atl/atAny/Holder_float_8dfd07760b7e.h,h-rtti,rage/base,38,0,0,0,0

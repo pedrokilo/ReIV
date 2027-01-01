@@ -10,16 +10,16 @@ Este documento es un **análisis de procedencia de dependencias** (*Dependency P
 
 | Medida | Cantidad |
 | --- | ---: |
-| Direcciones externas distintas | 404 |
-| Funciones (sección ejecutable) | 274 |
-| Datos globales | 130 |
-| Usos en el código | 623 |
+| Direcciones externas distintas | 418 |
+| Funciones (sección ejecutable) | 287 |
+| Datos globales | 131 |
+| Usos en el código | 653 |
 
 ### Funciones por procedencia y estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 11 | 0 | 41 | 0 | 52 |
+| GTA IV (juego) | 27 | 0 | 38 | 0 | 65 |
 | RAGE (motor) | 1 | 0 | 0 | 0 | 1 |
 | ART (NaturalMotion) | 0 | 0 | 0 | 0 | 0 |
 | NMutils | 0 | 0 | 0 | 0 | 0 |
@@ -33,7 +33,8 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | Dirección | Procedencia | Propietarios | Nombres de referencia | Estado | Usos | Módulos |
 | --- | --- | --- | --- | --- | ---: | --- |
 | `0x00404e90` | GTA IV (juego) | CBaseDC | IV-SDK.Net:CBaseDC::Add;IV-SDK:CBaseDC::Add | Completamente revertidas | 1 | CPed |
-| `0x00426ab0` | GTA IV (juego) | CPed | IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle | Sin revertir | 1 | CPed |
+| `0x00426ab0` | GTA IV (juego) | CPed | IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle | Completamente revertidas | 1 | CPed |
+| `0x004389d0` | GTA IV (juego) | CPed | — | Completamente revertidas | 9 | Update, ValueAdjustment |
 | `0x00439cb0` | GTA IV (juego) | — | IV-SDK.Net:CPool::New;IV-SDK:CPool::New | Sin revertir | 2 | CPed, Control |
 | `0x00444370` | GTA IV (juego) | — | IV-SDK.Net:CTimer::GetIsPaused;IV-SDK:CTimer::GetIsPaused | Sin revertir | 1 | CPed |
 | `0x00462f90` | GTA IV (juego) | — | IV-SDK.Net:CNetwork::IsNetworkGameRunning;IV-SDK:CNetwork::IsNetworkGameRunning | Sin revertir | 10 | ActionRange, ActionRequest, ActionSelection, CPed, InputSelection, Update, ValueAdjustment |
@@ -41,11 +42,23 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x007bdd80` | GTA IV (juego) | CBaseDC | IV-SDK.Net:CBaseDC::new;IV-SDK:CBaseDC::new | Completamente revertidas | 1 | CPed |
 | `0x007c3900` | GTA IV (juego) | — | IV-SDK.Net:CPad::GetPad;IV-SDK:CPad::GetPad | Sin revertir | 1 | Nonvirtual |
 | `0x00817f20` | GTA IV (juego) | — | IV-SDK.Net:CPlayerInfo::GetPlayerInfo;IV-SDK:CPlayerInfo::GetPlayerInfo | Sin revertir | 1 | Construction |
+| `0x0089c2c0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089c350` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089c370` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089c390` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089ce20` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089d8f0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x0089dfb0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | ReceiverHelpers |
+| `0x0089e5a0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
 | `0x0089e930` | GTA IV (juego) | CAnimatedBuilding;CBuilding;CDummyObject;(+6) | — | Sin revertir | 1 | CPed |
-| `0x008a28b0` | GTA IV (juego) | CPed | IV-SDK.Net:CPed::ProcessHeading;IV-SDK:CPed::ProcessHeading | Sin revertir | 1 | CPed |
+| `0x008a28b0` | GTA IV (juego) | CPed | IV-SDK.Net:CPed::ProcessHeading;IV-SDK:CPed::ProcessHeading | Completamente revertidas | 1 | CPed |
+| `0x008a33f0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
 | `0x008a3990` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | Counter |
+| `0x008a5700` | GTA IV (juego) | CPed | — | Completamente revertidas | 2 | CPed |
 | `0x008a70c0` | GTA IV (juego) | CPed | plugin_IV:CPed::SetDuck | Sin revertir | 1 | ModelReset |
-| `0x008aa480` | GTA IV (juego) | CPed | plugin_IV:CPed::RemoveHelmet | Sin revertir | 1 | CPed |
+| `0x008aa480` | GTA IV (juego) | CPed | plugin_IV:CPed::RemoveHelmet | Completamente revertidas | 1 | CPed |
+| `0x008aac50` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
+| `0x008aacd0` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | CPed |
 | `0x008aadc0` | GTA IV (juego) | CPed | — | Completamente revertidas | 3 | Update |
 | `0x008ac500` | GTA IV (juego) | CPed | — | Completamente revertidas | 1 | Control |
 | `0x008c60e0` | GTA IV (juego) | — | IV-SDK.Net:CShadows::StoreStaticShadow;IV-SDK:CShadows::StoreStaticShadow | Sin revertir | 1 | CPed |
@@ -57,8 +70,8 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009beed0` | GTA IV (juego) | CPlayerPed | — | Completamente revertidas | 2 | Update |
 | `0x009bf660` | GTA IV (juego) | CPlayerPed | — | Completamente revertidas | 1 | Control |
 | `0x009bfd80` | GTA IV (juego) | CPlayerPed | — | Completamente revertidas | 2 | Update |
-| `0x009c3090` | GTA IV (juego) | CPedIntelligence | plugin_IV:CPedIntelligence::IsSwimming | Sin revertir | 1 | CPed |
-| `0x009c5d60` | GTA IV (juego) | CVehicle | IV-SDK.Net:CVehicle::IsDriver;IV-SDK:CVehicle::IsDriver | Sin revertir | 2 | InputSelection |
+| `0x009c3090` | GTA IV (juego) | CPedIntelligence | plugin_IV:CPedIntelligence::IsSwimming | Sin revertir | 2 | CPed |
+| `0x009c5d60` | GTA IV (juego) | CVehicle | IV-SDK.Net:CVehicle::IsDriver;IV-SDK:CVehicle::IsDriver | Sin revertir | 3 | CPed, InputSelection |
 | `0x009e6a10` | GTA IV (juego) | CBuilding;CDummyObject;CEntity;(+3) | — | Sin revertir | 1 | CPed |
 | `0x009e6a80` | GTA IV (juego) | CBuilding;CDummyObject;CEntity;(+3) | — | Sin revertir | 1 | CPed |
 | `0x009e6af0` | GTA IV (juego) | CBuilding;CDummyObject;CEntity;(+1) | — | Sin revertir | 1 | CPed |
@@ -73,7 +86,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009ea460` | GTA IV (juego) | CEntity | plugin_IV:CEntity::AllocateMatrix | Sin revertir | 1 | CPed |
 | `0x009ea680` | GTA IV (juego) | CBuilding;CEntity;CInteriorInst;(+1) | — | Sin revertir | 1 | CPed |
 | `0x009eaf60` | GTA IV (juego) | CAnimatedBuilding;CBuilding;CDummyObject;(+6) | — | Sin revertir | 1 | CPed |
-| `0x00a476b0` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | CPed |
+| `0x00a476b0` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 2 | CPed |
 | `0x00a47930` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | CPed |
 | `0x00a47950` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | CPed |
 | `0x00a47970` | GTA IV (juego) | CAutomobile;CBike;CBoat;(+7) | — | Sin revertir | 1 | CPed |
@@ -94,9 +107,8 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00426780` | Sin procedencia identificada | — | — | Desconocido | 21 | InputSelection |
 | `0x00426800` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00426850` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00426910` | Sin procedencia identificada | — | — | Desconocido | 4 | Counter, InputSelection |
+| `0x00426910` | Sin procedencia identificada | — | — | Desconocido | 5 | CPed, Counter, InputSelection |
 | `0x004269b0` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
-| `0x004389d0` | Sin procedencia identificada | — | — | Desconocido | 9 | Update, ValueAdjustment |
 | `0x00441f20` | Sin procedencia identificada | — | — | Desconocido | 1 | ActionSelection |
 | `0x00446970` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x004475f0` | Sin procedencia identificada | — | — | Desconocido | 1 | Destruction |
@@ -113,7 +125,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x004f4d20` | Sin procedencia identificada | — | — | Desconocido | 1 | Control |
 | `0x00506c80` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00513430` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x005171a0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x005171a0` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed |
 | `0x00534930` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0053bda0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0059a640` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -129,7 +141,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x005d36c0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x005d3740` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00686a20` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x00686ad0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x00686ad0` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed |
 | `0x00688f70` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00699f90` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069a240` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -138,7 +150,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x0069adf0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069ae50` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0069c760` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x006a3960` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x006a3960` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed |
 | `0x006a4470` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x006a6fc0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x006a71c0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -155,25 +167,20 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00818110` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0083b900` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008631e0` | Sin procedencia identificada | — | — | Desconocido | 1 | Destruction |
+| `0x008788d0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008793f0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
 | `0x0088f5d0` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
 | `0x0089ba00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x0089bd00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089bf80` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089c2c0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089c350` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089c370` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089c390` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089c890` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089c8b0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
-| `0x0089ce20` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089d270` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089d3a0` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed |
 | `0x0089d6c0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089d8f0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x0089dfb0` | Sin procedencia identificada | — | — | Desconocido | 1 | ReceiverHelpers |
 | `0x0089e0e0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x0089e250` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089e300` | Sin procedencia identificada | — | — | Desconocido | 3 | InputSelection |
-| `0x0089e5a0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089e6b0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x0089ea80` | Sin procedencia identificada | — | — | Desconocido | 3 | CPed, Update |
 | `0x0089eab0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -190,17 +197,14 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x008a2cf0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a2f00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a3390` | Sin procedencia identificada | — | — | Desconocido | 1 | ReceiverHelpers |
-| `0x008a33f0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a4730` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a4d00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x008a5700` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x008a6910` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x008a57e0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x008a6910` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed |
 | `0x008a74e0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a7890` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008a92c0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
 | `0x008aaa80` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x008aac50` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x008aacd0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008ab200` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x008ac1e0` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed, Destruction |
 | `0x008ae670` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
@@ -240,7 +244,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009be4a0` | Sin procedencia identificada | — | — | Desconocido | 2 | InputSelection |
 | `0x009bee44` | Sin procedencia identificada | — | — | Desconocido | 6 | InputSelection |
 | `0x009bee54` | Sin procedencia identificada | — | — | Desconocido | 6 | InputSelection |
-| `0x009bf0d0` | Sin procedencia identificada | — | — | Desconocido | 1 | ModelReset |
+| `0x009bf0d0` | Sin procedencia identificada | — | — | Desconocido | 2 | ModelReset, RelatedFlags |
 | `0x009bf360` | Sin procedencia identificada | — | — | Desconocido | 1 | ActionSelection |
 | `0x009bf390` | Sin procedencia identificada | — | — | Desconocido | 1 | ActionSelection |
 | `0x009bf420` | Sin procedencia identificada | — | — | Desconocido | 1 | ActionSelection |
@@ -256,6 +260,8 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009c4590` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009c4940` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009c4df0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009c5760` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009c5b00` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009dfed0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009dff40` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e0090` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -263,9 +269,13 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x009e14a0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e1f70` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e2390` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009e3000` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009e30a0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e3110` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009e3540` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x009e3980` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e6550` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
-| `0x009e6580` | Sin procedencia identificada | — | — | Desconocido | 2 | CPed, ReferenceClear |
+| `0x009e6580` | Sin procedencia identificada | — | — | Desconocido | 3 | CPed, ReferenceClear |
 | `0x009e6630` | Sin procedencia identificada | — | — | Desconocido | 3 | CPed, Update |
 | `0x009e6bd0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x009e86f0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -288,6 +298,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00a4e400` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00a5cf70` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00a66860` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
+| `0x00a66c40` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00a72220` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00aa7d70` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00aa7da0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -297,7 +308,9 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00aae360` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00aaf6f0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00ab3b60` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
+| `0x00abcfd0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00afe160` | Sin procedencia identificada | — | — | Desconocido | 2 | Update |
+| `0x00c68930` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00c6e8e0` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00c70e60` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
 | `0x00c72280` | Sin procedencia identificada | — | — | Desconocido | 1 | CPed |
@@ -326,7 +339,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00d819b4` | `.rdata` | — | 3 | ValueAdjustment |
 | `0x00d819b8` | `.rdata` | — | 2 | Update |
 | `0x00d85e58` | `.rdata` | — | 1 | CPed |
-| `0x00d8f340` | `.rdata` | — | 2 | Update |
+| `0x00d8f340` | `.rdata` | — | 3 | CPed, Update |
 | `0x00dafa18` | `.rdata` | — | 1 | CPed |
 | `0x00dc9290` | `.rdata` | — | 4 | ActionSelection, Update |
 | `0x00dcb2a4` | `.rdata` | — | 1 | CPed |
@@ -336,7 +349,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00dcc5fc` | `.rdata` | — | 1 | CPed |
 | `0x00dce034` | `.rdata` | — | 1 | CPed |
 | `0x00dce03c` | `.rdata` | — | 1 | ActionSelection |
-| `0x00dcea38` | `.rdata` | — | 3 | CPed, ValueAdjustment |
+| `0x00dcea38` | `.rdata` | — | 4 | CPed, ValueAdjustment |
 | `0x00decd60` | `.rdata` | — | 4 | ActionSelection, CPed, ValueAdjustment |
 | `0x00e3447c` | `.rdata` | — | 3 | CPed, Update |
 | `0x00ebded0` | `.rdata` | — | 1 | CPed |
@@ -347,6 +360,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x00ebdffc` | `.rdata` | — | 1 | CPed |
 | `0x00ebe00c` | `.rdata` | — | 1 | CPed |
 | `0x00ebe02c` | `.rdata` | — | 1 | CPed |
+| `0x00ebe034` | `.rdata` | — | 1 | CPed |
 | `0x00ebe060` | `.rdata` | — | 1 | CPed |
 | `0x00ebe0d8` | `.rdata` | — | 1 | CPed |
 | `0x00ebe128` | `.rdata` | — | 1 | ActionSelection |
@@ -399,7 +413,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x011dc4e0` | `.data` | — | 2 | ActionSelection, CPed |
 | `0x011dc4e4` | `.data` | — | 1 | ActionSelection |
 | `0x011dc4e8` | `.data` | — | 1 | ActionSelection |
-| `0x011dde74` | `.data` | IV-SDK.Net:CTimer::m_snTimeInMilliseconds;IV-SDK:CTimer::m_snTimeInMilliseconds | 10 | Update |
+| `0x011dde74` | `.data` | IV-SDK.Net:CTimer::m_snTimeInMilliseconds;IV-SDK:CTimer::m_snTimeInMilliseconds | 11 | CPed, Update |
 | `0x011dde7c` | `.data` | IV-SDK.Net:CTimer::ms_fTimeStep;IV-SDK:CTimer::ms_fTimeStep | 9 | CPed, Update, ValueAdjustment |
 | `0x011dde8c` | `.data` | — | 1 | CPed |
 | `0x011ddf38` | `.data` | IV-SDK.Net:CTimer::m_FrameCounter;IV-SDK:CTimer::m_FrameCounter | 5 | CPed, InputSelection, Update |
@@ -428,7 +442,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x01639450` | `.data` | — | 1 | CPed |
 | `0x0165d2e4` | `.data` | IV-SDK.Net:CPools::ms_pInteriorInstPool;IV-SDK:CPools::ms_pInteriorInstPool | 1 | CPed |
 | `0x01662170` | `.data` | — | 1 | Nonvirtual |
-| `0x01666880` | `.data` | — | 1 | CPed |
+| `0x01666880` | `.data` | — | 2 | CPed |
 | `0x01666884` | `.data` | — | 1 | CPed |
 | `0x0168f910` | `.data` | — | 3 | Update |
 | `0x016b7758` | `.data` | — | 1 | CPed |
@@ -436,7 +450,7 @@ Las funciones sin procedencia identificada no se atribuyen a CRT, RenderWare-equ
 | `0x01706658` | `.data` | — | 1 | CPed |
 | `0x01706660` | `.data` | IV-SDK.Net:CPools::ms_pFragInstNMGtaPool;IV-SDK:CPools::ms_pFragInstNMGtaPool | 1 | CPed |
 | `0x01706e98` | `.data` | — | 1 | CPed |
-| `0x017237b0` | `.data` | — | 1 | ActionSelection |
+| `0x017237b0` | `.data` | — | 2 | ActionSelection, CPed |
 | `0x01724286` | `.data` | — | 2 | Update |
 | `0x018a82ac` | `.data` | IV-SDK.Net:CPools::ms_pPedPool;IV-SDK:CPools::ms_pPedPool | 2 | CPed, Destruction |
 | `0x018a839c` | `.data` | — | 2 | CPed, Control |

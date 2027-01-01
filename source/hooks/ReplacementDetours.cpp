@@ -23,6 +23,27 @@ int BoundReceiverHelpers() {
     return 0;
 }
 
+const game::PlayerPedInfoFlagDependencies& InfoFlagDeps() {
+    static const game::PlayerPedInfoFlagDependencies deps = MakeInfoFlagDependencies();
+    return deps;
+}
+
+void __fastcall D_CPlayerPed_SetInfoFlag200(void* self, void*, std::uint32_t enable);
+Site S_CPlayerPed_SetInfoFlag200 = { "CPlayerPed", "SetInfoFlag200", 0x009BFCC0, 5, { 0x80, 0x7C, 0x24, 0x04, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPlayerPed_SetInfoFlag200) };
+void __fastcall D_CPlayerPed_SetInfoFlag200(void* self, void*, std::uint32_t enable) {
+    Count(S_CPlayerPed_SetInfoFlag200);
+    CPlayerPed::SetInfoFlag200(self, static_cast<u8>(enable), InfoFlagDeps());
+}
+
+void __fastcall D_CPlayerPed_SetInfoFlag400(void* self, void*, std::uint32_t enable);
+Site S_CPlayerPed_SetInfoFlag400 = { "CPlayerPed", "SetInfoFlag400", 0x009BFD20, 5, { 0x80, 0x7C, 0x24, 0x04, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPlayerPed_SetInfoFlag400) };
+void __fastcall D_CPlayerPed_SetInfoFlag400(void* self, void*, std::uint32_t enable) {
+    Count(S_CPlayerPed_SetInfoFlag400);
+    CPlayerPed::SetInfoFlag400(self, static_cast<u8>(enable), InfoFlagDeps());
+}
+
 // Sombra de ClearState3D8: copia del objeto, de su player info y del global.
 template <class Original>
 void ShadowClearState(Site& site, void* player, const game::player_detail::StateHelperDependencies& deps,
@@ -598,6 +619,8 @@ const std::vector<Site*>& Sites() {
                  &S_CPlayerPed_DispatchRelatedRaw,
                  &S_CPlayerPed_TestActionAllowed,
                  &S_CPlayerPed_UpdateRelatedFlagsRaw,
+                 &S_CPlayerPed_SetInfoFlag200,
+                 &S_CPlayerPed_SetInfoFlag400,
                  &S_CPlayerPed_UpdateIsolated,
                  &S_CPlayerPed_AdjustValueIsolated,
                  &S_CPlayerPed_SelectInputIsolated,

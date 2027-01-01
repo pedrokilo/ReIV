@@ -48,12 +48,12 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-126 direcciones registradas:
+154 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 121 |
-| De ellos, admiten `shadow` | 36 |
+| Instalables en `replace` | 149 |
+| De ellos, admiten `shadow` | 48 |
 | No instalables | 5 |
 
 **Shadow** solo se ofrece donde la original no llama a nada, así que se sabe todo
@@ -79,7 +79,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
 - `check-engine`: carga las secciones de `GTAIV.exe` en memoria propia e instala
   cada sitio sobre esa copia. Comprueba que `off` no toca nada, que `replace` y
   `shadow` solo escriben el salto, el trampolín, la restauración exacta y el
-  rechazo de bytes distintos. En los 36 sitios con `shadow` ejecuta además los tres
+  rechazo de bytes distintos. En los 48 sitios con `shadow` ejecuta además los tres
   estados y mete un impostor en el trampolín: `replace` no debe cambiar y `shadow`
   debe verlo.
 - `hooked-*`: los bancos diferenciales que ya existían, sin cambiarlos, con la
@@ -87,13 +87,16 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
   repiten con un enlace cambiado a propósito y deben fallar.
 
-De los 121 instalables, 119 se ejecutan a través de su hook en alguno de los dos
+De los 149 instalables, 147 se ejecutan a través de su hook en alguno de los dos
 bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
 comprobación de estructura: los bancos entran por `DestroyDeleting` y
 `UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.
 
 ## Límites
 
+- Los métodos no virtuales los llama el juego directamente. El compilador original
+  pudo optimizar alguna llamada contando con que una función pequeña no tocaba
+  registros como `ECX`, `EDX` o `XMM0`; los bancos no pueden demostrar lo contrario.
 - **Nada de esto se ha probado jugando.** Los bancos demuestran que cada hook
   enruta bien y que la reconstrucción coincide con la original en los casos
   generados, no que el juego funcione con ellos puestos.

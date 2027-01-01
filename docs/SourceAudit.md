@@ -70,7 +70,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | --- | ---: | ---: | :---: | :---: |
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
 | [source/core/Hooks.h](../source/core/Hooks.h) | 101 | 6 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16117 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16145 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
 | [source/core/X87.h](../source/core/X87.h) | 28 | 0 | sí | no |
@@ -107,7 +107,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/hooks/RageStubsProbe.h](../source/hooks/RageStubsProbe.h) | 20 | 0 | sí | no |
 | [source/hooks/RageWriteProbe.h](../source/hooks/RageWriteProbe.h) | 32 | 0 | sí | no |
 | [source/hooks/ReplacementStartup.h](../source/hooks/ReplacementStartup.h) | 10 | 0 | sí | no |
-| [source/hooks/Replacements.h](../source/hooks/Replacements.h) | 38 | 0 | no | no |
+| [source/hooks/Replacements.h](../source/hooks/Replacements.h) | 40 | 0 | no | no |
 | [source/rage/AtStringHash.h](../source/rage/AtStringHash.h) | 7 | 0 | sí | no |
 
 ## Excepciones documentadas

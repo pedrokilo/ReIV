@@ -6,8 +6,14 @@ namespace reiv::hooks {
 namespace {
 using game::CPed;
 using u32 = std::uint32_t;
+using u8 = std::uint8_t;
 const game::PedSlotDependencies& PedDeps() {
     static const game::PedSlotDependencies deps = MakePedSlotDependencies();
+    return deps;
+}
+
+const game::PedMethodDependencies& PedMethodDeps() {
+    static const game::PedMethodDependencies deps = MakePedMethodDependencies();
     return deps;
 }
 
@@ -613,6 +619,247 @@ void __fastcall D_CPed_UpdateGroundSlot58(void* self, void*, const float* matrix
     CPed::UpdateGroundSlot58(self, matrix, PedDeps());
 }
 
+std::uint8_t __fastcall D_CPed_GetByteA71(void* self, void*);
+Site S_CPed_GetByteA71 = { "CPed", "GetByteA71", 0x0089C0F0, 6, { 0x8A, 0x81, 0x71, 0x0A, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_GetByteA71) };
+std::uint8_t __fastcall D_CPed_GetByteA71(void* self, void*) {
+    if (Count(S_CPed_GetByteA71))
+        return ShadowRead<std::uint8_t>(S_CPed_GetByteA71, [&] { return CPed::GetByteA71(self); }, [&] { return reinterpret_cast<std::uint8_t(__fastcall*)(void*, void*)>(S_CPed_GetByteA71.trampoline)(self, nullptr); });
+    return CPed::GetByteA71(self);
+}
+
+void __fastcall D_CPed_SetByteA71(void* self, void*, std::uint32_t value);
+Site S_CPed_SetByteA71 = { "CPed", "SetByteA71", 0x0089C0E0, 10, { 0x8A, 0x44, 0x24, 0x04, 0x88, 0x81, 0x71, 0x0A, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetByteA71) };
+void __fastcall D_CPed_SetByteA71(void* self, void*, std::uint32_t value) {
+    if (Count(S_CPed_SetByteA71)) {
+        ShadowWrite<0xA74>(S_CPed_SetByteA71, self, [&](void* copy) { CPed::SetByteA71(copy, static_cast<u8>(value)); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t)>(S_CPed_SetByteA71.trampoline)(self, nullptr, value); });
+        return;
+    }
+    CPed::SetByteA71(self, static_cast<u8>(value));
+}
+
+void __fastcall D_CPed_SetFieldBB0To1B6(void* self, void*);
+Site S_CPed_SetFieldBB0To1B6 = { "CPed", "SetFieldBB0To1B6", 0x0089CE20, 10, { 0xC7, 0x81, 0xB0, 0x0B, 0x00, 0x00, 0xB6, 0x01, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetFieldBB0To1B6) };
+void __fastcall D_CPed_SetFieldBB0To1B6(void* self, void*) {
+    if (Count(S_CPed_SetFieldBB0To1B6)) {
+        ShadowWrite<0xBB4>(S_CPed_SetFieldBB0To1B6, self, [&](void* copy) { CPed::SetFieldBB0To1B6(copy); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*)>(S_CPed_SetFieldBB0To1B6.trampoline)(self, nullptr); });
+        return;
+    }
+    CPed::SetFieldBB0To1B6(self);
+}
+
+std::uint32_t __fastcall D_CPed_GetBlock60Of228(void* self, void*);
+Site S_CPed_GetBlock60Of228 = { "CPed", "GetBlock60Of228", 0x004389D0, 6, { 0x8B, 0x81, 0x28, 0x02, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_GetBlock60Of228) };
+std::uint32_t __fastcall D_CPed_GetBlock60Of228(void* self, void*) {
+    if (Count(S_CPed_GetBlock60Of228))
+        return ShadowRead<std::uint32_t>(S_CPed_GetBlock60Of228, [&] { return CPed::GetBlock60Of228(self); }, [&] { return reinterpret_cast<std::uint32_t(__fastcall*)(void*, void*)>(S_CPed_GetBlock60Of228.trampoline)(self, nullptr); });
+    return CPed::GetBlock60Of228(self);
+}
+
+void __fastcall D_CPed_SetFloatAB0(void* self, void*, std::uint32_t bits);
+Site S_CPed_SetFloatAB0 = { "CPed", "SetFloatAB0", 0x0089D0F0, 6, { 0xF3, 0x0F, 0x10, 0x44, 0x24, 0x04 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetFloatAB0) };
+void __fastcall D_CPed_SetFloatAB0(void* self, void*, std::uint32_t bits) {
+    if (Count(S_CPed_SetFloatAB0)) {
+        ShadowWrite<0xAB8>(S_CPed_SetFloatAB0, self, [&](void* copy) { CPed::SetFloatAB0(copy, reinterpret_cast<const float&>(bits)); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t)>(S_CPed_SetFloatAB0.trampoline)(self, nullptr, bits); });
+        return;
+    }
+    CPed::SetFloatAB0(self, reinterpret_cast<const float&>(bits));
+}
+
+void __fastcall D_CPed_SetFloatAB4(void* self, void*, std::uint32_t bits);
+Site S_CPed_SetFloatAB4 = { "CPed", "SetFloatAB4", 0x0089D110, 6, { 0xF3, 0x0F, 0x10, 0x44, 0x24, 0x04 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetFloatAB4) };
+void __fastcall D_CPed_SetFloatAB4(void* self, void*, std::uint32_t bits) {
+    if (Count(S_CPed_SetFloatAB4)) {
+        ShadowWrite<0xAB8>(S_CPed_SetFloatAB4, self, [&](void* copy) { CPed::SetFloatAB4(copy, reinterpret_cast<const float&>(bits)); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t)>(S_CPed_SetFloatAB4.trampoline)(self, nullptr, bits); });
+        return;
+    }
+    CPed::SetFloatAB4(self, reinterpret_cast<const float&>(bits));
+}
+
+std::uint32_t __fastcall D_CPed_GetFieldB40IfFlag26C(void* self, void*);
+Site S_CPed_GetFieldB40IfFlag26C = { "CPed", "GetFieldB40IfFlag26C", 0x00426AB0, 7, { 0xF6, 0x81, 0x6C, 0x02, 0x00, 0x00, 0x04 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_GetFieldB40IfFlag26C) };
+std::uint32_t __fastcall D_CPed_GetFieldB40IfFlag26C(void* self, void*) {
+    if (Count(S_CPed_GetFieldB40IfFlag26C))
+        return ShadowRead<std::uint32_t>(S_CPed_GetFieldB40IfFlag26C, [&] { return CPed::GetFieldB40IfFlag26C(self); }, [&] { return reinterpret_cast<std::uint32_t(__fastcall*)(void*, void*)>(S_CPed_GetFieldB40IfFlag26C.trampoline)(self, nullptr); });
+    return CPed::GetFieldB40IfFlag26C(self);
+}
+
+void __fastcall D_CPed_SetState7C8(void* self, void*, std::uint32_t value, std::uint32_t unused);
+Site S_CPed_SetState7C8 = { "CPed", "SetState7C8", 0x0089C390, 10, { 0x8B, 0x44, 0x24, 0x04, 0x89, 0x81, 0xC8, 0x07, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetState7C8) };
+void __fastcall D_CPed_SetState7C8(void* self, void*, std::uint32_t value, std::uint32_t unused) {
+    if (Count(S_CPed_SetState7C8)) {
+        ShadowWrite<0x7D0>(S_CPed_SetState7C8, self, [&](void* copy) { CPed::SetState7C8(copy, value, PedMethodDeps()); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t, std::uint32_t)>(S_CPed_SetState7C8.trampoline)(self, nullptr, value, unused); });
+        return;
+    }
+    CPed::SetState7C8(self, value, PedMethodDeps());
+}
+
+void __fastcall D_CPed_AttachMember7C0(void* self, void*, void* member);
+Site S_CPed_AttachMember7C0 = { "CPed", "AttachMember7C0", 0x0089C350, 10, { 0x8B, 0x44, 0x24, 0x04, 0x89, 0x81, 0xC0, 0x07, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_AttachMember7C0) };
+void __fastcall D_CPed_AttachMember7C0(void* self, void*, void* member) {
+    Count(S_CPed_AttachMember7C0);
+    CPed::AttachMember7C0(self, member, PedMethodDeps());
+}
+
+void __fastcall D_CPed_AttachMember7C4(void* self, void*, void* member);
+Site S_CPed_AttachMember7C4 = { "CPed", "AttachMember7C4", 0x0089C370, 10, { 0x8B, 0x44, 0x24, 0x04, 0x89, 0x81, 0xC4, 0x07, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_AttachMember7C4) };
+void __fastcall D_CPed_AttachMember7C4(void* self, void*, void* member) {
+    Count(S_CPed_AttachMember7C4);
+    CPed::AttachMember7C4(self, member, PedMethodDeps());
+}
+
+std::uint8_t __fastcall D_CPed_QueryObjectB40(void* self, void*);
+Site S_CPed_QueryObjectB40 = { "CPed", "QueryObjectB40", 0x0089DFB0, 7, { 0xF6, 0x81, 0x6C, 0x02, 0x00, 0x00, 0x04 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_QueryObjectB40) };
+std::uint8_t __fastcall D_CPed_QueryObjectB40(void* self, void*) {
+    Count(S_CPed_QueryObjectB40);
+    return CPed::QueryObjectB40(self, PedMethodDeps());
+}
+
+void __fastcall D_CPed_SetTimedFloatA74(void* self, void*, std::uint32_t bits);
+Site S_CPed_SetTimedFloatA74 = { "CPed", "SetTimedFloatA74", 0x0089D040, 6, { 0xF3, 0x0F, 0x10, 0x44, 0x24, 0x04 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetTimedFloatA74) };
+void __fastcall D_CPed_SetTimedFloatA74(void* self, void*, std::uint32_t bits) {
+    if (Count(S_CPed_SetTimedFloatA74)) {
+        ShadowWrite<0xA80>(S_CPed_SetTimedFloatA74, self, [&](void* copy) { CPed::SetTimedFloatA74(copy, reinterpret_cast<const float&>(bits), PedMethodDeps()); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t)>(S_CPed_SetTimedFloatA74.trampoline)(self, nullptr, bits); });
+        return;
+    }
+    CPed::SetTimedFloatA74(self, reinterpret_cast<const float&>(bits), PedMethodDeps());
+}
+
+void __fastcall D_CPed_ReleaseListD68(void* self, void*);
+Site S_CPed_ReleaseListD68 = { "CPed", "ReleaseListD68", 0x0089E070, 8, { 0x56, 0x57, 0x8D, 0xB1, 0x68, 0x0D, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ReleaseListD68) };
+void __fastcall D_CPed_ReleaseListD68(void* self, void*) {
+    Count(S_CPed_ReleaseListD68);
+    CPed::ReleaseListD68(self, PedMethodDeps());
+}
+
+void __fastcall D_CPed_ExpireState7C8(void* self, void*);
+Site S_CPed_ExpireState7C8 = { "CPed", "ExpireState7C8", 0x008AACD0, 7, { 0x83, 0xB9, 0xC8, 0x07, 0x00, 0x00, 0x06 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ExpireState7C8) };
+void __fastcall D_CPed_ExpireState7C8(void* self, void*) {
+    Count(S_CPed_ExpireState7C8);
+    CPed::ExpireState7C8(self, PedMethodDeps());
+}
+
+std::uint32_t __fastcall D_CPed_TestState210(void* self, void*);
+Site S_CPed_TestState210 = { "CPed", "TestState210", 0x00444410, 7, { 0x80, 0xB9, 0x10, 0x02, 0x00, 0x00, 0x00 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_TestState210) };
+std::uint32_t __fastcall D_CPed_TestState210(void* self, void*) {
+    if (Count(S_CPed_TestState210))
+        return ShadowRead<std::uint32_t>(S_CPed_TestState210, [&] { return CPed::TestState210(self); }, [&] { return reinterpret_cast<std::uint32_t(__fastcall*)(void*, void*)>(S_CPed_TestState210.trampoline)(self, nullptr); });
+    return CPed::TestState210(self);
+}
+
+std::uint8_t __fastcall D_CPed_CompareIndex264(void* self, void*);
+Site S_CPed_CompareIndex264 = { "CPed", "CompareIndex264", 0x008A5700, 14, { 0x56, 0x57, 0x8B, 0xF9, 0xF7, 0x87, 0x64, 0x02, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_CompareIndex264) };
+std::uint8_t __fastcall D_CPed_CompareIndex264(void* self, void*) {
+    Count(S_CPed_CompareIndex264);
+    return CPed::CompareIndex264(self, PedMethodDeps());
+}
+
+std::uint32_t __fastcall D_CPed_TestFlags26C(void* self, void*);
+Site S_CPed_TestFlags26C = { "CPed", "TestFlags26C", 0x00426A30, 7, { 0xF6, 0x81, 0x6C, 0x02, 0x00, 0x00, 0x04 }, -1, -1, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_TestFlags26C) };
+std::uint32_t __fastcall D_CPed_TestFlags26C(void* self, void*) {
+    if (Count(S_CPed_TestFlags26C))
+        return ShadowRead<std::uint32_t>(S_CPed_TestFlags26C, [&] { return CPed::TestFlags26C(self); }, [&] { return reinterpret_cast<std::uint32_t(__fastcall*)(void*, void*)>(S_CPed_TestFlags26C.trampoline)(self, nullptr); });
+    return CPed::TestFlags26C(self);
+}
+
+void __fastcall D_CPed_ReleaseObjectD78(void* self, void*);
+Site S_CPed_ReleaseObjectD78 = { "CPed", "ReleaseObjectD78", 0x0089DC70, 9, { 0x56, 0x8B, 0xF1, 0x8B, 0x8E, 0x78, 0x0D, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ReleaseObjectD78) };
+void __fastcall D_CPed_ReleaseObjectD78(void* self, void*) {
+    Count(S_CPed_ReleaseObjectD78);
+    CPed::ReleaseObjectD78(self, PedMethodDeps());
+}
+
+void __fastcall D_CPed_ReleaseSlotD30(void* self, void*);
+Site S_CPed_ReleaseSlotD30 = { "CPed", "ReleaseSlotD30", 0x0089C980, 7, { 0x83, 0xB9, 0x34, 0x0D, 0x00, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ReleaseSlotD30) };
+void __fastcall D_CPed_ReleaseSlotD30(void* self, void*) {
+    Count(S_CPed_ReleaseSlotD30);
+    CPed::ReleaseSlotD30(self, PedMethodDeps());
+}
+
+void __fastcall D_CPed_DetachObjectB40(void* self, void*, std::uint32_t argument);
+Site S_CPed_DetachObjectB40 = { "CPed", "DetachObjectB40", 0x0089D8F0, 10, { 0x56, 0x8B, 0xF1, 0x81, 0x4E, 0x24, 0x00, 0x04, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_DetachObjectB40) };
+void __fastcall D_CPed_DetachObjectB40(void* self, void*, std::uint32_t argument) {
+    Count(S_CPed_DetachObjectB40);
+    CPed::DetachObjectB40(self, argument, PedMethodDeps());
+}
+
+void __fastcall D_CPed_SetThresholdFlags214(void* self, void*, std::uint32_t bits);
+Site S_CPed_SetThresholdFlags214 = { "CPed", "SetThresholdFlags214", 0x0089E5A0, 8, { 0xF3, 0x0F, 0x10, 0x0D, 0x38, 0xEA, 0xDC, 0x00 }, -1, 4, true, nullptr,
+    reinterpret_cast<void*>(&D_CPed_SetThresholdFlags214) };
+void __fastcall D_CPed_SetThresholdFlags214(void* self, void*, std::uint32_t bits) {
+    if (Count(S_CPed_SetThresholdFlags214)) {
+        ShadowWrite<0x218>(S_CPed_SetThresholdFlags214, self, [&](void* copy) { CPed::SetThresholdFlags214(copy, reinterpret_cast<const float&>(bits), PedMethodDeps()); },
+            [&] { reinterpret_cast<void(__fastcall*)(void*, void*, std::uint32_t)>(S_CPed_SetThresholdFlags214.trampoline)(self, nullptr, bits); });
+        return;
+    }
+    CPed::SetThresholdFlags214(self, reinterpret_cast<const float&>(bits), PedMethodDeps());
+}
+
+void __fastcall D_CPed_ReleaseState264(void* self, void*, std::uint32_t immediate);
+Site S_CPed_ReleaseState264 = { "CPed", "ReleaseState264", 0x008AA480, 8, { 0x56, 0x8B, 0xF1, 0xE8, 0x78, 0xB2, 0xFF, 0xFF }, 4, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ReleaseState264) };
+void __fastcall D_CPed_ReleaseState264(void* self, void*, std::uint32_t immediate) {
+    Count(S_CPed_ReleaseState264);
+    CPed::ReleaseState264(self, static_cast<u8>(immediate), PedMethodDeps());
+}
+
+std::uint32_t __fastcall D_CPed_DispatchTask38(void* self, void*);
+Site S_CPed_DispatchTask38 = { "CPed", "DispatchTask38", 0x008AAC50, 6, { 0x57, 0x8B, 0xF9, 0x8B, 0x47, 0x38 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_DispatchTask38) };
+std::uint32_t __fastcall D_CPed_DispatchTask38(void* self, void*) {
+    Count(S_CPed_DispatchTask38);
+    return CPed::DispatchTask38(self, PedMethodDeps());
+}
+
+void __fastcall D_CPed_UpdateMember7C4(void* self, void*, std::uint32_t release);
+Site S_CPed_UpdateMember7C4 = { "CPed", "UpdateMember7C4", 0x0089C2C0, 9, { 0x56, 0x8B, 0xF1, 0x8B, 0x8E, 0xC4, 0x07, 0x00, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_UpdateMember7C4) };
+void __fastcall D_CPed_UpdateMember7C4(void* self, void*, std::uint32_t release) {
+    Count(S_CPed_UpdateMember7C4);
+    CPed::UpdateMember7C4(self, static_cast<u8>(release), PedMethodDeps());
+}
+
+std::uint8_t __fastcall D_CPed_TestAvailability(void* self, void*, std::uint32_t first, std::uint32_t second);
+Site S_CPed_TestAvailability = { "CPed", "TestAvailability", 0x008A33F0, 5, { 0x80, 0x7C, 0x24, 0x08, 0x00 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_TestAvailability) };
+std::uint8_t __fastcall D_CPed_TestAvailability(void* self, void*, std::uint32_t first, std::uint32_t second) {
+    Count(S_CPed_TestAvailability);
+    return CPed::TestAvailability(self, static_cast<u8>(first), static_cast<u8>(second), PedMethodDeps());
+}
+
+void __fastcall D_CPed_ApplyHeadingAB0(void* self, void*);
+Site S_CPed_ApplyHeadingAB0 = { "CPed", "ApplyHeadingAB0", 0x008A28B0, 10, { 0x56, 0x8B, 0xF1, 0x83, 0xBE, 0xC8, 0x07, 0x00, 0x00, 0x03 }, -1, -1, false, nullptr,
+    reinterpret_cast<void*>(&D_CPed_ApplyHeadingAB0) };
+void __fastcall D_CPed_ApplyHeadingAB0(void* self, void*) {
+    Count(S_CPed_ApplyHeadingAB0);
+    CPed::ApplyHeadingAB0(self, PedMethodDeps());
+}
+
 }  // namespace
 
 extern Site* const PedSites[] = {
@@ -688,7 +935,33 @@ extern Site* const PedSites[] = {
     &S_CPed_ProcessSlot65,
     &S_CPed_UpdateEffectsSlot51,
     &S_CPed_UpdateGroundSlot58,
+    &S_CPed_GetByteA71,
+    &S_CPed_SetByteA71,
+    &S_CPed_SetFieldBB0To1B6,
+    &S_CPed_GetBlock60Of228,
+    &S_CPed_SetFloatAB0,
+    &S_CPed_SetFloatAB4,
+    &S_CPed_GetFieldB40IfFlag26C,
+    &S_CPed_SetState7C8,
+    &S_CPed_AttachMember7C0,
+    &S_CPed_AttachMember7C4,
+    &S_CPed_QueryObjectB40,
+    &S_CPed_SetTimedFloatA74,
+    &S_CPed_ReleaseListD68,
+    &S_CPed_ExpireState7C8,
+    &S_CPed_TestState210,
+    &S_CPed_CompareIndex264,
+    &S_CPed_TestFlags26C,
+    &S_CPed_ReleaseObjectD78,
+    &S_CPed_ReleaseSlotD30,
+    &S_CPed_DetachObjectB40,
+    &S_CPed_SetThresholdFlags214,
+    &S_CPed_ReleaseState264,
+    &S_CPed_DispatchTask38,
+    &S_CPed_UpdateMember7C4,
+    &S_CPed_TestAvailability,
+    &S_CPed_ApplyHeadingAB0,
 };
-extern const std::size_t PedSiteCount = 72;
+extern const std::size_t PedSiteCount = 98;
 
 }  // namespace reiv::hooks

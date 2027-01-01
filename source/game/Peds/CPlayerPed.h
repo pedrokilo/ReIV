@@ -2013,6 +2013,11 @@ class PlayerPedRelatedFlags {    static std::uint32_t Read(const void* p, std::u
 
 
 namespace reiv { namespace game {
+struct PlayerPedInfoFlagDependencies {
+    void* context;
+    void (*call009BF0D0)(void*, void* player, std::uint32_t, std::uint32_t, std::uint32_t);
+};
+
 // Reconstructed operations on an existing object. No complete layout or ownership.
 // Offsets and names describe machine-code behavior, not gameplay semantics.
 class CPlayerPed {
@@ -2024,6 +2029,9 @@ class CPlayerPed {
     }
 public:
     CPlayerPed() = delete;
+    // VA 0x009BFCC0 / 0x009BFD20: set or clear one bit of (object+0x228)+0x60+0x3D0.
+    static void SetInfoFlag200(void* object, std::uint8_t enable, const PlayerPedInfoFlagDependencies& deps);
+    static void SetInfoFlag400(void* object, std::uint8_t enable, const PlayerPedInfoFlagDependencies& deps);
     // Additional confirmed own callers. ASM bindings are isolated single-thread fixtures.
     static void ClearReferenceE74(void* object, const PlayerPedReferenceClearDependencies& deps) { PlayerPedReferenceClear::ClearFieldE74(object, deps); }
     static std::uint8_t AdjustValueIsolated(void* object, std::uint32_t flag, float value) { return player_adjustment::Adjust(object, nullptr, flag, value); }

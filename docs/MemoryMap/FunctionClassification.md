@@ -29,54 +29,54 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 126/45,165 · 0.28% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 154/45,165 · 0.34% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
-| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,073/45,165 · 22.30% |
-| Desconocido | `███████████████░░░░░` | 34,966/45,165 · 77.42% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 10,070/45,165 · 22.30% |
+| Desconocido | `███████████████░░░░░` | 34,941/45,165 · 77.36% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 113 | 0 | 5,444 | 0 | 5,557 |
+| GTA IV (juego) | 141 | 0 | 5,441 | 0 | 5,582 |
 | RAGE (motor) | 1 | 0 | 4,033 | 0 | 4,034 |
 | ART (NaturalMotion) | 0 | 0 | 187 | 0 | 187 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
 | Compartida entre varios origenes | 12 | 0 | 406 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,966 | 34,966 |
-| **Total** | 126 | 0 | 10,073 | 34,966 | 45,165 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,941 | 34,941 |
+| **Total** | 154 | 0 | 10,070 | 34,941 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,966 |
-| RTTI/vtable, referencia o catalogo con propietario | 9,990 |
+| ninguna | 34,941 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,015 |
 | solo nombre de referencia (SDK) | 209 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 126 entradas
+### Completamente revertidas · 154 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 126 |
+| `.text` | 154 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 10,073 entradas
+### Sin revertir · 10,070 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 10,073 |
+| `.text` | 10,070 |
 
-### Desconocido · 34,966 entradas
+### Desconocido · 34,941 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,966 |
+| `.text` | 34,941 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

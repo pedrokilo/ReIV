@@ -16,6 +16,8 @@ using Resolver = void* (*)(std::uint32_t va);
 extern Resolver Map;
 
 game::PedSlotDependencies MakePedSlotDependencies();
+game::PedMethodDependencies MakePedMethodDependencies();
+game::PlayerPedInfoFlagDependencies MakeInfoFlagDependencies();
 game::PlayerPedDestructionDependencies MakeDestructionDependencies();
 game::PlayerPedControlDependencies MakeControlDependencies();
 game::PlayerPedCounterDependencies MakeCounterDependencies();

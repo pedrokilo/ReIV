@@ -46,6 +46,15 @@ namespace ReIV.Tools
                         }
                         return ClassInventory.Run(root, args.Length > 2 ? args[2] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"),
                             Path.GetFullPath(args[1]), args.Length > 3 ? args[3] : Path.Combine(root, "docs", "MemoryMap"));
+                    case "classes":
+                        if (args.Length < 2)
+                        {
+                            Console.Error.WriteLine("Uso: ReIV.Tools classes <capstone.dll x64> [GTAIV.exe]");
+                            return 2;
+                        }
+                        ProvenanceClasses.Run(root, args.Length > 2 ? args[2] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"),
+                            Path.GetFullPath(args[1]), Path.Combine(root, "docs", "MemoryMap"));
+                        break;
                     case "drawrect":
                         return DrawListBank.Write(root, args.Length > 1 ? args[1] : Path.Combine(root, "..", "Grand Theft Auto IV - copia", "GTAIV.exe"), DrawRectBank.Spec);
                     case "drawsprite":
@@ -55,7 +64,7 @@ namespace ReIV.Tools
                         ProgressReport.Write(root);
                         break;
                     default:
-                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|drawrect|drawsprite]");
+                        Console.Error.WriteLine("Uso: ReIV.Tools [all|progress|provenance|audit|sdknet|gaps|split|stamp|inventory|classes|drawrect|drawsprite]");
                         return 2;
                 }
                 return 0;

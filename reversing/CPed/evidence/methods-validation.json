@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "comparisons": 229376,
+  "failures": 0,
+  "runtime_checked": false,
+  "scope": "Isolated Win32 bank: 26 complete original bodies of non-virtual CPed methods and CPlayerPed 0x9BFCC0/0x9BFD20, run in place in a private mapping of GTAIV.exe with only their callees replaced by deterministic stubs (some change the object to check re-reads); same production dependency bindings as the hooks. Whole synthetic arena and globals, call trace, defined return value (AL or EAX), access violations, x87 status and MXCSR under varied MXCSR settings. Nothing ignored or normalized. Synthetic objects; no gameplay validation.",
+  "source_sha256": {
+    "source/game/Peds/CPed.h": "b9a3a1e85b93b356bf46af0d4dde86dcf1f976e52cfe2040328d27466c7074c8",
+    "source/game/Peds/CPed.cpp": "7d3199608988087ed8596999bf6c6bd693a09311a74dfc5e6dd80289a6cb7394",
+    "source/game/Peds/CPlayerPed.h": "8ff635c2684b7ef4ed84848b08022ca1fa5e53ecdc06f2d86352800304c3d9b8",
+    "source/game/Peds/CPlayerPed.cpp": "52fd3747d046168cbdf079bb62cf632e2b8ab7b2430f5f87a62817c74dcaa5df",
+    "source/core/X87.h": "7495e77f79c02a4ced962f5d988c39ad043dec28070c2189cc31e0750fe9736e",
+    "source/core/X87.cpp": "6d055e0316cc1e4298028d8b90067df38a96e6e2091327208238ddd7ad981d39",
+    "source/hooks/ReplacementDepsPed.cpp": "75c95d3dc9d747bf7b70665accbe3b5590cd5e6acb9be89be2eb8ea327e15e49",
+    "reversing/CPed/check-methods.cpp": "609b192b2aa75673ad91c3c47ddf62eadb38362e350a54167594aeed8e9936cd"
+  },
+  "bodies": {
+    "CPed.GetByteA71": {
+      "va": "0x89c0f0",
+      "cases": 8192
+    },
+    "CPed.SetByteA71": {
+      "va": "0x89c0e0",
+      "cases": 8192
+    },
+    "CPed.SetFieldBB0To1B6": {
+      "va": "0x89ce20",
+      "cases": 8192
+    },
+    "CPed.GetBlock60Of228": {
+      "va": "0x4389d0",
+      "cases": 8192
+    },
+    "CPed.SetFloatAB0": {
+      "va": "0x89d0f0",
+      "cases": 8192
+    },
+    "CPed.SetFloatAB4": {
+      "va": "0x89d110",
+      "cases": 8192
+    },
+    "CPed.GetFieldB40IfFlag26C": {
+      "va": "0x426ab0",
+      "cases": 8192
+    },
+    "CPed.SetState7C8": {
+      "va": "0x89c390",
+      "cases": 8192
+    },
+    "CPed.AttachMember7C0": {
+      "va": "0x89c350",
+      "cases": 8192
+    },
+    "CPed.AttachMember7C4": {
+      "va": "0x89c370",
+      "cases": 8192
+    },
+    "CPed.QueryObjectB40": {
+      "va": "0x89dfb0",
+      "cases": 8192
+    },
+    "CPed.SetTimedFloatA74": {
+      "va": "0x89d040",
+      "cases": 8192
+    },
+    "CPed.ReleaseListD68": {
+      "va": "0x89e070",
+      "cases": 8192
+    },
+    "CPed.ExpireState7C8": {
+      "va": "0x8aacd0",
+      "cases": 8192
+    },
+    "CPed.TestState210": {
+      "va": "0x444410",
+      "cases": 8192
+    },
+    "CPed.CompareIndex264": {
+      "va": "0x8a5700",
+      "cases": 8192
+    },
+    "CPed.TestFlags26C": {
+      "va": "0x426a30",
+      "cases": 8192
+    },
+    "CPed.ReleaseObjectD78": {
+      "va": "0x89dc70",
+      "cases": 8192
+    },
+    "CPed.ReleaseSlotD30": {
+      "va": "0x89c980",
+      "cases": 8192
+    },
+    "CPed.DetachObjectB40": {
+      "va": "0x89d8f0",
+      "cases": 8192
+    },
+    "CPed.SetThresholdFlags214": {
+      "va": "0x89e5a0",
+      "cases": 8192
+    },
+    "CPed.ReleaseState264": {
+      "va": "0x8aa480",
+      "cases": 8192
+    },
+    "CPed.DispatchTask38": {
+      "va": "0x8aac50",
+      "cases": 8192
+    },
+    "CPed.UpdateMember7C4": {
+      "va": "0x89c2c0",
+      "cases": 8192
+    },
+    "CPed.TestAvailability": {
+      "va": "0x8a33f0",
+      "cases": 8192
+    },
+    "CPed.ApplyHeadingAB0": {
+      "va": "0x8a28b0",
+      "cases": 8192
+    },
+    "CPlayerPed.SetInfoFlag200": {
+      "va": "0x9bfcc0",
+      "cases": 8192
+    },
+    "CPlayerPed.SetInfoFlag400": {
+      "va": "0x9bfd20",
+      "cases": 8192
+    }
+  },
+  "mutations": {
+    "GetByteA71": true,
+    "SetByteA71": true,
+    "SetFieldBB0To1B6": true,
+    "GetBlock60Of228": true,
+    "SetFloatAB0": true,
+    "SetFloatAB4": true,
+    "GetFieldB40IfFlag26C": true,
+    "SetState7C8": true,
+    "AttachMember7C0": true,
+    "AttachMember7C4": true,
+    "QueryObjectB40": true,
+    "SetTimedFloatA74": true,
+    "ReleaseListD68": true,
+    "ExpireState7C8": true,
+    "TestState210": true,
+    "CompareIndex264": true,
+    "TestFlags26C": true,
+    "ReleaseObjectD78": true,
+    "ReleaseSlotD30": true,
+    "DetachObjectB40": true,
+    "SetThresholdFlags214": true,
+    "ReleaseState264": true,
+    "DispatchTask38": true,
+    "UpdateMember7C4": true,
+    "TestAvailability": true,
+    "ApplyHeadingAB0": true,
+    "SetInfoFlag200": true,
+    "SetInfoFlag400": true
+  },
+  "additional_source_sha256":  {
+    "source/game/Peds/CPed.h":  "b9a3a1e85b93b356bf46af0d4dde86dcf1f976e52cfe2040328d27466c7074c8",
+    "source/game/Peds/CPed.cpp":  "7d3199608988087ed8596999bf6c6bd693a09311a74dfc5e6dd80289a6cb7394"
+  }
+}

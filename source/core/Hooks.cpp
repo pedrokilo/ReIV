@@ -91,7 +91,7 @@ const char* Install(Site& site, void* target, std::uint32_t relocationDelta) {
     if (site.blocked) return site.blocked;
     if (site.requested == Mode::Shadow && !site.shadow) return "no admite shadow; queda en off";
     if (!target || !site.detour) return "sin dirección";
-    std::uint8_t expected[10];
+    std::uint8_t expected[16];
     std::memcpy(expected, site.bytes, sizeof expected);
     if (site.reloc >= 0) {
         std::uint32_t address;
