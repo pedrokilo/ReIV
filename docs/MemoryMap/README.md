@@ -115,14 +115,14 @@ El [catálogo de reconstrucción](../functions.csv) permanece separado. Añadir 
 | Informe | Contenido |
 | --- | --- |
 | [Progreso](../ReversedClasses.md) | Cifra vigente de funciones por reconstruir y avance |
-| [ClassAnalysis](ClassAnalysis.md) | Clase asignada a funciones sin propietario y clases baratas ([clases](class_analysis.csv), [objetivos](class_targets.csv)). De las desconocidas, 3.198 recibieron clase; ya cuentan dentro de las funciones por reconstruir, no se suman |
+| [ClassAnalysis](ClassAnalysis.md) | Clase asignada a funciones sin propietario y clases baratas ([clases](class_analysis.csv), [objetivos](class_targets.csv)). De las desconocidas, 3.186 recibieron clase; ya cuentan dentro de las funciones por reconstruir, no se suman |
 | [Layouts](Layouts.md) · [Fields_CPed](Fields_CPed.md) | Tamaños, bases y campos contrastados con el EXE ([CSV](layouts.csv), [campos](fields_cped.csv)) |
 | [Inventory_CPed](Inventory_CPed.md) | Inventario estático de `CPed`/`CPlayerPed` |
 | [CatalogValidation](CatalogValidation.md) · [CatalogReview](CatalogReview.md) | Validación y revisión de las candidatas ([CSV](catalog_validation.csv), [revisión](catalog_review.csv)) |
 | [ProvenanceClasses](ProvenanceClasses.md) · [ThirdParty](ThirdParty.md) | CRT, código generado, helpers y librerías de terceros |
 | [Build](../Build.md) · [Hooks](../Hooks.md) | Compilación y sustituciones por función |
 
-Los totales de ClassAnalysis (12.557 con clase, sobre 44.766) usan otro universo que los de Progreso (12.339, sobre 40.998 por reconstruir).
+Los totales de ClassAnalysis (12.561 con clase, sobre 44.766) usan otro universo que los de Progreso (12.344, sobre 40.998 por reconstruir).
 
 ## Procedencia y comprobaciones
 

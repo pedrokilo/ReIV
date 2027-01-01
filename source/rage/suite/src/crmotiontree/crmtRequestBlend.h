@@ -1,13 +1,36 @@
 #pragma once
 #include <cstdint>
+#include "crmtRequestSource_2_2416d6ba70dd.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequestBlend
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtRequestBlend;
+struct crmtRequestBlendDependencies {
+    crmtRequestSource2Dependencies source;
+    std::uint32_t vtable00EB6EA4;
+    void* (__cdecl* call00515FF0)(void* tree);  // crea el nodo
+    // 0x005160F0: nodo en ESI, objeto en EDI, cuatro valores en la pila (ret 0x10).
+    void (__cdecl* call005160F0)(void* node, std::uint32_t field28, std::uint32_t field1C,
+                                 std::uint32_t field20, std::uint32_t field24, std::uint32_t field2C);
+};
+// +0x1C y +0x20: float (se pasan como bits), +0x24: byte, +0x28 y +0x2C: objetos con referencias
+// (ranura 1 añade, ranura 2 suelta). Los nombres de función son descriptivos: no hay símbolos.
+class crmtRequestBlend {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtRequestBlendDependencies& deps);          // 0x005115C0
+    static void* Construct(void* self, std::uint32_t field14, std::uint32_t field18, std::uint32_t field1C,
+                           std::uint32_t field20, const crmtRequestBlendDependencies& deps);  // 0x005115F0
+    static std::uint32_t Destruct(void* self, const crmtRequestBlendDependencies& deps);      // 0x00511690
+    static void Slot1(void* self);                                                            // 0x00511700
+    static void SetField1C(void* self, std::uint32_t value);                                  // 0x00511740
+    static void SetField28(void* self, void* object);                                         // 0x00511770
+    static void* Slot2(void* self, void* tree, void* oldNode,
+                       const crmtRequestBlendDependencies& deps);                             // 0x005117A0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_b95a1b28d1d1d8df {

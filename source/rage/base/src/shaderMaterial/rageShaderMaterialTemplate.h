@@ -1,13 +1,35 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::rageShaderMaterialTemplate
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class rageShaderMaterialTemplate;
+struct rageShaderMaterialTemplateDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EBB520;               // rage::rageShaderMaterialTemplate
+    const std::uint32_t* global018A874C;        // lo devuelve la ranura 1
+    // Destructores de los subobjetos (thiscall, sin argumentos), fuera de esta clase.
+    void(__fastcall* destroy00670C10)(void* member, void* unused);  // +0x68, rage::rsmRunTimeVertexColourDescriptions
+    void(__fastcall* destroy0066F9E0)(void* member, void* unused);  // +0x58, rage::rsmSourceVertexColourDescriptions
+    void(__fastcall* destroy006508F0)(void* member, void* unused);  // +0x10, sin clase atribuida
+};
+// Sin fuentes de nombres de campos:
+//   field_04, field_08, field_0C: memoria del asignador; field_10: subobjeto (vtable 0x00EBB514);
+//   field_58 y field_68: subobjetos de los tipos RTTI de arriba. Tamaño total sin verificar.
+// Los nombres de función son descriptivos: no hay símbolos.
+class rageShaderMaterialTemplate {
+public:
+    // Devuelve el EAX que deja el original (field_08, o lo que devolvió la última liberación).
+    static std::uint32_t Destruct(void* self, const rageShaderMaterialTemplateDependencies& deps);  // 0x00653A20
+    static void* DeletingDestructor(void* self, std::uint32_t flags,
+                                    const rageShaderMaterialTemplateDependencies& deps);          // 0x00652A40
+    static std::uint32_t Slot1(const rageShaderMaterialTemplateDependencies& deps);                // 0x00652A30
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_e1b861de15f9ad5b {

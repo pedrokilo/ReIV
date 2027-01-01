@@ -10,25 +10,25 @@
 
 | Medida | Funciones |
 | --- | ---: |
-| Desconocidas de partida | 30708 |
-| Asignadas a una clase | 3198 (10.4 %) |
-| - confianza alta | 1607 |
+| Desconocidas de partida | 30693 |
+| Asignadas a una clase | 3186 (10.4 %) |
+| - confianza alta | 1596 |
 | - confianza media | 260 |
-| - confianza baja | 1331 |
-| Siguen sin clase | 27510 |
+| - confianza baja | 1330 |
+| Siguen sin clase | 27507 |
 | Compartidas entre jerarquias sin base comun (no asignadas) | 695 |
 | Con llamadores incompatibles o mayores que la clase (no asignadas) | 2 |
 
-Total asignadas (incluidas las que ya tenian propietario): 12557 de 44766; clases con alguna funcion propia: 2247 de 4016.
+Total asignadas (incluidas las que ya tenian propietario): 12561 de 44766; clases con alguna funcion propia: 2247 de 4016.
 
 ## Por evidencia
 
 | Evidencia | Alta | Media | Baja | De ellas desconocidas |
 | --- | ---: | ---: | ---: | ---: |
 | vtable | 9091 | 94 | 0 | 0 |
-| ctor_dtor | 1655 | 0 | 0 | 1592 |
-| this_llamada | 0 | 261 | 1356 | 1589 |
-| registro_previo | 98 | 0 | 0 | 15 |
+| ctor_dtor | 1655 | 0 | 0 | 1581 |
+| this_llamada | 0 | 261 | 1355 | 1588 |
+| registro_previo | 103 | 0 | 0 | 15 |
 | cadena | 0 | 0 | 2 | 2 |
 
 ## Criterios
@@ -48,34 +48,34 @@ Filtro: sin plantillas, 3-25 funciones propias, 150-2500 bytes, ninguna reconstr
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
 | 1 | CNetObjPlayer::CNetObjPlayerSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 232 | 0 | 0 | 5 / 0 | 41 | 0 | 4 |
 | 2 | CNetObjObject::CNetObjObjectSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 286 | 0 | 0 | 20 / 0 | 41 | 0 | 4 |
-| 3 | rage::rageShaderMaterialTemplate |  | 2 / 1 | 3 | 166 | 0 | 7 | 3 / 0 | 0 | 0 | 11 |
-| 4 | CHtmlNode |  | 1 / 2 | 3 | 233 | 0 | 7 | 4 / 0 | 0 | 4 | 11 |
+| 3 | rage::rageShaderMaterialUserData |  | 2 / 1 | 3 | 177 | 0 | 7 | 5 / 0 | 0 | 0 | 9 |
+| 4 | CEventGroup |  | 1 / 3 | 3 | 288 | 0 | 4 | 10 / 0 | 0 | 1 | 9 |
 | 5 | rage::audWrapperSound | rage::audSound | 2 / 2 | 4 | 262 | 0 | 2 | 4 / 0 | 795 | 0 | 19 |
 | 6 | rage::rlGamespy | rage::netVSocket | 2 / 1 | 3 | 268 | 0 | 10 | 5 / 0 | 215 | 0 | 0 |
-| 7 | rage::crmtRequestAddSubtract | rage::crmtRequestSource<2> | 3 / 2 | 5 | 363 | 2 | 10 | 8 / 0 | 0 | 0 | 1 |
-| 8 | rage::audVariableCurveSound | rage::audSound | 2 / 1 | 3 | 297 | 0 | 6 | 6 / 0 | 795 | 0 | 19 |
-| 9 | rage::grcIndexBufferD3D | rage::grcIndexBuffer | 6 / 1 | 7 | 376 | 0 | 15 | 7 / 0 | 116 | 0 | 0 |
-| 10 | rage::crmtRequestBlend | rage::crmtRequestSource<2> | 3 / 2 | 5 | 442 | 4 | 10 | 11 / 0 | 0 | 0 | 1 |
-| 11 | rage::crmtRequestAnimation | rage::crmtRequest | 3 / 2 | 5 | 469 | 4 | 11 | 10 / 0 | 0 | 0 | 0 |
-| 12 | CPedIntelligenceNY | CPedIntelligence | 7 / 0 | 7 | 454 | 2 | 17 | 2 / 1 | 63 | 0 | 0 |
-| 13 | rage::SkyDome | rage::datBase | 1 / 2 | 3 | 682 | 0 | 13 | 21 / 8 | 41 | 0 | 2 |
-| 14 | rage::fragTuneStruct | rage::datBase | 2 / 2 | 4 | 791 | 0 | 7 | 44 / 0 | 41 | 1 | 2 |
-| 15 | rage::parStreamOutXml | rage::parStreamOut | 6 / 0 | 6 | 617 | 0 | 19 | 5 / 0 | 41 | 0 | 1 |
-| 16 | CVehicleFactoryNY | CVehicleFactory | 5 / 0 | 5 | 594 | 4 | 15 | 0 / 0 | 372 | 0 | 0 |
-| 17 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2893 | 0 | 0 |
-| 18 | rage::ProceduralTextureVerletWater | rage::ProceduralTexture | 6 / 0 | 6 | 787 | 2 | 16 | 9 / 0 | 103 | 0 | 0 |
-| 19 | CParseDummyPed | CParseDynamicEntity | 6 / 1 | 6 | 706 | 0 | 23 | 1 / 0 | 208 | 0 | 0 |
-| 20 | ART::Rockstar::NmRsCBUDynamicBalancer | ART::Rockstar::CBUTaskBase | 6 / 0 | 6 | 771 | 6 | 19 | 23 / 0 | 102 | 0 | 6 |
-| 21 | ART::Rockstar::NmRsCBUHighFall | ART::Rockstar::CBUTaskBase | 5 / 0 | 5 | 927 | 0 | 29 | 20 / 0 | 102 | 0 | 6 |
-| 22 | CReplayButton | CReplayWidget | 3 / 3 | 5 | 852 | 8 | 24 | 15 / 0 | 31 | 0 | 0 |
-| 23 | rage::ptxSpriteRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 763 | 18 | 20 | 18 / 0 | 41 | 0 | 1 |
-| 24 | rage::crmtRequestAddN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
-| 25 | rage::crmtRequestBlendN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
-| 26 | rage::ptxModelRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 794 | 20 | 22 | 20 / 0 | 41 | 0 | 1 |
-| 27 | rage::netBandwidthRecorder | rage::netPacketRecorder | 4 / 0 | 4 | 668 | 43 | 0 | 11 / 0 | 41 | 0 | 0 |
-| 28 | rage::grcVertexBufferD3D | rage::grcVertexBuffer | 8 / 0 | 8 | 1071 | 0 | 38 | 12 / 0 | 85 | 0 | 0 |
-| 29 | rage::grmShaderFactoryStandard | rage::grmShaderFactory | 7 / 0 | 7 | 1205 | 0 | 41 | 0 / 0 | 59 | 0 | 0 |
-| 30 | rage::ptxDomainVortex | rage::ptxDomain | 3 / 1 | 4 | 1513 | 10 | 12 | 28 / 0 | 473 | 0 | 1 |
+| 7 | rage::audVariableCurveSound | rage::audSound | 2 / 1 | 3 | 297 | 0 | 6 | 6 / 0 | 795 | 0 | 19 |
+| 8 | rage::grcIndexBufferD3D | rage::grcIndexBuffer | 6 / 1 | 7 | 376 | 0 | 15 | 7 / 0 | 116 | 0 | 0 |
+| 9 | CPedIntelligenceNY | CPedIntelligence | 7 / 0 | 7 | 454 | 2 | 17 | 2 / 1 | 63 | 0 | 0 |
+| 10 | rage::fragTuneStruct | rage::datBase | 2 / 2 | 4 | 791 | 0 | 7 | 44 / 0 | 41 | 1 | 1 |
+| 11 | rage::parStreamOutXml | rage::parStreamOut | 6 / 0 | 6 | 617 | 0 | 19 | 5 / 0 | 41 | 0 | 1 |
+| 12 | CVehicleFactoryNY | CVehicleFactory | 5 / 0 | 5 | 594 | 4 | 15 | 0 / 0 | 372 | 0 | 0 |
+| 13 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2893 | 0 | 0 |
+| 14 | rage::ProceduralTextureVerletWater | rage::ProceduralTexture | 6 / 0 | 6 | 787 | 2 | 16 | 9 / 0 | 103 | 0 | 0 |
+| 15 | CParseDummyPed | CParseDynamicEntity | 6 / 1 | 6 | 706 | 0 | 23 | 1 / 0 | 208 | 0 | 0 |
+| 16 | rage::ptxDomain | rage::datBase | 7 / 0 | 7 | 432 | 26 | 12 | 7 / 0 | 41 | 4 | 1 |
+| 17 | ART::Rockstar::NmRsCBUDynamicBalancer | ART::Rockstar::CBUTaskBase | 6 / 0 | 6 | 771 | 6 | 19 | 23 / 0 | 102 | 0 | 6 |
+| 18 | ART::Rockstar::NmRsCBUHighFall | ART::Rockstar::CBUTaskBase | 5 / 0 | 5 | 927 | 0 | 29 | 20 / 0 | 102 | 0 | 6 |
+| 19 | CReplayButton | CReplayWidget | 3 / 3 | 5 | 852 | 8 | 24 | 15 / 0 | 31 | 0 | 0 |
+| 20 | rage::ptxSpriteRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 763 | 18 | 20 | 18 / 0 | 41 | 0 | 1 |
+| 21 | rage::crmtRequestAddN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
+| 22 | rage::crmtRequestBlendN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
+| 23 | rage::ptxModelRulePropList | rage::ptxRulePropList | 3 / 0 | 3 | 794 | 20 | 22 | 20 / 0 | 41 | 0 | 1 |
+| 24 | rage::netBandwidthRecorder | rage::netPacketRecorder | 4 / 0 | 4 | 668 | 43 | 0 | 11 / 0 | 41 | 0 | 0 |
+| 25 | rage::grcVertexBufferD3D | rage::grcVertexBuffer | 8 / 0 | 8 | 1071 | 0 | 38 | 12 / 0 | 85 | 0 | 0 |
+| 26 | rage::grmShaderFactoryStandard | rage::grmShaderFactory | 7 / 0 | 7 | 1205 | 0 | 41 | 0 / 0 | 59 | 0 | 0 |
+| 27 | rage::ptxDomainVortex | rage::ptxDomain | 3 / 1 | 4 | 1513 | 10 | 12 | 28 / 0 | 473 | 0 | 1 |
+| 28 | rage::ptxDomainSphere | rage::ptxDomain | 3 / 1 | 4 | 1657 | 10 | 6 | 28 / 0 | 473 | 0 | 1 |
+| 29 | rage::audQTStreamReader | rage::CBaseStreamReader | 9 / 2 | 10 | 1350 | 3 | 36 | 12 / 0 | 31 | 0 | 1 |
+| 30 | rage::crCreatureComponentBlendShapes | rage::crCreatureComponent | 10 / 1 | 11 | 1585 | 4 | 24 | 12 / 0 | 66 | 0 | 0 |
 
 ## 30 clases con mas funciones propias
 

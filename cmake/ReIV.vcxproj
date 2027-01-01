@@ -128,6 +128,15 @@
     <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestSource_1_77ed73fe66fd.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestFrame.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestExtrapolate.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsBatch4.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch4.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\shaderMaterial\rageShaderMaterialTemplate.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\frontend\html\CHtmlNode.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestSource_2_2416d6ba70dd.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestAddSubtract.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestBlend.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\crmotiontree\crmtRequestAnimation.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\suite\src\shadercontrollers\SkyDome.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

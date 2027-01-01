@@ -44,7 +44,16 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/rage/suite/src/crmotiontree/crmtRequest.cpp',
     'source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp',
     'source/rage/suite/src/crmotiontree/crmtRequestFrame.cpp',
-    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp')
+    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp',
+    'source/hooks/ReplacementDepsBatch4.cpp',
+    'source/hooks/ReplacementDetoursBatch4.cpp',
+    'source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.cpp',
+    'source/game/frontend/html/CHtmlNode.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestBlend.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp',
+    'source/rage/suite/src/shadercontrollers/SkyDome.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -75,6 +84,8 @@ $banks = [ordered]@{
     combining = 'EB6F88:EB6F70'; functor = 'EB6BAC:D52950'
     frame = 'EB94D4:D61B88'; shader = 'EB858C:18A847C'; preset = 'EBB2F4:D52950'; ruleprops = '55CE20:55CF00'
     extradofs = 'EB94EC:EB9550'; request = 'EB6D64:D52950'
+    template = 'EBB520:EBB524'; htmlnode = 'E9EC78:D52950'; addsubtract = 'EB6EB4:D52950'; blend = 'EB6EA4:D52950'
+    animation = 'EB6D84:D52950'; skydome = 'DC4D64:D52950'
 }
 $used = @{}
 $failed = @()

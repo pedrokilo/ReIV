@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 3,
+  "bank": "3/3 funciones iguales, 4000 semillas cada una; liberaciones 6488, hijos 12621, relocalizaciones 1481",
+  "mutations": "3/3 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX completo (salvo el destructor void), bytes desapilados, traza de llamadas y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/game/frontend/html/CHtmlNode.cpp": "68941bf828bb56fd1ca22c91a9dff3cc8212e48829949ff6594797546e92f915",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/game/frontend/html/CHtmlNode.h": "fad7ce6bc0806a82b91c602b90990f353f63a06a87f347a8c543365eacb3227d",
+    "reversing/Classes/CHtmlNode/check.cpp": "43340edab237949ac4c85336ef5b62db102059355c83f368edb467ac50632261",
+    "reversing/Classes/CHtmlNode/fixture.h": "ba0f7ea851c0c30eb4de282b8353b2d33cfdfca3e656104a460958202e7ef64d"
+  }
+}

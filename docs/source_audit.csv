@@ -5,7 +5,7 @@ source/core/GameAbi.cpp,cpp,core,53,1,0,0,0
 source/core/GameAbi.h,h-data,core,29,1,0,0,0
 source/core/Hooks.cpp,cpp,core,201,1,0,0,0
 source/core/Hooks.h,h-manual,core,101,1,0,0,6
-source/core/HooksCatalog.h,h-data,core,16257,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16287,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -506,7 +506,8 @@ source/game/frontend/UITransitionViewer.h,h-rtti,game/frontend,161,0,0,0,0
 source/game/frontend/UIUpload.h,h-rtti,game/frontend,160,0,0,0,0
 source/game/frontend/html/CHtmlDataNode.h,h-rtti,game/frontend,38,0,0,0,0
 source/game/frontend/html/CHtmlElementNode.h,h-rtti,game/frontend,38,0,0,0,0
-source/game/frontend/html/CHtmlNode.h,h-rtti,game/frontend,38,0,0,0,0
+source/game/frontend/html/CHtmlNode.cpp,cpp,game/frontend,48,1,0,0,0
+source/game/frontend/html/CHtmlNode.h,h-rtti,game/frontend,63,1,0,0,0
 source/game/frontend/html/CHtmlParser.h,h-rtti,game/frontend,47,0,0,0,0
 source/game/frontend/html/CHtmlScriptObjectMgr.h,h-rtti,game/frontend,38,0,0,0,0
 source/game/frontend/html/CHtmlTableElementNode.h,h-rtti,game/frontend,38,0,0,0,0
@@ -1352,11 +1353,13 @@ source/hooks/ReplacementDeps.cpp,cpp,hooks,177,0,0,0,0
 source/hooks/ReplacementDepsBatch1.cpp,cpp,hooks,136,0,0,0,0
 source/hooks/ReplacementDepsBatch2.cpp,cpp,hooks,67,0,0,0,0
 source/hooks/ReplacementDepsBatch3.cpp,cpp,hooks,94,0,0,0,0
+source/hooks/ReplacementDepsBatch4.cpp,cpp,hooks,78,0,0,0,0
 source/hooks/ReplacementDepsPed.cpp,cpp,hooks,417,0,0,0,0
-source/hooks/ReplacementDetours.cpp,cpp,hooks,657,0,0,0,0
+source/hooks/ReplacementDetours.cpp,cpp,hooks,660,0,0,0,0
 source/hooks/ReplacementDetoursBatch1.cpp,cpp,hooks,361,0,0,0,0
 source/hooks/ReplacementDetoursBatch2.cpp,cpp,hooks,219,0,0,0,0
 source/hooks/ReplacementDetoursBatch3.cpp,cpp,hooks,405,0,0,0,0
+source/hooks/ReplacementDetoursBatch4.cpp,cpp,hooks,296,0,0,0,0
 source/hooks/ReplacementDetoursPed.cpp,cpp,hooks,1049,0,0,0,0
 source/hooks/ReplacementStartup.cpp,cpp,hooks,68,1,0,0,0
 source/hooks/ReplacementStartup.h,h-data,hooks,10,1,0,0,0
@@ -1364,6 +1367,7 @@ source/hooks/Replacements.h,h-data,hooks,42,0,0,0,0
 source/hooks/ReplacementsBatch1.h,h-data,hooks,29,0,0,0,0
 source/hooks/ReplacementsBatch2.h,h-data,hooks,16,0,0,0,0
 source/hooks/ReplacementsBatch3.h,h-data,hooks,23,0,0,0,0
+source/hooks/ReplacementsBatch4.h,h-data,hooks,20,0,0,0,0
 source/rage/AtStringHash.cpp,cpp,rage,23,1,0,0,0
 source/rage/AtStringHash.h,h-data,rage,7,1,0,0,0
 source/rage/base/src/atl/atAny/Holder_float_8dfd07760b7e.h,h-rtti,rage/base,38,0,0,0,0
@@ -3879,7 +3883,8 @@ source/rage/base/src/shaderMaterial/rageShaderMaterialParamTexture.h,h-rtti,rage
 source/rage/base/src/shaderMaterial/rageShaderMaterialParamVector2.h,h-rtti,rage/base,58,0,0,0,0
 source/rage/base/src/shaderMaterial/rageShaderMaterialParamVector3.h,h-rtti,rage/base,58,0,0,0,0
 source/rage/base/src/shaderMaterial/rageShaderMaterialParamVector4.h,h-rtti,rage/base,58,0,0,0,0
-source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.h,h-rtti,rage/base,39,0,0,0,0
+source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.cpp,cpp,rage/base,43,1,0,0,0
+source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.h,h-rtti,rage/base,61,1,0,0,0
 source/rage/base/src/shaderMaterial/rageShaderMaterialUserData.h,h-rtti,rage/base,39,0,0,0,0
 source/rage/base/src/shaderMaterial/rageShaderMaterialUserDataGroup.h,h-rtti,rage/base,39,0,0,0,0
 source/rage/base/src/spatialdata/spdApical.h,h-rtti,rage/base,43,0,0,0,0
@@ -3947,9 +3952,12 @@ source/rage/suite/src/crmotiontree/crmtObserverFunctor.h,h-rtti,rage/suite,68,1,
 source/rage/suite/src/crmotiontree/crmtRequest.cpp,cpp,rage/suite,42,1,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequest.h,h-rtti,rage/suite,62,1,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestAddN.h,h-rtti,rage/suite,40,0,0,0,0
-source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.h,h-rtti,rage/suite,40,0,0,0,0
-source/rage/suite/src/crmotiontree/crmtRequestAnimation.h,h-rtti,rage/suite,40,0,0,0,0
-source/rage/suite/src/crmotiontree/crmtRequestBlend.h,h-rtti,rage/suite,40,0,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.cpp,cpp,rage/suite,70,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.h,h-rtti,rage/suite,61,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp,cpp,rage/suite,87,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestAnimation.h,h-rtti,rage/suite,63,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestBlend.cpp,cpp,rage/suite,93,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestBlend.h,h-rtti,rage/suite,63,1,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestBlendN.h,h-rtti,rage/suite,40,0,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestExpression.h,h-rtti,rage/suite,40,0,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp,cpp,rage/suite,59,1,0,0,0
@@ -3961,7 +3969,8 @@ source/rage/suite/src/crmotiontree/crmtRequestInsert.h,h-rtti,rage/suite,40,0,0,
 source/rage/suite/src/crmotiontree/crmtRequestN.h,h-rtti,rage/suite,40,0,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp,cpp,rage/suite,38,1,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.h,h-rtti,rage/suite,49,1,0,0,0
-source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.h,h-rtti,rage/suite,34,0,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.cpp,cpp,rage/suite,50,1,0,0,0
+source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.h,h-rtti,rage/suite,53,1,0,0,0
 source/rage/suite/src/crmotiontree/crmtRequestSource_32_e2659f91db67.h,h-rtti,rage/suite,38,0,0,0,0
 source/rage/suite/src/crmotiontree/crmtUpdater.h,h-rtti,rage/suite,42,0,0,0,0
 source/rage/suite/src/event/evtInstance.h,h-rtti,rage/suite,41,0,0,0,0
@@ -4037,7 +4046,8 @@ source/rage/suite/src/shadercontrollers/ProceduralTextureRenderTargetDef.h,h-rtt
 source/rage/suite/src/shadercontrollers/ProceduralTextureShaderDef.h,h-rtti,rage/suite,39,0,0,0,0
 source/rage/suite/src/shadercontrollers/ProceduralTextureSkyhat.h,h-rtti,rage/suite,43,0,0,0,0
 source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.h,h-rtti,rage/suite,43,0,0,0,0
-source/rage/suite/src/shadercontrollers/SkyDome.h,h-rtti,rage/suite,38,0,0,0,0
+source/rage/suite/src/shadercontrollers/SkyDome.cpp,cpp,rage/suite,65,1,0,0,0
+source/rage/suite/src/shadercontrollers/SkyDome.h,h-rtti,rage/suite,61,1,0,0,0
 source/rage/suite/src/shadercontrollers/SkyDomeProceduralControl.h,h-rtti,rage/suite,39,0,0,0,0
 source/rage/suite/src/shadercontrollers/SkyDomeProceduralControl/CloudStruct.h,h-rtti,rage/suite,37,0,0,0,0
 source/rage/suite/src/shadercontrollers/SkyDomeProceduralControl/LightStruct.h,h-rtti,rage/suite,37,0,0,0,0

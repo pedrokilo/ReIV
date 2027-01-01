@@ -10,15 +10,15 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Medida | Cantidad |
 | --- | ---: |
-| Headers | 4,062 |
+| Headers | 4,063 |
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
 | — escritos a mano con código | 3 |
-| — de solo datos o declaraciones (sin cuerpos de función) | 43 |
-| Archivos `.cpp` | 69 |
-| Headers con su `.cpp` | 58 |
-| Headers sin `.cpp` | 4,004 |
+| — de solo datos o declaraciones (sin cuerpos de función) | 44 |
+| Archivos `.cpp` | 78 |
+| Headers con su `.cpp` | 65 |
+| Headers sin `.cpp` | 3,998 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
-| `.cpp` sin `.h` | 11 |
+| `.cpp` sin `.h` | 13 |
 | Archivos con ensamblador (`__asm` o `naked`) | 0 |
 | Bloques `__asm` | 0 |
 | Funciones `naked` | 0 |
@@ -40,7 +40,7 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/camera` | 176 | 176 | 0 | 0 | 176 | 0 |
 | `game/control` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/event` | 85 | 85 | 0 | 0 | 85 | 0 |
-| `game/frontend` | 70 | 70 | 0 | 1 | 69 | 0 |
+| `game/frontend` | 70 | 70 | 0 | 2 | 68 | 0 |
 | `game/ik` | 2 | 2 | 0 | 0 | 2 | 0 |
 | `game/modelinfo` | 7 | 7 | 0 | 0 | 7 | 0 |
 | `game/network` | 159 | 159 | 0 | 0 | 159 | 0 |
@@ -55,12 +55,12 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/templates` | 3 | 3 | 0 | 0 | 3 | 0 |
 | `game/vfx` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/weapons` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `hooks` | 37 | 0 | 37 | 23 | 14 | 0 |
+| `hooks` | 38 | 0 | 38 | 23 | 15 | 0 |
 | `rage` | 1 | 0 | 1 | 1 | 0 | 0 |
-| `rage/base` | 2527 | 2527 | 0 | 6 | 2521 | 0 |
+| `rage/base` | 2527 | 2527 | 0 | 7 | 2520 | 0 |
 | `rage/framework` | 4 | 4 | 0 | 0 | 4 | 0 |
 | `rage/script` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `rage/suite` | 213 | 213 | 0 | 13 | 200 | 0 |
+| `rage/suite` | 213 | 213 | 0 | 18 | 195 | 0 |
 
 ## Headers escritos a mano o de datos
 
@@ -71,7 +71,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
 | [source/core/GameAbi.h](../source/core/GameAbi.h) | 29 | 0 | sí | no |
 | [source/core/Hooks.h](../source/core/Hooks.h) | 101 | 6 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16257 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16287 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
 | [source/core/X87.h](../source/core/X87.h) | 31 | 0 | sí | no |
@@ -113,6 +113,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/hooks/ReplacementsBatch1.h](../source/hooks/ReplacementsBatch1.h) | 29 | 0 | no | no |
 | [source/hooks/ReplacementsBatch2.h](../source/hooks/ReplacementsBatch2.h) | 16 | 0 | no | no |
 | [source/hooks/ReplacementsBatch3.h](../source/hooks/ReplacementsBatch3.h) | 23 | 0 | no | no |
+| [source/hooks/ReplacementsBatch4.h](../source/hooks/ReplacementsBatch4.h) | 20 | 0 | no | no |
 | [source/rage/AtStringHash.h](../source/rage/AtStringHash.h) | 7 | 0 | sí | no |
 
 ## Excepciones documentadas
@@ -133,10 +134,12 @@ Ninguno.
 - [source/hooks/ReplacementDepsBatch1.cpp](../source/hooks/ReplacementDepsBatch1.cpp)
 - [source/hooks/ReplacementDepsBatch2.cpp](../source/hooks/ReplacementDepsBatch2.cpp)
 - [source/hooks/ReplacementDepsBatch3.cpp](../source/hooks/ReplacementDepsBatch3.cpp)
+- [source/hooks/ReplacementDepsBatch4.cpp](../source/hooks/ReplacementDepsBatch4.cpp)
 - [source/hooks/ReplacementDepsPed.cpp](../source/hooks/ReplacementDepsPed.cpp)
 - [source/hooks/ReplacementDetours.cpp](../source/hooks/ReplacementDetours.cpp)
 - [source/hooks/ReplacementDetoursBatch1.cpp](../source/hooks/ReplacementDetoursBatch1.cpp)
 - [source/hooks/ReplacementDetoursBatch2.cpp](../source/hooks/ReplacementDetoursBatch2.cpp)
 - [source/hooks/ReplacementDetoursBatch3.cpp](../source/hooks/ReplacementDetoursBatch3.cpp)
+- [source/hooks/ReplacementDetoursBatch4.cpp](../source/hooks/ReplacementDetoursBatch4.cpp)
 - [source/hooks/ReplacementDetoursPed.cpp](../source/hooks/ReplacementDetoursPed.cpp)
 

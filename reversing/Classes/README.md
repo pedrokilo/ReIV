@@ -12,8 +12,15 @@
 | [`rage::ptxRulePropList`](ptxRulePropList/README.md) | 7 | 4 | |
 | [`rage::crCreatureComponentExtraDofs`](crCreatureComponentExtraDofs/README.md) | 12 | 8 | `Slot10` sustituye a su registro de stub |
 | [`rage::crmtRequest`, `crmtRequestFrame`, `crmtRequestExtrapolate`](crmtRequest/README.md) | 14 | 4 | incluye `crmtRequestSource<1>`; `Extrapolate::Slot1` sustituye a su registro anterior |
+| [`rage::rageShaderMaterialTemplate`](rageShaderMaterialTemplate/README.md) | 3 | 0 | |
+| [`CHtmlNode`](CHtmlNode/README.md) | 3 | 0 | |
+| [`rage::crmtRequestAddSubtract`](crmtRequestAddSubtract/README.md) | 6 | 1 | |
+| [`rage::crmtRequestSource<2>`](crmtRequestBlend/README.md) | 2 | 2 | compartidas por `AddSubtract` y `Blend` |
+| [`rage::crmtRequestBlend`](crmtRequestBlend/README.md) | 7 | 1 | |
+| [`rage::crmtRequestAnimation`](crmtRequestAnimation/README.md) | 6 | 1 | `0x00510180` compara solo `AL` |
+| [`rage::SkyDome`](SkyDome/README.md) | 3 | 1 | |
 
-Primera tanda: 23 direcciones; segunda: 47. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
+Primera tanda: 23 direcciones; segunda: 47; tercera: 30. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
 
 Cada banco: `pwsh reversing/Classes/<clase>/run.ps1`. A través de los hooks: `pwsh reversing/Hooks/run.ps1`.
 

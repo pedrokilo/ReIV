@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "3 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 5/5",
+  "comparisons": "EAX completo (salvo el destructor void), traza de llamadas externas con argumentos y 8 KB de memoria sintética",
+  "source_sha256": {
+    "source/rage/suite/src/rmptfx/rmPtfxShader.h": "d51cd1ca180d88f7682d05444e961f409642521ad7f8e5dc2d1dec83da246fd5",
+    "source/rage/suite/src/shadercontrollers/SkyDome.cpp": "634053b552c4ced5656ca22cfbe64f21e068ca70f0b0956b2a67d815b4219c9a",
+    "reversing/Classes/SkyDome/check.cpp": "0bd0137ee70ae160073644fa98f939f2393dcab5c737d6c00eca3832e05aa2f7"
+  }
+}

@@ -1,13 +1,34 @@
 #pragma once
 #include <cstdint>
+#include "crmtRequestSource_2_2416d6ba70dd.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequestAddSubtract
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtRequestAddSubtract;
+struct crmtRequestAddSubtractDependencies {
+    crmtRequestSource2Dependencies source;  // 0x00511810 y 0x00511280 son de crmtRequestSource<2>
+    std::uint32_t vtable00EB6EB4;  // rage::crmtRequestAddSubtract
+    void* (__cdecl* call00515840)(void* tree);  // crea el nodo (rage::crmtNodeAddSubtract)
+};
+// +0x14, +0x18: peticiones de origen (crmtRequestSource<2>); +0x1C: float (como bits);
+// +0x20: objeto con referencias (ranura 1 suma, ranura 2 resta).
+// Los nombres de función son descriptivos: no hay símbolos.
+class crmtRequestAddSubtract {
+public:
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtRequestAddSubtractDependencies& deps);     // 0x005118E0
+    static void* Construct(void* self, std::uint32_t value18, std::uint32_t value1C,
+                           const crmtRequestAddSubtractDependencies& deps);                    // 0x00511910
+    static std::uint32_t Destruct(void* self, const crmtRequestAddSubtractDependencies& deps); // 0x00511960
+    static void Slot1(void* self);                                                             // 0x005119C0
+    // Plegada por el enlazador: también la usa crmtRequestAnimation.
+    static void SetField1C(void* self, std::uint32_t value);                                   // 0x005119F0
+    static void* Slot2(void* self, void* tree, void* oldNode,
+                       const crmtRequestAddSubtractDependencies& deps);                        // 0x00511A00
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_de15189a7237e42a {

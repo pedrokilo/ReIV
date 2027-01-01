@@ -152,6 +152,8 @@ static const Shape shapes[] = {
     { "crFrame.Construct", None, 0 }, { "grmShaderPreset.Construct", None, 0 }, { "rmPtfxShader.Slot1", Word, 0 },
     { "ptxRulePropList.Slot2", Word, 0 }, { "crCreatureComponentExtraDofs.Slot10", Word, 0 },
     { "crmtRequestExtrapolate.Slot1", None, 0 },
+    { "rageShaderMaterialTemplate.Slot1", Word, 0 }, { "crmtRequestAddSubtract.SetField1C", None, 1 },
+    { "crmtRequestBlend.SetField1C", None, 1 }, { "crmtRequestAnimation.Set20_21", Byte, 2 },
 };
 
 static unsigned char object[0x1000], other[0x1000], input[0x100];
@@ -161,7 +163,7 @@ static u32 Random() { state ^= state << 13; state ^= state >> 17; state ^= state
 // Globales del juego que leen o escriben estas funciones.
 static const u32 globals[] = { 0x12308B0, 0xF1023C, 0xEBE030, 0xEBE02C, 0x11DDE7C, 0xDCC5EC, 0xD81948, 0xD81950,
                                0xDECD60, 0xD81958, 0xD50398, 0xF1D9D8,
-                               0x11DDE74, 0xDCEA38, 0xD8F340, 0x18A857C, 0x18A879C, 0x18A847C, 0x18A8570 };
+                               0x11DDE74, 0xDCEA38, 0xD8F340, 0x18A857C, 0x18A879C, 0x18A847C, 0x18A8570, 0x18A874C };
 
 static u32 AnyValue() {
     const u32 floats[] = { 0, 0x80000000, 0x3F800000, 0xBF800000, 0x7F800000, 0x7FC00001, 0x7F800001, 1 };
@@ -331,7 +333,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 268 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 298 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());

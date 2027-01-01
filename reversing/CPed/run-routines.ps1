@@ -51,7 +51,16 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source
     'source/rage/suite/src/crmotiontree/crmtRequest.cpp',
     'source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp',
     'source/rage/suite/src/crmotiontree/crmtRequestFrame.cpp',
-    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp')
+    'source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp',
+    'source/hooks/ReplacementDepsBatch4.cpp',
+    'source/hooks/ReplacementDetoursBatch4.cpp',
+    'source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.cpp',
+    'source/game/frontend/html/CHtmlNode.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestAddSubtract.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestBlend.cpp',
+    'source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp',
+    'source/rage/suite/src/shadercontrollers/SkyDome.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

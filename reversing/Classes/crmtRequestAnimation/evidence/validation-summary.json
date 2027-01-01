@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 7,
+  "bank": "6/6 funciones iguales, 4000 semillas cada una",
+  "mutations": "6/6 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX completo (solo AL en 0x00510180), bytes desapilados, traza de llamadas y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp": "936854d314b5b63fbdec2a612cb8d11c35749e5a04c37ae10735c578f99b5471",
+    "source/rage/suite/src/crmotiontree/crmtRequest.cpp": "afc6dde7be2348e16bec646c76ffe25631b9cd7cf24adb666479b636b2561119",
+    "source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp": "7f4c562d9aa6f7a41ae3dc3f6d34c2e1bc1a8d0eb945663f4e21c6935f860fc8",
+    "source/rage/suite/src/crmotiontree/crmtObserverFunctor.h": "37b2be28c8d80a1b19a000009ff1a35bf621dcfdb94b28d1024e7586b48298a2",
+    "source/rage/suite/src/crmotiontree/crmtRequest.h": "a3870164fea0d2a8c374fa23f3dbd89f524e29b2d4a83a1193891f52c9d228e8",
+    "source/rage/suite/src/crmotiontree/crmtRequestAnimation.h": "6cac93d1053293f550dd3e905b19be3cc24c837ed942135678b5e21d5622a0b0",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "reversing/Classes/crmtRequestAnimation/check.cpp": "fe58550829d09f99123864a1c1c6ac20f044b2024f8825af269b1b5cd0654bd9",
+    "reversing/Classes/crmtRequestAnimation/fixture.h": "732647c9dcbfa1d15878de99acd0ed6051c63fd789944fb42fa19cf50b4024af"
+  }
+}

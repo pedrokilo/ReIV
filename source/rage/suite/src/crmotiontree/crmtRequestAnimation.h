@@ -1,13 +1,36 @@
 #pragma once
 #include <cstdint>
+#include "crmtRequest.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crmtRequestAnimation
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class crmtRequestAnimation;
+struct crmtRequestAnimationDependencies {
+    crmtRequestDependencies request;
+    std::uint32_t vtable00EB6D84;
+    const std::uint32_t* value00E93650;         // constante 1.0f de .rdata
+    void* (__cdecl* call0050EED0)(void* tree);  // crea el nodo
+    // 0x0050F020: nodo en ESI, field_14 en EDI, dos floats en la pila (ret 8).
+    void (*call0050F020)(void* node, void* value14, std::uint32_t value18, std::uint32_t value1C);
+    void (*call00510D50)(void* oldNode, void* newNode, std::uint32_t flag);  // EAX, EDI, pila
+};
+// +0x14: puntero con contador de referencias de 16 bits en su +4; +0x18, +0x1C: floats;
+// +0x20, +0x21, +0x22: bytes.
+class crmtRequestAnimation {
+public:
+    static void* Construct(void* self, void* value14, std::uint32_t value18, std::uint32_t value1C,
+                           const crmtRequestAnimationDependencies& deps);                      // 0x00510020
+    static std::uint32_t Destruct(void* self, const crmtRequestAnimationDependencies& deps);   // 0x005100C0
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const crmtRequestAnimationDependencies& deps);       // 0x0050FFF0
+    static std::uint32_t Slot1(void* self);                                                    // 0x00510140
+    static std::uint32_t Set20_21(void* self, std::uint32_t value20, std::uint32_t value21);            // 0x00510180
+    static void* Slot2(void* self, void* tree, void* oldNode,
+                       const crmtRequestAnimationDependencies& deps);                          // 0x005101B0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_8fdd2347e758e20c {
