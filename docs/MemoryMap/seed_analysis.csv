@@ -55,7 +55,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00451610,nuevo,CHtmlTextFormat,baja,,236,EAX/ESI/EDI,this_reg_1_generica,0x0043b830
 0x00451700,nuevo,CHtmlTextFormat,baja,,200,EAX/ESI,objeto_local_reg_2_generica,0x0043f3c0 0x0045a080
 0x004517d0,nuevo,CHtmlTextFormat,baja,,301,EAX,objeto_local_reg_2_generica,0x0043f3c0 0x0045a080
-0x00451a20,nuevo,CPedIntelligenceNY,media,,66,ESI,constructor_reg,escribe vtable en [esi]
 0x00454450,promovido,CPed,media,CPed:B,27,ECX,this_1,0x0089d3a0
 0x00454590,nuevo,CTaskComplexSearchWander,media,,37,ESI,constructor_reg,escribe vtable en [esi]
 0x00455400,nuevo,CTaskComplexCop,media,,24,ESI,constructor_reg,escribe vtable en [esi]
@@ -1181,8 +1180,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0055afa0,nuevo,rage::ptxRule,media,,79,ESI,constructor_reg,escribe vtable en [esi]
 0x0055b060,nuevo,rage::ptxRule,baja,,849,EAX,this_reg_hermanas_3,0x0055f380 0x005617b0 0x0056b010 0x0056d230
 0x0055ccf0,nuevo,rage::rmPtfxKeyframe,media,,108,ESI,constructor_reg,escribe vtable en [esi]
-0x0055d690,nuevo,rage::ptxSpriteRulePropList,media,,119,EAX,constructor_reg,escribe vtable en [eax]
-0x0055da20,nuevo,rage::ptxSpriteRulePropList,baja,,108,EDI,miembro_embebido_reg_2_mixta,0x0055d9f0 0x0055e710
 0x0055e560,nuevo,rage::ptxSprite,media,,420,EAX,constructor_reg,escribe vtable en [eax]
 0x0055e770,nuevo,rage::ptxSprite,media,,170,EAX,constructor_reg,escribe vtable en [eax]
 0x005672b0,nuevo,rage::ptxEffectRule,media,,299,EDI,constructor_reg,escribe vtable en [edi]
@@ -1194,8 +1191,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00568410,nuevo,rage::ptxEmitRuleStd,media,,108,ESI,constructor_reg,escribe vtable en [esi]
 0x005684b0,nuevo,rage::ptxEmitRuleStd,media,,104,ESI,constructor_reg,escribe vtable en [esi]
 0x00569f50,nuevo,rage::ptxEmitRuleStd,baja,,416,EAX/EDX/ESI/EDI,this_reg_1,0x0056a0f0
-0x0056a530,nuevo,rage::ptxModelRulePropList,media,,130,EAX,constructor_reg,escribe vtable en [eax]
-0x0056a8f0,nuevo,rage::ptxModelRulePropList,baja,,119,EDI,miembro_embebido_reg_2_mixta,0x0056a8c0 0x0056af30
 0x0056ad80,nuevo,rage::ptxModel,media,,281,EAX,constructor_reg,escribe vtable en [eax]
 0x0056aed0,nuevo,rage::ptxModel,media,,51,EDI,constructor_reg,escribe vtable en [edi]
 0x0056f8e0,nuevo,rage::ptxTimeLine,media,,124,ESI,constructor_reg,escribe vtable en [esi]
@@ -1262,8 +1257,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00582ee0,nuevo,rage::ptxNetObject,media,,87,EAX,constructor_reg,escribe vtable en [eax]
 0x00583060,nuevo,rage::ptxNetObject,baja,,154,ESI,this_reg_linea_2,0x00580230 0x00582ee0
 0x00584610,nuevo,rage::rmPtfxKeyframe,baja,,74,EDI,miembro_embebido_reg_3_generica,0x00584660 0x00584740 0x005847e0
-0x00584740,nuevo,rage::ptxSpriteRulePropList,media,,146,EAX,constructor_reg,escribe vtable en [eax]
-0x005847e0,nuevo,rage::ptxModelRulePropList,media,,159,EAX,constructor_reg,escribe vtable en [eax]
 0x005848f0,nuevo,rage::ptxRulePropList,baja,,58,EDI,miembro_embebido_reg_hermanas_2_generica,0x0055f380 0x0056b010
 0x00584ad0,nuevo,rage::ptxRulePropList,baja,,249,EDI,miembro_embebido_reg_hermanas_2,0x0055ffb0 0x0056bcf0
 0x00585450,nuevo,rage::ptxTimeLine,baja,,69,EDI,miembro_embebido_reg_1,0x005701e0
@@ -1289,11 +1282,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0058de90,nuevo,rage::crFrame,baja,,59,ECX,objeto_local_1,0x00930590
 0x0058ded0,nuevo,rage::crFrame,baja,,57,ECX,objeto_local_1,0x00930590
 0x0058df10,nuevo,rage::crFrame,baja,,261,ECX,objeto_local_2,0x00908bb0 0x00c54b20
-0x0059ab10,nuevo,rage::crCreatureComponentBlendShapes,media,,170,ESI,constructor_reg,escribe vtable en [esi]
-0x0059acf0,nuevo,rage::crCreatureComponentBlendShapes,media,,161,EAX,constructor_reg,escribe vtable en [eax]
-0x0059ae20,nuevo,rage::crCreatureComponentBlendShapes,media,,103,ESI,constructor_reg,escribe vtable en [esi]
-0x0059aed0,nuevo,rage::crCreatureComponentBlendShapes,baja,,340,ESI,this_reg_1,0x0059ac20
-0x0059b970,nuevo,rage::crCreatureComponent,media,,71,EDI,constructor_reg,escribe vtable en [edi]
 0x0059f190,nuevo,rage::crCreatureComponentMover,media,,182,EAX,constructor_reg,escribe vtable en [eax]
 0x0059f250,nuevo,rage::crCreatureComponentMover,media,,218,EDI,constructor_reg,escribe vtable en [edi]
 0x0059f330,nuevo,rage::crCreatureComponentMover,media,,85,ESI,constructor_reg,escribe vtable en [esi]
@@ -1326,9 +1314,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x005b5c50,nuevo,rage::parStreamInXml,baja,,131,EAX/ESI,this_reg_1_generica,0x005b7070
 0x005b5ce0,nuevo,CHtmlParser,baja,,129,ESI,this_reg_1_generica,0x00450db0
 0x005b71c0,nuevo,rage::parStreamInXml,baja,,84,ESI,this_reg_2,0x005b6ef0 0x005b7220
-0x005b7640,nuevo,rage::parStreamOutXml,baja,,273,EAX/ESI,this_reg_1,0x005b82b0
-0x005b7b40,nuevo,rage::parStreamOutXml,baja,,506,ESI,this_reg_1,0x005b82b0
-0x005b7d40,nuevo,rage::parStreamOutXml,baja,,281,ESI,this_reg_1,0x005b81e0
 0x005bbd10,nuevo,rage::fiCachedDevice,media,,90,ESI,constructor_reg,escribe vtable en [esi]
 0x005c6f80,nuevo,rage::fiAsciiTokenizer,baja,,52,ECX,objeto_local_3,0x00633720 0x009081b0 0x009299f0 0x0092d780
 0x005c7040,nuevo,rage::fiBaseTokenizer,baja,,85,ESI,this_reg_1_generica,0x005c7120
@@ -1439,7 +1424,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0064fdc0,nuevo,rage::grcVertexBufferD3D,baja,,94,EAX/EBX,this_reg_1_generica,0x0064fda0
 0x00650890,nuevo,rage::rageShaderMaterial,media,,85,EAX,constructor_reg,escribe vtable en [eax]
 0x006509c0,nuevo,rage::rageShaderMaterial,baja,,647,EDI,objeto_local_reg_1_generica,0x00651b90
-0x00650ee0,nuevo,rage::rageShaderMaterial,baja,,384,ESI,this_reg_3_mixta,0x00650890 0x006508f0 0x00653970
 0x00651060,nuevo,rage::rageShaderMaterial,baja,,256,EAX,objeto_local_reg_1_generica,0x00633fc0
 0x00651ea0,nuevo,rage::rageShaderMaterial,baja,,458,EAX,objeto_local_reg_1_generica,0x00633fc0
 0x00653970,nuevo,rage::rageShaderMaterialTemplate,media,,163,EDI,constructor_reg,escribe vtable en [edi]
@@ -2296,7 +2280,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00a9f0a0,promovido,CTaskSimpleCarSlowDragPedOut,media,CTaskSimpleCarSlowDragPedOut:B,345,ECX,this_1,0x00a9f230
 0x00a9f230,promovido,CTaskSimpleCarSlowDragPedOut,media,CTaskSimpleCarSlowDragPedOut:B,87,ECX,this_1,0x00aa13e0
 0x00a9f290,promovido,CTaskSimpleCarSlowBeDraggedOut,media,CTaskSimpleCarSlowBeDraggedOut:B,100,ECX,this_1,0x00aa1440
-0x00aa7ae0,promovido,CEventGroup,media,CEventGroup:B,175,ECX,this_1,0x00aa80c0
+0x00aa83a0,nuevo,CEventGroup,media,,18,ECX,reenvia1_1,0x00aa7a90
 0x00aa8a50,promovido,CTaskComplexSmartFleePoint,media,CTaskComplexSmartFleePoint:B,213,ECX,this_1,0x00aa9620
 0x00aaa9b0,promovido,CTaskComplexWalkRoundEntity,media,CTaskComplexWalkRoundEntity:B,273,ECX,this_1,0x00aab0f0
 0x00aaac00,promovido,CTaskSimpleHitHead,media,CTaskSimpleHitHead:B,53,ECX,this_1,0x00aab7e0
@@ -2727,7 +2711,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00c39370,promovido,CReplayProgressBar,media,CReplayProgressBar:B,347,ECX,this_1,0x00c3a3e0
 0x00c394d0,promovido,CReplayProgressBar,media,CReplayProgressBar:B,2083,ECX,this_1,0x00c3a3e0
 0x00c39d00,promovido,CReplayProgressBar,media,CReplayProgressBar:B,1343,ECX,this_1,0x00c3a3e0
-0x00c3a560,promovido,CReplayButton,media,CReplayButton:B,70,ECX,this_1,0x00c3a6e0
 0x00c3a670,promovido,CReplayButtonBar,media,CReplayButtonBar:B,24,ECX,this_1,0x00c3b010
 0x00c3a690,promovido,CReplayButtonBar,media,CReplayButtonBar:B,36,ECX,this_1,0x00c3b010
 0x00c3a6c0,promovido,CReplayButtonBar,media,CReplayButtonBar:B,25,ECX,this_1,0x00c3b010

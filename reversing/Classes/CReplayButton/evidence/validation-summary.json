@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 8,
+  "bank": "8/8 funciones iguales, 20000 semillas cada una; reservas 25047, liberaciones 69970, dibujos 29964, colores ajenos 7265",
+  "mutations": "8/8 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX completo (solo en funciones con retorno), bytes desapilados, traza de llamadas, 64 KB de memoria sintética y globales",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/game/control/replay/CReplayButton.cpp": "ecd8ec413aa1cef5afd28b4f2d01c414191760b4adb1291ed5511ceacbcab71f",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/game/control/replay/CReplayButton.h": "fecbde9a683a8f655516c128b0223b2bd3997f79b46872d371c99d981c72bcc3",
+    "reversing/Classes/CReplayButton/check.cpp": "2e2b794140da149b856efc18898d36c2068d557a4003abb7833ee3d9ef6c9f24",
+    "reversing/Classes/CReplayButton/fixture.h": "caac033799a8f87f51334c5a4fd3976f0d6e2465a1f68f2721fbc46f5684768a"
+  }
+}

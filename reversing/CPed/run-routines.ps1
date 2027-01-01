@@ -69,7 +69,16 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source
     'source/rage/suite/src/rmptfx/ptxSpriteRulePropList.cpp',
     'source/rage/suite/src/rmptfx/ptxModelRulePropList.cpp',
     'source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp',
-    'source/rage/suite/src/fragment/fragTuneStruct.cpp')
+    'source/rage/suite/src/fragment/fragTuneStruct.cpp',
+    'source/hooks/ReplacementDepsBatch6.cpp',
+    'source/hooks/ReplacementDetoursBatch6.cpp',
+    'source/rage/base/src/shaderMaterial/rageShaderMaterial.cpp',
+    'source/rage/base/src/parser/parStreamOutXml.cpp',
+    'source/game/control/replay/CReplayButton.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainShape.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainVortex.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainSphere.cpp',
+    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

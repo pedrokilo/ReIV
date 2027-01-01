@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 23,
+  "bank": "22/22 funciones iguales, 4000 semillas cada una; escrituras 608103, formatos 190637, valores 27447, reservas 4000",
+  "mutations": "22/22 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX en las dos funciones que devuelven puntero, bytes desapilados, traza de llamadas y 64 KB de memoria sintética",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/parser/parStreamOutXml.cpp": "d0d333d0a17a0a7c8110106bcbc4e76d6784e80977e46a5766a53a6aac93d88b",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/rage/base/src/parser/parStreamOutXml.h": "bf15858978e6d72da5af53ebb3615dfbf7848e5a69c56e1374aa8ed1e45344da",
+    "reversing/Classes/parStreamOutXml/check.cpp": "35ba59595892a545c556a6651ca2bd397f7e87368f478bb26b837afb98106784",
+    "reversing/Classes/parStreamOutXml/fixture.h": "0938e8764114a65b6cef01b1f2b25bb6ad73d630fc27ccf3fd03565b89201ddb"
+  }
+}

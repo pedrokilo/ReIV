@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "fixtures_checked": 20,
+  "bank": "PASS functions=20 pairs=80000 failures=0 crashes=0 bad_stack=0",
+  "mutations": "PASS mutations detected=20/20 (por excepcion: 2)",
+  "comparisons": "EAX completo, bytes desapilados, traza de llamadas y 64 KB de memoria sintética; locales del llamante por contenido; EAX no se compara en Slot4..Slot7 con field_10 == 0 ni en Initialize con la tabla vacía",
+  "source_sha256": {
+    "source/rage/base/src/creature/crCreatureComponentBlendShapes.h": "5981430a3a86b959a14ee62298a0c328851054604dedfab41fb32bd1b96e8492",
+    "source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp": "ac72b1a199e3a8027efaffe59567c42ed54e9c30706d340289141434aac20c60",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/core/X87.h": "6b824e14fe0e22a999dca26cf8b443030eb999277c223566449b928be92dbb8b",
+    "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
+    "reversing/Classes/crCreatureComponentBlendShapes/check-blendshapes.cpp": "77c143011c07c7358835cf4532c2dc4649dba2581e0867f89681c906c24476bf",
+    "reversing/Classes/crCreatureComponentBlendShapes/blendshapes-fixture.h": "7da347c29ef906a50bd5eba5e7837bed075e16b9fe78c22119543a31b3fd597b"
+  }
+}

@@ -1,13 +1,76 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::parStreamOutXml
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class parStreamOutXml;
+struct parStreamOutXmlDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;        // bloque: +8 asignador
+    std::uint32_t vtable00EB9ED8;        // parStreamOutXml
+    std::uint32_t vtable00EB9EA4;        // parStream (padre)
+    const void* const* settings019AB8DC; // puntero global; lee +0x24 y +0x28
+    const char* base64Alphabet00FE7738;  // 64 caracteres
+    // 0x005B5180: escritura del flujo; __fastcall con el segundo argumento sin usar = thiscall.
+    int(__fastcall* write005B5180)(void* stream, void* unused, const void* data, int size);
+    // 0x005B5360: formato sobre el flujo.
+    void(__cdecl* print005B5360)(void* stream, const char* format, ...);
+    // Sin reconstruir y con convención por registro (no enlazables sin adaptador):
+    // 0x005B8C50: EAX = atributo, ESI = buffer de 64 bytes; devuelve el texto o el buffer.
+    const char*(__cdecl* formatValue005B8C50)(const void* attribute, char* buffer);
+    // 0x005B95E0: EAX = nombre de tipo; devuelve el código de codificación.
+    std::uint32_t(__cdecl* encodingFromName005B95E0)(const char* name);
+};
+// Sin fuentes de nombres:
+//   +0x04 flujo, +0x08 byte (bit 1 de los ajustes), +0x0C sangría, +0x10 elemento con datos,
+//   +0x14/+0x18 acumulador base64 y su cuenta, +0x1C columna base64, +0x20 codificación,
+//   +0x24 escribir cabecera, +0x28 atributos antes de partir líneas. Tamaño 0x30.
+// Nodo: +0x00 nombre, +0x08 atributos de 12 bytes {nombre, valor, tipo}, +0x0C u16 cuenta,
+//   +0x10 u32 (bits 6-15 versión mayor), +0x12 u16 versión menor.
+// Los nombres de función son descriptivos: no hay símbolos.
+class parStreamOutXml {
+public:
+    using Deps = parStreamOutXmlDependencies;
+    // Del padre rage::parStream (cuerpo de la ranura 0).
+    static void* ParentScalarDeletingDestructor(void* self, std::uint32_t flags, const Deps& deps);  // 0x005B5630
+
+    static void* Create(void* stream, const Deps& deps);                                  // 0x005ACDD0
+    static void WriteHeader(void* self, const Deps& deps);                                // 0x005B7E60
+    static void WriteComment(void* self, const char* text, const Deps& deps);             // 0x005B7E80
+    static void Slot3(void* self, const void* node, const Deps& deps);                    // 0x005B81D0
+    static void Slot4(void* self, const void* node, const Deps& deps);                    // 0x005B8290
+    static void WriteData(void* self, const void* data, std::uint32_t size,
+                          std::uint32_t encoding, const Deps& deps);                      // 0x005B82B0
+    static void EndElement(void* self, const void* node, const Deps& deps);               // 0x005B81E0
+
+    static void EscapeChar(char value, void* self, bool quotes, const Deps& deps);        // 0x005B74F0
+    static void WriteString(std::int32_t length, void* self, const char* text,
+                            bool quotes, const Deps& deps);                               // 0x005B75F0
+    static void WriteWideString(std::int32_t length, void* self, const void* text,
+                                const Deps& deps);                                        // 0x005B7640
+    static void WriteFloats(void* stream, std::int32_t depth, const void* data,
+                            std::int32_t count, const Deps& deps);                        // 0x005B7760
+    static void WriteVector2s(void* stream, std::int32_t depth, const void* data,
+                              std::int32_t count, const Deps& deps);                      // 0x005B7840
+    static void WriteVector3s(void* stream, std::int32_t depth, const void* data,
+                              std::int32_t count, const Deps& deps);                      // 0x005B7930
+    static void WriteVector4s(void* stream, std::int32_t depth, const void* data,
+                              std::int32_t count, const Deps& deps);                      // 0x005B7A30
+    static void WriteBase64(void* self, const void* data, std::int32_t size, const Deps& deps);  // 0x005B7B40
+    static void FlushBase64(void* self, const Deps& deps);                                // 0x005B7D40
+    static void Indent(void* stream, std::int32_t count, const Deps& deps);               // 0x005B7EA0
+    static void BeginElement(void* self, const void* node, bool closed, const Deps& deps);  // 0x005B7EE0
+    static void WriteInts(void* stream, std::int32_t depth, const void* data,
+                          std::int32_t count, const Deps& deps);                          // 0x005B87C0
+    static void WriteChars(void* stream, std::int32_t depth, const void* data,
+                           std::int32_t count, const Deps& deps);                         // 0x005B88A0
+    static void WriteShorts(void* stream, std::int32_t depth, const void* data,
+                            std::int32_t count, const Deps& deps);                        // 0x005B8980
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_cf20fd9d275d7105 {

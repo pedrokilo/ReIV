@@ -1,13 +1,24 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
+#include "ptxDomainShape.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::ptxDomainSphere
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class ptxDomainSphere;
+// Dominio esférico, base rage::ptxDomain. Keyframes heredados en +0x10 y +0x60. Nombres de
+// función descriptivos (número de ranura de la vtable 0x00EB8600).
+class ptxDomainSphere {
+public:
+    // `argument` llega en EAX; `self` mide 0x140 bytes.
+    static void* Construct(void* self, std::uint32_t argument, const ptxDomainChildDependencies& deps); // 0x005592B0
+    // El original deja en out[3] un float de pila sin inicializar; aquí se escribe 0.
+    static float* Slot4(const void* self, float* out, const float* origin, const ptxDomainChildDependencies& deps); // 0x00559720
+    static std::uint32_t Slot5(void* self, float time, const void* matrix, const ptxDomainChildDependencies& deps); // 0x00559380
+    static std::uint32_t Slot6(const ptxDomainChildDependencies& deps); // 0x00557560
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_1faf546754942c37 {

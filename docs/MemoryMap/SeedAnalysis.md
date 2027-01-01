@@ -4,12 +4,12 @@
 
 > Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
 
-Semillas: 298 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+Semillas: 415 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 0 | 1240 | 599 |
-| Promovidas (a esta confianza) | 60 | 1103 | 0 |
+| Atribuidas por primera vez | 0 | 1232 | 592 |
+| Promovidas (a esta confianza) | 60 | 1101 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
 
@@ -20,13 +20,13 @@ Se ocultan funciones virtuales cuya clase es segura por RTTI (3655, pliegues no 
 | Metodo | Nivel | Deducidas | Exacta | Linea |
 | --- | --- | ---: | ---: | ---: |
 | antes | alta | 0 | - | - |
-| antes | media | 17 | 47 % | 100 % |
-| antes | baja | 23 | 74 % | 87 % |
-| antes | total | 40 | 63 % | 93 % |
+| antes | media | 18 | 44 % | 100 % |
+| antes | baja | 29 | 76 % | 90 % |
+| antes | total | 47 | 64 % | 94 % |
 | despues | alta | 174 | 86 % | 100 % |
-| despues | media | 309 | 10 % | 96 % |
+| despues | media | 313 | 11 % | 96 % |
 | despues | baja | 33 | 76 % | 94 % |
-| despues | total | 516 | 40 % | 97 % |
+| despues | total | 520 | 40 % | 97 % |
 
 Limite: las funciones virtuales casi nunca se llaman directamente, asi que la cobertura sobre ellas es baja y la precision puede no trasladarse igual a las no virtuales.
 
@@ -36,7 +36,7 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 | Regla | Casos | Exacta | Linea | Nivel |
 | --- | ---: | ---: | ---: | --- |
-| `reenvia1_1` | 259 | 5 % | 95 % | media |
+| `reenvia1_1` | 265 | 8 % | 95 % | media |
 | `constructor` | 231 | 90 % | 100 % | alta |
 | `this_1` | 82 | 15 % | 96 % | media |
 | `this_hermanas_3` | 27 | 89 % | 100 % | alta |
@@ -62,30 +62,30 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 
 ## Externas con registro llamadas por codigo reconstruido
 
-30 externas, llamadas por 31 funciones reconstruidas.
+52 externas, llamadas por 61 funciones reconstruidas.
 
 | VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |
 | --- | --- | --- | ---: | ---: | ---: |
+| `0x005802a0` | rage::rmPtfxKeyframe | ESI | 93 | 4 | 8 |
+| `0x005803b0` | rage::rmPtfxKeyframe | EAX | 177 | 4 | 8 |
 | `0x00510d50` |  | EAX/EDI | 157 | 4 | 5 |
+| `0x0055ccf0` | rage::rmPtfxKeyframe | ESI | 108 | 3 | 3 |
+| `0x00584610` | rage::rmPtfxKeyframe | EDI | 74 | 3 | 3 |
 | `0x0058cab0` |  | EDI | 518 | 3 | 2 |
+| `0x0058d7c0` |  | EAX | 89 | 3 | 2 |
 | `0x0058e1f0` |  | EDI | 303 | 3 | 2 |
+| `0x005b5660` |  | EAX | 63 | 3 | 1 |
+| `0x0042f5d0` | CEventStaticCountReachedMax | EAX | 169 | 2 | 82 |
 | `0x009e9440` |  | EAX | 159 | 2 | 39 |
+| `0x00557230` |  | EDX/EDI | 188 | 2 | 5 |
+| `0x00557300` | rage::ptxDomain | ESI | 331 | 2 | 4 |
 | `0x0050cb00` |  | EAX | 53 | 2 | 3 |
 | `0x00510cc0` |  | EAX | 139 | 2 | 3 |
 | `0x00592200` |  | EAX | 206 | 2 | 3 |
 | `0x005922d0` |  | EAX | 669 | 2 | 3 |
 | `0x00524c80` |  | EAX | 86 | 2 | 2 |
 | `0x00a4dbc0` |  | EAX | 142 | 1 | 57 |
-| `0x005d3060` |  | EDI | 33 | 1 | 16 |
-| `0x005802a0` | rage::rmPtfxKeyframe | ESI | 93 | 1 | 8 |
-| `0x005803b0` | rage::rmPtfxKeyframe | EAX | 177 | 1 | 8 |
-| `0x009e77f0` |  | EAX | 142 | 1 | 6 |
-| `0x004967c0` |  | EAX | 50 | 1 | 4 |
-| `0x0050c890` |  | ESI | 89 | 1 | 4 |
-| `0x00510df0` |  | ESI/EDI | 71 | 1 | 4 |
-| `0x00a48a40` | CPhysical | EAX | 1023 | 1 | 4 |
-| `0x0055ccf0` | rage::rmPtfxKeyframe | ESI | 108 | 1 | 3 |
-| `0x00584610` | rage::rmPtfxKeyframe | EDI | 74 | 1 | 3 |
+| `0x0051f940` | rage::datBase | EBX | 70 | 1 | 34 |
 
 ## Auxiliares compartidas sin reconstruir
 
@@ -99,13 +99,13 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 | `0x00c28820` |  |  | 1 | 147 | 571 |
 | `0x00c79660` |  | ECX | 38 | 101 | 132 |
 | `0x00426910` |  | ECX | 81 | 93 | 214 |
+| `0x0042f5d0` | CEventStaticCountReachedMax | EAX/ECX | 169 | 82 | 246 |
 | `0x00462f90` |  |  | 70 | 80 | 442 |
 | `0x004011d0` |  |  | 28 | 76 | 704 |
 | `0x00d0cdb8` |  | ECX | 23 | 71 | 882 |
 | `0x00441ed0` |  | ECX | 79 | 64 | 261 |
 | `0x00924e80` |  |  | 27 | 61 | 278 |
 | `0x00a4dbc0` |  | EAX/ECX | 142 | 57 | 146 |
-| `0x0043b540` |  | ECX | 79 | 50 | 199 |
 
 ## Siguientes objetivos
 

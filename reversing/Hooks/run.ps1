@@ -62,7 +62,16 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/rage/suite/src/rmptfx/ptxSpriteRulePropList.cpp',
     'source/rage/suite/src/rmptfx/ptxModelRulePropList.cpp',
     'source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp',
-    'source/rage/suite/src/fragment/fragTuneStruct.cpp')
+    'source/rage/suite/src/fragment/fragTuneStruct.cpp',
+    'source/hooks/ReplacementDepsBatch6.cpp',
+    'source/hooks/ReplacementDetoursBatch6.cpp',
+    'source/rage/base/src/shaderMaterial/rageShaderMaterial.cpp',
+    'source/rage/base/src/parser/parStreamOutXml.cpp',
+    'source/game/control/replay/CReplayButton.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainShape.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainVortex.cpp',
+    'source/rage/suite/src/rmptfx/ptxDomainSphere.cpp',
+    'source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -97,6 +106,7 @@ $banks = [ordered]@{
     animation = 'EB6D84:D52950'; skydome = 'DC4D64:D52950'
     userdata = '18A8794:670C10'; eventgroup = 'D90084:D90080'; ptxdomain = 'E93650:18A8484'; ptxchildren = '18A8574:18A8578'
     pedintelligence = 'E9F3C8:D52950'; fragtune = 'EB78F8:D52950'
+    shadermaterial = 'EBB514:EBB524'; parstream = 'EB9ED8:EB9EA4'; replaybutton = 'DBBDEC:DBAE0C'; ptxshapes = '18A848C:18A8490'; blendshapes = 'EB94EC:EB951C'
 }
 $used = @{}
 $failed = @()

@@ -25,8 +25,13 @@
 | [`rage::ptxSpriteRulePropList`, `ptxModelRulePropList`](ptxRulePropListChildren/README.md) | 12 | 8 | |
 | [`CPedIntelligenceNY`](CPedIntelligenceNY/README.md) | 10 | 3 | incluye 2 del padre `CPedIntelligence` |
 | [`rage::fragTuneStruct`](fragTuneStruct/README.md) | 4 | 0 | `0x00534410` compartida con `atSingleton<rage::fragTuneStruct>` |
+| [`rage::rageShaderMaterial`](rageShaderMaterial/README.md) | 4 | 1 | |
+| [`rage::parStreamOutXml`](parStreamOutXml/README.md) | 22 | 17 | incluye 1 del padre `rage::parStream` |
+| [`CReplayButton`](CReplayButton/README.md) | 8 | 0 | incluye el constructor del padre `CReplayWidget` |
+| [`rage::ptxDomainVortex`, `ptxDomainSphere`](ptxDomainChildren/README.md) | 8 | 4 | |
+| [`rage::crCreatureComponentBlendShapes`](crCreatureComponentBlendShapes/README.md) | 20 | 13 | incluye 1 del padre `crCreatureComponent`; `Slot10` sustituye a su registro de stub |
 
-Primera tanda: 23 direcciones; segunda: 47; tercera: 30; cuarta: 55. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`, `0x00534410`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
+Primera tanda: 23 direcciones; segunda: 47; tercera: 30; cuarta: 55; quinta: 62. Ninguna de NaturalMotion ni de otra librería de terceros (todas cuentan como motor/juego). Los cuerpos compartidos (`0x005129D0`, `0x0050B8C0`, `0x00534410`) se registran una vez. En `ReIV.asi`, todos los hooks en `off`; **nada probado en el juego**.
 
 Cada banco: `pwsh reversing/Classes/<clase>/run.ps1`. A través de los hooks: `pwsh reversing/Hooks/run.ps1`.
 

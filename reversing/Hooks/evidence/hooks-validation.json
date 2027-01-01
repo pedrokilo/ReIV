@@ -1,8 +1,8 @@
 {
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
-    "sites=353 installable=296 shadow=74 blocked=57",
-    "PASS checks=76122 hooked_calls=296000 failures=0"
+    "sites=415 installable=323 shadow=79 blocked=92",
+    "PASS checks=101151 hooked_calls=316000 failures=0"
   ],
   "banks": {
     "virtual": {
@@ -196,6 +196,26 @@
     "fragtune": {
       "summary": "PASS hooked",
       "exit": 0
+    },
+    "shadermaterial": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "parstream": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "replaybutton": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "ptxshapes": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "blendshapes": {
+      "summary": "PASS hooked",
+      "exit": 0
     }
   },
   "mutations": {
@@ -341,6 +361,26 @@
     },
     "fragtune": {
       "mutation": "EB78F8:D52950",
+      "detected": true
+    },
+    "shadermaterial": {
+      "mutation": "EBB514:EBB524",
+      "detected": true
+    },
+    "parstream": {
+      "mutation": "EB9ED8:EB9EA4",
+      "detected": true
+    },
+    "replaybutton": {
+      "mutation": "DBBDEC:DBAE0C",
+      "detected": true
+    },
+    "ptxshapes": {
+      "mutation": "18A848C:18A8490",
+      "detected": true
+    },
+    "blendshapes": {
+      "mutation": "EB94EC:EB951C",
       "detected": true
     }
   },
@@ -539,10 +579,25 @@
     "CPostFX.Construct",
     "CPostFX.Destruct",
     "CPostFX.ScalarDeletingDestructor",
+    "crCreatureComponentBlendShapes.Clone",
+    "crCreatureComponentBlendShapes.Create",
+    "crCreatureComponentBlendShapes.PlacementConstruct",
+    "crCreatureComponentBlendShapes.Release",
+    "crCreatureComponentBlendShapes.ScalarDeletingDestructor",
+    "crCreatureComponentBlendShapes.Slot10",
+    "crCreatureComponentBlendShapes.Slot8",
     "crCreatureComponentExtraDofs.Clone",
     "crCreatureComponentExtraDofs.Release",
     "crCreatureComponentExtraDofs.ScalarDeletingDestructor",
     "crCreatureComponentExtraDofs.Slot10",
+    "CReplayButton.Construct",
+    "CReplayButton.Destruct",
+    "CReplayButton.ScalarDeletingDestructor",
+    "CReplayButton.SetTexture",
+    "CReplayButton.Slot1",
+    "CReplayButton.Slot2",
+    "CReplayButton.UpdateField48",
+    "CReplayWidget.ConstructWidget",
     "crFrame.Construct",
     "crFrame.Destruct",
     "crFrame.ScalarDeletingDestructor",
@@ -602,12 +657,21 @@
     "grmShaderPreset.Construct",
     "grmShaderPreset.DeletingDestructor",
     "grmShaderPreset.Destruct",
+    "parStream.ScalarDeletingDestructor",
+    "parStreamOutXml.Create",
+    "parStreamOutXml.EndElement",
+    "parStreamOutXml.WriteComment",
+    "parStreamOutXml.WriteData",
     "ptxDomain.Slot1",
     "ptxDomain.Slot2",
     "ptxDomain.Slot3",
     "ptxDomain.Slot4",
     "ptxDomain.Slot5",
     "ptxDomain.Slot6",
+    "ptxDomainSphere.Slot4",
+    "ptxDomainSphere.Slot6",
+    "ptxDomainVortex.Slot4",
+    "ptxDomainVortex.Slot6",
     "ptxModelRulePropList.Slot1",
     "ptxModelRulePropList.Slot2",
     "ptxRulePropList.ScalarDeletingDestructor",
@@ -618,6 +682,9 @@
     "ptxTimeLine.Destruct",
     "ptxTimeLine.GetGlobal18A857C",
     "ptxTimeLine.ScalarDeletingDestructor",
+    "rageShaderMaterial.DeletingDestructor",
+    "rageShaderMaterial.Destruct",
+    "rageShaderMaterial.Slot1",
     "rageShaderMaterialGroup.GetGlobal18A879C",
     "rageShaderMaterialTemplate.DeletingDestructor",
     "rageShaderMaterialTemplate.Destruct",
@@ -635,7 +702,7 @@
     "source/core/Hooks.cpp": "068bf3b682ac7483a2cfa9ad92b2f63da0e53cf29627edff610bb3749d03426b",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "e458c3efacd41df91564b086538a41b392eb37dc8ba66d075b94b49d5f3e4be1",
+    "source/hooks/ReplacementDetours.cpp": "52bbed2c2cbbe8f2d4f91fb7f6d7aedde08c7027d54bfd18739e9eead4ed88aa",
     "source/hooks/ReplacementDetoursPed.cpp": "890a4c338c375188b9afee12f977b7a0473960d7a900174189a6191b00366c07",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
@@ -691,6 +758,15 @@
     "source/rage/suite/src/rmptfx/ptxModelRulePropList.cpp": "3e6070e4f02f11c9b839c876e5923b6f43ea8e796823d33fe5206dd05dd8fbff",
     "source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp": "35889e59002e0e7ff35185d36932aa94f22859d25309a38c2a3bcc65937f2c94",
     "source/rage/suite/src/fragment/fragTuneStruct.cpp": "54c758b5538310f526f890aad1b2da75e8ddfd8980d4a40e11413118b9a72830",
+    "source/hooks/ReplacementDepsBatch6.cpp": "ca70b5fdf8d7ef3ec49b5ec4da5d79fc5a30d2fbe0112548767ca2dc7d7e4ca3",
+    "source/hooks/ReplacementDetoursBatch6.cpp": "c8b20730160fe6109b26877b60f8acbaebd96e762c3d0841927778fa51625391",
+    "source/rage/base/src/shaderMaterial/rageShaderMaterial.cpp": "0a3b57bcc9badb38c4e27d5b4ecb9effe3a1994a0bf449c4383585323764d137",
+    "source/rage/base/src/parser/parStreamOutXml.cpp": "d0d333d0a17a0a7c8110106bcbc4e76d6784e80977e46a5766a53a6aac93d88b",
+    "source/game/control/replay/CReplayButton.cpp": "ecd8ec413aa1cef5afd28b4f2d01c414191760b4adb1291ed5511ceacbcab71f",
+    "source/rage/suite/src/rmptfx/ptxDomainShape.cpp": "4e4ec3c945762ca6c6357ec248994443f01e88adac2d296d57eec47640891e58",
+    "source/rage/suite/src/rmptfx/ptxDomainVortex.cpp": "a434fa9b268c51171018a07eb2972cba7bbc360c0bf1a9ba3f465b95cbdaf098",
+    "source/rage/suite/src/rmptfx/ptxDomainSphere.cpp": "089fc1b0769141afe5c50d496a5fcb219b821f26ff06588578c9190332b0293c",
+    "source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp": "ac72b1a199e3a8027efaffe59567c42ed54e9c30706d340289141434aac20c60",
     "source/core/Hooks.h": "48f6e585e5e2279924f28543d5713dcc4d1b831e98e50668c581e3f57fe0a2d7",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
     "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44"

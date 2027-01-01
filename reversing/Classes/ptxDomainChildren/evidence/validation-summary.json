@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "results": {
+    "/Od /Oi": "8 funciones x 20000 semillas sin diferencias; mutaciones detectadas: 8/8",
+    "/O2": "8 funciones x 20000 semillas sin diferencias; mutaciones detectadas: 8/8"
+  },
+  "comparisons": "EAX completo (la matriz local como marca), traza de externos con argumentos (vectores y matrices locales por contenido) y 2 KB de memoria sintética; out[3] de 0x00559720 excluido",
+  "source_sha256": {
+    "source/rage/suite/src/rmptfx/ptxDomainShape.h": "d57d04a48c4173c2c7112aafb3dba02259aa134dde0820094d4c7e72c62b78ec",
+    "source/rage/suite/src/rmptfx/ptxDomainShape.cpp": "4e4ec3c945762ca6c6357ec248994443f01e88adac2d296d57eec47640891e58",
+    "source/rage/suite/src/rmptfx/ptxDomainVortex.h": "572d51968e43ab25f32515daa3d953800826a451ed9eddfae344096915a2b7db",
+    "source/rage/suite/src/rmptfx/ptxDomainVortex.cpp": "a434fa9b268c51171018a07eb2972cba7bbc360c0bf1a9ba3f465b95cbdaf098",
+    "source/rage/suite/src/rmptfx/ptxDomainSphere.h": "86acecf2f97f2f315e24e9acca009f9d7340a62fe4189cdfdbdc67de960a1882",
+    "source/rage/suite/src/rmptfx/ptxDomainSphere.cpp": "089fc1b0769141afe5c50d496a5fcb219b821f26ff06588578c9190332b0293c",
+    "reversing/Classes/ptxDomainChildren/check.cpp": "c7d295e000bd925461a5af196582a3ae1d7803f4eb538d36efddaeaf068a58f6"
+  }
+}

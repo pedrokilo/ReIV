@@ -1,14 +1,72 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::crCreatureComponentBlendShapes
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
-namespace reiv { namespace rage {
-class crCreatureComponentBlendShapes;
-} }
+namespace reiv { namespace rage { namespace crCreatureComponentBlendShapesTypes {
+// Local que Initialize entrega a 0x0044EF60: recorrido de la tabla de cubetas de map.
+struct BucketIterator { std::uint32_t bucket; void* node; void* map; };
+
+struct BlendShapesDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EB951C;    // rage::crCreatureComponentBlendShapes
+    std::uint32_t vtable00EB94EC;    // rage::crCreatureComponent
+    std::uint32_t descriptor01089FAC;
+    // Externas sin reconstruir con ABI enlazable desde C++ (thiscall / stdcall).
+    std::uint32_t (__fastcall* call0043B4C0)(void* self, void*, const void* address);
+    std::uint32_t (__fastcall* call0043B540)(void* self, void*, std::uint32_t value);
+    void (__stdcall* call00635C50)(std::uint32_t argument0, std::uint32_t argument1);
+    void (__stdcall* call00635B80)(std::uint32_t argument0, std::uint32_t argument1);
+    // Externas que reciben argumentos en registro (indicado): en el juego no se pueden enlazar
+    // solo con C++.
+    void (*call006461B0)(void* object, float value);                                   // ESI = object
+    void (*call00659830)(void* mesh);                                                  // EDI
+    void (*call006597B0)(void* mesh);                                                  // EDI
+    void (*call006597F0)(void* mesh);                                                  // EDI
+    void (*call00659880)(void* mesh);                                                  // EDI
+    void (*call0044EF60)(BucketIterator* iterator);                                    // EAX
+    void* (*call0058D7C0)(void* frame, std::uint16_t id, std::uint32_t type);          // EAX, CX
+    bool (*call0058D6C0)(void* frame, void* entry);                                    // EDI = frame
+    std::uint32_t (*call0058E020)(void* frame);                                        // EDX
+};
+
+// field_4 y field_8: de la clase base. field_C: entradas de 0x14 bytes (u16 en +0, cuatro float
+// desde +4); field_10 / field_12: u16 usadas / reservadas.
+class crCreatureComponentBlendShapes {
+public:
+    static void DefaultConstruct(void* self, const BlendShapesDependencies& deps);                 // 0x0059AB10
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const BlendShapesDependencies& deps); // 0x0059ABC0
+    static void* Construct(void* self, std::uint32_t argument0, std::uint32_t argument1, void* source,
+                           const BlendShapesDependencies& deps);                                   // 0x0059AC20
+    static void* ResourceConstruct(void* self, void* resource, const BlendShapesDependencies& deps); // 0x0059ACF0
+    static void* Create(const BlendShapesDependencies& deps);                                      // 0x0059ADA0
+    static void* PlacementConstruct(void* resource, void* memory, const BlendShapesDependencies& deps); // 0x0059ADD0
+    static void* Clone(const void* self, const BlendShapesDependencies& deps);                     // 0x0059ADF0
+    static void* CopyConstruct(void* self, const void* source, const BlendShapesDependencies& deps); // 0x0059AE20
+    static std::uint32_t Slot10(const BlendShapesDependencies& deps);                              // 0x0059AEC0
+    // 0x0059AED0: sin retorno propio. Con la tabla vacia el EAX original es la direccion de un local.
+    static std::uint32_t Initialize(void* self, std::uint32_t argument, std::uint32_t field18, void* field14,
+                                    const BlendShapesDependencies& deps);
+    static std::uint32_t Release(void* self, const BlendShapesDependencies& deps);                 // 0x0059B030
+    static std::uint32_t Slot3(void* self, const BlendShapesDependencies& deps);                   // 0x0059B080
+    // 0x0059B3A0, B3F0, B440, B4D0: con field_10 == 0 la original no calcula EAX.
+    static std::uint32_t Slot4(void* self, void* frame, const BlendShapesDependencies& deps);      // 0x0059B3A0
+    static std::uint32_t Slot5(void* self, void* frame, const BlendShapesDependencies& deps);      // 0x0059B3F0
+    static std::uint32_t Slot6(void* self, void* frame, const BlendShapesDependencies& deps);      // 0x0059B440
+    static std::uint32_t Slot7(void* self, void* frame, const BlendShapesDependencies& deps);      // 0x0059B4D0
+    static std::uint32_t Slot8(void* self);                                                        // 0x0059B520
+    static void* AllocateEntries(std::uint32_t count, const BlendShapesDependencies& deps);        // 0x0059B550
+    static std::uint32_t CopyEntries(void* destination, const void* source,
+                                     const BlendShapesDependencies& deps);                         // 0x0059B5B0
+    // Constructor de recurso de la clase padre rage::crCreatureComponent.
+    static void* BaseResourceConstruct(void* self, const BlendShapesDependencies& deps);           // 0x0059B970
+};
+} } }
 
 namespace reiv { namespace memory_map { namespace type_b54ba1df180287b0 {
 inline constexpr char name[] = "rage::crCreatureComponentBlendShapes";
