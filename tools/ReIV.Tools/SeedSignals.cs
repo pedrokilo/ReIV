@@ -1,6 +1,7 @@
 // Senales independientes del flujo de this, combinadas y calibradas con clases ocultas: vecindad de
 // direcciones (unidad de compilacion), llamadores, llamados, datos globales y cadenas compartidos.
 // Cada combinacion de senales recibe el nivel que mide en datos que no la generan. Lo usa SeedAnalysis.
+// Los llamadores de clases hermanas (H) solo anaden altas, en pareja con otra senal.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -36,7 +37,7 @@ namespace ReIV.Tools
             static bool Related(string a, string b) { return IsA(a, b) || IsA(b, a); }
 
             /// <summary>Clase propuesta para cada objetivo a partir de las anclas (nunca del propio objetivo).</summary>
-            public Dictionary<long, Pred> Predict(Dictionary<long, string> anchors, Result typed, IEnumerable<long> targets)
+            public Dictionary<long, Pred> Predict(Dictionary<long, string> anchors, Result typed, IEnumerable<long> targets, bool extra = false)
             {
                 var known = anchors.Keys.Where(funcs.ContainsKey).OrderBy(v => v).ToArray();
                 var result = new Dictionary<long, Pred>();
@@ -80,6 +81,20 @@ namespace ReIV.Tools
                         HashSet<long> s; if (!data.TryGetValue(cl[0], out s)) data[cl[0]] = s = new HashSet<long>(); s.Add(d);
                     }
                     foreach (var d in data) votes.Add(Tuple.Create('D', d.Value.Count >= 2 ? "2" : "1", d.Key, d.Value.Min()));
+                    if (extra)
+                    {
+                        // H: llamadores de clases hermanas, base comun
+                        if (callers.TryGetValue(f, out l))
+                        {
+                            var w = l.Where(x => x != f && anchors.ContainsKey(x)).ToList();
+                            var cl = w.Select(x => anchors[x]).Distinct().ToList();
+                            if (cl.Count >= 2 && !cl.Any(x => cl.All(y => IsA(x, y))))
+                            {
+                                var top = Anc(cl[0]).Where(x => cl.All(y => IsA(y, x))).OrderByDescending(x => Anc(x).Count).FirstOrDefault();
+                                if (top != null) votes.Add(Tuple.Create('H', cl.Count >= 3 ? "2" : "1", top, w[0]));
+                            }
+                        }
+                    }
                     if (votes.Count == 0) continue;
                     // 5. disposicion: los campos que toca f ya los usan los metodos de la clase propuesta (solo corrobora)
                     var mine = funcs[f].Offsets.Where(o => o > 0).ToList();
@@ -95,7 +110,7 @@ namespace ReIV.Tools
                     string line = t0 == null || t0.Key.StartsWith("constructor") ? null : t0.Owner;
                     var ranked = votes.Select(v => v.Item3).Distinct().Where(c => Fits(f, c)).Select(c =>
                     {
-                        var own = votes.Where(v => v.Item3 == c).GroupBy(v => v.Item1).OrderBy(g => "VLCDO".IndexOf(g.Key)).ToList();
+                        var own = votes.Where(v => v.Item3 == c).GroupBy(v => v.Item1).OrderBy(g => "VLCDHO".IndexOf(g.Key)).ToList();
                         string key = string.Join("", own.Select(g => g.Key + g.Max(v => v.Item2)));
                         int score = own.Count * 10 + own.Sum(g => int.Parse(g.Max(v => v.Item2), CultureInfo.InvariantCulture));
                         if (line != null && line == c) { key += "F"; score += 12; }
@@ -149,54 +164,22 @@ namespace ReIV.Tools
             Func<HashSet<long>, Result> typed, Result typedAll, IEnumerable<long> pending)
         {
             var folds = Enumerable.Range(0, 5).Select(i => new HashSet<long>(truth.Keys.Where(v => (int)((v >> 4) * 2654435761L % 997 % 5) == i))).ToList();
-            var held = new List<Tuple<int, long, Pred>>(); var flowAlta = new Dictionary<long, Found>();
+            var held = new List<Tuple<int, long, Pred>>(); var wide = new List<Tuple<int, long, Pred>>(); var flowAlta = new Dictionary<long, Found>();
             for (int i = 0; i < 5; i++)
             {
                 var anchors = anchorsAll.Where(k => !folds[i].Contains(k.Key)).ToDictionary(k => k.Key, k => k.Value);
                 var flowResult = typed(folds[i]);
                 foreach (var p in signals.Predict(anchors, flowResult, folds[i])) held.Add(Tuple.Create(i, p.Key, p.Value));
+                foreach (var p in signals.Predict(anchors, flowResult, folds[i], true)) wide.Add(Tuple.Create(i, p.Key, p.Value));
                 if (i >= 3) foreach (var p in flowResult.Found) if (folds[i].Contains(p.Key) && p.Value.Conf == 3) flowAlta[p.Key] = p.Value;
             }
-            var all = new Dictionary<string, Tally>(); var nonVirtual = new Dictionary<string, Tally>();
-            foreach (var h in held.Where(h => h.Item1 < 3))
-            {
-                Count(all, h.Item3.Key, h.Item3.Owner, truth[h.Item2]);
-                if (!virtuals.Contains(h.Item2)) Count(nonVirtual, h.Item3.Key, h.Item3.Owner, truth[h.Item2]);
-            }
-            // una combinacion con pocos casos se juzga con su grupo: mismas senales, sin mirar la fuerza
-            var groupAll = new Dictionary<string, Tally>(); var groupNv = new Dictionary<string, Tally>();
-            foreach (var h in held.Where(h => h.Item1 < 3))
-            {
-                Count(groupAll, Group(h.Item3.Key), h.Item3.Owner, truth[h.Item2]);
-                if (!virtuals.Contains(h.Item2)) Count(groupNv, Group(h.Item3.Key), h.Item3.Owner, truth[h.Item2]);
-            }
-            // `O` solo corrobora: una combinacion con ella tambien vale si las demas senales bastan, con o sin `O`
-            var plainAll = new Dictionary<string, Tally>(); var plainNv = new Dictionary<string, Tally>();
-            foreach (var h in held.Where(h => h.Item1 < 3))
-            {
-                var plain = Group(h.Item3.Key).Replace("O", "");
-                Count(plainAll, plain, h.Item3.Owner, truth[h.Item2]);
-                if (!virtuals.Contains(h.Item2)) Count(plainNv, plain, h.Item3.Owner, truth[h.Item2]);
-            }
-            Func<Tally, Tally, bool> passes = (t, nv) => t != null && t.N >= 20 && t.Exact >= 0.90 * t.N && nv != null && nv.N >= 10 && nv.Exact >= 0.90 * nv.N;
-            var cache = new Dictionary<string, int>();
-            Func<string, int> level = key =>
-            {
-                int v; if (cache.TryGetValue(key, out v)) return v;
-                Tally t, nv; all.TryGetValue(key, out t); nonVirtual.TryGetValue(key, out nv);
-                if (t == null || t.N < 20 || nv == null || nv.N < 10) { groupAll.TryGetValue(Group(key), out t); groupNv.TryGetValue(Group(key), out nv); }
-                // alta exige dos senales independientes; una sola, por precisa que salga, queda como candidata
-                bool high = Group(key).Split('_')[0].Length >= 2 && !key.Contains("conflicto") && passes(t, nv);
-                var plain = Group(key).Replace("O", "");
-                if (!high && plain.Split('_')[0].Length >= 2 && !key.Contains("conflicto"))
-                {
-                    Tally pa, pn; plainAll.TryGetValue(plain, out pa); plainNv.TryGetValue(plain, out pn);
-                    high = passes(pa, pn);
-                }
-                all.TryGetValue(key, out t);
-                if (t == null || t.N < 8) groupAll.TryGetValue(Group(key), out t);
-                return cache[key] = high ? 3 : t != null && t.N >= 8 && t.Line >= 0.75 * t.N ? 2 : 1;
-            };
+            var calibrator = new Calibrator(held.Where(h => h.Item1 < 3).Select(h => Tuple.Create(h.Item2, h.Item3)),
+                wide.Where(h => h.Item1 < 3).Select(h => Tuple.Create(h.Item2, h.Item3)), truth, virtuals);
+            var all = calibrator.all; var nonVirtual = calibrator.nonVirtual; var groupAll = calibrator.groupAll; var groupNv = calibrator.groupNv;
+            Func<string, int> level = calibrator.Level;
+            // altas del grupo de medicion, por pliegue
+            var testBase = held.Where(h => h.Item1 >= 3).ToDictionary(h => h.Item2, h => h.Item3);
+            var testHigh = calibrator.High(testBase, wide.Where(h => h.Item1 >= 3).ToDictionary(h => h.Item2, h => h.Item3));
 
             var md = new StringBuilder();
             md.Append("## Senales combinadas\n\nVecindad de direcciones (`V`), llamadores (`L`), llamados (`C`), datos y cadenas compartidos (`D`), campos de this que la clase ya usa (`O`, solo corrobora) y coincidencia con el flujo de this (`F` misma clase, `f` derivada de ella). El numero es la fuerza de la senal. Verdad conocida: ranuras de vtable, constructores/destructores y reconstruidas (" + truth.Count + "). Cinco pliegues por funcion; se calibra en 0-2 y se mide en 3-4. Alta: dos senales como minimo, exacta >= 90 % en calibracion, tambien solo en no virtuales (20 y 10 casos como minimo), sin conflicto. Una combinacion con `O` tambien alcanza alta si la alcanzan las demas senales.\n\n");
@@ -206,16 +189,20 @@ namespace ReIV.Tools
             foreach (var part in new[] { Tuple.Create("todas (" + hidden + ")", false), Tuple.Create("no virtuales (" + hiddenNv + ")", true) })
             {
                 var test = held.Where(h => h.Item1 >= 3 && (!part.Item2 || !virtuals.Contains(h.Item2))).ToList();
+                var sibling = testHigh.Where(h => h.Value.Item2 && (!part.Item2 || !virtuals.Contains(h.Key))).ToList();
                 foreach (var l in new[] { 3, 2, 1 })
                 {
-                    var t = new Tally(); foreach (var h in test.Where(h => level(h.Item3.Key) == l)) t.Add(h.Item3.Owner, truth[h.Item2]);
+                    var t = new Tally(); foreach (var h in test.Where(h => level(h.Item3.Key) == l && (l == 3 || !testHigh.ContainsKey(h.Item2)))) t.Add(h.Item3.Owner, truth[h.Item2]);
                     md.Append("| " + part.Item1 + " | " + names[l] + " | " + t.N + " | " + t.PExact + " | " + t.PLine + " |\n");
                     Console.WriteLine("senales " + part.Item1 + " " + names[l] + " " + t.N + " " + t.PExact + " " + t.PLine);
                 }
+                var brothers = new Tally(); foreach (var h in sibling) brothers.Add(h.Value.Item1, truth[h.Key]);
+                md.Append("| " + part.Item1 + " | alta anadida por `H` | " + brothers.N + " | " + brothers.PExact + " | " + brothers.PLine + " |\n");
+                Console.WriteLine("hermanas " + part.Item1 + " " + brothers.N + " " + brothers.PExact);
                 var before = new Tally(); var union = new Tally();
                 var best = flowAlta.Where(p => !part.Item2 || !virtuals.Contains(p.Key)).Where(p => !p.Value.Key.StartsWith("constructor")).ToDictionary(p => p.Key, p => p.Value.Owner);
                 foreach (var p in best) before.Add(p.Value, truth[p.Key]);
-                foreach (var h in test.Where(h => level(h.Item3.Key) == 3)) best[h.Item2] = h.Item3.Owner;
+                foreach (var h in testHigh.Where(h => !part.Item2 || !virtuals.Contains(h.Key))) best[h.Key] = h.Value.Item1;
                 foreach (var p in best) union.Add(p.Value, truth[p.Key]);
                 md.Append("| " + part.Item1 + " | alta solo flujo, sin `constructor` | " + before.N + " | " + before.PExact + " | " + before.PLine + " |\n");
                 md.Append("| " + part.Item1 + " | alta flujo + senales | " + union.N + " | " + union.PExact + " | " + union.PLine + " |\n");
@@ -223,8 +210,9 @@ namespace ReIV.Tools
             }
             // prueba dura: se ocultan a la vez todas las no virtuales, quedan como anclas solo las de vtable
             var direct = new HashSet<long>(truth.Keys.Where(v => !virtuals.Contains(v)));
-            var hard = signals.Predict(anchorsAll.Where(k => !direct.Contains(k.Key)).ToDictionary(k => k.Key, k => k.Value), typed(direct), direct);
-            var hardTally = new Tally(); foreach (var p in hard.Where(p => level(p.Value.Key) == 3)) hardTally.Add(p.Value.Owner, truth[p.Key]);
+            var hardAnchors = anchorsAll.Where(k => !direct.Contains(k.Key)).ToDictionary(k => k.Key, k => k.Value); var hardFlow = typed(direct);
+            var hardTally = new Tally();
+            foreach (var p in calibrator.High(signals.Predict(hardAnchors, hardFlow, direct), signals.Predict(hardAnchors, hardFlow, direct, true))) hardTally.Add(p.Value.Item1, truth[p.Key]);
             md.Append("\nPrueba dura: ocultando a la vez las " + direct.Count + " no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen " + hardTally.N + " con exacta " + hardTally.PExact + " y linea " + hardTally.PLine + ".\n");
             Console.WriteLine("prueba dura alta " + hardTally.N + " " + hardTally.PExact + " " + hardTally.PLine);
             md.Append("\n| Combinacion | Calibracion | Exacta | No virtuales | Exacta | Medicion | Exacta | Nivel |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |\n");
@@ -244,7 +232,97 @@ namespace ReIV.Tools
             }
             var predictions = signals.Predict(anchorsAll, typedAll, pending);
             foreach (var p in predictions.Values) p.Conf = level(p.Key);
+            var widePending = signals.Predict(anchorsAll, typedAll, pending, true);
+            foreach (var h in calibrator.High(predictions, widePending).Where(h => h.Value.Item2))
+            {
+                var p = widePending[h.Key]; p.Conf = 3; p.Key = "hermanas:" + calibrator.PairFor(p.Key); predictions[h.Key] = p;
+            }
+            md.Append("\n`H` (llamadores de clases hermanas: se propone su base comun) solo anade altas: pareja `H` + otra senal de acuerdo, exacta >= 95 % en calibracion (20 casos, 10 no virtuales). Parejas que lo cumplen: " + calibrator.Passing() + ".\n\nProbadas y descartadas (1 de enero de 2027, elegidas sin mirar los pliegues 3-4 salvo la ultima): objeto compartido entre llamadas, llamados poco comunes compartidos, tablas estaticas de punteros a funciones y acuerdo con la derivada que da el flujo, porque no anadian altas por encima del umbral; segunda pasada con las altas nuevas como ancla: 5 de 5 correctas en validacion cruzada de los pliegues 0-2, pero 2 de 3 en los pliegues 3-4.\n");
             return new SignalRun { Predictions = predictions, Report = md.ToString() };
+        }
+
+        // Calibracion: niveles de las combinaciones y alta adicional por parejas de senales concordantes
+        sealed class Calibrator
+        {
+            public readonly Dictionary<string, Tally> all = new Dictionary<string, Tally>(), nonVirtual = new Dictionary<string, Tally>(), groupAll = new Dictionary<string, Tally>(),
+                groupNv = new Dictionary<string, Tally>(), plainAll = new Dictionary<string, Tally>(), plainNv = new Dictionary<string, Tally>(),
+                pairAll = new Dictionary<string, Tally>(), pairNv = new Dictionary<string, Tally>();
+            readonly Dictionary<string, int> cache = new Dictionary<string, int>();
+            const double PairExact = 0.95;
+
+            public Calibrator(IEnumerable<Tuple<long, Pred>> basic, IEnumerable<Tuple<long, Pred>> extended, Dictionary<long, string> truth, HashSet<long> virtuals)
+            {
+                foreach (var h in basic)
+                {
+                    var key = h.Item2.Key; var plain = Group(key).Replace("O", ""); bool nv = !virtuals.Contains(h.Item1);
+                    Count(all, key, h.Item2.Owner, truth[h.Item1]); Count(groupAll, Group(key), h.Item2.Owner, truth[h.Item1]); Count(plainAll, plain, h.Item2.Owner, truth[h.Item1]);
+                    if (!nv) continue;
+                    Count(nonVirtual, key, h.Item2.Owner, truth[h.Item1]); Count(groupNv, Group(key), h.Item2.Owner, truth[h.Item1]); Count(plainNv, plain, h.Item2.Owner, truth[h.Item1]);
+                }
+                foreach (var h in extended)
+                    foreach (var pair in Pairs(h.Item2.Key))
+                    {
+                        Count(pairAll, pair, h.Item2.Owner, truth[h.Item1]);
+                        if (!virtuals.Contains(h.Item1)) Count(pairNv, pair, h.Item2.Owner, truth[h.Item1]);
+                    }
+            }
+
+            // parejas de senales distintas (con y sin fuerza) en las que una es H
+            IEnumerable<string> Pairs(string key)
+            {
+                if (key.Contains("conflicto")) yield break;
+                int cut = key.IndexOf('_'); string body = cut < 0 ? key : key.Substring(0, cut), shape = cut < 0 ? "" : key.Substring(cut);
+                var tokens = new List<string>();
+                for (int i = 0; i < body.Length; i++) if (char.IsLetter(body[i])) tokens.Add(i + 1 < body.Length && char.IsDigit(body[i + 1]) ? body.Substring(i, 2) : body.Substring(i, 1));
+                tokens.RemoveAll(t => t[0] == 'O');
+                for (int i = 0; i < tokens.Count; i++)
+                    for (int j = i + 1; j < tokens.Count; j++)
+                    {
+                        if (tokens[i][0] != 'H' && tokens[j][0] != 'H') continue;
+                        foreach (var a in new[] { tokens[i], tokens[i].Substring(0, 1) }.Distinct())
+                            foreach (var b in new[] { tokens[j], tokens[j].Substring(0, 1) }.Distinct()) yield return a + "+" + b + shape;
+                    }
+            }
+
+            static bool Passes(Tally t, Tally nv, double min) { return t != null && t.N >= 20 && t.Exact >= min * t.N && nv != null && nv.N >= 10 && nv.Exact >= min * nv.N; }
+
+            public string Passing()
+            {
+                var l = pairAll.Keys.Where(k => { Tally nv; return pairNv.TryGetValue(k, out nv) && Passes(pairAll[k], nv, PairExact); }).OrderBy(k => k, StringComparer.Ordinal).ToList();
+                return l.Count == 0 ? "ninguna" : string.Join(", ", l.Select(k => "`" + k + "` (" + pairAll[k].N + ", " + pairAll[k].PExact + ")"));
+            }
+
+            public int Level(string key)
+            {
+                int v; if (cache.TryGetValue(key, out v)) return v;
+                Tally t, nv; all.TryGetValue(key, out t); nonVirtual.TryGetValue(key, out nv);
+                if (t == null || t.N < 20 || nv == null || nv.N < 10) { groupAll.TryGetValue(Group(key), out t); groupNv.TryGetValue(Group(key), out nv); }
+                // alta exige dos senales independientes; una sola, por precisa que salga, queda como candidata
+                bool high = Group(key).Split('_')[0].Length >= 2 && !key.Contains("conflicto") && Passes(t, nv, 0.90);
+                var plain = Group(key).Replace("O", "");
+                if (!high && plain.Split('_')[0].Length >= 2 && !key.Contains("conflicto"))
+                {
+                    Tally pa, pn; plainAll.TryGetValue(plain, out pa); plainNv.TryGetValue(plain, out pn);
+                    high = Passes(pa, pn, 0.90);
+                }
+                all.TryGetValue(key, out t);
+                if (t == null || t.N < 8) groupAll.TryGetValue(Group(key), out t);
+                return cache[key] = high ? 3 : t != null && t.N >= 8 && t.Line >= 0.75 * t.N ? 2 : 1;
+            }
+
+            public string PairFor(string key)
+            {
+                foreach (var pair in Pairs(key)) { Tally t, nv; pairAll.TryGetValue(pair, out t); pairNv.TryGetValue(pair, out nv); if (Passes(t, nv, PairExact)) return pair; }
+                return null;
+            }
+
+            /// <summary>Predicciones de nivel alta: (clase, true si solo la alcanzan las senales nuevas).</summary>
+            public Dictionary<long, Tuple<string, bool>> High(Dictionary<long, Pred> basic, Dictionary<long, Pred> extended)
+            {
+                var result = basic.Where(k => Level(k.Value.Key) == 3).ToDictionary(k => k.Key, k => Tuple.Create(k.Value.Owner, false));
+                foreach (var k in extended) if (!result.ContainsKey(k.Key) && PairFor(k.Value.Key) != null) result[k.Key] = Tuple.Create(k.Value.Owner, true);
+                return result;
+            }
         }
 
         static string Group(string key) { return new string(key.Where(c => !char.IsDigit(c)).ToArray()); }

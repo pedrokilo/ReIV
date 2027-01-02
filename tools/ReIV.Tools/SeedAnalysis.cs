@@ -664,13 +664,15 @@ namespace ReIV.Tools
             // verdad conocida: ranuras de vtable primaria (confianza alta en class_analysis)
             var truth = asg.Where(k => k.Value.Conf == 3 && k.Value.Evidence == "vtable" && funcs.ContainsKey(k.Key) && usable(k.Key)).ToDictionary(k => k.Key, k => k.Value.Owner);
 
-            Func<HashSet<long>, Dictionary<string, int>, Result> engine = (hidden, level) =>
+            Func<HashSet<long>, Dictionary<string, int>, Dictionary<long, string>, Result> engineWith = (hidden, level, extra) =>
             {
                 var anchors = new Dictionary<long, string>();
                 foreach (var k in asg) if (k.Value.Conf == 3 && k.Value.Evidence != "ctor_dtor" && funcs.ContainsKey(k.Key) && !hidden.Contains(k.Key)) anchors[k.Key] = k.Value.Owner;
                 foreach (var k in seeds) if (bases.ContainsKey(k.Value) && funcs.ContainsKey(k.Key) && !hidden.Contains(k.Key)) anchors[k.Key] = k.Value;
+                if (extra != null) foreach (var k in extra) if (!anchors.ContainsKey(k.Key)) anchors[k.Key] = k.Value;
                 return flow.Run(anchors, sizes, usable, level);
             };
+            Func<HashSet<long>, Dictionary<string, int>, Result> engine = (hidden, level) => engineWith(hidden, level, null);
 
             // calibracion en los pliegues 0-2 y medicion en 3-4 (no usados para calibrar)
             var folds = Enumerable.Range(0, 5).Select(i => new HashSet<long>(truth.Keys.Where(v => (int)((v >> 4) * 2654435761L % 997 % 5) == i))).ToList();
@@ -704,8 +706,11 @@ namespace ReIV.Tools
             foreach (var k in seeds) if (bases.ContainsKey(k.Value) && funcs.ContainsKey(k.Key)) known[k.Key] = k.Value;
             var truthSignals = known.Where(k => usable(k.Key) && (seeds.ContainsKey(k.Key) || (asg.ContainsKey(k.Key) && (asg[k.Key].Evidence == "vtable" || asg[k.Key].Evidence == "ctor_dtor")))).ToDictionary(k => k.Key, k => k.Value);
             var pending = funcs.Keys.Where(f => usable(f) && !slotOwners.ContainsKey(f) && !asg.ContainsKey(f) && !seeds.ContainsKey(f) && classOwners[f].Length == 0).OrderBy(v => v).ToList();
-            var combined = RunSignals(new Signals(funcs, flow, sizes), truthSignals, known, new HashSet<long>(slotOwners.Keys),
-                hidden => engine(hidden, levels), result, pending);
+            var signalSet = new Signals(funcs, flow, sizes);
+            // candidatas de class_analysis (media o baja): las senales tambien pueden confirmarlas
+            var candidates = asg.Keys.Where(f => asg[f].Conf < 3 && funcs.ContainsKey(f) && usable(f) && !slotOwners.ContainsKey(f) && !seeds.ContainsKey(f)).OrderBy(v => v).ToList();
+            var combined = RunSignals(signalSet, truthSignals, known, new HashSet<long>(slotOwners.Keys),
+                hidden => engine(hidden, levels), result, pending.Concat(candidates).OrderBy(v => v).ToList());
             var output = new List<IList<string>>(); var merged = new Dictionary<long, Asg>(asg);
             var added = new int[4]; var promoted = new int[4]; int contradictions = 0;
             var names = new[] { "", "baja", "media", "alta" };
@@ -722,10 +727,22 @@ namespace ReIV.Tools
                 output.Add(new[] { H(kv.Key), kind, owner, names[conf], old == null ? "" : old.Owner + ":" + "?BMA"[old.Conf], funcs[kv.Key].Bytes.ToString(), RegNames(funcs[kv.Key].Live), p.Key, p.Evidence });
             }
             // las senales solo completan lo que el flujo dejo sin alta
-            int signalHigh = 0, signalOther = 0;
+            int signalHigh = 0, signalOther = 0, signalPromoted = 0, signalAgree = 0;
             foreach (var kv in combined.Predictions.OrderBy(k => k.Key))
             {
                 var p = kv.Value; int row = output.FindIndex(o => o[0] == H(kv.Key));
+                Asg prior; asg.TryGetValue(kv.Key, out prior);
+                if (prior != null)
+                {
+                    // candidata previa: solo interesa el alta; una clase de otra linea se anota y no se aplica
+                    if (p.Conf < 3 || (row >= 0 && output[row][3] == "alta")) continue;
+                    bool same = IsA(prior.Owner, p.Owner) || IsA(p.Owner, prior.Owner);
+                    if (row >= 0) { if (output[row][1] == "promovido") promoted[Array.IndexOf(names, output[row][3])]--; else contradictions--; output.RemoveAt(row); }
+                    if (same) { promoted[3]++; signalPromoted++; if (prior.Owner == p.Owner) signalAgree++; merged[kv.Key] = new Asg { Owner = p.Owner, Conf = 3, Evidence = "senales" }; }
+                    else contradictions++;
+                    output.Add(new[] { H(kv.Key), same ? "promovido" : "contradice", p.Owner, "alta", prior.Owner + ":" + "?BMA"[prior.Conf], funcs[kv.Key].Bytes.ToString(), RegNames(funcs[kv.Key].Live), "senales:" + p.Key, p.Evidence });
+                    continue;
+                }
                 if (row >= 0 && (output[row][3] == "alta" || p.Conf <= Array.IndexOf(names, output[row][3]))) continue;
                 if (row >= 0) { added[Array.IndexOf(names, output[row][3])]--; output.RemoveAt(row); }
                 if (p.Conf == 3) { signalHigh++; merged[kv.Key] = new Asg { Owner = p.Owner, Conf = 3, Evidence = "senales" }; } else signalOther++;
@@ -739,7 +756,7 @@ namespace ReIV.Tools
             Func<HashSet<string>, int> untouched = set => set.Count(c => !seeds.Values.Contains(c));
             var classLine = "Clases con funciones confirmadas por reconstruir: " + openNow.Count + " (" + untouched(openNow) + " sin ninguna reconstruida); solo con `class_analysis.csv`: " + openBase.Count + " (" + untouched(openBase) + ").";
             Console.WriteLine(classLine);
-            Console.WriteLine("senales alta " + signalHigh + " otras " + signalOther);
+            Console.WriteLine("senales alta " + signalHigh + " otras " + signalOther + "; candidatas promovidas " + signalPromoted + " misma clase " + signalAgree);
             var confirmed = probable.Where(p => funcs.Values.Any(f => seeds.ContainsKey(f.Va) && f.Direct.Contains(p))).ToList();
             foreach (var p in confirmed) output.Add(new[] { H(p), "entrada_confirmada", "", "alta", "probable", funcs.ContainsKey(p) ? funcs[p].Bytes.ToString() : "", "", "llamada", "llamada directa desde funcion reconstruida" });
             Csv.Write(Path.Combine(map, "seed_analysis.csv"), new[] { "va", "tipo", "clase", "confianza", "previo", "bytes", "registros_entrada", "regla", "evidencia" }, output);
@@ -804,7 +821,7 @@ namespace ReIV.Tools
             md.Append("| Regla | Casos | Exacta | Linea | Nivel |\n| --- | ---: | ---: | ---: | --- |\n");
             foreach (var k in stats.OrderByDescending(k => k.Value[0])) md.Append("| `" + k.Key + "` | " + k.Value[0] + " | " + pct(k.Value[2], k.Value[0]) + " | " + pct(k.Value[1], k.Value[0]) + " | " + names[levels[k.Key]] + " |\n");
             md.Append("\nReglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtable en `[EAX/ESI/EDI]`): media, revisada por muestreo. No se asignan nombres. Los registros de entrada son una sobreaproximacion.\n\n");
-            md.Append(combined.Report + "\n" + signalHigh + " funciones sin clase la reciben con confianza alta por senales; " + signalOther + " quedan como candidatas media o baja. " + classLine + "\n\n");
+            md.Append(combined.Report + "\n" + signalHigh + " funciones sin clase la reciben con confianza alta por senales; " + signalOther + " quedan como candidatas media o baja. " + signalPromoted + " candidatas de `class_analysis.csv` suben a alta por senales (" + signalAgree + " con la misma clase que ya tenian, el resto en la misma linea de herencia). " + classLine + "\n\n");
             md.Append("## Externas con registro llamadas por codigo reconstruido\n\n" + blockers.Count + " externas, llamadas por " + blockedSeeds + " funciones reconstruidas.\n\n");
             md.Append("| VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |\n| --- | --- | --- | ---: | ---: | ---: |\n");
             foreach (var f in blockers.Take(20))

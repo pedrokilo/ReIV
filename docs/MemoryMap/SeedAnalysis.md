@@ -8,8 +8,8 @@ Semillas: 553 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analy
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 50 | 3828 | 3944 |
-| Promovidas (a esta confianza) | 60 | 1100 | 0 |
+| Atribuidas por primera vez | 55 | 3826 | 3941 |
+| Promovidas (a esta confianza) | 69 | 1096 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
 
@@ -68,17 +68,19 @@ Vecindad de direcciones (`V`), llamadores (`L`), llamados (`C`), datos y cadenas
 | Medicion (pliegues 3-4) | Nivel | Deducidas | Exacta | Linea |
 | --- | --- | ---: | ---: | ---: |
 | todas (4395) | alta | 44 | 98 % | 100 % |
-| todas (4395) | media | 1209 | 65 % | 91 % |
-| todas (4395) | baja | 1526 | 39 % | 43 % |
+| todas (4395) | media | 1191 | 64 % | 91 % |
+| todas (4395) | baja | 1517 | 38 % | 43 % |
+| todas (4395) | alta anadida por `H` | 29 | 100 % | 100 % |
 | todas (4395) | alta solo flujo, sin `constructor` | 26 | 77 % | 100 % |
-| todas (4395) | alta flujo + senales | 70 | 90 % | 100 % |
+| todas (4395) | alta flujo + senales | 89 | 92 % | 100 % |
 | no virtuales (735) | alta | 44 | 98 % | 100 % |
-| no virtuales (735) | media | 144 | 38 % | 90 % |
-| no virtuales (735) | baja | 261 | 59 % | 64 % |
+| no virtuales (735) | media | 143 | 38 % | 90 % |
+| no virtuales (735) | baja | 253 | 57 % | 63 % |
+| no virtuales (735) | alta anadida por `H` | 11 | 100 % | 100 % |
 | no virtuales (735) | alta solo flujo, sin `constructor` | 1 | 0 % | 100 % |
-| no virtuales (735) | alta flujo + senales | 45 | 96 % | 100 % |
+| no virtuales (735) | alta flujo + senales | 56 | 96 % | 100 % |
 
-Prueba dura: ocultando a la vez las 1814 no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen 294 con exacta 99 % y linea 99 %.
+Prueba dura: ocultando a la vez las 1814 no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen 307 con exacta 99 % y linea 99 %.
 
 | Combinacion | Calibracion | Exacta | No virtuales | Exacta | Medicion | Exacta | Nivel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -146,7 +148,11 @@ Grupos (mismas senales sin mirar la fuerza), usados cuando la combinacion tiene 
 | `VD_sin_this` | 11 | 100 % | 0 | - |
 | `L_sin_this` | 8 | 63 % | 5 | 100 % |
 
-50 funciones sin clase la reciben con confianza alta por senales; 6002 quedan como candidatas media o baja. Clases con funciones confirmadas por reconstruir: 2152 (2140 sin ninguna reconstruida); solo con `class_analysis.csv`: 2150 (2139).
+`H` (llamadores de clases hermanas: se propone su base comun) solo anade altas: pareja `H` + otra senal de acuerdo, exacta >= 95 % en calibracion (20 casos, 10 no virtuales). Parejas que lo cumplen: `V+H` (36, 100 %), `V+H2` (26, 100 %).
+
+Probadas y descartadas (1 de enero de 2027, elegidas sin mirar los pliegues 3-4 salvo la ultima): objeto compartido entre llamadas, llamados poco comunes compartidos, tablas estaticas de punteros a funciones y acuerdo con la derivada que da el flujo, porque no anadian altas por encima del umbral; segunda pasada con las altas nuevas como ancla: 5 de 5 correctas en validacion cruzada de los pliegues 0-2, pero 2 de 3 en los pliegues 3-4.
+
+55 funciones sin clase la reciben con confianza alta por senales; 5997 quedan como candidatas media o baja. 9 candidatas de `class_analysis.csv` suben a alta por senales (9 con la misma clase que ya tenian, el resto en la misma linea de herencia). Clases con funciones confirmadas por reconstruir: 2152 (2140 sin ninguna reconstruida); solo con `class_analysis.csv`: 2150 (2139).
 
 ## Externas con registro llamadas por codigo reconstruido
 
