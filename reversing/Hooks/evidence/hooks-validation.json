@@ -2,8 +2,8 @@
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
     "registros comprobados en 85 sitios (850 comprobaciones)",
-    "sites=575 installable=570 shadow=85 blocked=5",
-    "PASS checks=187860 hooked_calls=340000 failures=0"
+    "sites=607 installable=602 shadow=85 blocked=5",
+    "PASS checks=207559 hooked_calls=340000 failures=0"
   ],
   "banks": {
     "virtual": {
@@ -289,543 +289,591 @@
     "animplayer": {
       "summary": "PASS hooked",
       "exit": 0
+    },
+    "randomizedsound": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "multitrack": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "timemanager": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "vertexbuffer": {
+      "summary": "PASS hooked",
+      "exit": 0
     }
   },
   "mutations": {
     "virtual": [
       {
-        "mutation": "1666884:1666880",
-        "detected": true
+        "detected": true,
+        "mutation": "1666884:1666880"
       }
     ],
     "residue": [
       {
-        "mutation": "D50398:D85E58",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:D85E58"
       }
     ],
     "final": [
       {
-        "mutation": "D694E4:D694F0",
-        "detected": true
+        "detected": true,
+        "mutation": "D694E4:D694F0"
       }
     ],
     "inherited": [
       {
-        "mutation": "9E6AF0:9E6B00",
-        "detected": true
+        "detected": true,
+        "mutation": "9E6AF0:9E6B00"
       }
     ],
     "destructor": [
       {
-        "mutation": "1548F88:18A82AC",
-        "detected": true
+        "detected": true,
+        "mutation": "1548F88:18A82AC"
       }
     ],
     "constructor": [
       {
-        "mutation": "447610:89E5A0",
-        "detected": true
+        "detected": true,
+        "mutation": "447610:89E5A0"
       }
     ],
     "modelreset": [
       {
-        "mutation": "8A92C0:8A07E0",
-        "detected": true
+        "detected": true,
+        "mutation": "8A92C0:8A07E0"
       }
     ],
     "accumulation": [
       {
-        "mutation": "D81948:D81950",
-        "detected": true
+        "detected": true,
+        "mutation": "D81948:D81950"
       }
     ],
     "statehelpers": [
       {
-        "mutation": "D50398:F1D9D8",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:F1D9D8"
       }
     ],
     "drawrect": [
       {
-        "mutation": "F1023C:EBE030",
-        "detected": true
+        "detected": true,
+        "mutation": "F1023C:EBE030"
       }
     ],
     "drawsprite": [
       {
-        "mutation": "852540:852570",
-        "detected": true
+        "detected": true,
+        "mutation": "852540:852570"
       }
     ],
     "methods": [
       {
-        "mutation": "11DDE74:DCEA38",
-        "detected": true
+        "detected": true,
+        "mutation": "11DDE74:DCEA38"
       }
     ],
     "routines": [
       {
-        "mutation": "D50398:EBE030",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:EBE030"
       }
     ],
     "batch1": [
       {
-        "mutation": "EB6C5C:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6C5C:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "61DE90:6709C0",
-        "detected": true
+        "detected": true,
+        "mutation": "61DE90:6709C0"
       }
     ],
     "cpostfx": [
       {
-        "mutation": "D50398:11E8F10",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:11E8F10"
       }
     ],
     "composerdata": [
       {
-        "mutation": "EB6B78:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6B78:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "combining": [
       {
-        "mutation": "EB6F88:EB6F70",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6F88:EB6F70"
       }
     ],
     "functor": [
       {
-        "mutation": "EB6BAC:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6BAC:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "frame": [
       {
-        "mutation": "EB94D4:D61B88",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94D4:D61B88"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "shader": [
       {
-        "mutation": "EB858C:18A847C",
-        "detected": true
+        "detected": true,
+        "mutation": "EB858C:18A847C"
       }
     ],
     "preset": [
       {
-        "mutation": "EBB2F4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB2F4:D52950"
       }
     ],
     "ruleprops": [
       {
-        "mutation": "55CE20:55CF00",
-        "detected": true
+        "detected": true,
+        "mutation": "55CE20:55CF00"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "55CCF0:5802A0",
-        "detected": true
+        "detected": true,
+        "mutation": "55CCF0:5802A0"
       }
     ],
     "extradofs": [
       {
-        "mutation": "EB94EC:EB9550",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94EC:EB9550"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "592200:5922D0",
-        "detected": true
+        "detected": true,
+        "mutation": "592200:5922D0"
       }
     ],
     "request": [
       {
-        "mutation": "EB6D64:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6D64:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "template": [
       {
-        "mutation": "EBB520:EBB524",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB520:EBB524"
       }
     ],
     "htmlnode": [
       {
-        "mutation": "E9EC78:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "E9EC78:D52950"
       }
     ],
     "addsubtract": [
       {
-        "mutation": "EB6EB4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6EB4:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "blend": [
       {
-        "mutation": "EB6EA4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6EA4:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "animation": [
       {
-        "mutation": "EB6D84:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6D84:D52950"
       },
       {
-        "mutation": "510D50:50F020",
-        "detected": true
+        "detected": true,
+        "mutation": "510D50:50F020"
       }
     ],
     "skydome": [
       {
-        "mutation": "DC4D64:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "DC4D64:D52950"
       },
       {
-        "mutation": "52E8B0:54A2E0",
-        "detected": true
+        "detected": true,
+        "mutation": "52E8B0:54A2E0"
       }
     ],
     "userdata": [
       {
-        "mutation": "18A8794:670C10",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8794:670C10"
       },
       {
-        "mutation": "6703C0:66F9E0",
-        "detected": true
+        "detected": true,
+        "mutation": "6703C0:66F9E0"
       }
     ],
     "eventgroup": [
       {
-        "mutation": "D90084:D90080",
-        "detected": true
+        "detected": true,
+        "mutation": "D90084:D90080"
       }
     ],
     "ptxdomain": [
       {
-        "mutation": "E93650:18A8484",
-        "detected": true
+        "detected": true,
+        "mutation": "E93650:18A8484"
       },
       {
-        "mutation": "5802A0:5803B0",
-        "detected": true
+        "detected": true,
+        "mutation": "5802A0:5803B0"
       }
     ],
     "ptxchildren": [
       {
-        "mutation": "18A8574:18A8578",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8574:18A8578"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "55DA20:56A8F0",
-        "detected": true
+        "detected": true,
+        "mutation": "55DA20:56A8F0"
       }
     ],
     "pedintelligence": [
       {
-        "mutation": "E9F3C8:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "E9F3C8:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "449B60:44A4D0",
-        "detected": true
+        "detected": true,
+        "mutation": "449B60:44A4D0"
       }
     ],
     "fragtune": [
       {
-        "mutation": "EB78F8:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB78F8:D52950"
       }
     ],
     "shadermaterial": [
       {
-        "mutation": "EBB514:EBB524",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB514:EBB524"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "parstream": [
       {
-        "mutation": "EB9ED8:EB9EA4",
-        "detected": true
+        "detected": true,
+        "mutation": "EB9ED8:EB9EA4"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5B8C50:5B95E0",
-        "detected": true
+        "detected": true,
+        "mutation": "5B8C50:5B95E0"
       }
     ],
     "replaybutton": [
       {
-        "mutation": "DBBDEC:DBAE0C",
-        "detected": true
+        "detected": true,
+        "mutation": "DBBDEC:DBAE0C"
       }
     ],
     "ptxshapes": [
       {
-        "mutation": "18A848C:18A8490",
-        "detected": true
+        "detected": true,
+        "mutation": "18A848C:18A8490"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "528550:424CA0",
-        "detected": true
+        "detected": true,
+        "mutation": "528550:424CA0"
       }
     ],
     "blendshapes": [
       {
-        "mutation": "EB94EC:EB951C",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94EC:EB951C"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "659830:6597B0",
-        "detected": true
+        "detected": true,
+        "mutation": "659830:6597B0"
       }
     ],
     "sleep": [
       {
-        "mutation": "FD2858:FD285C",
-        "detected": true
+        "detected": true,
+        "mutation": "FD2858:FD285C"
       },
       {
-        "mutation": "69AEA0:401240",
-        "detected": true
+        "detected": true,
+        "mutation": "69AEA0:401240"
       }
     ],
     "ropecontact": [
       {
-        "mutation": "EBCA64:EBBCE0",
-        "detected": true
+        "detected": true,
+        "mutation": "EBCA64:EBBCE0"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "streamoutrbf": [
       {
-        "mutation": "EBA3D8:EB9EA4",
-        "detected": true
+        "detected": true,
+        "mutation": "EBA3D8:EB9EA4"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5CF940:5CF9C0",
-        "detected": true
+        "detected": true,
+        "mutation": "5CF940:5CF9C0"
       }
     ],
     "streaminxml": [
       {
-        "mutation": "5B5080:5B5081",
-        "detected": true
+        "detected": true,
+        "mutation": "5B5080:5B5081"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5B6990:5B5080",
-        "detected": true
+        "detected": true,
+        "mutation": "5B6990:5B5080"
       }
     ],
     "scheduler": [
       {
-        "mutation": "18A860C:EBDECC",
-        "detected": true
+        "detected": true,
+        "mutation": "18A860C:EBDECC"
       },
       {
-        "mutation": "5C9930:18A860C",
-        "detected": true
+        "detected": true,
+        "mutation": "5C9930:18A860C"
       }
     ],
     "indexbuffer": [
       {
-        "mutation": "18A8730:18A8734",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8730:18A8734"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "64F0E0:64F120",
-        "detected": true
+        "detected": true,
+        "mutation": "64F0E0:64F120"
       },
       {
-        "mutation": "19AF3A8:D49250",
-        "detected": true
+        "detected": true,
+        "mutation": "19AF3A8:D49250"
       }
     ],
     "verletwater": [
       {
-        "mutation": "18A8454:DCE034",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8454:DCE034"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "54AEE0:54AF90",
-        "detected": true
+        "detected": true,
+        "mutation": "54AEE0:54AF90"
       }
     ],
     "enginememory": [
       {
-        "mutation": "D52950:D52954",
-        "detected": true
+        "detected": true,
+        "mutation": "D52950:D52954"
       }
     ],
     "enginepools": [
       {
-        "mutation": "1639550:163955C",
-        "detected": true
+        "detected": true,
+        "mutation": "1639550:163955C"
       }
     ],
     "enginecontainers": [
       {
-        "mutation": "1983330:198332C",
-        "detected": true
+        "detected": true,
+        "mutation": "1983330:198332C"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "4503C0:5C9D10",
-        "detected": true
+        "detected": true,
+        "mutation": "4503C0:5C9D10"
       }
     ],
     "engineresources": [
       {
-        "mutation": "E9EC6C:E9EC70",
-        "detected": true
+        "detected": true,
+        "mutation": "E9EC6C:E9EC70"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "enginestreams": [
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "wrappersound": [
       {
-        "mutation": "DDFF6C:DDFF70",
-        "detected": true
+        "detected": true,
+        "mutation": "DDFF6C:DDFF70"
       }
     ],
     "curvesound": [
       {
-        "mutation": "DDF3A4:DDF3A8",
-        "detected": true
+        "detected": true,
+        "mutation": "DDF3A4:DDF3A8"
       }
     ],
     "fragdrawable": [
       {
-        "mutation": "EB813C:EB8140",
-        "detected": true
+        "detected": true,
+        "mutation": "EB813C:EB8140"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "553350:553660",
-        "detected": true
+        "detected": true,
+        "mutation": "553350:553660"
       }
     ],
     "vehiclefactory": [
       {
-        "mutation": "E93650:E93F30",
-        "detected": true
+        "detected": true,
+        "mutation": "E93650:E93F30"
       }
     ],
     "animplayer": [
       {
-        "mutation": "D50398:EBDED4",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:EBDED4"
+      }
+    ],
+    "randomizedsound": [
+      {
+        "detected": true,
+        "mutation": "DDC814:DDC818"
+      }
+    ],
+    "multitrack": [
+      {
+        "detected": true,
+        "mutation": "DDF694:DDF698"
+      }
+    ],
+    "timemanager": [
+      {
+        "detected": true,
+        "mutation": "EBA01C:EBA020"
+      }
+    ],
+    "vertexbuffer": [
+      {
+        "detected": true,
+        "mutation": "EBB4F0:EBB2D0"
+      },
+      {
+        "detected": true,
+        "mutation": "regs"
+      },
+      {
+        "detected": true,
+        "mutation": "6237D0:625F60"
       }
     ]
   },
@@ -850,6 +898,16 @@
     "atStringMap.NewNode",
     "atStringMap.PrimeSize",
     "atStringMap.Rehash",
+    "audMultitrackSound.Constructor",
+    "audMultitrackSound.DeletingDestructor",
+    "audMultitrackSound.Destructor",
+    "audRandomizedSound.ChooseVariation",
+    "audRandomizedSound.Constructor",
+    "audRandomizedSound.DeletingDestructor",
+    "audRandomizedSound.Destructor",
+    "audRandomizedSound.Initialise",
+    "audRandomizedSound.Play",
+    "audRandomizedSound.Prepare",
     "audVariableCurveSound.Construct",
     "audVariableCurveSound.DeletingDestructor",
     "audVariableCurveSound.Slot7",
@@ -1221,6 +1279,24 @@
     "grcIndexBufferD3D.Restore",
     "grcIndexBufferD3D.Unlock",
     "grcIndexBufferD3D.Upload",
+    "grcVertexBufferD3D.Constructor",
+    "grcVertexBufferD3D.Create",
+    "grcVertexBufferD3D.CreateShadow",
+    "grcVertexBufferD3D.DeletingDestructor",
+    "grcVertexBufferD3D.Destructor",
+    "grcVertexBufferD3D.FreeShadow",
+    "grcVertexBufferD3D.Lock",
+    "grcVertexBufferD3D.LockNoWait",
+    "grcVertexBufferD3D.LockReadOnly",
+    "grcVertexBufferD3D.ParentDeletingDestructor",
+    "grcVertexBufferD3D.ParentDestructor",
+    "grcVertexBufferD3D.Release",
+    "grcVertexBufferD3D.ReleaseBuffer",
+    "grcVertexBufferD3D.ResourceConstructor",
+    "grcVertexBufferD3D.Restore",
+    "grcVertexBufferD3D.RestoreAll",
+    "grcVertexBufferD3D.Unlock",
+    "grcVertexBufferD3D.Upload",
     "grmShaderPreset.Construct",
     "grmShaderPreset.DeletingDestructor",
     "grmShaderPreset.Destruct",
@@ -1387,7 +1463,11 @@
     "rmPtfxShader.Slot1",
     "SkyDome.Construct",
     "SkyDome.Destruct",
-    "SkyDome.ScalarDeletingDestructor"
+    "SkyDome.ScalarDeletingDestructor",
+    "sysTimeManager.ConstructStaticInstance",
+    "sysTimeManager.Reset",
+    "sysTimeManager.ScalarDeletingDestructor",
+    "sysTimeManager.Update"
   ],
   "passed": true,
   "source_sha256": {
@@ -1395,7 +1475,7 @@
     "source/hooks/Bridge.cpp": "cc146dffdbf6578660d70b747252060a31b60396ec6f19a4d6ec67bc863d5775",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "009e4c5a80cd40022e6332e0b4a82245bff9d53f7b890a716fb7a8b23d76caba",
+    "source/hooks/ReplacementDetours.cpp": "2fc76672706a9c7318cf9c1c9fffa9158474883f864cf7ecee29715cfbbe422f",
     "source/hooks/ReplacementDetoursPed.cpp": "0ae0691e333fe0c8c48bd6869fe0f0fd981138177d00ef2e3b958b7a23e07748",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
@@ -1497,10 +1577,17 @@
     "source/rage/suite/src/fragment/fragDrawable.cpp": "179171c80947c73901964d24c6d9b823d82bd60438099554a62a19243be4a8c6",
     "source/game/Vehicles/CVehicleFactoryNY.cpp": "62b19b29bedcba0781ceb8e23fb88fde3a9176dd51f29039cc056efccc6bcc50",
     "source/game/animation/CAnimPlayer.cpp": "c1ef01056afcb14a04c780dbbb91d72699ec7460c3a0ddcf28624fcf3cc21a2d",
+    "source/hooks/ReplacementDepsBatch12.cpp": "bc19d2f25e8295871e70a22c870ab57df980f9bd8d8b5e31fdfef2ea19aa3b92",
+    "source/hooks/ReplacementDetoursBatch12.cpp": "b163bdf250ce44648719a4c4912509cb3b3c1b6ea281143bc73adcf73c7ad273",
+    "source/rage/base/src/audioengine/audRandomizedSound.cpp": "782e89bf7e947cc6a4c6873ab447faf612d90fb0637a0d57f09b7d8179ab6152",
+    "source/rage/base/src/audioengine/audMultitrackSound.cpp": "bceca8b517b6199b7c2216e6949b49c41ff7a5faf36f290ee42baafe32c38abc",
+    "source/rage/base/src/system/sysTimeManager.cpp": "cade72e4e84600513dccbe0bcae7b2950465c74a1e0fe1331337b7983927a32f",
+    "source/rage/base/src/grcore/grcVertexBufferD3D.cpp": "54dcef94be08e2e0a5ba5cb8a24c05a98114c81f2b316db5d37bc4b02731d7ef",
     "source/core/Hooks.h": "875bcddff5f1cf4cee465e3bbc2806f71028488bf44b15e78e937f0a58972c32",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
     "source/hooks/Bridge.h": "d659608e4eabf93bb79a5ec642b0d96bf51b8dbb2651cd9b89de63bea9e5d793",
     "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44",
-    "source/game/animation/CAnimPlayerX87.cpp": "a320a55d6ea3b3341bd921917c5317434aa47504b7930ed634d694addd05ef1d"
+    "source/game/animation/CAnimPlayerX87.cpp": "a320a55d6ea3b3341bd921917c5317434aa47504b7930ed634d694addd05ef1d",
+    "source/rage/base/src/system/sysTimeManagerX87.cpp": "cd91b51cb814d6d9dbb89cc331f69b91e5a9ebc6008143eb0967e8d0f7456f98"
   }
 }

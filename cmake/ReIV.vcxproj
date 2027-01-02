@@ -194,6 +194,13 @@
     <ClCompile Include="..\source\game\Vehicles\CVehicleFactoryNY.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\game\animation\CAnimPlayer.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\game\animation\CAnimPlayerX87.cpp"><Optimization>MaxSpeed</Optimization><EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsBatch12.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch12.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\audioengine\audRandomizedSound.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\audioengine\audMultitrackSound.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\system\sysTimeManager.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\grcore\grcVertexBufferD3D.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\system\sysTimeManagerX87.cpp"><Optimization>MaxSpeed</Optimization><EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet></ClCompile>
     <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

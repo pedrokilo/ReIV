@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 07:22 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 09:09 UTC por `tools/ReIV.Tools`
 
 ## Cuántas funciones hay que reconstruir
 
@@ -11,11 +11,11 @@
 | Medida | Cantidad |
 | --- | ---: |
 | Hay que reconstruir (total) | **40,999** |
-| Ya reconstruidas | 575 · 1.40% |
-| Pendientes | 40,424 |
-| Con clase asignada (del total) | 12,571 · 30.66% |
+| Ya reconstruidas | 607 · 1.48% |
+| Pendientes | 40,392 |
+| Con clase asignada (del total) | 12,584 · 30.69% |
 | De ellas, solo con asignación candidata de confianza baja | 793 |
-| Sin clase asignada | 28,428 |
+| Sin clase asignada | 28,415 |
 
 **No se reconstruye (4,610 de 45,609 entradas):** CRT 164 · generado por el compilador 3,169 · librerías de terceros 862 · no son una función (rechazadas) 415.
 
@@ -33,18 +33,18 @@ Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una
 | --- | --- | --- |
 | Clases completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/3,970 · 0.00% |
 | Clases parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 68/3,970 · 1.71% |
-| Funciones reconstruidas (sobre las que hay que reconstruir) | `░░░░░░░░░░░░░░░░░░░░` | 575/40,999 · 1.40% |
-| Entradas del catálogo de clases reconstruidas | `█░░░░░░░░░░░░░░░░░░░` | 638/16,543 · 3.86% |
-| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 638/638 · 100.00% |
-| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,543/16,543 · 100.00% |
+| Funciones reconstruidas (sobre las que hay que reconstruir) | `░░░░░░░░░░░░░░░░░░░░` | 607/40,999 · 1.48% |
+| Entradas del catálogo de clases reconstruidas | `█░░░░░░░░░░░░░░░░░░░` | 670/16,575 · 4.04% |
+| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 670/670 · 100.00% |
+| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,575/16,575 · 100.00% |
 
-Hay 16,543 entradas por propietario y RVA, correspondientes a 2,574 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
+Hay 16,575 entradas por propietario y RVA, correspondientes a 2,605 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
 
 ### Siguientes mediciones
 
 | Dimensión | Estado actual | Qué hay que hacer |
 | --- | --- | --- |
-| Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,719 sin procedencia identificada | Identificar más entradas sin procedencia; lo ya identificado que no se reconstruye se resta arriba. [Detalle](MemoryMap/FunctionClassification.md) |
+| Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,702 sin procedencia identificada | Identificar más entradas sin procedencia; lo ya identificado que no se reconstruye se resta arriba. [Detalle](MemoryMap/FunctionClassification.md) |
 | Dependencias de funciones originales eliminadas | 451 direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
 | Ensamblador en línea (objetivo: cero, todo en C++) | 1 archivos, 2 bloques `__asm` y 2 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
 | Inventario exhaustivo de métodos | 0 clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |
@@ -1525,6 +1525,38 @@ Los siguientes propietarios son espacios de nombres, no clases RTTI; por eso no 
 | `rage::fiStream::Flush` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 | `rage::fiStream::WriteAll` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 | `rage::atDelegate::Bind` | [source/rage/base/src/atl/atDelegate.cpp](../source/rage/base/src/atl/atDelegate.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `audRandomizedSound::Constructor` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::Destructor` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::Play` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::Prepare` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::ChooseVariation` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::DeletingDestructor` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound::Initialise` | [source/rage/base/src/audioengine/audRandomizedSound.cpp](../source/rage/base/src/audioengine/audRandomizedSound.cpp) | [validation-summary.json](../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audMultitrackSound::Constructor` | [source/rage/base/src/audioengine/audMultitrackSound.cpp](../source/rage/base/src/audioengine/audMultitrackSound.cpp) | [validation-summary.json](../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `audMultitrackSound::Destructor` | [source/rage/base/src/audioengine/audMultitrackSound.cpp](../source/rage/base/src/audioengine/audMultitrackSound.cpp) | [validation-summary.json](../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `audMultitrackSound::DeletingDestructor` | [source/rage/base/src/audioengine/audMultitrackSound.cpp](../source/rage/base/src/audioengine/audMultitrackSound.cpp) | [validation-summary.json](../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `sysTimeManager::ConstructStaticInstance` | [source/rage/base/src/system/sysTimeManager.cpp](../source/rage/base/src/system/sysTimeManager.cpp) | [validation-summary.json](../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager::ScalarDeletingDestructor` | [source/rage/base/src/system/sysTimeManager.cpp](../source/rage/base/src/system/sysTimeManager.cpp) | [validation-summary.json](../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager::Reset` | [source/rage/base/src/system/sysTimeManager.cpp](../source/rage/base/src/system/sysTimeManager.cpp) | [validation-summary.json](../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager::Update` | [source/rage/base/src/system/sysTimeManager.cpp](../source/rage/base/src/system/sysTimeManager.cpp) | [validation-summary.json](../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::RestoreAll` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Constructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::DeletingDestructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::ResourceConstructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Destructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::ReleaseBuffer` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Create` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::CreateShadow` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::FreeShadow` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Lock` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::LockReadOnly` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::LockNoWait` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Unlock` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Release` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Restore` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::Upload` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::ParentDeletingDestructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D::ParentDestructor` | [source/rage/base/src/grcore/grcVertexBufferD3D.cpp](../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | [validation-summary.json](../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
 
 <a id="metodo"></a>
 ## Cómo leer y actualizar

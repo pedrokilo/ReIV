@@ -7,7 +7,40 @@
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class audMultitrackSound;
+// Sonido que crea hasta 8 sonidos hijos a partir de sus metadatos. Objeto de 0xB8 bytes, vtable
+// 0x00DDF694. Sin símbolos: campos por desplazamiento y nombres de función descriptivos (ranura de vtable
+// o papel en el EXE). Campos usados aquí: +0x40 (byte, banco del pool), +0x48 (8 bytes, índice de cada
+// hijo en el pool; 0xFF = sin hijo), +0x70 (bits 0xC0000), +0x94 (puntero a los metadatos: byte 0 = número
+// de hijos; entradas de 8 bytes desde el byte 1: identificador y un segundo dword), +0x9C (segundo dword
+// de las 2 primeras entradas), +0xB0 (número de hijos), +0xB4 y +0xB5 (bytes de estado).
+struct audMultitrackSoundDependencies {
+    void* context;
+    std::uint32_t vtable00DDF694;
+    const std::uint32_t* slotSize0171903C;       // tamaño de un hueco del pool de sonidos
+    const std::uint32_t* pool01719060;           // dirección de los bancos; cada uno mide 0x6F40
+    void* factory01716F18;                       // this de 0x00CEF2F0
+    void* soundPool01718F78;                     // this de 0x00CFA900
+    // rage::audSound, sin reconstruir. Todas thiscall.
+    void (*audSoundConstructor00CE0B00)(void* context, void* self);
+    void (*audSoundDestructor00CE1160)(void* context, void* self);
+    bool (*audSoundInitialise00CE3560)(void* context, void* self, std::uint32_t first, std::uint32_t second,
+        std::uint32_t third);
+    void (*deleteChild00CEBE90)(void* context, void* self, std::uint32_t child);
+    void* (*createSound00CEF2F0)(void* context, void* factory, std::uint32_t metadata, void* parent,
+        std::uint32_t second, std::uint32_t third);
+    void (*freeSound00CFA900)(void* context, void* pool, void* sound, std::uint32_t bank);
+};
+class audMultitrackSound {
+public:
+    static void* Constructor(void* self, const audMultitrackSoundDependencies& deps);               // 0x00CFE890
+    static void Destructor(void* self, const audMultitrackSoundDependencies& deps);                 // 0x00CFE8D0
+    // Ranura 7 (thiscall, ret 0xC). third apunta a 24 bytes que se reponen antes de crear cada hijo.
+    static bool Initialise(void* self, std::uint32_t first, std::uint32_t second, void* third,
+        const audMultitrackSoundDependencies& deps);                                                // 0x00CFE940
+    // Ranura 5 (thiscall, ret 4).
+    static void* DeletingDestructor(void* self, std::uint32_t flags,
+        const audMultitrackSoundDependencies& deps);                                                // 0x00CFF030
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_be8cae99ada46557 {

@@ -41,8 +41,8 @@ Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` 
 `ProceduralTextureVerletWater`; y de la base del motor ([plan](MemoryMap/EngineBase.md)), `engineMemory`,
 `datBase`, `CPool`, `ReferenceList`, `cString`, `atStringBuffer`, `atStringMap`, `atHashTable`,
 `atStringArray`, `atNamedTable`, `datResourceMap`, `datResource`, `pgBase`, `datBitStream`, `fiStream` y
-`atDelegate`; y `audWrapperSound`, `audVariableCurveSound`, `fragDrawable`, `CVehicleFactoryNY` y
-`CAnimPlayer`.
+`atDelegate`; y `audWrapperSound`, `audVariableCurveSound`, `fragDrawable`, `CVehicleFactoryNY`,
+`CAnimPlayer`, `audRandomizedSound`, `audMultitrackSound`, `sysTimeManager` y `grcVertexBufferD3D`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -65,11 +65,11 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-575 direcciones registradas:
+607 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 570 |
+| Instalables en `replace` | 602 |
 | De ellos, admiten `shadow` | 85 |
 | No instalables | 5 |
 
@@ -130,7 +130,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   externo por registro desviado y, donde hay manejadores, con `EAX`/`ECX` y
   `ESI`/`EDI` intercambiados a la entrada.
 
-De los 570 instalables, 568 se ejecutan a través de su hook: 558 en los bancos
+De los 602 instalables, 600 se ejecutan a través de su hook: 590 en los bancos
 `hooked-*` y el resto en las pruebas de comportamiento de `check-engine`.
 `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la comprobación de
 estructura: los bancos entran por `DestroyDeleting` y `UpdateSlot73`, que llaman a
@@ -156,6 +156,14 @@ Con `audWrapperSound`, `audVariableCurveSound`, `fragDrawable`, `CVehicleFactory
 de los nuevos, 14: tres de `audWrapperSound`, dos de `fragDrawable`, los cinco de
 `CVehicleFactoryNY` y cuatro de `CAnimPlayer`. La pasada en `shadow` instala 84 sitios, llama 44 y
 no registra diferencias. Nada de esto se jugó.
+
+Con `audRandomizedSound`, `audMultitrackSound`, `sysTimeManager` y `grcVertexBufferD3D` (32 sitios, sin
+`shadow`) se instalan 601 en `replace` y reciben alguna llamada 300 en 90 s (las llamadas varían entre
+arranques). `audMultitrackSound.Initialise` no tiene hook: está pendiente de aprobación. Un arranque
+anterior, con ese hook y una pasada con `grcVertexBufferD3D.Constructor`, `DeletingDestructor`,
+`ResourceConstructor` y `Restore` en `off`, dejó que la original llamara a los manejadores de registro
+y ejercitó además `Destructor`, `Create` y `LockNoWait`. La pasada en `shadow` instala 84 sitios, llama
+44 y no registra diferencias. Nada de esto se jugó.
 
 ### Partida jugada (2027-01-01)
 

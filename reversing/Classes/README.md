@@ -48,6 +48,10 @@
 | [`rage::fragDrawable`](fragDrawable/README.md) | 4 | Un puente de entrada |
 | [`CVehicleFactoryNY`](CVehicleFactoryNY/README.md) | 5 | |
 | [`CAnimPlayer`](CAnimPlayer/README.md) | 6 | Dos virtuales x87 |
+| [`rage::audRandomizedSound`](audRandomizedSound/README.md) | 7 | |
+| [`rage::audMultitrackSound`](audMultitrackSound/README.md) | 3 | `Initialise` (`0x00CFE940`) sin registrar, pendiente de aprobación |
+| [`rage::sysTimeManager`](sysTimeManager/README.md) | 4 | Partes x87 |
+| [`rage::grcVertexBufferD3D`](grcVertexBufferD3D/README.md) | 18 | incluye 2 del padre; puentes de entrada y de externos |
 
 Con los puentes de registros (`docs/Hooks.md`) todas las sustituciones de estas clases son instalables.
 

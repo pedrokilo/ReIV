@@ -10,12 +10,12 @@
 
 | Medida | Funciones |
 | --- | ---: |
-| Desconocidas de partida | 30545 |
-| Asignadas a una clase | 3154 (10.3 %) |
-| - confianza alta | 1570 |
+| Desconocidas de partida | 30528 |
+| Asignadas a una clase | 3150 (10.3 %) |
+| - confianza alta | 1566 |
 | - confianza media | 258 |
 | - confianza baja | 1326 |
-| Siguen sin clase | 27391 |
+| Siguen sin clase | 27378 |
 | Compartidas entre jerarquias sin base comun (no asignadas) | 695 |
 | Con llamadores incompatibles o mayores que la clase (no asignadas) | 2 |
 
@@ -26,7 +26,7 @@ Total asignadas (incluidas las que ya tenian propietario): 12637 de 44766; clase
 | Evidencia | Alta | Media | Baja | De ellas desconocidas |
 | --- | ---: | ---: | ---: | ---: |
 | vtable | 9091 | 94 | 0 | 0 |
-| ctor_dtor | 1655 | 0 | 0 | 1555 |
+| ctor_dtor | 1655 | 0 | 0 | 1551 |
 | this_llamada | 0 | 259 | 1351 | 1582 |
 | registro_previo | 185 | 0 | 0 | 15 |
 | cadena | 0 | 0 | 2 | 2 |
@@ -48,25 +48,24 @@ Filtro: sin plantillas, 3-25 funciones propias, 150-2500 bytes, ninguna reconstr
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
 | 1 | CNetObjPlayer::CNetObjPlayerSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 232 | 0 | 0 | 5 / 0 | 41 | 0 | 4 |
 | 2 | CNetObjObject::CNetObjObjectSyncData | CNetworkObject::CNetObjSyncData | 9 / 0 | 9 | 286 | 0 | 0 | 20 / 0 | 41 | 0 | 4 |
-| 3 | rage::netVSocket |  | 3 / 0 | 3 | 215 | 0 | 8 | 4 / 0 | 0 | 1 | 3 |
+| 3 | rage::netVSocket |  | 3 / 0 | 3 | 215 | 0 | 8 | 4 / 0 | 0 | 1 | 2 |
 | 4 | rage::rlGamespy | rage::netVSocket | 2 / 1 | 3 | 268 | 0 | 10 | 5 / 0 | 215 | 0 | 0 |
-| 5 | rage::audRandomizedSound | rage::audSound | 2 / 2 | 4 | 469 | 0 | 4 | 5 / 0 | 795 | 0 | 17 |
-| 6 | rage::audMultitrackSound | rage::audSound | 2 / 2 | 4 | 560 | 0 | 2 | 15 / 0 | 795 | 0 | 17 |
-| 7 | rage::sysTimeManager |  | 3 / 0 | 3 | 568 | 8 | 3 | 20 / 0 | 0 | 0 | 3 |
+| 5 | rage::audRetriggeredOverlappedSound | rage::audSound | 2 / 2 | 4 | 589 | 0 | 4 | 23 / 0 | 795 | 0 | 15 |
+| 6 | rage::audSpeechSound | rage::audSound | 3 / 2 | 5 | 578 | 0 | 7 | 6 / 0 | 795 | 0 | 15 |
+| 7 | CNetworkArrayMgr |  | 3 / 1 | 4 | 757 | 0 | 17 | 10 / 0 | 0 | 1 | 2 |
 | 8 | CParseDummyPed | CParseDynamicEntity | 6 / 1 | 6 | 706 | 0 | 23 | 1 / 0 | 208 | 0 | 0 |
 | 9 | ART::Rockstar::NmRsCBUDynamicBalancer | ART::Rockstar::CBUTaskBase | 6 / 0 | 6 | 771 | 6 | 19 | 23 / 0 | 102 | 0 | 6 |
 | 10 | ART::Rockstar::NmRsCBUHighFall | ART::Rockstar::CBUTaskBase | 5 / 0 | 5 | 927 | 0 | 29 | 20 / 0 | 102 | 0 | 6 |
 | 11 | rage::crmtRequestAddN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
 | 12 | rage::crmtRequestBlendN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
 | 13 | rage::netBandwidthRecorder | rage::netPacketRecorder | 4 / 0 | 4 | 668 | 43 | 0 | 11 / 0 | 41 | 0 | 0 |
-| 14 | rage::grcVertexBufferD3D | rage::grcVertexBuffer | 8 / 0 | 8 | 1071 | 0 | 38 | 12 / 0 | 44 | 0 | 0 |
-| 15 | rage::grmShaderFactoryStandard | rage::grmShaderFactory | 7 / 0 | 7 | 1205 | 0 | 41 | 0 / 0 | 59 | 0 | 0 |
-| 16 | rage::audQTStreamReader | rage::CBaseStreamReader | 9 / 2 | 10 | 1350 | 3 | 36 | 12 / 0 | 31 | 0 | 1 |
-| 17 | rage::spdShaft | rage::spdApical | 5 / 0 | 5 | 1470 | 32 | 12 | 59 / 0 | 118 | 0 | 0 |
-| 18 | rage::CWMStreamReader | rage::CBaseStreamReader | 9 / 3 | 10 | 1651 | 5 | 45 | 11 / 0 | 31 | 0 | 1 |
-| 19 | CPedFactoryNY | CPedFactory | 7 / 1 | 7 | 1683 | 14 | 63 | 0 / 0 | 486 | 0 | 0 |
-| 20 | UIMontageOverview | UIFrame | 8 / 3 | 10 | 1019 | 1 | 51 | 6 / 0 | 7402 | 0 | 3 |
-| 21 | UIMontageGallery | UIFrame | 6 / 5 | 8 | 1678 | 0 | 54 | 22 / 0 | 7402 | 0 | 3 |
+| 14 | rage::grmShaderFactoryStandard | rage::grmShaderFactory | 7 / 0 | 7 | 1205 | 0 | 41 | 0 / 0 | 59 | 0 | 0 |
+| 15 | rage::audQTStreamReader | rage::CBaseStreamReader | 9 / 2 | 10 | 1350 | 3 | 36 | 12 / 0 | 31 | 0 | 1 |
+| 16 | rage::spdShaft | rage::spdApical | 5 / 0 | 5 | 1470 | 32 | 12 | 59 / 0 | 118 | 0 | 0 |
+| 17 | rage::CWMStreamReader | rage::CBaseStreamReader | 9 / 3 | 10 | 1651 | 5 | 45 | 11 / 0 | 31 | 0 | 1 |
+| 18 | CPedFactoryNY | CPedFactory | 7 / 1 | 7 | 1683 | 14 | 63 | 0 / 0 | 486 | 0 | 0 |
+| 19 | UIMontageOverview | UIFrame | 8 / 3 | 10 | 1019 | 1 | 51 | 6 / 0 | 7402 | 0 | 3 |
+| 20 | UIMontageGallery | UIFrame | 6 / 5 | 8 | 1678 | 0 | 54 | 22 / 0 | 7402 | 0 | 3 |
 
 ## 30 clases con mas funciones propias
 

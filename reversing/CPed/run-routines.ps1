@@ -115,12 +115,20 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/Re
     'source/rage/base/src/audioengine/audVariableCurveSound.cpp',
     'source/rage/suite/src/fragment/fragDrawable.cpp',
     'source/game/Vehicles/CVehicleFactoryNY.cpp',
-    'source/game/animation/CAnimPlayer.cpp')
+    'source/game/animation/CAnimPlayer.cpp',
+    'source/hooks/ReplacementDepsBatch12.cpp',
+    'source/hooks/ReplacementDetoursBatch12.cpp',
+    'source/rage/base/src/audioengine/audRandomizedSound.cpp',
+    'source/rage/base/src/audioengine/audMultitrackSound.cpp',
+    'source/rage/base/src/system/sysTimeManager.cpp',
+    'source/rage/base/src/grcore/grcVertexBufferD3D.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 # x87 sin SSE, como X87.cpp.
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/game/animation/CAnimPlayerX87.cpp "/Fo$out/obj/CAnimPlayerX87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'CAnimPlayerX87' }
+cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/rage/base/src/system/sysTimeManagerX87.cpp "/Fo$out/obj/sysTimeManagerX87.obj" | Out-Null
+if ($LASTEXITCODE) { throw 'sysTimeManagerX87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1
 if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compila' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source /I reversing/CPlayerPed /I reversing/CPed reversing/CPed/check-routines.cpp "/Fo$out/obj/check-routines.obj" 2>&1

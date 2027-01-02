@@ -2082,6 +2082,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00546960,nuevo,rage::ptxGpuRenderShader,baja,,93,ESI,senales:V1_sin_this,V:0x005469e0
 0x005469c0,nuevo,rage::ptxGpuRenderShader,baja,,27,ECX,senales:V1O1,V:0x005469e0 O:0x005469c0
 0x00546ab0,nuevo,rage::ptxGpuRenderShader,baja,,383,ESI/EDI,senales:V1_sin_this,V:0x005469e0
+0x005470f0,nuevo,rage::grcVertexBufferD3D,baja,,575,,senales:C1_sin_this,C:0x0064f5e0
 0x00547330,nuevo,CHeli,media,,510,,senales:D1_sin_this,D:0x00ebe1e4
 0x00548120,nuevo,rage::ptxSimpleEmitter,media,,291,EAX/ECX,constructor_reg,escribe vtable en [eax]
 0x00548a00,nuevo,rage::ProceduralTexture,baja,,143,,senales:V1_sin_this,V:0x00548af0
@@ -2277,8 +2278,8 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00574730,nuevo,rage::IntervalShadows,media,,241,ESI,constructor_reg,escribe vtable en [esi]
 0x00574830,nuevo,rage::IntervalShadows,baja,,229,EAX,objeto_nuevo_reg_1,0x00574ee0
 0x00574e80,nuevo,rage::crAnimChannelRawVector3,baja,,88,ECX,senales:L1,L:0x005a1da0
+0x00575310,nuevo,rage::grcVertexBufferD3D,baja,,615,EDI,senales:C1_sin_this,C:0x0064f5e0
 0x00575660,nuevo,rage::ProceduralTextureRenderTargetDef,baja,,12,ECX,senales:V1,V:0x00575730
-0x00575670,nuevo,rage::ProceduralTextureRenderTargetDef,baja,,70,ESI,senales:V1_sin_this,V:0x00575730
 0x005756c0,nuevo,rage::ProceduralTextureRenderTargetDef,baja,,106,,senales:V1_sin_this,V:0x00575730
 0x005758f0,nuevo,rage::ProceduralTextureShaderDef,media,,258,,senales:D1_sin_this,D:0x018a8510
 0x00575b30,nuevo,rage::ProceduralTextureRenderTargetDef,media,,130,EAX/ECX/ESI,constructor_reg,escribe vtable en [esi]
@@ -2589,7 +2590,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x005a8900,nuevo,rage::sysMemAllocator,baja,,57,,senales:V1_sin_this,V:0x005a8940
 0x005a8990,nuevo,rage::sysMemAllocator,baja,,30,,senales:V1_sin_this,V:0x005a8950
 0x005a89b0,nuevo,rage::sysMemAllocator,baja,,36,,senales:V1_sin_this,V:0x005a8950
-0x005a89e0,nuevo,rage::sysMemAllocator,baja,,61,,senales:V1_sin_this,V:0x005a8950
 0x005a8a20,nuevo,rage::sysMemAllocator,baja,,21,,senales:V1_sin_this,V:0x005a8950
 0x005a8a40,nuevo,rage::sysMemAllocator,baja,,25,,senales:V1_sin_this,V:0x005a8950
 0x005a8a80,nuevo,rage::CPostFX,media,,82,,senales:L1_sin_this,L:0x00882b70
@@ -2711,7 +2711,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x005bf540,nuevo,rage::parBuildTreeVisitor,media,,504,EDI,senales:L1_sin_this,L:0x005cdec0
 0x005bf740,nuevo,rage::parMemberVector,media,,93,ESI/EDI,senales:L1_sin_this,L:0x005d1b20
 0x005bf7a0,nuevo,rage::parMemberVector,media,,122,ESI/EDI,senales:L1_sin_this,L:0x005d1b20
-0x005c12d0,nuevo,rage::sysTimeManager,baja,,237,,senales:V1D1_conflicto_sin_this,V:0x005c13c0 D:0x010c0300
+0x005c1290,nuevo,rage::sysTimeManager,baja,,49,,senales:V1_sin_this,V:0x005c12d0
 0x005c1fb0,nuevo,rage::phBoundPolyhedron,media,,1789,ECX/EDI,senales:L1O1,L:0x006c2e60 O:0x005c1fb0
 0x005c2e70,nuevo,rage::phBoundPolyhedron,media,,834,EAX/EDX,senales:L1_sin_this,L:0x006c3c80
 0x005c32f0,nuevo,CTaskSimpleMoveGoToPoint,media,,200,,senales:L1_sin_this,L:0x00a13990
@@ -2831,7 +2831,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0061a760,nuevo,ART::Rockstar::NmRsCBUGrab,media,,914,EAX,senales:L1_sin_this,L:0x005ff8c0
 0x0061ab00,nuevo,ART::Rockstar::NmRsCBUGrab,media,,2217,,senales:L1_sin_this,L:0x005ff8c0
 0x0061bc20,nuevo,UIUpload,media,,38,,senales:L1_sin_this,L:0x0086de90
-0x0061cc60,nuevo,UIMontageMoviePlayer,media,,419,,senales:D1_sin_this,D:0x018a8607
 0x0061d120,nuevo,rage::grcRenderTarget,baja,,54,,senales:V1_sin_this,V:0x0061d1b0
 0x0061d160,nuevo,rage::grcRenderTarget,baja,,62,,senales:V1_sin_this,V:0x0061d1b0
 0x0061d320,nuevo,rage::grcTextureFactory,baja,,200,EDI,senales:V4_conflicto_sin_this,V:0x0061d2e0
@@ -2859,6 +2858,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00620420,nuevo,rage::grcTextureFactoryPC,media,,78,,senales:L2_sin_this,L:0x0062aad0
 0x00620470,nuevo,CClearRenderTargetDC,media,,82,,senales:L1_sin_this,L:0x007bea80
 0x00620810,nuevo,rage::grcTextureFactoryPC,media,,306,EDI,senales:D1_sin_this,D:0x018a8660
+0x00620e10,nuevo,rage::grcTextureFactoryPC,media,,2721,,senales:D2_sin_this,D:0x018a8660
 0x00621d10,nuevo,CLoaderDirect,baja,,960,,senales:L1D1_conflicto_sin_this,L:0x00c57830 D:0x018a8624
 0x00622b30,nuevo,CSetClipPlaneEnableDC,media,,43,,senales:L1_sin_this,L:0x007beb60
 0x00622b60,nuevo,CSetClipPlaneDC,media,,567,,senales:L1_sin_this,L:0x007beb00
@@ -2883,6 +2883,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00624e40,nuevo,RageDirect3DDevice9,media,,288,EAX,senales:L1_sin_this,L:0x0061ea50
 0x00624f60,nuevo,RageDirect3DDevice9,media,,288,EAX,senales:L1_sin_this,L:0x0061eab0
 0x00625580,nuevo,rage::ResourceData,baja,,845,EDI,objeto_local_reg_1_generica,0x00626c70
+0x00625f60,nuevo,rage::grcVertexBufferD3D,media,,1069,EAX,senales:L1_sin_this,L:0x0064f900
 0x006263e0,nuevo,rage::grcTexturePC,media,,66,EAX,senales:L2_sin_this,L:0x0062b9f0
 0x00626680,nuevo,rage::grcResourceCache,baja,,788,EDX/ESI,objeto_global_reg_3_generica,0x0062bc70 0x0062ce60 0x0064f120 0x0064f950
 0x00626bf0,nuevo,rage::grcResourceCache,baja,,122,ECX,objeto_global_3,0x00410900 0x004205b0 0x005ab410 0x00623fd0
@@ -2907,7 +2908,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0062b490,nuevo,rage::grcTexturePC,media,,141,EAX,senales:L1_sin_this,L:0x0062be70
 0x0062b690,nuevo,rage::grcTexturePC,baja,,162,ESI,this_reg_1,0x0062bfb0
 0x0062b740,nuevo,rage::grcTexturePC,baja,,172,ESI,this_reg_1_generica,0x0062bfb0
-0x0062b7f0,nuevo,rage::grcIndexBufferD3D,media,,509,,senales:D1_sin_this,D:0x018a8634
 0x0062c270,nuevo,rage::grcRenderTargetPC,media,,47,,senales:V2D2_sin_this,V:0x0062c200 D:0x018a869c
 0x0062c2a0,nuevo,rage::grcRenderTargetPC,media,,119,ESI,constructor_reg,escribe vtable en [esi]
 0x0062c470,nuevo,rage::grcRenderTargetPC,baja,,425,EAX,this_reg_1,0x0062c2a0
@@ -2987,11 +2987,12 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0063bfb0,nuevo,rage::grmGeometryQB,media,,529,,senales:L1_sin_this,L:0x0064bff0
 0x0063c2c0,nuevo,rage::grmModelFactory,baja,,162,,senales:V1L1_sin_this,V:0x0063c290 L:0x0063b6a0
 0x0063c370,nuevo,rage::grmModelFactory,baja,,126,,senales:V1_sin_this,V:0x0063c290
-0x0063c6b0,nuevo,rage::grcVertexBuffer,baja,,121,,senales:V1_sin_this,V:0x0063c740
+0x0063c6b0,nuevo,rage::grcVertexBufferD3D,baja,,121,,senales:V1_sin_this,V:0x0063c740
 0x0063c770,nuevo,rage::grcVertexBuffer,media,,240,ESI,constructor_reg,escribe vtable en [esi]
 0x0063c860,nuevo,rage::grcVertexBuffer,media,,146,EDI,constructor_reg,escribe vtable en [edi]
-0x0063c900,nuevo,rage::grcVertexBuffer,media,,67,ESI,constructor_reg,escribe vtable en [esi]
-0x0063c950,nuevo,rage::grmGeometryQB,media,,96,,senales:L1_sin_this,L:0x0064bcf0
+0x0063c950,nuevo,rage::grcVertexBufferD3D,baja,,96,,senales:V1C1_conflicto_sin_this,V:0x0063c900 C:0x0064f5e0
+0x0063c9b0,nuevo,rage::grcVertexBufferD3D,baja,,25,ECX,senales:V1,V:0x0063c900
+0x0063c9d0,nuevo,rage::grcVertexBufferD3D,baja,,276,EAX,senales:V1_sin_this,V:0x0063c900
 0x0063cdd0,nuevo,rage::grcVertexBufferEditor,baja,,182,ECX,objeto_local_1,0x00546cd0
 0x0063d010,nuevo,rage::grmGeometryQB,baja,,160,ECX,senales:L1,L:0x0064c0a0
 0x0063d0c0,nuevo,rage::grcVertexBufferEditor,baja,,301,ESI,objeto_local_reg_1_generica,0x00546cd0
@@ -3057,15 +3058,9 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0064f0e0,nuevo,rage::grcIndexBufferD3D,baja,,62,ESI,senales:V4L1_sin_this,V:0x0064f060 L:0x0064f060
 0x0064f120,nuevo,rage::grcIndexBufferD3D,baja,,113,EDI,this_reg_1,0x0064f210
 0x0064f1a0,nuevo,rage::grcIndexBufferD3D,media,,107,EAX,constructor_reg,escribe vtable en [eax]
-0x0064f5b0,nuevo,rage::grcVertexBufferD3D,baja,,33,,senales:V1_sin_this,V:0x0064f670
-0x0064f6a0,nuevo,rage::grcVertexBufferD3D,media,,177,EAX,constructor_reg,escribe vtable en [eax]
-0x0064f760,nuevo,rage::grcVertexBufferD3D,media,,204,EAX,constructor_reg,escribe vtable en [eax]
-0x0064f870,nuevo,rage::grcVertexBufferD3D,baja,,138,EAX,this_reg_2_generica,0x0064f6a0 0x0064fda0
-0x0064f900,nuevo,rage::grcVertexBufferD3D,media,,68,ESI,senales:V4_sin_this,V:0x0064f830
-0x0064f950,nuevo,rage::grcVertexBufferD3D,baja,,113,EDI,this_reg_1_generica,0x0064f760
-0x0064fdc0,nuevo,rage::grcVertexBufferD3D,baja,,94,EAX/EBX,this_reg_1_generica,0x0064fda0
-0x0064fe20,nuevo,rage::grcVertexBufferD3D,baja,,80,ESI/EDI,senales:V1_sin_this,V:0x0064fda0
-0x0064fe70,nuevo,rage::grcVertexBufferD3D,baja,,85,ESI,senales:V1_sin_this,V:0x0064fda0
+0x0064f580,nuevo,rage::grcVertexBufferD3D,baja,,33,,senales:V1D1_conflicto_sin_this,V:0x0064f5b0 D:0x01896c6c
+0x0064fe20,nuevo,rage::grcVertexBufferD3D,baja,,80,ESI/EDI,senales:V1_sin_this,V:0x0064fdc0
+0x0064fe70,nuevo,rage::grcVertexBufferD3D,baja,,85,ESI,senales:V1_sin_this,V:0x0064fdc0
 0x0064fed0,nuevo,rage::grmShaderPreset,baja,,71,ECX,senales:L1,L:0x006422f0
 0x0064ff20,nuevo,rage::grmShaderFx,media,,80,EAX/EDI,senales:L1_sin_this,L:0x00633c60
 0x0064ff70,nuevo,rage::grmShaderFx,media,,373,ESI/EDI,senales:L1_sin_this,L:0x00633c60
@@ -3326,13 +3321,12 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x006c25c0,promovido,rage::phBoundGeometry,media,rage::phBoundGeometry:B,760,ECX,this_1,0x006b92a0
 0x006c37a0,nuevo,rage::phBoundPolyhedron,media,,1223,EAX/EDX,senales:L1_sin_this,L:0x006c3c80
 0x006c6f90,nuevo,rage::phBoundPolyhedron,baja,,901,,senales:V1L1_sin_this,V:0x006c6ef0 L:0x006c6ef0
-0x006c7560,nuevo,rage::phBoundBox,media,,4109,EAX/EDX,senales:D1_sin_this,D:0x019a5ac0
 0x006c9c50,nuevo,rage::phRope,media,,251,EAX,senales:D1_sin_this,D:0x00dfd20c
 0x006c9d50,nuevo,rage::phBoundBox,media,,1529,EAX/ECX,senales:L1O1,L:0x006d9db0 O:0x006c9d50
 0x006cbf50,nuevo,rage::phBoundBox,media,,2311,EAX/ECX,senales:L1O1,L:0x006dfd60 O:0x006cbf50
 0x006cc860,nuevo,rage::phBoundBox,media,,783,EAX/EDX/EDI,senales:L1_sin_this,L:0x006dfd60
 0x006cddf0,nuevo,rage::phBoundGeometry,baja,,831,EAX,this_reg_1,0x006bcaf0
-0x006ce150,nuevo,rage::phBoundBox,media,,12099,,senales:D1_sin_this,D:0x019a5ac0
+0x006ce150,nuevo,rage::sysTimeManager,media,,12099,,senales:D1_sin_this,D:0x019a5ac4
 0x006d2880,nuevo,rage::phBoundPolyhedron,alta,,1363,EAX/ECX,senales:V1L1O2,V:0x006d2840 L:0x006d2de0 O:0x006d2880
 0x006d42b0,nuevo,rage::phBoundPolyhedron,baja,,1433,EAX/ESI,this_reg_1,0x006d2280
 0x006d4930,nuevo,rage::phBoundSphere,baja,,113,EAX/ESI,this_reg_1,0x006d4910
@@ -4324,6 +4318,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00847630,nuevo,CHud_RenderWindowDC,baja,,345,,senales:C1_sin_this,C:0x007c0c00
 0x00847790,nuevo,CHud_RenderBarDC,media,,477,,senales:L1_sin_this,L:0x007beee0
 0x00847970,nuevo,CHud_RenderBarDC,baja,,416,,senales:C1_sin_this,C:0x007c0b00
+0x00848a10,nuevo,rage::sysTimeManager,baja,,1530,,senales:D2_conflicto_sin_this,D:0x018a85d8
 0x00849120,nuevo,UIFileViewer,baja,,19,ECX,senales:V1_conflicto,V:0x00849140
 0x008491c0,nuevo,UIFileViewer,media,,201,ECX,senales:V4,V:0x008491b0
 0x00849290,nuevo,UIFileViewer,media,,309,,senales:V4_sin_this,V:0x008491b0
@@ -4623,7 +4618,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00897730,nuevo,fiStreamingDevice,baja,,303,,senales:D2_conflicto_sin_this,D:0x0121dfd8
 0x00897860,nuevo,fiStreamingDevice,media,,55,,senales:D1_sin_this,D:0x0121e070
 0x008978a0,nuevo,rage::fiCachedDevice,media,,20,,senales:D1_sin_this,D:0x0184a324
-0x008978e0,nuevo,CDrawRectDC,baja,,85,,senales:C1_sin_this,C:0x005fdcd0
+0x008978e0,nuevo,CPlayerPed,baja,,85,,senales:C1_sin_this,C:0x005fdcd0
 0x00897ce0,nuevo,CLoader,baja,,111,ECX,senales:V1,V:0x00897d60
 0x00897d80,nuevo,CLoader,baja,,57,,senales:V1_sin_this,V:0x00897d60
 0x008989a0,nuevo,rage::ptxSprite,baja,,679,,senales:C1_sin_this,C:0x00529730
@@ -5946,7 +5941,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x009ed930,nuevo,crmtManagerPriority,baja,,53,,senales:V1_sin_this,V:0x009ed8f0
 0x009eda70,nuevo,crExpressionProcessorPooledObject,media,,50,,senales:D1_sin_this,D:0x016397c4
 0x009edaf0,nuevo,CTaskSimpleRunNamedAnim,baja,,33,ECX,senales:L1,L:0x00a636f0
-0x009eddc0,nuevo,CCamFpsWeapon,baja,,126,ECX,senales:D1,D:0x016d826e
 0x009ee1b0,nuevo,rage::crmtFrameBufferFixed<50>,baja,,42,ECX,senales:V1,V:0x009ee270
 0x009ee1e0,nuevo,rage::crmtFrameBufferFixed<50>,baja,,40,ECX,senales:V1,V:0x009ee270
 0x009ee210,nuevo,rage::crmtFrameBufferFixed<50>,baja,,42,ECX,senales:V1,V:0x009ee270
@@ -8622,7 +8616,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00cdb690,nuevo,audFrontendAudioEntity,baja,,414,ECX,senales:D2,D:0x01718b04
 0x00cdbc10,nuevo,audFrontendAudioEntity,media,,112,,senales:L1_sin_this,L:0x007bb0e0
 0x00cdbc80,nuevo,audVehicleAudioEntity,media,,63,,senales:L1_sin_this,L:0x00aebb10
-0x00cdbcc0,nuevo,audWeatherAudioEntity,media,,73,,senales:L1_sin_this,L:0x00ae57d0
 0x00cdbd10,nuevo,CTaskSimpleStartCar,media,,86,,senales:L1_sin_this,L:0x00a9f300
 0x00cdbe90,nuevo,rage::audDelayEffectPc,media,,71,,senales:D1_sin_this,D:0x00f43398
 0x00cdbf00,nuevo,rage::audEffect,media,,18,,senales:L1_sin_this,L:0x00cf9540
@@ -8650,7 +8643,7 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00ce1020,nuevo,rage::audSound,media,,12,ECX,senales:V4,V:0x00ce1000
 0x00ce1030,nuevo,rage::audSound,media,,4,ECX,senales:V4,V:0x00ce1000
 0x00ce1040,nuevo,rage::audSound,media,,26,ECX,senales:V4,V:0x00ce1000
-0x00ce1060,nuevo,rage::audSound,alta,,26,ECX,senales:hermanas:V+H,V:0x00ce1000 H:0x00cfe5d0 O:0x00ce1060
+0x00ce1060,nuevo,rage::audSound,alta,,26,ECX,senales:hermanas:V+H2,V:0x00ce1000 H:0x00cf2ea0 O:0x00ce1060
 0x00ce1080,nuevo,rage::audSound,media,,4,ECX,senales:V4,V:0x00ce1000
 0x00ce1090,nuevo,rage::audSound,media,,90,ECX,senales:V4O1,V:0x00ce1000 O:0x00ce1090
 0x00ce10f0,nuevo,rage::audSound,media,,20,ECX,senales:V4O1,V:0x00ce1000 O:0x00ce10f0
@@ -8667,13 +8660,15 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00ce26d0,promovido,rage::audEnvironmentSound,media,rage::audEnvironmentSound:B,105,ECX,this_1,0x00ce27f0
 0x00ce27f0,promovido,rage::audEnvironmentSound,media,rage::audEnvironmentSound:B,16,ECX,this_1,0x00cf1200
 0x00ce2970,nuevo,rage::audSound,baja,,137,ECX,senales:V1O1,V:0x00ce2a50 O:0x00ce2970
-0x00ce2a00,nuevo,rage::audSound,baja,,78,ECX,senales:V1O1,V:0x00ce2a50 O:0x00ce2a00
+0x00ce2a00,nuevo,rage::audRandomizedSound,media,,78,ECX,this_1,0x00ce3480
 0x00ce2a80,nuevo,rage::audSound,baja,,52,,senales:V1_sin_this,V:0x00ce2a50
-0x00ce2ac0,nuevo,rage::audSound,alta,,150,ECX,senales:hermanas:V+H,V:0x00ce2a50 H:0x00cfe5d0 O:0x00ce2ac0
+0x00ce2ac0,nuevo,rage::audSound,alta,,150,ECX,senales:hermanas:V+H2,V:0x00ce2a50 H:0x00cf2ea0 O:0x00ce2ac0
 0x00ce2cb0,promovido,rage::audSound,media,rage::audSound:B,231,ECX,this_1,0x00ce3050
+0x00ce2f40,nuevo,rage::audRandomizedSound,media,,269,ECX,this_1,0x00ce3480
 0x00ce3050,promovido,rage::audSound,media,rage::audSound:B,229,ECX,this_1,0x00ce3560
+0x00ce3140,nuevo,rage::audRandomizedSound,baja,,396,ECX,senales:L1O2,L:0x00cf2f40 O:0x00ce3140
 0x00ce32d0,nuevo,audFrontendAudioEntity,baja,,219,ECX,senales:L1,L:0x007bb0e0
-0x00ce3480,nuevo,rage::audSound,media,,224,ECX,senales:V1O2,V:0x00ce3560 O:0x00ce3480
+0x00ce3480,nuevo,rage::audRandomizedSound,media,,224,ECX,this_1,0x00cf2ea0
 0x00ce4150,nuevo,rage::audDelayEffectPc,media,,176,,senales:D1_sin_this,D:0x00f43398
 0x00ce4270,nuevo,rage::audDelayEffectPc,media,,60,,senales:D1_sin_this,D:0x00f43398
 0x00ce51c0,nuevo,audGtaOcclusionGroupManager,baja,,7,ECX,senales:L1,L:0x00ac8e60
@@ -8770,11 +8765,8 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00cf2da0,nuevo,rage::audRandomizedSound,baja,,15,,senales:V1_sin_this,V:0x00cf2e00
 0x00cf2db0,nuevo,rage::audRandomizedSound,baja,,72,,senales:V1_sin_this,V:0x00cf2e00
 0x00cf2e20,nuevo,rage::audRandomizedSound,media,,32,,senales:V2_sin_this,V:0x00cf2e00
-0x00cf2ea0,nuevo,rage::audRandomizedSound,media,,148,ECX,senales:V4O1,V:0x00cf2e40 O:0x00cf2ea0
-0x00cf2f40,nuevo,rage::audRandomizedSound,media,,80,ECX,senales:V4O1,V:0x00cf2e40 O:0x00cf2f40
-0x00cf2f90,nuevo,rage::audRandomizedSound,baja,,249,,senales:V4L1_sin_this,V:0x00cf2e40 L:0x00cf30e0
-0x00cf3090,nuevo,rage::audRandomizedSound,media,,15,,senales:V4_sin_this,V:0x00cf2e40
-0x00cf30a0,nuevo,rage::audRandomizedSound,media,,15,,senales:V4_sin_this,V:0x00cf2e40
+0x00cf3090,nuevo,rage::audRandomizedSound,baja,,15,,senales:V4C1_sin_this,V:0x00cf2f90 C:0x00cf2f40
+0x00cf30a0,nuevo,rage::audRandomizedSound,baja,,15,,senales:V4C1_sin_this,V:0x00cf2f90 C:0x00cf2ea0
 0x00cf3230,nuevo,rage::audEnvelopeSound,baja,,14,,senales:V1_sin_this,V:0x00cf3240
 0x00cf32e0,nuevo,rage::audEnvelopeSound,media,,63,ECX,senales:V2O1,V:0x00cf3240 O:0x00cf32e0
 0x00cf3360,nuevo,rage::audEnvelopeSound,media,,205,ECX,senales:V1O2,V:0x00cf3320 O:0x00cf3360

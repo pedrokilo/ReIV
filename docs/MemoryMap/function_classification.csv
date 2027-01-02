@@ -10574,10 +10574,10 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x005c0b10,0x001c0b10,.text,codigo,876,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,terceros
 0x005c0e90,0x001c0e90,.text,codigo,1014,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_datos,static_entry_candidate,media,1,confirmada,,,,terceros
 0x005c1290,0x001c1290,.text,codigo,49,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x005c12d0,0x001c12d0,.text,codigo,237,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x005c13c0,0x001c13c0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::sysTimeManager,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::sysTimeManager,alta,,reconstruir
-0x005c13f0,0x001c13f0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::sysTimeManager,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::sysTimeManager,alta,,reconstruir
-0x005c1430,0x001c1430,.text,codigo,463,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::sysTimeManager,,DEFAULT,ghidra_candidate,,1,,rage::sysTimeManager,alta,,reconstruir
+0x005c12d0,0x001c12d0,.text,codigo,237,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,sysTimeManager,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
+0x005c13c0,0x001c13c0,.text,codigo,0,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::sysTimeManager;sysTimeManager,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::sysTimeManager,alta,,reconstruir
+0x005c13f0,0x001c13f0,.text,codigo,0,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::sysTimeManager;sysTimeManager,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::sysTimeManager,alta,,reconstruir
+0x005c1430,0x001c1430,.text,codigo,463,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::sysTimeManager;sysTimeManager,,DEFAULT,ghidra_candidate,,1,,rage::sysTimeManager,alta,,reconstruir
 0x005c1600,0x001c1600,.text,codigo,78,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x005c1650,0x001c1650,.text,codigo,118,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x005c16d0,0x001c16d0,.text,codigo,720,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -12278,10 +12278,10 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0063c4c0,0x0023c4c0,.text,codigo,200,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c590,0x0023c590,.text,codigo,273,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c6b0,0x0023c6b0,.text,codigo,121,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0063c740,0x0023c740,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBuffer,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBuffer,alta,,reconstruir
+0x0063c740,0x0023c740,.text,codigo,44,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBuffer,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBuffer,alta,,reconstruir
 0x0063c770,0x0023c770,.text,codigo,240,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c860,0x0023c860,.text,codigo,146,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0063c900,0x0023c900,.text,codigo,67,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0063c900,0x0023c900,.text,codigo,67,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c950,0x0023c950,.text,codigo,96,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c9b0,0x0023c9b0,.text,codigo,25,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0063c9d0,0x0023c9d0,.text,codigo,276,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -12566,22 +12566,22 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0064f4a0,0x0024f4a0,.text,codigo,91,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f500,0x0024f500,.text,codigo,126,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f580,0x0024f580,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x0064f5b0,0x0024f5b0,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x0064f5e0,0x0024f5e0,.text,codigo,133,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f670,0x0024f670,.text,codigo,46,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064f6a0,0x0024f6a0,.text,codigo,177,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f760,0x0024f760,.text,codigo,204,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f830,0x0024f830,.text,codigo,55,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064f870,0x0024f870,.text,codigo,138,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f900,0x0024f900,.text,codigo,68,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f950,0x0024f950,.text,codigo,113,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f9d0,0x0024f9d0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fac0,0x0024fac0,.text,codigo,174,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fb70,0x0024fb70,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fc00,0x0024fc00,.text,codigo,294,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fd30,0x0024fd30,.text,codigo,105,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fda0,0x0024fda0,.text,codigo,27,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
-0x0064fdc0,0x0024fdc0,.text,codigo,94,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f5b0,0x0024f5b0,.text,codigo,33,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
+0x0064f5e0,0x0024f5e0,.text,codigo,133,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f670,0x0024f670,.text,codigo,46,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064f6a0,0x0024f6a0,.text,codigo,177,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f760,0x0024f760,.text,codigo,204,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f830,0x0024f830,.text,codigo,55,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064f870,0x0024f870,.text,codigo,138,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f900,0x0024f900,.text,codigo,68,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f950,0x0024f950,.text,codigo,113,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f9d0,0x0024f9d0,.text,codigo,0,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fac0,0x0024fac0,.text,codigo,174,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fb70,0x0024fb70,.text,codigo,0,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fc00,0x0024fc00,.text,codigo,294,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fd30,0x0024fd30,.text,codigo,105,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fda0,0x0024fda0,.text,codigo,27,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D;rage::grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcVertexBufferD3D,alta,,reconstruir
+0x0064fdc0,0x0024fdc0,.text,codigo,94,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,grcVertexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064fe20,0x0024fe20,.text,codigo,80,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064fe70,0x0024fe70,.text,codigo,85,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064fed0,0x0024fed0,.text,codigo,71,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -41420,16 +41420,16 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00cf2b00,0x008f2b00,.text,codigo,666,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00cf2da0,0x008f2da0,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cf2db0,0x008f2db0,.text,codigo,72,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x00cf2e00,0x008f2e00,.text,codigo,18,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
+0x00cf2e00,0x008f2e00,.text,codigo,18,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
 0x00cf2e20,0x008f2e20,.text,codigo,32,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x00cf2e40,0x008f2e40,.text,codigo,81,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
-0x00cf2ea0,0x008f2ea0,.text,codigo,148,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x00cf2f40,0x008f2f40,.text,codigo,80,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x00cf2f90,0x008f2f90,.text,codigo,249,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x00cf2e40,0x008f2e40,.text,codigo,81,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
+0x00cf2ea0,0x008f2ea0,.text,codigo,148,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x00cf2f40,0x008f2f40,.text,codigo,80,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
+0x00cf2f90,0x008f2f90,.text,codigo,249,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00cf3090,0x008f3090,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cf30a0,0x008f30a0,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x00cf30b0,0x008f30b0,.text,codigo,41,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
-0x00cf30e0,0x008f30e0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audRandomizedSound,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::audRandomizedSound,alta,,reconstruir
+0x00cf30b0,0x008f30b0,.text,codigo,41,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound;rage::audRandomizedSound,,DEFAULT,ghidra_candidate,,1,,rage::audRandomizedSound,alta,,reconstruir
+0x00cf30e0,0x008f30e0,.text,codigo,0,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audRandomizedSound;rage::audRandomizedSound,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::audRandomizedSound,alta,,reconstruir
 0x00cf3230,0x008f3230,.text,codigo,14,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cf3240,0x008f3240,.text,codigo,147,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audEnvelopeSound,alta,,reconstruir
 0x00cf32e0,0x008f32e0,.text,codigo,63,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -41744,8 +41744,8 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00cfe840,0x008fe840,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cfe850,0x008fe850,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cfe860,0x008fe860,.text,codigo,41,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audSwitchSound,,DEFAULT,ghidra_candidate,,1,,rage::audSwitchSound,alta,,reconstruir
-0x00cfe890,0x008fe890,.text,codigo,51,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
-0x00cfe8d0,0x008fe8d0,.text,codigo,98,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
+0x00cfe890,0x008fe890,.text,codigo,51,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audMultitrackSound,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
+0x00cfe8d0,0x008fe8d0,.text,codigo,98,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audMultitrackSound,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
 0x00cfe940,0x008fe940,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audMultitrackSound,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::audMultitrackSound,alta,,reconstruir
 0x00cfeac0,0x008feac0,.text,codigo,290,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00cfebf0,0x008febf0,.text,codigo,201,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
@@ -41757,7 +41757,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00cfeff0,0x008feff0,.text,codigo,20,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cff010,0x008ff010,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x00cff020,0x008ff020,.text,codigo,15,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x00cff030,0x008ff030,.text,codigo,41,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audMultitrackSound,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
+0x00cff030,0x008ff030,.text,codigo,41,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,audMultitrackSound;rage::audMultitrackSound,,DEFAULT,ghidra_candidate,,1,,rage::audMultitrackSound,alta,,reconstruir
 0x00cff060,0x008ff060,.text,codigo,35,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audSimpleSound,alta,,reconstruir
 0x00cff090,0x008ff090,.text,codigo,81,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::audSimpleSound,alta,,reconstruir
 0x00cff0f0,0x008ff0f0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::audSimpleSound,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::audSimpleSound,alta,,reconstruir

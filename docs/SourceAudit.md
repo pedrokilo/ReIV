@@ -10,15 +10,15 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 
 | Medida | Cantidad |
 | --- | ---: |
-| Headers | 4,086 |
+| Headers | 4,087 |
 | — de tipos RTTI generados (identidad y tabla de direcciones, sin código) | 4,016 |
 | — escritos a mano con código | 5 |
-| — de solo datos o declaraciones (sin cuerpos de función) | 65 |
-| Archivos `.cpp` | 135 |
-| Headers con su `.cpp` | 108 |
-| Headers sin `.cpp` | 3,978 |
+| — de solo datos o declaraciones (sin cuerpos de función) | 66 |
+| Archivos `.cpp` | 142 |
+| Headers con su `.cpp` | 112 |
+| Headers sin `.cpp` | 3,975 |
 | — de ellos, con código que debería tener `.cpp` | 0 |
-| `.cpp` sin `.h` | 27 |
+| `.cpp` sin `.h` | 30 |
 | Archivos con ensamblador (`__asm` o `naked`) | 1 |
 | Bloques `__asm` | 2 |
 | Funciones `naked` | 2 |
@@ -55,9 +55,9 @@ Se revisan dos reglas, como en ReSA: **cada clase tiene su `.h` y su `.cpp`** (c
 | `game/templates` | 5 | 3 | 2 | 2 | 3 | 0 |
 | `game/vfx` | 12 | 12 | 0 | 0 | 12 | 0 |
 | `game/weapons` | 1 | 1 | 0 | 0 | 1 | 0 |
-| `hooks` | 46 | 0 | 46 | 24 | 22 | 0 |
+| `hooks` | 47 | 0 | 47 | 24 | 23 | 0 |
 | `rage` | 1 | 0 | 1 | 1 | 0 | 0 |
-| `rage/base` | 2539 | 2527 | 12 | 33 | 2506 | 0 |
+| `rage/base` | 2539 | 2527 | 12 | 37 | 2502 | 0 |
 | `rage/framework` | 4 | 4 | 0 | 0 | 4 | 0 |
 | `rage/script` | 1 | 1 | 0 | 0 | 1 | 0 |
 | `rage/suite` | 214 | 213 | 1 | 27 | 187 | 0 |
@@ -71,7 +71,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/core/DebugLog.h](../source/core/DebugLog.h) | 9 | 0 | sí | no |
 | [source/core/GameAbi.h](../source/core/GameAbi.h) | 29 | 0 | sí | no |
 | [source/core/Hooks.h](../source/core/Hooks.h) | 120 | 7 | sí | no |
-| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16550 | 0 | no | no |
+| [source/core/HooksCatalog.h](../source/core/HooksCatalog.h) | 16582 | 0 | no | no |
 | [source/core/OriginalCall.h](../source/core/OriginalCall.h) | 40 | 1 | sí | no |
 | [source/core/PendingHook.h](../source/core/PendingHook.h) | 20 | 0 | no | no |
 | [source/core/X87.h](../source/core/X87.h) | 31 | 0 | sí | no |
@@ -116,6 +116,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 | [source/hooks/ReplacementsBatch1.h](../source/hooks/ReplacementsBatch1.h) | 29 | 0 | no | no |
 | [source/hooks/ReplacementsBatch10.h](../source/hooks/ReplacementsBatch10.h) | 6 | 0 | no | no |
 | [source/hooks/ReplacementsBatch11.h](../source/hooks/ReplacementsBatch11.h) | 18 | 0 | no | no |
+| [source/hooks/ReplacementsBatch12.h](../source/hooks/ReplacementsBatch12.h) | 16 | 0 | no | no |
 | [source/hooks/ReplacementsBatch2.h](../source/hooks/ReplacementsBatch2.h) | 16 | 0 | no | no |
 | [source/hooks/ReplacementsBatch3.h](../source/hooks/ReplacementsBatch3.h) | 23 | 0 | no | no |
 | [source/hooks/ReplacementsBatch4.h](../source/hooks/ReplacementsBatch4.h) | 20 | 0 | no | no |
@@ -159,6 +160,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 - [source/hooks/ReplacementDeps.cpp](../source/hooks/ReplacementDeps.cpp)
 - [source/hooks/ReplacementDepsBatch1.cpp](../source/hooks/ReplacementDepsBatch1.cpp)
 - [source/hooks/ReplacementDepsBatch11.cpp](../source/hooks/ReplacementDepsBatch11.cpp)
+- [source/hooks/ReplacementDepsBatch12.cpp](../source/hooks/ReplacementDepsBatch12.cpp)
 - [source/hooks/ReplacementDepsBatch2.cpp](../source/hooks/ReplacementDepsBatch2.cpp)
 - [source/hooks/ReplacementDepsBatch3.cpp](../source/hooks/ReplacementDepsBatch3.cpp)
 - [source/hooks/ReplacementDepsBatch4.cpp](../source/hooks/ReplacementDepsBatch4.cpp)
@@ -172,6 +174,7 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 - [source/hooks/ReplacementDetoursBatch1.cpp](../source/hooks/ReplacementDetoursBatch1.cpp)
 - [source/hooks/ReplacementDetoursBatch10.cpp](../source/hooks/ReplacementDetoursBatch10.cpp)
 - [source/hooks/ReplacementDetoursBatch11.cpp](../source/hooks/ReplacementDetoursBatch11.cpp)
+- [source/hooks/ReplacementDetoursBatch12.cpp](../source/hooks/ReplacementDetoursBatch12.cpp)
 - [source/hooks/ReplacementDetoursBatch2.cpp](../source/hooks/ReplacementDetoursBatch2.cpp)
 - [source/hooks/ReplacementDetoursBatch3.cpp](../source/hooks/ReplacementDetoursBatch3.cpp)
 - [source/hooks/ReplacementDetoursBatch4.cpp](../source/hooks/ReplacementDetoursBatch4.cpp)
@@ -181,4 +184,5 @@ Los que tienen cuerpos de función dentro del header deben tener su `.cpp`, como
 - [source/hooks/ReplacementDetoursBatch8.cpp](../source/hooks/ReplacementDetoursBatch8.cpp)
 - [source/hooks/ReplacementDetoursBatch9.cpp](../source/hooks/ReplacementDetoursBatch9.cpp)
 - [source/hooks/ReplacementDetoursPed.cpp](../source/hooks/ReplacementDetoursPed.cpp)
+- [source/rage/base/src/system/sysTimeManagerX87.cpp](../source/rage/base/src/system/sysTimeManagerX87.cpp)
 

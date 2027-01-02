@@ -7,11 +7,11 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,543 |
+| Entradas del catálogo de hooks | 16,575 |
 | Tipos con entradas asociadas | 3,143 |
 | Tipos sin entradas asociadas | 873 |
 | Entradas asociadas por nombre exacto | 16,497 |
-| Entradas sin tipo RTTI asociado | 46 |
+| Entradas sin tipo RTTI asociado | 78 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
 
@@ -12086,7 +12086,7 @@ Header: [abrir archivo](../../source/game/Peds/CPlayerPed.h). Bases registradas:
 | `AddProtectedAndFlags` | `0x009C1D50` | `0x005C1D50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/PlayerPedProtectedValue/native-summary.json) |
 | `GetPlayerProtected` | `0x009C1CE0` | `0x005C1CE0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/PlayerPedProtectedValue/native-summary.json) |
 | `Construct` | `0x009C1910` | `0x005C1910` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/constructor-validation-summary.json) |
-| `UpdateIsolated` | `0x009C0B00` | `0x005C0B00` | `runtime_replacement_smoke` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/native-runtime-summary.json) |
+| `UpdateIsolated` | `0x009C0B00` | `0x005C0B00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/update-validation.json) |
 | `ResetModelState` | `0x009BF660` | `0x005BF660` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/model-reset-validation.json) |
 | `ResolveIfPlayerFlags` | `0x009BE5D0` | `0x005BE5D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/nonvirtual-validation-summary.json) |
 | `CallBlockIfPlayerFlags` | `0x009BEE70` | `0x005BEE70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Peds/CPlayerPed.h) · [Evidencia](../../reversing/CPlayerPed/evidence/nonvirtual-validation-summary.json) |
@@ -12193,7 +12193,7 @@ Alcance de las pruebas:
 - `AddProtectedAndFlags`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `GetPlayerProtected`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `Construct`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
-- `UpdateIsolated`: Natural Update calls redirected to compiled reconstructed caller with original external callees. No duplicate update comparison or complete class certification..
+- `UpdateIsolated`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `ResetModelState`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `ResolveIfPlayerFlags`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
 - `CallBlockIfPlayerFlags`: Complete own caller body compared with canonical instructions; external dependencies patched to deterministic fixtures. Not a native replacement or complete class/gameplay validation..
@@ -70781,6 +70781,38 @@ Se conservan aquí; no se atribuyen automáticamente a ninguna clase.
 | `rage::fiStream` | [Flush](../../source/rage/base/src/file/fiStream.cpp) | `0x005B52F0` / `0x001B52F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 | `rage::fiStream` | [WriteAll](../../source/rage/base/src/file/fiStream.cpp) | `0x005AC2D0` / `0x001AC2D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 | `rage::atDelegate` | [Bind](../../source/rage/base/src/atl/atDelegate.cpp) | `0x005AF9F0` / `0x001AF9F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `audRandomizedSound` | [Constructor](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF2E00` / `0x008F2E00` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [Destructor](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF2E40` / `0x008F2E40` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [Play](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF2EA0` / `0x008F2EA0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [Prepare](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF2F40` / `0x008F2F40` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [ChooseVariation](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF2F90` / `0x008F2F90` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [DeletingDestructor](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF30B0` / `0x008F30B0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audRandomizedSound` | [Initialise](../../source/rage/base/src/audioengine/audRandomizedSound.cpp) | `0x00CF30E0` / `0x008F30E0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audRandomizedSound/evidence/validation-summary.json) |
+| `audMultitrackSound` | [Constructor](../../source/rage/base/src/audioengine/audMultitrackSound.cpp) | `0x00CFE890` / `0x008FE890` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `audMultitrackSound` | [Destructor](../../source/rage/base/src/audioengine/audMultitrackSound.cpp) | `0x00CFE8D0` / `0x008FE8D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `audMultitrackSound` | [DeletingDestructor](../../source/rage/base/src/audioengine/audMultitrackSound.cpp) | `0x00CFF030` / `0x008FF030` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/audMultitrackSound/evidence/validation-summary.json) |
+| `sysTimeManager` | [ConstructStaticInstance](../../source/rage/base/src/system/sysTimeManager.cpp) | `0x005C12D0` / `0x001C12D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager` | [ScalarDeletingDestructor](../../source/rage/base/src/system/sysTimeManager.cpp) | `0x005C13C0` / `0x001C13C0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager` | [Reset](../../source/rage/base/src/system/sysTimeManager.cpp) | `0x005C13F0` / `0x001C13F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `sysTimeManager` | [Update](../../source/rage/base/src/system/sysTimeManager.cpp) | `0x005C1430` / `0x001C1430` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/sysTimeManager/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [RestoreAll](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F5B0` / `0x0024F5B0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Constructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F5E0` / `0x0024F5E0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [DeletingDestructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F670` / `0x0024F670` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [ResourceConstructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F6A0` / `0x0024F6A0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Destructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F760` / `0x0024F760` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [ReleaseBuffer](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F830` / `0x0024F830` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Create](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F870` / `0x0024F870` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [CreateShadow](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F900` / `0x0024F900` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [FreeShadow](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F950` / `0x0024F950` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Lock](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064F9D0` / `0x0024F9D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [LockReadOnly](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FAC0` / `0x0024FAC0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [LockNoWait](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FB70` / `0x0024FB70` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Unlock](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FC00` / `0x0024FC00` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Release](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FD30` / `0x0024FD30` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Restore](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FDA0` / `0x0024FDA0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [Upload](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0064FDC0` / `0x0024FDC0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [ParentDeletingDestructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0063C740` / `0x0023C740` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
+| `grcVertexBufferD3D` | [ParentDestructor](../../source/rage/base/src/grcore/grcVertexBufferD3D.cpp) | `0x0063C900` / `0x0023C900` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/grcVertexBufferD3D/evidence/validation-summary.json) |
 
 ## Inventario completo por carpeta
 
@@ -74833,7 +74865,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `4c1af0c2e2f967599f89952c9b420be6aac2a803a181ee6118446d788a2a72b5`.
+- `docs/hooks.csv`: `9ee5ab2e3679f8b74b58a7b58c391c0405314adfe7529640aace65f0d4493269`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

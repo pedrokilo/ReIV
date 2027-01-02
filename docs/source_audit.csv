@@ -5,7 +5,7 @@ source/core/GameAbi.cpp,cpp,core,53,1,0,0,0
 source/core/GameAbi.h,h-data,core,29,1,0,0,0
 source/core/Hooks.cpp,cpp,core,223,1,0,0,0
 source/core/Hooks.h,h-manual,core,120,1,0,0,7
-source/core/HooksCatalog.h,h-data,core,16550,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16582,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -1364,6 +1364,7 @@ source/hooks/RageWriteProbe.h,h-data,hooks,32,1,0,0,0
 source/hooks/ReplacementDeps.cpp,cpp,hooks,177,0,0,0,0
 source/hooks/ReplacementDepsBatch1.cpp,cpp,hooks,159,0,0,0,0
 source/hooks/ReplacementDepsBatch11.cpp,cpp,hooks,125,0,0,0,0
+source/hooks/ReplacementDepsBatch12.cpp,cpp,hooks,161,0,0,0,0
 source/hooks/ReplacementDepsBatch2.cpp,cpp,hooks,67,0,0,0,0
 source/hooks/ReplacementDepsBatch3.cpp,cpp,hooks,160,0,0,0,0
 source/hooks/ReplacementDepsBatch4.cpp,cpp,hooks,108,0,0,0,0
@@ -1373,10 +1374,11 @@ source/hooks/ReplacementDepsBatch7.cpp,cpp,hooks,86,0,0,0,0
 source/hooks/ReplacementDepsBatch8.cpp,cpp,hooks,117,0,0,0,0
 source/hooks/ReplacementDepsBatch9.cpp,cpp,hooks,42,0,0,0,0
 source/hooks/ReplacementDepsPed.cpp,cpp,hooks,417,0,0,0,0
-source/hooks/ReplacementDetours.cpp,cpp,hooks,681,0,0,0,0
+source/hooks/ReplacementDetours.cpp,cpp,hooks,684,0,0,0,0
 source/hooks/ReplacementDetoursBatch1.cpp,cpp,hooks,410,0,0,0,0
 source/hooks/ReplacementDetoursBatch10.cpp,cpp,hooks,104,0,0,0,0
 source/hooks/ReplacementDetoursBatch11.cpp,cpp,hooks,238,0,0,0,0
+source/hooks/ReplacementDetoursBatch12.cpp,cpp,hooks,338,0,0,0,0
 source/hooks/ReplacementDetoursBatch2.cpp,cpp,hooks,250,0,0,0,0
 source/hooks/ReplacementDetoursBatch3.cpp,cpp,hooks,514,0,0,0,0
 source/hooks/ReplacementDetoursBatch4.cpp,cpp,hooks,334,0,0,0,0
@@ -1392,6 +1394,7 @@ source/hooks/Replacements.h,h-data,hooks,42,0,0,0,0
 source/hooks/ReplacementsBatch1.h,h-data,hooks,29,0,0,0,0
 source/hooks/ReplacementsBatch10.h,h-data,hooks,6,0,0,0,0
 source/hooks/ReplacementsBatch11.h,h-data,hooks,18,0,0,0,0
+source/hooks/ReplacementsBatch12.h,h-data,hooks,16,0,0,0,0
 source/hooks/ReplacementsBatch2.h,h-data,hooks,16,0,0,0,0
 source/hooks/ReplacementsBatch3.h,h-data,hooks,23,0,0,0,0
 source/hooks/ReplacementsBatch4.h,h-data,hooks,20,0,0,0,0
@@ -1458,13 +1461,15 @@ source/rage/base/src/audioengine/audForLoopSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audIfSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audLoopingSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audMathOperationSound.h,h-rtti,rage/base,47,0,0,0,0
-source/rage/base/src/audioengine/audMultitrackSound.h,h-rtti,rage/base,47,0,0,0,0
+source/rage/base/src/audioengine/audMultitrackSound.cpp,cpp,rage/base,68,1,0,0,0
+source/rage/base/src/audioengine/audMultitrackSound.h,h-rtti,rage/base,80,1,0,0,0
 source/rage/base/src/audioengine/audNullEffect.h,h-rtti,rage/base,44,0,0,0,0
 source/rage/base/src/audioengine/audOcclusionGroupInterface.h,h-rtti,rage/base,41,0,0,0,0
 source/rage/base/src/audioengine/audOcclusionGroupManager.h,h-rtti,rage/base,39,0,0,0,0
 source/rage/base/src/audioengine/audOnStopSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audQTStreamReader.h,h-rtti,rage/base,47,0,0,0,0
-source/rage/base/src/audioengine/audRandomizedSound.h,h-rtti,rage/base,47,0,0,0,0
+source/rage/base/src/audioengine/audRandomizedSound.cpp,cpp,rage/base,126,1,0,0,0
+source/rage/base/src/audioengine/audRandomizedSound.h,h-rtti,rage/base,98,1,0,0,0
 source/rage/base/src/audioengine/audRetriggeredOverlappedSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audReverbEffect.h,h-rtti,rage/base,44,0,0,0,0
 source/rage/base/src/audioengine/audReverbEffectPc.h,h-rtti,rage/base,40,0,0,0,0
@@ -1573,7 +1578,8 @@ source/rage/base/src/grcore/grcTexturePC.h,h-rtti,rage/base,66,0,0,0,0
 source/rage/base/src/grcore/grcTextureReference.h,h-rtti,rage/base,65,0,0,0,0
 source/rage/base/src/grcore/grcTextureReferenceBase.h,h-rtti,rage/base,65,0,0,0,0
 source/rage/base/src/grcore/grcVertexBuffer.h,h-rtti,rage/base,45,0,0,0,0
-source/rage/base/src/grcore/grcVertexBufferD3D.h,h-rtti,rage/base,45,0,0,0,0
+source/rage/base/src/grcore/grcVertexBufferD3D.cpp,cpp,rage/base,294,1,0,0,0
+source/rage/base/src/grcore/grcVertexBufferD3D.h,h-rtti,rage/base,120,1,0,0,0
 source/rage/base/src/grcore/grcVertexBufferEditor.h,h-rtti,rage/base,38,0,0,0,0
 source/rage/base/src/grcore/grcVertexBufferGCM.h,h-rtti,rage/base,45,0,0,0,0
 source/rage/base/src/grmodel/grmGeometry.h,h-rtti,rage/base,56,0,0,0,0
@@ -3965,7 +3971,9 @@ source/rage/base/src/system/sysMemAllocator.h,h-rtti,rage/base,66,0,0,0,0
 source/rage/base/src/system/sysMemBuddyAllocator.h,h-rtti,rage/base,66,0,0,0,0
 source/rage/base/src/system/sysMemMultiAllocator.h,h-rtti,rage/base,67,0,0,0,0
 source/rage/base/src/system/sysMemSimpleAllocator.h,h-rtti,rage/base,67,0,0,0,0
-source/rage/base/src/system/sysTimeManager.h,h-rtti,rage/base,40,0,0,0,0
+source/rage/base/src/system/sysTimeManager.cpp,cpp,rage/base,144,1,0,0,0
+source/rage/base/src/system/sysTimeManager.h,h-rtti,rage/base,71,1,0,0,0
+source/rage/base/src/system/sysTimeManagerX87.cpp,cpp,rage/base,23,0,0,0,0
 source/rage/base/src/vector/Matrix34.h,h-rtti,rage/base,36,0,0,0,0
 source/rage/base/src/vector/MatrixT_double_aec51dbbd82b.h,h-rtti,rage/base,36,0,0,0,0
 source/rage/base/src/vector/Vector3.h,h-rtti,rage/base,36,0,0,0,0

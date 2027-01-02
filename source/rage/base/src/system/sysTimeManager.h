@@ -6,8 +6,39 @@
 // Layout, inheritance, signatures and behavior remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
+// Nombres descriptivos inferidos del código; no son símbolos confirmados. Los campos sin nombre
+// se citan por desplazamiento.
 namespace reiv { namespace rage {
-class sysTimeManager;
+struct sysTimeManagerDependencies {
+    void* context;
+    void* const* (*threadSlots)(void* context);     // tabla de fs:[0x2C]
+    std::uint32_t vtable00EBA01C;
+    std::uint64_t (__cdecl* ticks005AFB70)();       // contador de 64 bits (EDX:EAX)
+    void (__fastcall* construct005AFDC0)(void* timer);  // thiscall sobre el subobjeto +0x38
+    const float* global010C0300;                    // 1/60
+    const float* constant00E86A68;                  // 60
+    const float* constant00E93650;                  // 1
+    const float* constant00E93B54;                  // 0
+    const float* constant00E7DE90;                  // 0,1
+    const float* constant00E776D8;                  // 0,0001
+    const float* global018A85D8;                    // segundos por tick
+    void* global019A5AB8;                           // instancia estática
+};
+class sysTimeManager {
+public:
+    // Ranura 0. thiscall(flags), ret 4; devuelve this.
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags, const sysTimeManagerDependencies& deps);  // 0x005C13C0
+    // Ranura 1. thiscall sin argumentos, sin retorno.
+    static void Reset(void* self, const sysTimeManagerDependencies& deps);                  // 0x005C13F0
+    // Ranura 2. thiscall(float), ret 4, sin retorno. Un argumento >= 0 sustituye al tiempo medido.
+    static void Update(void* self, float seconds, const sysTimeManagerDependencies& deps);  // 0x005C1430
+    // cdecl sin argumentos; construye la instancia estática y la devuelve.
+    static void* ConstructStaticInstance(const sysTimeManagerDependencies& deps);           // 0x005C12D0
+private:
+    // Partes x87, en sysTimeManagerX87.cpp (/arch:IA32).
+    static void ElapsedSeconds(const std::int64_t& delta, const float& scale, float& stored);
+    static void CopyX87(const float& from, float& to);
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_41a7eadb168d9a1f {

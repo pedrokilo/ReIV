@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "4/4 funciones iguales, 200000 semillas cada una; 40 absolutas reubicadas; liberar 100091, subobjeto 200000, Update con +0x30 activo 100166 / inactivo 99834, +0x50 = argumento 4103 / otro 195897, fallos 0",
+  "mutations": "20/20 mutaciones detectadas",
+  "comparisons": "EAX (solo dtor y instancia estática), control/estado/etiquetas x87, MXCSR, traza con memoria, 1 KB sintético, bytes desapilados, EBX/ESI/EDI y dirección del fallo; no ECX/EDX/flags ni EAX de las funciones void",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/system/sysTimeManager.cpp": "cade72e4e84600513dccbe0bcae7b2950465c74a1e0fe1331337b7983927a32f",
+    "source/rage/base/src/system/sysTimeManagerX87.cpp": "cd91b51cb814d6d9dbb89cc331f69b91e5a9ebc6008143eb0967e8d0f7456f98",
+    "source/rage/base/src/system/sysTimeManager.h": "3066723e21bceecfb2911a45e0f451f63519230a4e506e61a833ea74767e3450",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "reversing/Classes/sysTimeManager/check.cpp": "61eafdd4563605f920e2e769be9d3a6c656c243a3bebc7b2fb884b6b1487fbaa"
+  }
+}
