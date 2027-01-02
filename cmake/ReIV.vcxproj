@@ -182,6 +182,10 @@
     <ClCompile Include="..\source\rage\base\src\atl\atRegionTable.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\game\templates\CPool.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\game\templates\ReferenceList.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch10.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\data\datBitStream.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\file\fiStream.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atDelegate.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

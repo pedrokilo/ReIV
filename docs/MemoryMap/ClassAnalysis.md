@@ -10,12 +10,12 @@
 
 | Medida | Funciones |
 | --- | ---: |
-| Desconocidas de partida | 30561 |
+| Desconocidas de partida | 30552 |
 | Asignadas a una clase | 3161 (10.3 %) |
 | - confianza alta | 1576 |
 | - confianza media | 258 |
 | - confianza baja | 1327 |
-| Siguen sin clase | 27400 |
+| Siguen sin clase | 27391 |
 | Compartidas entre jerarquias sin base comun (no asignadas) | 695 |
 | Con llamadores incompatibles o mayores que la clase (no asignadas) | 2 |
 

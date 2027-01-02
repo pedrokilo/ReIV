@@ -427,7 +427,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 544 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 553 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());

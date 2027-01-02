@@ -41,38 +41,38 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 544/45,165 · 1.20% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 553/45,165 · 1.22% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
 | Sin revertir | `████░░░░░░░░░░░░░░░░` | 9,886/45,165 · 21.89% |
-| Desconocido | `███████████████░░░░░` | 34,735/45,165 · 76.91% |
+| Desconocido | `███████████████░░░░░` | 34,726/45,165 · 76.89% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GTA IV (juego) | 207 | 0 | 5,421 | 0 | 5,628 |
-| RAGE (motor) | 307 | 0 | 3,886 | 0 | 4,193 |
+| RAGE (motor) | 316 | 0 | 3,886 | 0 | 4,202 |
 | ART (NaturalMotion) | 7 | 0 | 181 | 0 | 188 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
 | Compartida entre varios origenes | 23 | 0 | 395 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,735 | 34,735 |
-| **Total** | 544 | 0 | 9,886 | 34,735 | 45,165 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,726 | 34,726 |
+| **Total** | 553 | 0 | 9,886 | 34,726 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,735 |
-| RTTI/vtable, referencia o catalogo con propietario | 10,224 |
+| ninguna | 34,726 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,233 |
 | solo nombre de referencia (SDK) | 206 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 544 entradas
+### Completamente revertidas · 553 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 544 |
+| `.text` | 553 |
 
 ### Parcialmente revertidas · 0 entradas
 
@@ -84,11 +84,11 @@ Ninguna entrada en esta categoría.
 | --- | ---: |
 | `.text` | 9,886 |
 
-### Desconocido · 34,735 entradas
+### Desconocido · 34,726 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,735 |
+| `.text` | 34,726 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

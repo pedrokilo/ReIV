@@ -104,7 +104,11 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/Re
     'source/rage/base/src/atl/atNamedTable.cpp',
     'source/rage/base/src/atl/atRegionTable.cpp',
     'source/game/templates/CPool.cpp',
-    'source/game/templates/ReferenceList.cpp')
+    'source/game/templates/ReferenceList.cpp',
+    'source/hooks/ReplacementDetoursBatch10.cpp',
+    'source/rage/base/src/data/datBitStream.cpp',
+    'source/rage/base/src/file/fiStream.cpp',
+    'source/rage/base/src/atl/atDelegate.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

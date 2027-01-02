@@ -13,7 +13,7 @@ Análisis estático del EXE 1.0.7.0 (`ab21c0d9…`), 2027-01-01. No se ejecutó 
 
 ## Ya reconstruido
 
-P1 a P4 están reconstruidas, con banco y hooks (`off`): [memoria](../../reversing/Classes/EngineMemory/README.md), [pools](../../reversing/Classes/EnginePools/README.md), [contenedores](../../reversing/Classes/EngineContainers/README.md) y [recursos](../../reversing/Classes/EngineResources/README.md); `0x00401020` y `0x00401240` quedaron fuera. P5 y P6, no. Antes, de las funciones base más llamadas solo estaba `rage::atStringHash` (`0x005B1C30`). Las cabeceras de `source/rage/base/src` (`datBase.h`, `pgBase.h`, `sysMem*Allocator.h`) declaran clases; no implementan estas rutinas.
+P1 a P6 están reconstruidas, con banco y hooks (`off`): [memoria](../../reversing/Classes/EngineMemory/README.md), [pools](../../reversing/Classes/EnginePools/README.md), [contenedores](../../reversing/Classes/EngineContainers/README.md) [recursos](../../reversing/Classes/EngineResources/README.md), [flujo de bits](../../reversing/Classes/EngineBitStream/README.md) y [streams de fichero](../../reversing/Classes/EngineStreams/README.md); `0x00401020` y `0x00401240` quedaron fuera. Antes, de las funciones base más llamadas solo estaba `rage::atStringHash` (`0x005B1C30`). Las cabeceras de `source/rage/base/src` (`datBase.h`, `pgBase.h`, `sysMem*Allocator.h`) declaran clases; no implementan estas rutinas.
 
 ## Excluido
 
@@ -67,8 +67,8 @@ CRT (`memset 0x00D0FF80`, `memcpy 0x00D10D10`, `rand`, `sin/cos/atan2`, `atexit`
 
 ### P6. Streams de fichero
 
-- `0x005B5080` escribir (284), `0x005B5180` (63), `0x005B52F0` vaciar (36), `0x005AF9F0` abrir sobre búfer (98).
-- Banco: objeto sintético con dispositivo falso (vtable, slot `+0x24` y demás) y búfer pequeño; registrar las llamadas al dispositivo. Confirmar antes la firma de `0x005B5180` y `0x005AF9F0`.
+- `0x005B5080` leer (284), `0x005B5180` escribir (63), `0x005B52F0` vaciar (36), `0x005AF9F0` enlazar un delegado (98; `atDelegate::Bind`, no toca ningún stream), y la auxiliar `0x005AC2D0` (escribir todo; un llamador).
+- Banco: objeto sintético con dispositivo falso (vtable: leer `+0x14`, escribir `+0x20`, posicionar `+0x24`, vaciar `+0x34`) y búfer pequeño; registra las llamadas al dispositivo.
 
 ## Reparto
 

@@ -5,7 +5,7 @@ source/core/GameAbi.cpp,cpp,core,53,1,0,0,0
 source/core/GameAbi.h,h-data,core,29,1,0,0,0
 source/core/Hooks.cpp,cpp,core,223,1,0,0,0
 source/core/Hooks.h,h-manual,core,120,1,0,0,7
-source/core/HooksCatalog.h,h-data,core,16519,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16528,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -1369,8 +1369,9 @@ source/hooks/ReplacementDepsBatch7.cpp,cpp,hooks,86,0,0,0,0
 source/hooks/ReplacementDepsBatch8.cpp,cpp,hooks,117,0,0,0,0
 source/hooks/ReplacementDepsBatch9.cpp,cpp,hooks,42,0,0,0,0
 source/hooks/ReplacementDepsPed.cpp,cpp,hooks,417,0,0,0,0
-source/hooks/ReplacementDetours.cpp,cpp,hooks,675,0,0,0,0
+source/hooks/ReplacementDetours.cpp,cpp,hooks,678,0,0,0,0
 source/hooks/ReplacementDetoursBatch1.cpp,cpp,hooks,410,0,0,0,0
+source/hooks/ReplacementDetoursBatch10.cpp,cpp,hooks,104,0,0,0,0
 source/hooks/ReplacementDetoursBatch2.cpp,cpp,hooks,250,0,0,0,0
 source/hooks/ReplacementDetoursBatch3.cpp,cpp,hooks,514,0,0,0,0
 source/hooks/ReplacementDetoursBatch4.cpp,cpp,hooks,334,0,0,0,0
@@ -1384,6 +1385,7 @@ source/hooks/ReplacementStartup.cpp,cpp,hooks,68,1,0,0,0
 source/hooks/ReplacementStartup.h,h-data,hooks,10,1,0,0,0
 source/hooks/Replacements.h,h-data,hooks,42,0,0,0,0
 source/hooks/ReplacementsBatch1.h,h-data,hooks,29,0,0,0,0
+source/hooks/ReplacementsBatch10.h,h-data,hooks,6,0,0,0,0
 source/hooks/ReplacementsBatch2.h,h-data,hooks,16,0,0,0,0
 source/hooks/ReplacementsBatch3.h,h-data,hooks,23,0,0,0,0
 source/hooks/ReplacementsBatch4.h,h-data,hooks,20,0,0,0,0
@@ -1413,6 +1415,8 @@ source/rage/base/src/atl/atDNode_CNetworkObject_rage_datBase_9422b3ae133c.h,h-rt
 source/rage/base/src/atl/atDNode_CReplayMgr_CInterpInfo_rage_datBase_a6cb445fd22f.h,h-rtti,rage/base,36,0,0,0,0
 source/rage/base/src/atl/atDNode_rage_ResourceBackupData_rage_datBase_44858ddd1cf8.h,h-rtti,rage/base,36,0,0,0,0
 source/rage/base/src/atl/atDNode_rage_ResourceData_rage_datBase_7358e82768d2.h,h-rtti,rage/base,36,0,0,0,0
+source/rage/base/src/atl/atDelegate.cpp,cpp,rage/base,18,1,0,0,0
+source/rage/base/src/atl/atDelegate.h,h-data,rage/base,17,1,0,0,0
 source/rage/base/src/atl/atHashTable.cpp,cpp,rage/base,32,1,0,0,0
 source/rage/base/src/atl/atHashTable.h,h-data,rage/base,26,1,0,0,0
 source/rage/base/src/atl/atNamedTable.cpp,cpp,rage/base,41,1,0,0,0
@@ -1527,6 +1531,8 @@ source/rage/base/src/curve/cvCurve_rage_Vector3_378ef7d61916.h,h-rtti,rage/base,
 source/rage/base/src/data/datBase.cpp,cpp,rage/base,10,1,0,0,0
 source/rage/base/src/data/datBase.h,h-rtti,rage/base,44,1,0,0,0
 source/rage/base/src/data/datBitBuffer.h,h-rtti,rage/base,36,0,0,0,0
+source/rage/base/src/data/datBitStream.cpp,cpp,rage/base,88,1,0,0,0
+source/rage/base/src/data/datBitStream.h,h-data,rage/base,30,1,0,0,0
 source/rage/base/src/data/datResource.cpp,cpp,rage/base,52,1,0,0,0
 source/rage/base/src/data/datResource.h,h-data,rage/base,35,1,0,0,0
 source/rage/base/src/file/fiAsciiTokenizer.h,h-rtti,rage/base,78,0,0,0,0
@@ -1539,6 +1545,8 @@ source/rage/base/src/file/fiDeviceMemory.h,h-rtti,rage/base,69,0,0,0,0
 source/rage/base/src/file/fiDeviceRelative.h,h-rtti,rage/base,69,0,0,0,0
 source/rage/base/src/file/fiDeviceTcpIp.h,h-rtti,rage/base,69,0,0,0,0
 source/rage/base/src/file/fiPackfile.h,h-rtti,rage/base,73,0,0,0,0
+source/rage/base/src/file/fiStream.cpp,cpp,rage/base,128,1,0,0,0
+source/rage/base/src/file/fiStream.h,h-data,rage/base,24,1,0,0,0
 source/rage/base/src/file/fiTokenizer.h,h-rtti,rage/base,78,0,0,0,0
 source/rage/base/src/grblendshapes/grbTarget.h,h-rtti,rage/base,38,0,0,0,0
 source/rage/base/src/grblendshapes/grbTargetManager.h,h-rtti,rage/base,40,0,0,0,0

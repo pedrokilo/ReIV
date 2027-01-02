@@ -40,7 +40,8 @@ Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` 
 `CReplayButton`, `ptxDomainVortex`, `ptxDomainSphere`, `crCreatureComponentBlendShapes`, `crCreatureComponent`, `phSleep`, `phRopeContact`, `parStreamOutRbf`, `parStreamInXml`, `pgBasicScheduler`, `grcIndexBufferD3D` y
 `ProceduralTextureVerletWater`; y de la base del motor ([plan](MemoryMap/EngineBase.md)), `engineMemory`,
 `datBase`, `CPool`, `ReferenceList`, `cString`, `atStringBuffer`, `atStringMap`, `atHashTable`,
-`atStringArray`, `atNamedTable`, `datResourceMap`, `datResource` y `pgBase`.
+`atStringArray`, `atNamedTable`, `datResourceMap`, `datResource`, `pgBase`, `datBitStream`, `fiStream` y
+`atDelegate`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -63,11 +64,11 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-544 direcciones registradas:
+553 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 539 |
+| Instalables en `replace` | 548 |
 | De ellos, admiten `shadow` | 85 |
 | No instalables | 5 |
 
@@ -128,7 +129,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   externo por registro desviado y, donde hay manejadores, con `EAX`/`ECX` y
   `ESI`/`EDI` intercambiados a la entrada.
 
-De los 539 instalables, 537 se ejecutan a través de su hook: 527 en los bancos
+De los 548 instalables, 546 se ejecutan a través de su hook: 536 en los bancos
 `hooked-*` y el resto en las pruebas de comportamiento de `check-engine`.
 `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la comprobación de
 estructura: los bancos entran por `DestroyDeleting` y `UpdateSlot73`, que llaman a
@@ -137,7 +138,7 @@ las mismas reconstrucciones con los mismos enlaces.
 ## Prueba en el juego
 
 Todos los grupos en `replace`, 90 s desde el arranque con el personaje parado: el
-juego sigue respondiendo. Con la base del motor se instalan 538 y el arranque aguanta igual. Nada jugado, y los sitios que no llegan a llamarse en ese
+juego sigue respondiendo. Con la base del motor (P1 a P6) se instalan 547 y el arranque aguanta igual; 272 reciben alguna llamada. De P5 y P6 solo `fiStream.Read`, `Write`, `Flush` y `atDelegate.Bind`. Nada jugado, y los sitios que no llegan a llamarse en ese
 rato siguen sin ejercitar en el juego. Los cinco `*Isolated` no se instalan, y
 `rage.atStringHash` queda en `off` porque la ASI ya lo sustituye por otra vía (sus
 bytes de entrada no coinciden). Una segunda pasada con

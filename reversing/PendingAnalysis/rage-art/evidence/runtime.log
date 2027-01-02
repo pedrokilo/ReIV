@@ -1,93 +1,93 @@
-[info][21:51:38.290][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x018B0820
-[info][21:51:38.291][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
-[info][21:51:38.352][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
-[debug][21:51:38.358][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
-[info][21:51:38.369][ReIV.cpp:108]: atStringHash bank passed; replacement installed
-[debug][21:51:38.406][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
-[info][21:51:49.817][ReIV.cpp:40]: SDK gameLoadEvent received
-[info][21:52:01.761][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00004B90 calls=64 failures=0
-[info][21:52:01.764][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0003B5B0 calls=64 failures=0
-[info][21:52:01.764][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00053AD0 calls=64 failures=0
-[info][21:52:01.765][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000C4C00 calls=64 failures=0
-[info][21:52:01.765][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000C5030 calls=64 failures=0
-[info][21:52:01.765][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000E76B0 calls=64 failures=0
-[info][21:52:01.765][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0010B6E0 calls=64 failures=0
-[info][21:52:01.766][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00110B90 calls=64 failures=0
-[info][21:52:01.766][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001119F0 calls=64 failures=0
-[info][21:52:01.766][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00111B50 calls=64 failures=0
-[info][21:52:01.766][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00115F90 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0011EF10 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0011EF20 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00120110 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00154860 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00154920 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001549E0 calls=64 failures=0
-[info][21:52:01.767][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A860 calls=64 failures=0
-[info][21:52:01.769][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A8D0 calls=64 failures=0
-[info][21:52:01.769][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A8E0 calls=64 failures=0
-[info][21:52:01.769][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00167170 calls=64 failures=0
-[info][21:52:01.770][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001881F0 calls=64 failures=0
-[info][21:52:01.770][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C350 calls=64 failures=0
-[info][21:52:01.770][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C360 calls=64 failures=0
-[info][21:52:01.771][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C380 calls=64 failures=0
-[info][21:52:01.771][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C5C0 calls=64 failures=0
-[info][21:52:01.771][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C5D0 calls=64 failures=0
-[info][21:52:01.772][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C600 calls=64 failures=0
-[info][21:52:01.772][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019B9D0 calls=64 failures=0
-[info][21:52:01.772][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019BC80 calls=64 failures=0
-[info][21:52:01.772][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F0F0 calls=64 failures=0
-[info][21:52:01.773][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F100 calls=64 failures=0
-[info][21:52:01.773][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F170 calls=64 failures=0
-[info][21:52:01.773][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F180 calls=64 failures=0
-[info][21:52:01.773][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F440 calls=64 failures=0
-[info][21:52:01.773][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001A1F00 calls=64 failures=0
-[info][21:52:01.774][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001A2920 calls=64 failures=0
-[info][21:52:01.774][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC220 calls=64 failures=0
-[info][21:52:01.774][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC230 calls=64 failures=0
-[info][21:52:01.774][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC850 calls=64 failures=0
-[info][21:52:01.774][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BD3F0 calls=64 failures=0
-[info][21:52:01.775][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BDB10 calls=64 failures=0
-[info][21:52:01.775][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BDC60 calls=64 failures=0
-[info][21:52:01.775][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001CB1D0 calls=64 failures=0
-[info][21:52:01.775][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2C0 calls=64 failures=0
-[info][21:52:01.776][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2D0 calls=64 failures=0
-[info][21:52:01.776][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2E0 calls=64 failures=0
-[info][21:52:01.776][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A340 calls=64 failures=0
-[info][21:52:01.777][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A350 calls=64 failures=0
-[info][21:52:01.778][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024BB00 calls=64 failures=0
-[info][21:52:01.779][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024C060 calls=64 failures=0
-[info][21:52:01.779][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024EDB0 calls=64 failures=0
-[info][21:52:01.779][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00258F20 calls=64 failures=0
-[info][21:52:01.779][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00286780 calls=64 failures=0
-[info][21:52:01.780][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0028E0C0 calls=64 failures=0
-[info][21:52:01.780][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0028E0D0 calls=64 failures=0
-[info][21:52:01.780][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0029AE90 calls=64 failures=0
-[info][21:52:01.780][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0029ED90 calls=64 failures=0
-[info][21:52:01.781][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002A1F30 calls=64 failures=0
-[info][21:52:01.781][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002B8C50 calls=64 failures=0
-[info][21:52:01.781][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002BFBE0 calls=64 failures=0
-[info][21:52:01.782][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002C1350 calls=64 failures=0
-[info][21:52:01.782][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D4870 calls=64 failures=0
-[info][21:52:01.782][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D4880 calls=64 failures=0
-[info][21:52:01.782][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D7650 calls=64 failures=0
-[info][21:52:01.783][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D7670 calls=64 failures=0
-[info][21:52:01.783][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002FE5E0 calls=64 failures=0
-[info][21:52:01.783][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00303540 calls=64 failures=0
-[info][21:52:01.783][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304070 calls=64 failures=0
-[info][21:52:01.784][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304080 calls=64 failures=0
-[info][21:52:01.785][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304740 calls=64 failures=0
-[info][21:52:01.785][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304750 calls=64 failures=0
-[info][21:52:01.785][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0030DD40 calls=64 failures=0
-[info][21:52:01.785][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x003139B0 calls=64 failures=0
-[info][21:52:01.786][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00328C70 calls=64 failures=0
-[info][21:52:01.786][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00328C80 calls=64 failures=0
-[info][21:52:01.786][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0033AB30 calls=64 failures=0
-[info][21:52:01.786][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0033DE50 calls=64 failures=0
-[info][21:52:01.786][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00379D80 calls=64 failures=0
-[info][21:52:01.787][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00384520 calls=64 failures=0
-[info][21:52:01.787][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x007044E0 calls=64 failures=0
-[info][21:52:01.787][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x008F6A10 calls=64 failures=0
-[info][21:52:01.787][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x008F6A20 calls=64 failures=0
-[info][21:52:13.590][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x073F1E80 matrix=0x08A0A400
-[info][21:52:15.657][ReIV.cpp:45]: SDK ingameStartupEvent received
-[info][21:52:16.079][ReIV.cpp:127]: ReIV process detach
+[info][22:58:04.884][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x005D0A52
+[info][22:58:04.884][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
+[info][22:58:04.939][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
+[debug][22:58:04.940][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
+[info][22:58:04.952][ReIV.cpp:108]: atStringHash bank passed; replacement installed
+[debug][22:58:04.985][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
+[info][22:58:16.036][ReIV.cpp:40]: SDK gameLoadEvent received
+[info][22:58:27.908][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00004B90 calls=64 failures=0
+[info][22:58:27.911][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0003B5B0 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00053AD0 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000C4C00 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000C5030 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x000E76B0 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0010B6E0 calls=64 failures=0
+[info][22:58:27.912][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00110B90 calls=64 failures=0
+[info][22:58:27.913][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001119F0 calls=64 failures=0
+[info][22:58:27.913][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00111B50 calls=64 failures=0
+[info][22:58:27.914][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00115F90 calls=64 failures=0
+[info][22:58:27.914][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0011EF10 calls=64 failures=0
+[info][22:58:27.914][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0011EF20 calls=64 failures=0
+[info][22:58:27.914][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00120110 calls=64 failures=0
+[info][22:58:27.914][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00154860 calls=64 failures=0
+[info][22:58:27.915][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00154920 calls=64 failures=0
+[info][22:58:27.915][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001549E0 calls=64 failures=0
+[info][22:58:27.915][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A860 calls=64 failures=0
+[info][22:58:27.915][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A8D0 calls=64 failures=0
+[info][22:58:27.915][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0015A8E0 calls=64 failures=0
+[info][22:58:27.916][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00167170 calls=64 failures=0
+[info][22:58:27.916][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001881F0 calls=64 failures=0
+[info][22:58:27.916][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C350 calls=64 failures=0
+[info][22:58:27.916][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C360 calls=64 failures=0
+[info][22:58:27.916][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C380 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C5C0 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C5D0 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0018C600 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019B9D0 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019BC80 calls=64 failures=0
+[info][22:58:27.917][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F0F0 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F100 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F170 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F180 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0019F440 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001A1F00 calls=64 failures=0
+[info][22:58:27.918][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001A2920 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC220 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC230 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001AC850 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BD3F0 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BDB10 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001BDC60 calls=64 failures=0
+[info][22:58:27.919][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x001CB1D0 calls=64 failures=0
+[info][22:58:27.920][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2C0 calls=64 failures=0
+[info][22:58:27.920][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2D0 calls=64 failures=0
+[info][22:58:27.920][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A2E0 calls=64 failures=0
+[info][22:58:27.921][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A340 calls=64 failures=0
+[info][22:58:27.921][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0022A350 calls=64 failures=0
+[info][22:58:27.921][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024BB00 calls=64 failures=0
+[info][22:58:27.922][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024C060 calls=64 failures=0
+[info][22:58:27.922][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0024EDB0 calls=64 failures=0
+[info][22:58:27.922][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00258F20 calls=64 failures=0
+[info][22:58:27.923][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00286780 calls=64 failures=0
+[info][22:58:27.923][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0028E0C0 calls=64 failures=0
+[info][22:58:27.923][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0028E0D0 calls=64 failures=0
+[info][22:58:27.924][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0029AE90 calls=64 failures=0
+[info][22:58:27.924][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0029ED90 calls=64 failures=0
+[info][22:58:27.924][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002A1F30 calls=64 failures=0
+[info][22:58:27.924][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002B8C50 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002BFBE0 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002C1350 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D4870 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D4880 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D7650 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002D7670 calls=64 failures=0
+[info][22:58:27.926][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x002FE5E0 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00303540 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304070 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304080 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304740 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00304750 calls=64 failures=0
+[info][22:58:27.928][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0030DD40 calls=64 failures=0
+[info][22:58:27.929][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x003139B0 calls=64 failures=0
+[info][22:58:27.929][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00328C70 calls=64 failures=0
+[info][22:58:27.929][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00328C80 calls=64 failures=0
+[info][22:58:27.929][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0033AB30 calls=64 failures=0
+[info][22:58:27.930][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x0033DE50 calls=64 failures=0
+[info][22:58:27.930][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00379D80 calls=64 failures=0
+[info][22:58:27.930][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x00384520 calls=64 failures=0
+[info][22:58:27.930][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x007044E0 calls=64 failures=0
+[info][22:58:27.931][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x008F6A10 calls=64 failures=0
+[info][22:58:27.931][PendingScalarProbe.cpp:128]: Pending scalar RVA 0x008F6A20 calls=64 failures=0
+[info][22:58:39.742][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x0718CD70 matrix=0x087A5230
+[info][22:58:41.840][ReIV.cpp:45]: SDK ingameStartupEvent received
+[info][22:58:42.249][ReIV.cpp:127]: ReIV process detach

@@ -97,7 +97,11 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/R
     'source/rage/base/src/atl/atNamedTable.cpp',
     'source/rage/base/src/atl/atRegionTable.cpp',
     'source/game/templates/CPool.cpp',
-    'source/game/templates/ReferenceList.cpp')
+    'source/game/templates/ReferenceList.cpp',
+    'source/hooks/ReplacementDetoursBatch10.cpp',
+    'source/rage/base/src/data/datBitStream.cpp',
+    'source/rage/base/src/file/fiStream.cpp',
+    'source/rage/base/src/atl/atDelegate.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -137,6 +141,7 @@ $banks = [ordered]@{
     sleep = 'FD2858:FD285C'; ropecontact = 'EBCA64:EBBCE0'; streamoutrbf = 'EBA3D8:EB9EA4'; streaminxml = '5B5080:5B5081'
     scheduler = '18A860C:EBDECC'; indexbuffer = '18A8730:18A8734'; verletwater = '18A8454:DCE034'
     enginememory = 'D52950:D52954'; enginepools = '1639550:163955C'; enginecontainers = '1983330:198332C'; engineresources = 'E9EC6C:E9EC70'
+    enginebitstream = ''; enginestreams = ''
 }
 # Mutaciones añadidas a los bancos con convenciones por registro: "regs" cambia los registros
 # de entrada de los sitios con manejador y el par hex desvía un externo que recibe registros.
@@ -150,7 +155,7 @@ $registerMutations = @{
     sleep = @('69AEA0:401240'); ropecontact = @('regs'); streamoutrbf = 'regs', '5CF940:5CF9C0'
     streaminxml = 'regs', '5B6990:5B5080'
     scheduler = @('5C9930:18A860C'); indexbuffer = 'regs', '64F0E0:64F120', '19AF3A8:D49250'; verletwater = 'regs', '54AEE0:54AF90'
-    enginecontainers = 'regs', '4503C0:5C9D10'; engineresources = @('regs')
+    enginecontainers = 'regs', '4503C0:5C9D10'; engineresources = @('regs'); enginestreams = @('regs')
 }
 $used = @{}
 $failed = @()

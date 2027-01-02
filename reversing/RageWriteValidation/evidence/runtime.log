@@ -1,17 +1,17 @@
-[info][21:49:01.529][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x003D0580
-[info][21:49:01.529][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
-[info][21:49:01.574][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
-[debug][21:49:01.580][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
-[info][21:49:01.590][ReIV.cpp:108]: atStringHash bank passed; replacement installed
-[debug][21:49:01.619][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
-[info][21:49:12.819][ReIV.cpp:40]: SDK gameLoadEvent received
-[info][21:49:24.724][RageWriteProbe.cpp:23]: Rage write RVA 0x00154660 calls=64 failures=0
-[info][21:49:24.752][RageWriteProbe.cpp:23]: Rage write RVA 0x00154710 calls=64 failures=0
-[info][21:49:24.752][RageWriteProbe.cpp:23]: Rage write RVA 0x0015DE60 calls=64 failures=0
-[info][21:49:24.752][RageWriteProbe.cpp:23]: Rage write RVA 0x0016A9E0 calls=64 failures=0
-[info][21:49:24.752][RageWriteProbe.cpp:23]: Rage write RVA 0x0019B9C0 calls=64 failures=0
-[info][21:49:24.752][RageWriteProbe.cpp:23]: Rage write RVA 0x001AA230 calls=64 failures=0
-[info][21:49:24.753][RageWriteProbe.cpp:23]: Rage write RVA 0x002848F0 calls=64 failures=0
-[info][21:49:36.604][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x06F6ADC0 matrix=0x085833F0
-[info][21:49:38.696][ReIV.cpp:45]: SDK ingameStartupEvent received
-[info][21:49:39.134][ReIV.cpp:127]: ReIV process detach
+[info][22:55:29.711][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x001F01DC
+[info][22:55:29.712][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
+[info][22:55:29.762][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
+[debug][22:55:29.763][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
+[info][22:55:29.774][ReIV.cpp:108]: atStringHash bank passed; replacement installed
+[debug][22:55:29.802][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
+[info][22:55:40.299][ReIV.cpp:40]: SDK gameLoadEvent received
+[info][22:55:52.155][RageWriteProbe.cpp:23]: Rage write RVA 0x00154660 calls=64 failures=0
+[info][22:55:52.183][RageWriteProbe.cpp:23]: Rage write RVA 0x00154710 calls=64 failures=0
+[info][22:55:52.184][RageWriteProbe.cpp:23]: Rage write RVA 0x0015DE60 calls=64 failures=0
+[info][22:55:52.184][RageWriteProbe.cpp:23]: Rage write RVA 0x0016A9E0 calls=64 failures=0
+[info][22:55:52.184][RageWriteProbe.cpp:23]: Rage write RVA 0x0019B9C0 calls=64 failures=0
+[info][22:55:52.184][RageWriteProbe.cpp:23]: Rage write RVA 0x001AA230 calls=64 failures=0
+[info][22:55:52.185][RageWriteProbe.cpp:23]: Rage write RVA 0x002848F0 calls=64 failures=0
+[info][22:56:03.828][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x06534CE0 matrix=0x07B4D260
+[info][22:56:05.927][ReIV.cpp:45]: SDK ingameStartupEvent received
+[info][22:56:06.350][ReIV.cpp:127]: ReIV process detach

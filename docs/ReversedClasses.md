@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 03:55 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 05:02 UTC por `tools/ReIV.Tools`
 
 ## Cuántas funciones hay que reconstruir
 
@@ -11,11 +11,11 @@
 | Medida | Cantidad |
 | --- | ---: |
 | Hay que reconstruir (total) | **40,999** |
-| Ya reconstruidas | 544 · 1.33% |
-| Pendientes | 40,455 |
-| Con clase asignada (del total) | 12,500 · 30.49% |
+| Ya reconstruidas | 553 · 1.35% |
+| Pendientes | 40,446 |
+| Con clase asignada (del total) | 12,509 · 30.51% |
 | De ellas, solo con asignación candidata de confianza baja | 794 |
-| Sin clase asignada | 28,499 |
+| Sin clase asignada | 28,490 |
 
 **No se reconstruye (4,610 de 45,609 entradas):** CRT 164 · generado por el compilador 3,169 · librerías de terceros 862 · no son una función (rechazadas) 415.
 
@@ -33,18 +33,18 @@ Reconstruir las funciones de GTA IV y comprobar su comportamiento. Registrar una
 | --- | --- | --- |
 | Clases completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/3,970 · 0.00% |
 | Clases parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 63/3,970 · 1.59% |
-| Funciones reconstruidas (sobre las que hay que reconstruir) | `░░░░░░░░░░░░░░░░░░░░` | 544/40,999 · 1.33% |
-| Entradas del catálogo de clases reconstruidas | `█░░░░░░░░░░░░░░░░░░░` | 607/16,512 · 3.68% |
-| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 607/607 · 100.00% |
-| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,512/16,512 · 100.00% |
+| Funciones reconstruidas (sobre las que hay que reconstruir) | `░░░░░░░░░░░░░░░░░░░░` | 553/40,999 · 1.35% |
+| Entradas del catálogo de clases reconstruidas | `█░░░░░░░░░░░░░░░░░░░` | 616/16,521 · 3.73% |
+| Funciones reconstruidas con prueba aprobada (de las reconstruidas) | `████████████████████` | 616/616 · 100.00% |
+| Entradas cuya fuente coincide con su evidencia | `████████████████████` | 16,521/16,521 · 100.00% |
 
-Hay 16,512 entradas por propietario y RVA, correspondientes a 2,543 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
+Hay 16,521 entradas por propietario y RVA, correspondientes a 2,552 destinos únicos con pruebas acotadas. Este catálogo no es un inventario exhaustivo del EXE. Los auxiliares [NOTIV](hooks_notiv.csv) quedan fuera del progreso de clases.
 
 ### Siguientes mediciones
 
 | Dimensión | Estado actual | Qué hay que hacer |
 | --- | --- | --- |
-| Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,735 sin procedencia identificada | Identificar más entradas sin procedencia; lo ya identificado que no se reconstruye se resta arriba. [Detalle](MemoryMap/FunctionClassification.md) |
+| Clasificación de funciones por procedencia | 45,165 entradas de código clasificadas (11,004 candidatas estáticas sin validar); 34,726 sin procedencia identificada | Identificar más entradas sin procedencia; lo ya identificado que no se reconstruye se resta arriba. [Detalle](MemoryMap/FunctionClassification.md) |
 | Dependencias de funciones originales eliminadas | 451 direcciones externas en los cuerpos de CPlayerPed y CPed; ninguna eliminada | Reconstruir o sustituir cada dependencia y volver a medir. [Procedencia](MemoryMap/DependencyProvenance.md) |
 | Ensamblador en línea (objetivo: cero, todo en C++) | 1 archivos, 2 bloques `__asm` y 2 funciones `naked` | Reescribir cada función en C++ equivalente y repetir su banco. [Auditoría](SourceAudit.md) |
 | Inventario exhaustivo de métodos | 0 clases con inventario exhaustivo acreditado | Sin él, ninguna clase puede declararse completamente revertida. |
@@ -1513,6 +1513,15 @@ Los siguientes propietarios son espacios de nombres, no clases RTTI; por eso no 
 | `rage::datResourceMap::FindNew` | [source/rage/base/src/data/datResource.cpp](../source/rage/base/src/data/datResource.cpp) | [validation-summary.json](../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 | `rage::datResource::GetFixup` | [source/rage/base/src/data/datResource.cpp](../source/rage/base/src/data/datResource.cpp) | [validation-summary.json](../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 | `rage::datResourceMap::FillPageMap` | [source/rage/base/src/data/datResource.cpp](../source/rage/base/src/data/datResource.cpp) | [validation-summary.json](../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `rage::datBitStream::Write` | [source/rage/base/src/data/datBitStream.cpp](../source/rage/base/src/data/datBitStream.cpp) | [validation-summary.json](../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream::Read` | [source/rage/base/src/data/datBitStream.cpp](../source/rage/base/src/data/datBitStream.cpp) | [validation-summary.json](../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream::CopyBitsIn` | [source/rage/base/src/data/datBitStream.cpp](../source/rage/base/src/data/datBitStream.cpp) | [validation-summary.json](../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream::ExtractBits` | [source/rage/base/src/data/datBitStream.cpp](../source/rage/base/src/data/datBitStream.cpp) | [validation-summary.json](../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::fiStream::Read` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream::Write` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream::Flush` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream::WriteAll` | [source/rage/base/src/file/fiStream.cpp](../source/rage/base/src/file/fiStream.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::atDelegate::Bind` | [source/rage/base/src/atl/atDelegate.cpp](../source/rage/base/src/atl/atDelegate.cpp) | [validation-summary.json](../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 
 <a id="metodo"></a>
 ## Cómo leer y actualizar

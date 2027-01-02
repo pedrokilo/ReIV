@@ -7,11 +7,11 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,512 |
+| Entradas del catálogo de hooks | 16,521 |
 | Tipos con entradas asociadas | 3,141 |
 | Tipos sin entradas asociadas | 875 |
 | Entradas asociadas por nombre exacto | 16,475 |
-| Entradas sin tipo RTTI asociado | 37 |
+| Entradas sin tipo RTTI asociado | 46 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
 
@@ -70704,6 +70704,15 @@ Se conservan aquí; no se atribuyen automáticamente a ninguna clase.
 | `rage::datResourceMap` | [FindNew](../../source/rage/base/src/data/datResource.cpp) | `0x0043B4C0` / `0x0003B4C0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 | `rage::datResource` | [GetFixup](../../source/rage/base/src/data/datResource.cpp) | `0x0043B540` / `0x0003B540` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 | `rage::datResourceMap` | [FillPageMap](../../source/rage/base/src/data/datResource.cpp) | `0x005B4E30` / `0x001B4E30` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `rage::datBitStream` | [Write](../../source/rage/base/src/data/datBitStream.cpp) | `0x00441C30` / `0x00041C30` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream` | [Read](../../source/rage/base/src/data/datBitStream.cpp) | `0x00441D00` / `0x00041D00` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream` | [CopyBitsIn](../../source/rage/base/src/data/datBitStream.cpp) | `0x005B8D50` / `0x001B8D50` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::datBitStream` | [ExtractBits](../../source/rage/base/src/data/datBitStream.cpp) | `0x005B8CE0` / `0x001B8CE0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineBitStream/evidence/validation-summary.json) |
+| `rage::fiStream` | [Read](../../source/rage/base/src/file/fiStream.cpp) | `0x005B5080` / `0x001B5080` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream` | [Write](../../source/rage/base/src/file/fiStream.cpp) | `0x005B5180` / `0x001B5180` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream` | [Flush](../../source/rage/base/src/file/fiStream.cpp) | `0x005B52F0` / `0x001B52F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::fiStream` | [WriteAll](../../source/rage/base/src/file/fiStream.cpp) | `0x005AC2D0` / `0x001AC2D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
+| `rage::atDelegate` | [Bind](../../source/rage/base/src/atl/atDelegate.cpp) | `0x005AF9F0` / `0x001AF9F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineStreams/evidence/validation-summary.json) |
 
 ## Inventario completo por carpeta
 
@@ -74756,7 +74765,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `c2737169eb63976cdafa49aed93c5eada858905cc7b5ab9b93f6bdebb2d28074`.
+- `docs/hooks.csv`: `a1541a27707ad128aaa9ab142ab747af18cd67393c54cb628b2f50d3700f2c63`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

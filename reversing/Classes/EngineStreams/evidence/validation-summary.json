@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "5/5 funciones iguales, 100000 semillas cada una; leer 60930, escribir 323577 (parciales 95792, errores 96518), posicionar 47344, vaciar 229581, retornos de fallo 82006 / resto 417994",
+  "mutations": "12/12 mutaciones detectadas (0 por excepcion)",
+  "comparisons": "EAX completo (AL en WriteAll), traza del dispositivo con los campos del stream y 8 KB de memoria sintética; en los originales, bytes desapilados y EBX/ESI/EDI; no compara ECX/EDX/flags",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/file/fiStream.cpp": "be12cc6fd8db2e3c2f93daf74e8dd09789bd17523cf4d7187083a0cb2ba66b94",
+    "source/rage/base/src/atl/atDelegate.cpp": "4168696e55f40bd201c6c98a3784753cc9cbf213606bab406efb1bd92c0e14a1",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/rage/base/src/file/fiStream.h": "de35bfcd67a51881a0ce8464f25e01d80b6e80da21ece39b381c8fd4b1ef74cf",
+    "source/rage/base/src/atl/atDelegate.h": "6204fd416d65bff388a27a986fb5ae2b267bea440e4475f26047dfb197795f30",
+    "reversing/Classes/EngineStreams/check.cpp": "f132940e28837e65b9108d1361fb7dea0ff9669aa671f3d3232fc04ddab5108a"
+  }
+}
