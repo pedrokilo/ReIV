@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Clases y hooks](MemoryMap/ClassesAndHooks.md) · [Clasificación de funciones](MemoryMap/FunctionClassification.md) · [Procedencia de dependencias](MemoryMap/DependencyProvenance.md) · [Proceso y evidencia](AddressBindingProcess.md)
 
-> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 05:02 UTC por `tools/ReIV.Tools`
+> **Fuente:** [hooks.csv](hooks.csv) · [Inventario de clases](../source/class-files.csv) · **Generado:** 2027-01-02 05:15 UTC por `tools/ReIV.Tools`
 
 ## Cuántas funciones hay que reconstruir
 
@@ -13,9 +13,9 @@
 | Hay que reconstruir (total) | **40,999** |
 | Ya reconstruidas | 553 · 1.35% |
 | Pendientes | 40,446 |
-| Con clase asignada (del total) | 12,509 · 30.51% |
+| Con clase asignada (del total) | 12,559 · 30.63% |
 | De ellas, solo con asignación candidata de confianza baja | 794 |
-| Sin clase asignada | 28,490 |
+| Sin clase asignada | 28,440 |
 
 **No se reconstruye (4,610 de 45,609 entradas):** CRT 164 · generado por el compilador 3,169 · librerías de terceros 862 · no son una función (rechazadas) 415.
 

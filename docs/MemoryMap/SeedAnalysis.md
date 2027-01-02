@@ -8,7 +8,7 @@ Semillas: 553 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analy
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 0 | 1230 | 581 |
+| Atribuidas por primera vez | 50 | 3828 | 3944 |
 | Promovidas (a esta confianza) | 60 | 1100 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
@@ -61,6 +61,93 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtable en `[EAX/ESI/EDI]`): media, revisada por muestreo. No se asignan nombres. Los registros de entrada son una sobreaproximacion.
 
+## Senales combinadas
+
+Vecindad de direcciones (`V`), llamadores (`L`), llamados (`C`), datos y cadenas compartidos (`D`), campos de this que la clase ya usa (`O`, solo corrobora) y coincidencia con el flujo de this (`F` misma clase, `f` derivada de ella). El numero es la fuerza de la senal. Verdad conocida: ranuras de vtable, constructores/destructores y reconstruidas (10749). Cinco pliegues por funcion; se calibra en 0-2 y se mide en 3-4. Alta: dos senales como minimo, exacta >= 90 % en calibracion, tambien solo en no virtuales (20 y 10 casos como minimo), sin conflicto. Una combinacion con `O` tambien alcanza alta si la alcanzan las demas senales.
+
+| Medicion (pliegues 3-4) | Nivel | Deducidas | Exacta | Linea |
+| --- | --- | ---: | ---: | ---: |
+| todas (4395) | alta | 44 | 98 % | 100 % |
+| todas (4395) | media | 1209 | 65 % | 91 % |
+| todas (4395) | baja | 1526 | 39 % | 43 % |
+| todas (4395) | alta solo flujo, sin `constructor` | 26 | 77 % | 100 % |
+| todas (4395) | alta flujo + senales | 70 | 90 % | 100 % |
+| no virtuales (735) | alta | 44 | 98 % | 100 % |
+| no virtuales (735) | media | 144 | 38 % | 90 % |
+| no virtuales (735) | baja | 261 | 59 % | 64 % |
+| no virtuales (735) | alta solo flujo, sin `constructor` | 1 | 0 % | 100 % |
+| no virtuales (735) | alta flujo + senales | 45 | 96 % | 100 % |
+
+Prueba dura: ocultando a la vez las 1814 no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen 294 con exacta 99 % y linea 99 %.
+
+| Combinacion | Calibracion | Exacta | No virtuales | Exacta | Medicion | Exacta | Nivel |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `V1` | 1017 | 37 % | 144 | 30 % | 648 | 36 % | baja |
+| `V1_sin_this` | 724 | 24 % | 3 | 67 % | 450 | 23 % | baja |
+| `C1` | 274 | 49 % | 57 | 5 % | 212 | 43 % | media |
+| `C1F` | 197 | 5 % | 1 | 0 % | 163 | 3 % | media |
+| `V4` | 186 | 98 % | 7 | 71 % | 168 | 99 % | media |
+| `V1O1` | 132 | 66 % | 26 | 54 % | 96 | 70 % | baja |
+| `V2` | 111 | 93 % | 15 | 80 % | 89 | 67 % | media |
+| `L1` | 102 | 65 % | 99 | 67 % | 78 | 67 % | baja |
+| `V4O1` | 90 | 99 % | 3 | 100 % | 58 | 100 % | media |
+| `V4_sin_this` | 83 | 100 % | 0 | - | 76 | 100 % | media |
+| `V4O2` | 79 | 100 % | 3 | 100 % | 53 | 100 % | media |
+| `V1O2` | 78 | 78 % | 26 | 73 % | 54 | 78 % | media |
+| `D1` | 61 | 25 % | 6 | 33 % | 28 | 32 % | baja |
+| `V1L1` | 44 | 98 % | 44 | 98 % | 24 | 96 % | alta |
+| `V2_sin_this` | 43 | 93 % | 4 | 100 % | 13 | 100 % | media |
+| `L1F` | 38 | 8 % | 4 | 50 % | 21 | 33 % | media |
+| `V2O1` | 37 | 89 % | 4 | 100 % | 23 | 91 % | media |
+| `C1O1` | 28 | 43 % | 0 | - | 16 | 44 % | baja |
+| `C1O1_conflicto` | 27 | 85 % | 0 | - | 15 | 87 % | media |
+| `C1O2` | 26 | 73 % | 0 | - | 16 | 69 % | media |
+| `V1C1` | 26 | 77 % | 3 | 33 % | 19 | 68 % | media |
+| `C1O2_conflicto` | 25 | 92 % | 0 | - | 7 | 100 % | media |
+| `V2O2` | 24 | 96 % | 6 | 100 % | 13 | 100 % | media |
+| `C1_sin_this` | 21 | 19 % | 3 | 0 % | 10 | 60 % | baja |
+
+Grupos (mismas senales sin mirar la fuerza), usados cuando la combinacion tiene menos de 20 casos o de 10 no virtuales:
+
+| Grupo | Calibracion | Exacta | No virtuales | Exacta |
+| --- | ---: | ---: | ---: | ---: |
+| `V` | 1314 | 50 % | 166 | 36 % |
+| `V_sin_this` | 850 | 35 % | 7 | 86 % |
+| `VO` | 440 | 85 % | 68 | 72 % |
+| `C` | 283 | 48 % | 57 | 5 % |
+| `CF` | 200 | 6 % | 1 | 0 % |
+| `L` | 115 | 58 % | 112 | 60 % |
+| `D` | 72 | 29 % | 7 | 43 % |
+| `CO_conflicto` | 58 | 88 % | 1 | 0 % |
+| `CO` | 56 | 57 % | 0 | - |
+| `VL` | 53 | 94 % | 53 | 94 % |
+| `VOf` | 47 | 87 % | 0 | - |
+| `VC` | 45 | 84 % | 6 | 67 % |
+| `LF` | 38 | 8 % | 4 | 50 % |
+| `DO` | 34 | 68 % | 1 | 100 % |
+| `LO` | 33 | 55 % | 29 | 62 % |
+| `VO_conflicto` | 29 | 72 % | 10 | 60 % |
+| `LOF` | 27 | 0 % | 1 | 0 % |
+| `V_conflicto` | 24 | 58 % | 11 | 55 % |
+| `VD` | 23 | 91 % | 4 | 100 % |
+| `C_sin_this` | 21 | 19 % | 3 | 0 % |
+| `VDO` | 21 | 95 % | 1 | 100 % |
+| `LO_conflicto` | 20 | 55 % | 20 | 55 % |
+| `VLO` | 18 | 100 % | 18 | 100 % |
+| `DO_conflicto` | 17 | 82 % | 1 | 100 % |
+| `CF_conflicto` | 15 | 0 % | 0 | - |
+| `L_conflicto` | 14 | 0 % | 13 | 0 % |
+| `D_sin_this` | 13 | 54 % | 0 | - |
+| `VOF` | 13 | 100 % | 2 | 100 % |
+| `COF` | 12 | 17 % | 2 | 100 % |
+| `D_conflicto` | 12 | 25 % | 1 | 100 % |
+| `VCF` | 12 | 67 % | 1 | 100 % |
+| `VF` | 12 | 100 % | 2 | 100 % |
+| `VD_sin_this` | 11 | 100 % | 0 | - |
+| `L_sin_this` | 8 | 63 % | 5 | 100 % |
+
+50 funciones sin clase la reciben con confianza alta por senales; 6002 quedan como candidatas media o baja. Clases con funciones confirmadas por reconstruir: 2152 (2140 sin ninguna reconstruida); solo con `class_analysis.csv`: 2150 (2139).
+
 ## Externas con registro llamadas por codigo reconstruido
 
 67 externas, llamadas por 72 funciones reconstruidas.
@@ -76,16 +163,16 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 | `0x0058d7c0` |  | EAX | 89 | 3 | 2 |
 | `0x0058e1f0` |  | EDI | 303 | 3 | 2 |
 | `0x005b5660` |  | EAX | 63 | 3 | 1 |
-| `0x0042f5d0` | CEventStaticCountReachedMax | EAX | 169 | 2 | 82 |
+| `0x0042f5d0` | CEventStaticCountReachedMax | EAX | 169 | 2 | 83 |
 | `0x009e9440` |  | EAX | 159 | 2 | 39 |
 | `0x006242d0` | rage::datBase | EDI | 822 | 2 | 6 |
 | `0x00557230` |  | EDX/EDI | 188 | 2 | 5 |
 | `0x00557300` | rage::ptxDomain | ESI | 331 | 2 | 4 |
+| `0x00592200` |  | EAX | 206 | 2 | 4 |
+| `0x005922d0` |  | EAX | 669 | 2 | 4 |
 | `0x006237d0` | rage::grcResourceCache | EAX/EDI | 138 | 2 | 4 |
 | `0x0050cb00` |  | EAX | 53 | 2 | 3 |
 | `0x00510cc0` |  | EAX | 139 | 2 | 3 |
-| `0x00592200` |  | EAX | 206 | 2 | 3 |
-| `0x005922d0` |  | EAX | 669 | 2 | 3 |
 | `0x00524c80` |  | EAX | 86 | 2 | 2 |
 
 ## Auxiliares compartidas sin reconstruir
@@ -94,13 +181,13 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 | --- | --- | --- | ---: | ---: | ---: |
 | `0x00c28820` |  |  | 1 | 147 | 571 |
 | `0x00426910` |  | ECX | 81 | 93 | 214 |
-| `0x0042f5d0` | CEventStaticCountReachedMax | EAX/ECX | 169 | 82 | 246 |
+| `0x0042f5d0` | CEventStaticCountReachedMax | EAX/ECX | 169 | 83 | 246 |
 | `0x00462f90` |  |  | 70 | 80 | 442 |
-| `0x00d0cdb8` |  | ECX | 23 | 71 | 882 |
+| `0x00d0cdb8` |  | ECX | 23 | 72 | 882 |
 | `0x00441ed0` |  | ECX | 79 | 64 | 261 |
 | `0x00924e80` |  |  | 27 | 61 | 278 |
 | `0x00a4dbc0` |  | EAX/ECX | 142 | 57 | 146 |
-| `0x00a4e400` |  |  | 113 | 49 | 113 |
+| `0x00a4e400` |  |  | 113 | 50 | 113 |
 | `0x00401020` |  |  | 50 | 46 | 216 |
 | `0x009a9cf0` |  | ECX | 56 | 46 | 139 |
 | `0x00426850` |  | ECX | 188 | 39 | 115 |

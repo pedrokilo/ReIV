@@ -53,6 +53,7 @@
     <Compile Include="ClassFieldsOutput.cs" />
     <Compile Include="ClassAnalysis.cs" />
     <Compile Include="SeedAnalysis.cs" />
+    <Compile Include="SeedSignals.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -3,7 +3,7 @@
 // localizar externas con convencion por registro y proponer las siguientes clases. Solo estatico.
 // Reutiliza el desensamblado y el seguimiento de this de ClassAnalysis (por reflexion, sin modificarlo).
 //
-//   csc /platform:x64 /main:ReIV.Tools.SeedAnalysis /r:System.Web.Extensions.dll SeedAnalysis.cs ClassAnalysis.cs Csv.cs Repo.cs
+//   csc /platform:x64 /main:ReIV.Tools.SeedAnalysis /r:System.Web.Extensions.dll SeedAnalysis.cs SeedSignals.cs ClassAnalysis.cs Csv.cs Repo.cs
 //   SeedAnalysis.exe <raiz ReIV> <GTAIV.exe> <capstone.dll x64>
 using System;
 using System.Collections;
@@ -16,7 +16,7 @@ using System.Text;
 
 namespace ReIV.Tools
 {
-    public static class SeedAnalysis
+    public static partial class SeedAnalysis
     {
         const BindingFlags All = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance;
         static readonly Type Core = typeof(ClassAnalysis);
@@ -25,7 +25,7 @@ namespace ReIV.Tools
         static object Call(string n, params object[] a) { return Core.GetMethod(n, All).Invoke(null, a); }
 
         sealed class Site { public long Caller, Target; public string Kind; public long Value; } // this | campo | objeto | puntero
-        sealed class Func { public long Va; public int Bytes, X87; public bool Ecx; public int Live; public List<long> Direct = new List<long>(); public List<Site> Sites = new List<Site>(); }
+        sealed class Func { public long Va; public int Bytes, X87; public bool Ecx; public int Live; public List<long> Direct = new List<long>(); public List<Site> Sites = new List<Site>(); public List<long> Taken = new List<long>(); public HashSet<long> Data = new HashSet<long>(); public SortedSet<int> Offsets; }
         sealed class Asg { public string Owner, Evidence; public int Conf; }
 
         static readonly Dictionary<long, Func> funcs = new Dictionary<long, Func>();
@@ -230,7 +230,7 @@ namespace ReIV.Tools
 
         sealed class Flow
         {
-            readonly Dictionary<long, Body> bodies = new Dictionary<long, Body>();
+            internal readonly Dictionary<long, Body> bodies = new Dictionary<long, Body>();
             readonly Dictionary<long, Func> funcs; readonly Dictionary<long, string> vt;
             readonly long textStart, textEnd;
             // funcion -> (registro, clase) si escribe una vtable primaria en [registro de entrada+0]
@@ -591,6 +591,8 @@ namespace ReIV.Tools
                 if (!seeds.ContainsKey(va) || !bases.ContainsKey(seeds[va])) seeds[va] = c;
             }
 
+            long imageEnd = ((List<long[]>)S("sections")).Max(s => s[0] + Math.Max(s[1], s[3]));
+
             // ---- desensamblado ----
             var starters = starts.OrderBy(v => v).ToList(); var globalVt = new Dictionary<long, HashSet<string>>();
             int n = 0;
@@ -599,6 +601,7 @@ namespace ReIV.Tools
                 var fn = Call("Analyze", va);
                 var x = new Func { Va = va, Bytes = (int)F(fn, "Bytes"), Ecx = (bool)F(fn, "UsesEcx") };
                 funcs[va] = x;
+                x.Offsets = (SortedSet<int>)F(fn, "Offsets"); // desplazamientos respecto a this
                 var code = ((List<long>)F(fn, "Code")).OrderBy(v => v).ToList();
                 var calls = (IDictionary)F(fn, "Calls");
                 string ecxKind = null; long ecxVal = 0; long next = -1;
@@ -616,6 +619,17 @@ namespace ReIV.Tools
                         else if (k == "Field") x.Sites.Add(new Site { Caller = va, Target = target, Kind = "campo", Value = off });
                         else if (ecxKind != null) x.Sites.Add(new Site { Caller = va, Target = target, Kind = ecxKind, Value = ecxVal });
                     }
+                    // direcciones de funciones y de datos (globales y cadenas) que usa; las vtables no cuentan
+                    if (m != "call" && m[0] != 'j')
+                        foreach (var op in ops)
+                        {
+                            long v;
+                            int lb = op.IndexOf('['), rb = op.IndexOf(']');
+                            var text = lb < 0 ? op : rb > lb ? op.Substring(lb + 1, rb - lb - 1).Split(' ').Last() : "";
+                            if (!text.StartsWith("0x") || !Imm(text, out v)) continue;
+                            if (v >= textStart && v < textEnd) { if (lb < 0 && starts.Contains(v)) x.Taken.Add(v); }
+                            else if (v >= textEnd && v < imageEnd && !vtSet.Contains(v)) x.Data.Add(v);
+                        }
                     if (m == "call") { ecxKind = null; continue; }
                     // objeto estatico: mov dword [G], vtable
                     if (m == "mov" && ops.Length == 2 && Imm(ops[1], out t) && vtOwner.ContainsKey(t) && AbsMem(ops[0], out g))
@@ -685,6 +699,13 @@ namespace ReIV.Tools
 
             // ---- resolucion ----
             var result = engine(new HashSet<long>(), levels);
+            // ---- senales combinadas ----
+            var known = asg.Where(k => k.Value.Conf == 3 && funcs.ContainsKey(k.Key)).ToDictionary(k => k.Key, k => k.Value.Owner);
+            foreach (var k in seeds) if (bases.ContainsKey(k.Value) && funcs.ContainsKey(k.Key)) known[k.Key] = k.Value;
+            var truthSignals = known.Where(k => usable(k.Key) && (seeds.ContainsKey(k.Key) || (asg.ContainsKey(k.Key) && (asg[k.Key].Evidence == "vtable" || asg[k.Key].Evidence == "ctor_dtor")))).ToDictionary(k => k.Key, k => k.Value);
+            var pending = funcs.Keys.Where(f => usable(f) && !slotOwners.ContainsKey(f) && !asg.ContainsKey(f) && !seeds.ContainsKey(f) && classOwners[f].Length == 0).OrderBy(v => v).ToList();
+            var combined = RunSignals(new Signals(funcs, flow, sizes), truthSignals, known, new HashSet<long>(slotOwners.Keys),
+                hidden => engine(hidden, levels), result, pending);
             var output = new List<IList<string>>(); var merged = new Dictionary<long, Asg>(asg);
             var added = new int[4]; var promoted = new int[4]; int contradictions = 0;
             var names = new[] { "", "baja", "media", "alta" };
@@ -700,6 +721,25 @@ namespace ReIV.Tools
                 if (kind != "contradice") merged[kv.Key] = new Asg { Owner = owner, Conf = conf, Evidence = "flujo" };
                 output.Add(new[] { H(kv.Key), kind, owner, names[conf], old == null ? "" : old.Owner + ":" + "?BMA"[old.Conf], funcs[kv.Key].Bytes.ToString(), RegNames(funcs[kv.Key].Live), p.Key, p.Evidence });
             }
+            // las senales solo completan lo que el flujo dejo sin alta
+            int signalHigh = 0, signalOther = 0;
+            foreach (var kv in combined.Predictions.OrderBy(k => k.Key))
+            {
+                var p = kv.Value; int row = output.FindIndex(o => o[0] == H(kv.Key));
+                if (row >= 0 && (output[row][3] == "alta" || p.Conf <= Array.IndexOf(names, output[row][3]))) continue;
+                if (row >= 0) { added[Array.IndexOf(names, output[row][3])]--; output.RemoveAt(row); }
+                if (p.Conf == 3) { signalHigh++; merged[kv.Key] = new Asg { Owner = p.Owner, Conf = 3, Evidence = "senales" }; } else signalOther++;
+                output.Add(new[] { H(kv.Key), "nuevo", p.Owner, names[p.Conf], "", funcs[kv.Key].Bytes.ToString(), RegNames(funcs[kv.Key].Live), "senales:" + p.Key, p.Evidence });
+                added[p.Conf]++;
+            }
+            output = output.OrderBy(o => o[0], StringComparer.Ordinal).ToList();
+            // clases con funciones de clase confirmada (alta) que aun no estan reconstruidas
+            Func<IEnumerable<KeyValuePair<long, Asg>>, HashSet<string>> openClasses = set => new HashSet<string>(set.Where(k => k.Value.Conf == 3 && funcs.ContainsKey(k.Key) && usable(k.Key) && !seeds.ContainsKey(k.Key)).Select(k => k.Value.Owner));
+            var openBase = openClasses(asg); var openNow = openClasses(merged);
+            Func<HashSet<string>, int> untouched = set => set.Count(c => !seeds.Values.Contains(c));
+            var classLine = "Clases con funciones confirmadas por reconstruir: " + openNow.Count + " (" + untouched(openNow) + " sin ninguna reconstruida); solo con `class_analysis.csv`: " + openBase.Count + " (" + untouched(openBase) + ").";
+            Console.WriteLine(classLine);
+            Console.WriteLine("senales alta " + signalHigh + " otras " + signalOther);
             var confirmed = probable.Where(p => funcs.Values.Any(f => seeds.ContainsKey(f.Va) && f.Direct.Contains(p))).ToList();
             foreach (var p in confirmed) output.Add(new[] { H(p), "entrada_confirmada", "", "alta", "probable", funcs.ContainsKey(p) ? funcs[p].Bytes.ToString() : "", "", "llamada", "llamada directa desde funcion reconstruida" });
             Csv.Write(Path.Combine(map, "seed_analysis.csv"), new[] { "va", "tipo", "clase", "confianza", "previo", "bytes", "registros_entrada", "regla", "evidencia" }, output);
@@ -764,6 +804,7 @@ namespace ReIV.Tools
             md.Append("| Regla | Casos | Exacta | Linea | Nivel |\n| --- | ---: | ---: | ---: | --- |\n");
             foreach (var k in stats.OrderByDescending(k => k.Value[0])) md.Append("| `" + k.Key + "` | " + k.Value[0] + " | " + pct(k.Value[2], k.Value[0]) + " | " + pct(k.Value[1], k.Value[0]) + " | " + names[levels[k.Key]] + " |\n");
             md.Append("\nReglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtable en `[EAX/ESI/EDI]`): media, revisada por muestreo. No se asignan nombres. Los registros de entrada son una sobreaproximacion.\n\n");
+            md.Append(combined.Report + "\n" + signalHigh + " funciones sin clase la reciben con confianza alta por senales; " + signalOther + " quedan como candidatas media o baja. " + classLine + "\n\n");
             md.Append("## Externas con registro llamadas por codigo reconstruido\n\n" + blockers.Count + " externas, llamadas por " + blockedSeeds + " funciones reconstruidas.\n\n");
             md.Append("| VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |\n| --- | --- | --- | ---: | ---: | ---: |\n");
             foreach (var f in blockers.Take(20))
