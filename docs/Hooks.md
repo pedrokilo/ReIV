@@ -138,7 +138,7 @@ las mismas reconstrucciones con los mismos enlaces.
 ## Prueba en el juego
 
 Todos los grupos en `replace`, 90 s desde el arranque con el personaje parado: el
-juego sigue respondiendo. Con la base del motor (P1 a P6) se instalan 547 y el arranque aguanta igual; 272 reciben alguna llamada. De P5 y P6 solo `fiStream.Read`, `Write`, `Flush` y `atDelegate.Bind`. Nada jugado, y los sitios que no llegan a llamarse en ese
+juego sigue respondiendo. Con la base del motor (P1 a P6) se instalan 547 y el arranque aguanta igual; 272 reciben alguna llamada. De P5 y P6 solo `fiStream.Read`, `Write`, `Flush` y `atDelegate.Bind`. En esta pasada no se jugó, y los sitios que no llegan a llamarse en ese
 rato siguen sin ejercitar en el juego. Los cinco `*Isolated` no se instalan, y
 `rage.atStringHash` queda en `off` porque la ASI ya lo sustituye por otra vía (sus
 bytes de entrada no coinciden). Una segunda pasada con
@@ -150,12 +150,19 @@ sin reubicar (el ejecutable usa ASLR). Ahora llegan como dependencias traducidas
 con `Map`. **Toda dirección del ejecutable que salga de `source/` debe pasar por
 `Map`**; los bancos usan para ellas un valor distinto del literal.
 
+### Partida jugada (2027-01-01)
+
+Primera partida con todos los hooks en `replace` (`98dc58b5`), unos 15 minutos desde una partida
+guardada: 547 sitios instalados, 292 llamados (unos 895 millones de llamadas) y el juego cerró
+desde el menú sin error. El jugador no notó nada raro. Es una comprobación a ojo: no compara
+resultados, no se confirmó punto por punto qué se probó y los 255 sitios sin llamadas siguen sin
+ejercitar.
+
 ## Límites
 
 - El puente conserva los registros que la original recibe; no imita restos que la
   original deje escritos en registros volátiles.
-- **Nada de esto se ha probado jugando.** Lo único hecho en el juego está en
-  «Prueba en el juego».
+- Jugando solo hay una partida corta, revisada a ojo («Partida jugada»).
 - `CombiningFilter.Slot3` (`0x00512A00`) devuelve `bool`: se compara solo `AL` y no
   admite `shadow`.
 - `crmtObserverFunctor.Slot3` (`0x0050B8C0`) solo garantiza al functor sus tres
