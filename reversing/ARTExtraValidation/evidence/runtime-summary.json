@@ -1,161 +1,161 @@
 {
-    "passed":  true,
-    "date":  "2026-10-11T14:04:36.6878595-06:00",
-    "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256":  "e25d681877752d54cf7dfad4af28dd38daf7c700fae2faf923f32b5603b395d4",
-    "implementation_sha256":  "0f9693c6160338b5ea99e4e304ae7d5561d3966afe338cab40531ffb133fbef8",
-    "result":  {
-                   "phase":  "passed",
-                   "fixture_only":  true,
-                   "exceptions":  0,
-                   "entries":  [
-                                   {
-                                       "rva":  "0x000EE420",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00384520",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001FDD00",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001E39E0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001E6340",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001EFC70",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00286BE0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001E35A0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001F1E70",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001F3CE0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x001F76A0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00200200",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00202440",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00205870",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00205FE0",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   },
-                                   {
-                                       "rva":  "0x00208760",
-                                       "calls":  64,
-                                       "failures":  0,
-                                       "disabled":  false
-                                   }
-                               ]
-               },
-    "game_run":  {
-                     "date":  "2026-10-11T14:04:36.6878595-06:00",
-                     "passed":  true,
-                     "forced_stop":  false,
-                     "exit_code":  0,
-                     "exe_sha256":  "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-                     "asi_sha256":  "e25d681877752d54cf7dfad4af28dd38daf7c700fae2faf923f32b5603b395d4",
-                     "wrapper_sha256":  "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
-                     "probe_sha256":  "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
-                     "result":  {
-                                    "phase":  "passed",
-                                    "rva":  "0x005c7710",
-                                    "bone_index":  0,
-                                    "calls":  64,
-                                    "failures":  0,
-                                    "exceptions":  0,
-                                    "ticks":  253,
-                                    "entity":  "0x068A36A0",
-                                    "matrix":  "0x07EBBCB0",
-                                    "position":  [
-                                                     -0.000700004399,
-                                                     -0.0009938234,
-                                                     -0.010067299
-                                                 ],
-                                    "game_loaded":  true,
-                                    "ingame_started":  false
-                                },
-                     "evidence_directory":  "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20261011-140354",
-                     "console":  {
-                                     "console_window":  "0x00170020",
-                                     "visible":  true,
-                                     "writable":  true,
-                                     "always_enabled":  true
-                                 },
-                     "atStringHash":  {
-                                          "phase":  "process_detach",
-                                          "rva":  "0x1b1c30",
-                                          "bank_pairs":  8320,
-                                          "bank_failures":  0,
-                                          "hooked":  true,
-                                          "hook_calls":  367394,
-                                          "runtime_pairs":  4096,
-                                          "runtime_failures":  0,
-                                          "game_loaded":  true,
-                                          "ingame_started":  true,
-                                          "script_ticks":  254
-                                      },
-                     "atStringHash_passed":  true
-                 },
+  "passed": true,
+  "date": "2027-01-01T19:44:31.1834412-06:00",
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+  "implementation_sha256": "0f9693c6160338b5ea99e4e304ae7d5561d3966afe338cab40531ffb133fbef8",
+  "result": {
+    "phase": "passed",
+    "fixture_only": true,
+    "exceptions": 0,
+    "entries": [
+      {
+        "rva": "0x000EE420",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00384520",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001FDD00",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001E39E0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001E6340",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001EFC70",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00286BE0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001E35A0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001F1E70",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001F3CE0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x001F76A0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00200200",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00202440",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00205870",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00205FE0",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      },
+      {
+        "rva": "0x00208760",
+        "calls": 64,
+        "failures": 0,
+        "disabled": false
+      }
+    ]
+  },
+  "game_run": {
+    "date": "2027-01-01T19:44:31.1834412-06:00",
+    "passed": true,
+    "forced_stop": false,
+    "exit_code": 0,
+    "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+    "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+    "wrapper_sha256": "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
+    "probe_sha256": "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
+    "result": {
+      "phase": "passed",
+      "rva": "0x005c7710",
+      "bone_index": 0,
+      "calls": 64,
+      "failures": 0,
+      "exceptions": 0,
+      "ticks": 253,
+      "entity": "0x06720CE0",
+      "matrix": "0x07D39220",
+      "position": [
+        -0.000699978205,
+        -0.00099380652,
+        -0.0100673009
+      ],
+      "game_loaded": true,
+      "ingame_started": false
+    },
+    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-194352",
+    "console": {
+      "console_window": "0x00200790",
+      "visible": true,
+      "writable": true,
+      "always_enabled": true
+    },
+    "atStringHash": {
+      "phase": "process_detach",
+      "rva": "0x1b1c30",
+      "bank_pairs": 8320,
+      "bank_failures": 0,
+      "hooked": true,
+      "hook_calls": 368919,
+      "runtime_pairs": 4096,
+      "runtime_failures": 0,
+      "game_loaded": true,
+      "ingame_started": true,
+      "script_ticks": 254
+    },
+    "atStringHash_passed": true
+  },
   "additional_source_sha256":  {
     "source/hooks/ARTExtraProbe.h":  "0f9693c6160338b5ea99e4e304ae7d5561d3966afe338cab40531ffb133fbef8",
     "source/hooks/ARTExtraProbe.cpp":  "711e7cfe0171a676cc71093d12104362e37b6b84ec011bc7c6b3b0a2d1369463"

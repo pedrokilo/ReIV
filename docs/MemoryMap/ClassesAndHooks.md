@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,446 |
-| Tipos con entradas asociadas | 3,139 |
-| Tipos sin entradas asociadas | 877 |
-| Entradas asociadas por nombre exacto | 16,445 |
+| Entradas del catálogo de hooks | 16,473 |
+| Tipos con entradas asociadas | 3,141 |
+| Tipos sin entradas asociadas | 875 |
+| Entradas asociadas por nombre exacto | 16,472 |
 | Entradas sin tipo RTTI asociado | 1 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -26677,6 +26677,40 @@ Alcance de las pruebas:
 
 - `ReturnStub_RVA_00307920`: 64 calls of complete return_al_constant machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
 
+### `rage::grcIndexBufferD3D`
+
+Tipo: `class`. Descriptor VA `0x010c4f98`, RVA `0x00cc4f98`. Vtables: `0x00ebb4d4`.
+
+Header: [abrir archivo](../../source/rage/base/src/grcore/grcIndexBufferD3D.h). Bases registradas: `rage::grcIndexBuffer;rage::datBase`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `DeletingDestructor` | `0x0064F030` | `0x0024F030` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `LockReadOnly` | `0x0064F380` | `0x0024F380` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `LockWrite` | `0x0064F390` | `0x0024F390` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Unlock` | `0x0064F3A0` | `0x0024F3A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Release` | `0x0064F410` | `0x0024F410` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Restore` | `0x0064F480` | `0x0024F480` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `ParentDeletingDestructor` | `0x00646030` | `0x00246030` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Create` | `0x0064F060` | `0x0024F060` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Destructor` | `0x0064F210` | `0x0024F210` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Lock` | `0x0064F2F0` | `0x0024F2F0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+| `Upload` | `0x0064F4A0` | `0x0024F4A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/grcore/grcIndexBufferD3D.cpp) · [Evidencia](../../reversing/Classes/grcIndexBufferD3D/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `LockReadOnly`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `LockWrite`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Unlock`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Release`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Restore`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `ParentDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Create`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Destructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Lock`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+- `Upload`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 20000 seeds, plus a one-byte mutation of the original that must be detected. EAX for destructors and locks, AL only for the bool functions; fake Direct3D. Synthetic objects; no gameplay validation..
+
 ### `rage::grcIndexBufferGCM`
 
 Tipo: `class`. Descriptor VA `0x010c5088`, RVA `0x00cc5088`. Vtables: `0x00ebb55c`.
@@ -27597,15 +27631,27 @@ Header: [abrir archivo](../../source/rage/base/src/paging/pgBasicScheduler.h). B
 
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `ComplexFixture_RVA_001C9680` | `0x005C9680` | `0x001C9680` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageComplexProbe.h) · [Evidencia](../../reversing/ComplexValidation/rage/evidence/runtime-summary.json) |
-| `ComplexFixture_RVA_001C9700` | `0x005C9700` | `0x001C9700` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageComplexProbe.h) · [Evidencia](../../reversing/ComplexValidation/rage/evidence/runtime-summary.json) |
-| `ComplexFixture_RVA_001C9830` | `0x005C9830` | `0x001C9830` | `original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageComplexProbe.h) · [Evidencia](../../reversing/ComplexValidation/rage/evidence/runtime-summary.json) |
+| `Slot3` | `0x005C9680` | `0x001C9680` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot7` | `0x005C9700` | `0x001C9700` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot8` | `0x005C9830` | `0x001C9830` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `DeletingDestructor` | `0x005C95C0` | `0x001C95C0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot1` | `0x005C9600` | `0x001C9600` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot2` | `0x005C96A0` | `0x001C96A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot4` | `0x005C97C0` | `0x001C97C0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot5` | `0x005C9720` | `0x001C9720` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
+| `Slot6` | `0x005C96D0` | `0x001C96D0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBasicScheduler.cpp) · [Evidencia](../../reversing/Classes/pgBasicScheduler/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
-- `ComplexFixture_RVA_001C9680`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; complete forward CFG reviewed; defined EAX mask only; expected_nodes_mask describes model paths, not instrumented native coverage.
-- `ComplexFixture_RVA_001C9700`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; complete forward CFG reviewed; defined EAX mask only; expected_nodes_mask describes model paths, not instrumented native coverage.
-- `ComplexFixture_RVA_001C9830`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; complete forward CFG reviewed; defined EAX mask only; expected_nodes_mask describes model paths, not instrumented native coverage.
+- `Slot3`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot7`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot8`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot4`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot5`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
+- `Slot6`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. Full EAX (not compared for the void slot 8) and popped bytes. Synthetic objects; no gameplay validation..
 
 ### `rage::pgDictionary<rage::crAnimation>`
 
@@ -28986,6 +29032,38 @@ Header: [abrir archivo](../../source/rage/suite/src/shadercontrollers/Procedural
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_00307920`: 64 calls of complete return_al_constant machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
+
+### `rage::ProceduralTextureVerletWater`
+
+Tipo: `class`. Descriptor VA `0x010c1e3c`, RVA `0x00cc1e3c`. Vtables: `0x00eb807c`.
+
+Header: [abrir archivo](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.h). Bases registradas: `rage::ProceduralTexture;rage::datBase`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Construct` | `0x00549690` | `0x00149690` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Destruct` | `0x00549810` | `0x00149810` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x005497E0` | `0x001497E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Slot1` | `0x00549860` | `0x00149860` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Slot2` | `0x00549A80` | `0x00149A80` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Slot3` | `0x00549AF0` | `0x00149AF0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Slot4` | `0x00549B50` | `0x00149B50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `Slot5` | `0x00548B40` | `0x00148B40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `ParentDestruct` | `0x00575C00` | `0x00175C00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+| `ParentLoad` | `0x00575E00` | `0x00175E00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp) · [Evidencia](../../reversing/Classes/ProceduralTextureVerletWater/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Construct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Slot3`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Slot4`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `Slot5`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `ParentDestruct`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
+- `ParentLoad`: Isolated Win32 bank over the complete original body with deterministic stubs for external callees: return value, call trace and synthetic memory over 4000 seeds, plus a one-byte mutation of the original that must be detected. EAX not compared for void functions, AL only for slot 2; two words the original fills with uninitialised stack are not compared. Synthetic objects; no gameplay validation..
 
 ### `rage::ptxDomain`
 
@@ -72097,7 +72175,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::grbTarget` | [Header](../../source/rage/base/src/grblendshapes/grbTarget.h) | `0x010c4ee0`<br>`0x00cc4ee0` | `0x00f046bc` | `0x00ebb33c` | `rage::datBase` | 0 / 0 / 0 |
 | `rage::grbTargetManager` | [Header](../../source/rage/base/src/grblendshapes/grbTargetManager.h) | `0x010c4dc4`<br>`0x00cc4dc4` | `0x00f045d8` | `0x00ebb308` | `rage::datBase` | 2 / 0 / 2 |
 | `rage::grcIndexBuffer` | [Header](../../source/rage/base/src/grcore/grcIndexBuffer.h) | `0x010c4ebc`<br>`0x00cc4ebc` | `0x00f04670` | `0x00ebb320` | `rage::datBase` | 1 / 0 / 1 |
-| `rage::grcIndexBufferD3D` | [Header](../../source/rage/base/src/grcore/grcIndexBufferD3D.h) | `0x010c4f98`<br>`0x00cc4f98` | `0x00f04850` | `0x00ebb4d4` | `rage::grcIndexBuffer;rage::datBase` | 0 / 0 / 0 |
+| `rage::grcIndexBufferD3D` | [Header](../../source/rage/base/src/grcore/grcIndexBufferD3D.h) | `0x010c4f98`<br>`0x00cc4f98` | `0x00f04850` | `0x00ebb4d4` | `rage::grcIndexBuffer;rage::datBase` | 11 / 11 / 11 |
 | `rage::grcIndexBufferGCM` | [Header](../../source/rage/base/src/grcore/grcIndexBufferGCM.h) | `0x010c5088`<br>`0x00cc5088` | `0x00f04a1c` | `0x00ebb55c` | `rage::grcIndexBuffer;rage::datBase` | 3 / 0 / 3 |
 | `rage::grcRenderTarget` | [Header](../../source/rage/base/src/grcore/grcRenderTarget.h) | `0x010c43cc`<br>`0x00cc43cc` | `0x00f03eb8` | `0x00ebabdc` | `rage::grcTexture;rage::pgBase;rage::datBase` | 11 / 0 / 11 |
 | `rage::grcRenderTargetPC` | [Header](../../source/rage/base/src/grcore/grcRenderTargetPC.h) | `0x010c45cc`<br>`0x00cc45cc` | `0x00f04214` | `0x00ebaf1c` | `rage::grcRenderTarget;rage::grcTexture;rage::pgBase;rage::datBase` | 16 / 0 / 16 |
@@ -72185,7 +72263,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::parStructure` | [Header](../../source/rage/base/src/parser/parStructure.h) | `0x010c3a38`<br>`0x00cc3a38` | `0x00f02c8c` | `0x00eba204` | — | 0 / 0 / 0 |
 | `rage::pgBase` | [Header](../../source/rage/base/src/paging/pgBase.h) | `0x0108f128`<br>`0x00c8f128` | `0x00f02874` | `0x00db43e8` | `rage::datBase` | 2 / 0 / 2 |
 | `rage::pgBaseWrapper<rage::datOwner<rage::phBound>_>` | [Header](../../source/rage/base/src/paging/pgBaseWrapper_rage_datOwner_rage_phBound_259fd0d20106.h) | `0x00f3f230`<br>`0x00b3f230` | `0x00ece0c4` | `0x00db43f8` | `rage::pgBase;rage::datBase` | 2 / 0 / 2 |
-| `rage::pgBasicScheduler` | [Header](../../source/rage/base/src/paging/pgBasicScheduler.h) | `0x010c3960`<br>`0x00cc3960` | `0x00f02ac8` | `0x00eba17c` | — | 3 / 0 / 3 |
+| `rage::pgBasicScheduler` | [Header](../../source/rage/base/src/paging/pgBasicScheduler.h) | `0x010c3960`<br>`0x00cc3960` | `0x00f02ac8` | `0x00eba17c` | — | 9 / 9 / 9 |
 | `rage::pgDictionary<gtaDrawable>` | [Header](../../source/rage/base/src/paging/pgDictionary_gtaDrawable_3383a34c091f.h) | `0x00f272e8`<br>`0x00b272e8` | `0x00ec23c0` | `0x00d70200` | `rage::pgBase;rage::datBase` | 0 / 0 / 0 |
 | `rage::pgDictionary<rage::crAnimation>` | [Header](../../source/rage/base/src/paging/pgDictionary_rage_crAnimation_33b9688ee3c7.h) | `0x00f27328`<br>`0x00b27328` | `0x00ec2410` | `0x00d707c8` | `rage::pgBase;rage::datBase` | 1 / 0 / 1 |
 | `rage::pgDictionary<rage::grcTexture>` | [Header](../../source/rage/base/src/paging/pgDictionary_rage_grcTexture_e9c40b243ec0.h) | `0x0108f144`<br>`0x00c8f144` | `0x00ed3148` | `0x00d5b430` | `rage::pgBase;rage::datBase` | 0 / 0 / 0 |
@@ -72247,7 +72325,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::ProceduralTextureRenderTargetDef` | [Header](../../source/rage/suite/src/shadercontrollers/ProceduralTextureRenderTargetDef.h) | `0x010c2944`<br>`0x00cc2944` | `0x00f00c1c` | `0x00eb8c58` | — | 1 / 0 / 1 |
 | `rage::ProceduralTextureShaderDef` | [Header](../../source/rage/suite/src/shadercontrollers/ProceduralTextureShaderDef.h) | `0x010c2914`<br>`0x00cc2914` | `0x00f00bd4` | `0x00eb8c64` | — | 0 / 0 / 0 |
 | `rage::ProceduralTextureSkyhat` | [Header](../../source/rage/suite/src/shadercontrollers/ProceduralTextureSkyhat.h) | `0x010c1de8`<br>`0x00cc1de8` | `0x00eff8cc` | `0x00eb80a4` | `rage::ProceduralTexture;rage::datBase` | 1 / 0 / 1 |
-| `rage::ProceduralTextureVerletWater` | [Header](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.h) | `0x010c1e3c`<br>`0x00cc1e3c` | `0x00eff968` | `0x00eb807c` | `rage::ProceduralTexture;rage::datBase` | 0 / 0 / 0 |
+| `rage::ProceduralTextureVerletWater` | [Header](../../source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.h) | `0x010c1e3c`<br>`0x00cc1e3c` | `0x00eff968` | `0x00eb807c` | `rage::ProceduralTexture;rage::datBase` | 10 / 10 / 10 |
 | `rage::ptxDomain` | [Header](../../source/rage/suite/src/rmptfx/ptxDomain.h) | `0x010c248c`<br>`0x00cc248c` | `0x00f003d8` | `0x00eb85a0` | `rage::datBase` | 7 / 7 / 7 |
 | `rage::ptxDomainBox` | [Header](../../source/rage/suite/src/rmptfx/ptxDomainBox.h) | `0x010c2448`<br>`0x00cc2448` | `0x00f00338` | `0x00eb85e0` | `rage::ptxDomain;rage::datBase` | 0 / 0 / 0 |
 | `rage::ptxDomainCylinder` | [Header](../../source/rage/suite/src/rmptfx/ptxDomainCylinder.h) | `0x010c23fc`<br>`0x00cc23fc` | `0x00f00298` | `0x00eb8620` | `rage::ptxDomain;rage::datBase` | 0 / 0 / 0 |
@@ -74636,7 +74714,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `a2df204a10e5c4d1da4120c2015e795a3d42871b57e0e615613a0ca3040b8709`.
+- `docs/hooks.csv`: `d8ff18f70dc4c90a7e3d573044fcef7f70968ac53d163d79ec2b0bb93e65ed4d`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

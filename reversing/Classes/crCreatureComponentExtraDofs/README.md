@@ -1,5 +1,7 @@
 # rage::crCreatureComponentExtraDofs
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución comprobada en el EXE 1.0.7.0 (SHA-256 verificado): el COL de la vtable `0x00EB9550` da
 `.?AVcrCreatureComponentExtraDofs@rage@@`, base `rage::crCreatureComponent` (`0x00EB94EC`).
 Las 9 propias de la vtable son las candidatas de `class_targets.csv` (388 bytes). Además:

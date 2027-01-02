@@ -1,7 +1,8 @@
 // Enlaces de las dependencias a las direcciones del juego (hooks::Map). Los externos que
-// reciben argumentos en registro quedan nulos: solo los usan sitios bloqueados.
+// reciben argumentos en registro pasan por RegCall (Bridge.h).
 #include "Replacements.h"
 #include "ReplacementsBatch6.h"
+#include "Bridge.h"
 
 namespace reiv::hooks {
 namespace {
@@ -12,6 +13,51 @@ template <class F> void Bind(F& target, u32 va) { target = reinterpret_cast<F>(M
 u32* Global(u32 va) { return static_cast<u32*>(Map(va)); }
 const float* Constant(u32 va) { return static_cast<const float*>(Map(va)); }
 void Normalize0042F5D0(void*, float* vector) { reinterpret_cast<void(__fastcall*)(float*)>(Map(0x42F5D0))(vector); }
+
+// Originales con argumentos en registro (convención comprobada contra el ejecutable).
+u32 Bits(float value) { u32 bits; std::memcpy(&bits, &value, 4); return bits; }
+void Call00557300(void*, void* self, u32 argument, u32 shape) {
+    Regs r = {}; r.esi = U32(self);
+    const u32 a[] = { argument, shape }; Call(r, Map(0x557300), a);
+}
+void Call00557F80(void*, void* self) { Regs r = {}; r.ecx = U32(self); Call(r, Map(0x557F80)); }
+u32 Call00557230(void*, u32 set, float* out, float time, void* member, u32 row, u32 index) {
+    Regs r = {}; r.edx = row; r.edi = index;
+    const u32 a[] = { set, U32(out), Bits(time), U32(member) }; Call(r, Map(0x557230), a); return r.eax;
+}
+void Call00528550(void*, float* matrix, const float* axis, float angle) {
+    Regs r = {}; r.ecx = U32(matrix);
+    const u32 a[] = { U32(axis), Bits(angle) }; Call(r, Map(0x528550), a);
+}
+u32 Call00424CA0(void*, void* self, const float* matrix) {
+    Regs r = {}; r.ecx = U32(self);
+    const u32 a[] = { U32(matrix) }; Call(r, Map(0x424CA0), a); return r.eax;
+}
+u32 Call00513430(void*, void* self, const void* matrix) {
+    Regs r = {}; r.ecx = U32(self);
+    const u32 a[] = { U32(matrix) }; Call(r, Map(0x513430), a); return r.eax;
+}
+const char* __cdecl FormatValue005B8C50(const void* attribute, char* buffer) {
+    Regs r = {}; r.eax = U32(attribute); r.esi = U32(buffer); Call(r, Map(0x5B8C50)); return Ptr<const char>(r.eax);
+}
+u32 __cdecl Encoding005B95E0(const char* name) { Regs r = {}; r.eax = U32(name); Call(r, Map(0x5B95E0)); return r.eax; }
+void Call006461B0(void* object, float value) {
+    Regs r = {}; r.esi = U32(object);
+    const u32 a[] = { Bits(value) }; Call(r, Map(0x6461B0), a);
+}
+template <u32 Va> void Mesh(void* mesh) { Regs r = {}; r.edi = U32(mesh); Call(r, Map(Va)); }
+void Call0044EF60(rage::crCreatureComponentBlendShapesTypes::BucketIterator* iterator) {
+    Regs r = {}; r.eax = U32(iterator); Call(r, Map(0x44EF60));
+}
+void* Call0058D7C0(void* frame, std::uint16_t id, u32 type) {
+    Regs r = {}; r.eax = U32(frame); r.ecx = id;
+    const u32 a[] = { type }; Call(r, Map(0x58D7C0), a); return Ptr(r.eax);
+}
+bool Call0058D6C0(void* frame, void* entry) {
+    Regs r = {}; r.edi = U32(frame);
+    const u32 a[] = { U32(entry) }; Call(r, Map(0x58D6C0), a); return (r.eax & 0xFF) != 0;
+}
+u32 Call0058E020(void* frame) { Regs r = {}; r.edx = U32(frame); Call(r, Map(0x58E020)); return r.eax; }
 }  // namespace
 
 rage::rageShaderMaterialDependencies MakeShaderMaterialDependencies() {
@@ -34,6 +80,8 @@ rage::parStreamOutXmlDependencies MakeparStreamOutXmlDependencies() {
     Bind(d.base64Alphabet00FE7738, 0xFE7738);
     Bind(d.write005B5180, 0x5B5180);
     Bind(d.print005B5360, 0x5B5360);
+    d.formatValue005B8C50 = FormatValue005B8C50;
+    d.encodingFromName005B95E0 = Encoding005B95E0;
     return d;
 }
 
@@ -75,6 +123,12 @@ rage::ptxDomainChildDependencies MakeptxDomainChildDependencies() {
     d.global018A8490 = Global(0x18A8490);
     d.threadSlots = Slots;
     d.call0042F5D0 = Normalize0042F5D0;
+    d.call00557300 = Call00557300;
+    d.call00557F80 = Call00557F80;
+    d.call00557230 = Call00557230;
+    d.call00528550 = Call00528550;
+    d.call00424CA0 = Call00424CA0;
+    d.call00513430 = Call00513430;
     return d;
 }
 
@@ -88,6 +142,15 @@ rage::crCreatureComponentBlendShapesTypes::BlendShapesDependencies MakeBlendShap
     Bind(d.call0043B540, 0x43B540);
     Bind(d.call00635C50, 0x635C50);
     Bind(d.call00635B80, 0x635B80);
+    d.call006461B0 = Call006461B0;
+    d.call00659830 = Mesh<0x659830>;
+    d.call006597B0 = Mesh<0x6597B0>;
+    d.call006597F0 = Mesh<0x6597F0>;
+    d.call00659880 = Mesh<0x659880>;
+    d.call0044EF60 = Call0044EF60;
+    d.call0058D7C0 = Call0058D7C0;
+    d.call0058D6C0 = Call0058D6C0;
+    d.call0058E020 = Call0058E020;
     return d;
 }
 

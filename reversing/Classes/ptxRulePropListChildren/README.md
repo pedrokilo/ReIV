@@ -1,5 +1,7 @@
 # rage::ptxSpriteRulePropList y rage::ptxModelRulePropList
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 12 funciones (6 por clase) en `source/rage/suite/src/rmptfx/ptx{Sprite,Model}RulePropList.{h,cpp}`. Reutilizan `ptxRulePropList` (C++ del padre). Sin nombres de fuente real: nombres de función descriptivos y campos por desplazamiento.
 
 Atribución en el EXE (`run.ps1` comprueba RTTI y ranuras): vtables `0x00EB8760` (`.?AVptxSpriteRulePropList@rage@@`) y `0x00EB8924` (`.?AVptxModelRulePropList@rage@@`). Cada vtable se escribe en su constructor y en su constructor de recurso. Objetos de `0x4F0` y `0x524` bytes (reservas en `0x00585164` y `0x00585194`): 9 y 10 `rage::rmPtfxKeyframe` de `0x34` bytes desde `+0x31C`.

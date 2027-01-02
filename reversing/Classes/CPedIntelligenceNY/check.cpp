@@ -193,6 +193,10 @@ static InvokeFn invoke;
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x449B60) return code + 0x8000;
+    if (va == 0x44A4D0) return code + 0x8040;
+    if (va == 0x44B2A0) return code + 0x8080;
+    if (va == 0x449A50) return code + 0x80C0;
     if (va == 0x18A82B0) return &poolPointer;
     if (va == 0x1618014) return &global1618014;
     if (va == 0x164B01C) return &global164B01C;

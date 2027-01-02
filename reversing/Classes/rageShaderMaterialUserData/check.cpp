@@ -124,6 +124,7 @@ static reiv::rage::rageShaderMaterialUserDataDependencies Deps() {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x6703C0) return reinterpret_cast<void*>(&Original6703C0);
     if (va == 0x18A8794) return Global();
     if (va == 0x670C10) return reinterpret_cast<void*>(&Destroy670C10);
     if (va == 0x66F9E0) return reinterpret_cast<void*>(&Destroy66F9E0);

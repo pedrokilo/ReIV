@@ -1,5 +1,7 @@
 # rage::rmPtfxShader
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 4 funciones reconstruidas en `source/rage/suite/src/rmptfx/rmPtfxShader.{h,cpp}`. Atribución en el EXE: vtable `0x00EB858C` (RTTI `.?AVrmPtfxShader@rage@@`, locator `0x00EFFFD4`), 2 ranuras. Objeto de `0x20` bytes. Sin nombres de fuente real: `field_<desplazamiento>`.
 
 ```powershell

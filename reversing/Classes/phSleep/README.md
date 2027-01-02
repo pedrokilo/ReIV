@@ -1,5 +1,7 @@
 # rage::phSleep
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 6 funciones reconstruidas en `source/rage/base/src/physics/phSleep.{h,cpp}`. Atribución en el EXE: vtable `0x00EBBCE0` (RTTI `.?AVphSleep@rage@@`, locator `0x00F051C4`), ranuras 0 a 2, escrita solo en `0x006975C0`, `0x00697E40`, `0x00697EB0` y `0x0069AD80`. `0x00697EB0` y `0x006975C0` se pasan a los iteradores de vector (`0x00697A7E`, `0x00697E51`) con elementos de `0x2C` bytes. Único nombre de campo real: `m_fMinVelocity` (`+0x04`, IV-SDK); el resto por desplazamiento.
 
 ```powershell

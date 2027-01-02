@@ -1,5 +1,7 @@
 # rage::parStreamOutRbf
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 11 funciones reconstruidas en `source/rage/base/src/parser/parStreamOutRbf.{h,cpp}`. Atribución en el EXE: vtable `0x00EBA3D8` (RTTI `.?AVparStreamOutRbf@rage@@`, 7 ranuras; bases `parStreamOut` y `parStream`). `0x005ADDB0` escribe esa vtable (constructor en línea). `0x005CF270`, `0x005CF2F0` y `0x005CF4D0` solo se llaman (llamadas relativas directas en `.text`) desde funciones de esta clase. La ranura 0 es propia; el destructor del padre (`0x005B5630`) ya está registrado con `parStreamOutXml`. Nombres descriptivos y campos por desplazamiento: no hay símbolos.
 
 ```powershell

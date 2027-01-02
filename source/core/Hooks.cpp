@@ -1,4 +1,5 @@
 #include "Hooks.h"
+#include "../hooks/Bridge.h"
 #include <cstdarg>
 #include <cstdio>
 #include <share.h>
@@ -105,7 +106,7 @@ const char* Install(Site& site, void* target, std::uint32_t relocationDelta) {
     if (std::memcmp(at, expected, site.length) != 0) return "los bytes de entrada no coinciden";
 
     auto* trampoline = static_cast<std::uint8_t*>(
-        VirtualAlloc(nullptr, 32, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
+        VirtualAlloc(nullptr, 48, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
     if (!trampoline) return "sin memoria";
     std::memcpy(trampoline, at, site.length);
     if (site.rel >= 0) {
@@ -116,19 +117,26 @@ const char* Install(Site& site, void* target, std::uint32_t relocationDelta) {
         std::memcpy(trampoline + site.rel, &displacement, 4);
     }
     Jump(trampoline + site.length, trampoline + site.length, at + site.length);
+    // Entrada al puente: push <sitio>; jmp ReIVBridge.
+    std::uint8_t* const entry = trampoline + 32;
+    const std::uint32_t self = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(&site));
+    entry[0] = 0x68;
+    std::memcpy(entry + 1, &self, 4);
+    Jump(entry + 5, entry + 5, reinterpret_cast<const void*>(&ReIVBridge));
     DWORD previous;
-    if (!VirtualProtect(trampoline, 32, PAGE_EXECUTE_READ, &previous)) {
+    if (!VirtualProtect(trampoline, 48, PAGE_EXECUTE_READ, &previous)) {
         VirtualFree(trampoline, 0, MEM_RELEASE);
         return "no se pudo proteger el trampolín";
     }
-    FlushInstructionCache(GetCurrentProcess(), trampoline, 32);
+    FlushInstructionCache(GetCurrentProcess(), trampoline, 48);
 
     std::memcpy(site.saved, at, site.length);
     site.target = at;
     site.trampoline = trampoline;
+    site.entry = entry;
     site.mode = site.requested;  // visible antes de que el salto exista
     std::uint8_t jump[5];
-    Jump(jump, at, site.detour);
+    Jump(jump, at, site.entry);
     if (!Patch(at, jump, sizeof jump)) {
         site.mode = Mode::Off;
         VirtualFree(trampoline, 0, MEM_RELEASE);
@@ -141,7 +149,7 @@ const char* Install(Site& site, void* target, std::uint32_t relocationDelta) {
 bool Remove(Site& site) {
     if (site.mode == Mode::Off) return true;
     std::uint8_t jump[5];
-    Jump(jump, site.target, site.detour);
+    Jump(jump, site.target, site.entry);
     if (std::memcmp(site.target, jump, sizeof jump) != 0) return false;
     if (!Patch(site.target, site.saved, 5)) return false;
     site.mode = Mode::Off;

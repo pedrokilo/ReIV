@@ -1,5 +1,7 @@
 # rage::crmtRequestAddSubtract
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución comprobada en el EXE (`run.ps1` la repite): vtable `0x00EB6EB4`, RTTI `rage::crmtRequestAddSubtract`, ranuras `0x005118E0`, `0x005119C0`, `0x00511A00`. Las no virtuales se atribuyen por sus llamantes (`0x009EF176`, `0x009EF188`, `0x009EF390`). Nombres descriptivos (no hay símbolos); campos `field_<offset>`.
 
 ```powershell

@@ -1,7 +1,8 @@
 // Enlaces de las dependencias a las direcciones del juego (hooks::Map). Los externos que
-// reciben argumentos en registro quedan nulos: solo los usan sitios bloqueados.
+// reciben argumentos en registro pasan por RegCall (Bridge.h).
 #include "Replacements.h"
 #include "ReplacementsBatch5.h"
+#include "Bridge.h"
 
 namespace reiv::hooks {
 namespace {
@@ -18,6 +19,26 @@ u32 Key005803B0(void*, void* member, float key, const float* value) {
 template <u32 Va> u32 Shape(void*, void* self, float time, u32 argument) {
     return At<u32(__fastcall*)(void*, void*, float, u32)>(Va)(self, nullptr, time, argument);
 }
+
+// Originales con argumentos en registro (convención comprobada contra el ejecutable).
+void Call006703C0(void*, void* self) { Regs r = {}; r.esi = U32(self); Call(r, Map(0x6703C0)); }
+void Call005802A0(void*, void* member) { Regs r = {}; r.esi = U32(member); Call(r, Map(0x5802A0)); }
+void Call0055DA20(void*, void* self) { Regs r = {}; r.edi = U32(self); Call(r, Map(0x55DA20)); }
+void Call0056A8F0(void*, void* self) { Regs r = {}; r.edi = U32(self); Call(r, Map(0x56A8F0)); }
+u32 __cdecl Construct00449B60(void* object, u32 first, u32 second) {
+    Regs r = {}; r.esi = U32(object);
+    const u32 a[] = { first, second }; Call(r, Map(0x449B60), a); return r.eax;
+}
+u32 __cdecl Construct0044A4D0(void* object, u32 first, u32 second) {
+    Regs r = {}; r.esi = U32(object);
+    const u32 a[] = { first, second }; Call(r, Map(0x44A4D0), a); return r.eax;
+}
+u32 __cdecl Construct0044B2A0(void* object) { Regs r = {}; r.esi = U32(object); Call(r, Map(0x44B2A0)); return r.eax; }
+u32 __cdecl Query00449A50(void* position, float radius, void* a0, void* b, u32 c) {
+    Regs r = {}; r.eax = U32(position);
+    u32 bits; std::memcpy(&bits, &radius, 4);
+    const u32 a[] = { bits, U32(a0), U32(b), c }; Call(r, Map(0x449A50), a); return r.eax;
+}
 }  // namespace
 
 rage::rageShaderMaterialUserDataDependencies MakeUserDataDependencies() {
@@ -27,6 +48,7 @@ rage::rageShaderMaterialUserDataDependencies MakeUserDataDependencies() {
     d.global018A8794 = Global(0x18A8794);
     Bind(d.destroy00670C10, 0x670C10);
     Bind(d.destroy0066F9E0, 0x66F9E0);
+    d.call006703C0 = Call006703C0;
     return d;
 }
 
@@ -59,6 +81,7 @@ rage::ptxDomainDependencies MakeptxDomainDependencies() {
     d.call00558190 = Shape<0x558190>;
     d.call00559380 = Shape<0x559380>;
     d.call00559A30 = Shape<0x559A30>;
+    d.call005802A0 = Call005802A0;
     return d;
 }
 
@@ -67,6 +90,7 @@ rage::ptxSpriteRulePropListDependencies MakeptxSpriteRulePropListDependencies() 
     d.base = MakeptxRulePropListDependencies();
     d.vtable00EB8760 = Address(0xEB8760);
     d.global018A8574 = Global(0x18A8574);
+    d.call0055DA20 = Call0055DA20;
     return d;
 }
 
@@ -75,6 +99,7 @@ rage::ptxModelRulePropListDependencies MakeptxModelRulePropListDependencies() {
     d.base = MakeptxRulePropListDependencies();
     d.vtable00EB8924 = Address(0xEB8924);
     d.global018A8578 = Global(0x18A8578);
+    d.call0056A8F0 = Call0056A8F0;
     return d;
 }
 
@@ -130,6 +155,10 @@ game::CPedIntelligenceNYDependencies MakeCPedIntelligenceNYDependencies() {
     Bind(d.construct009A0BF0, 0x9A0BF0);
     Bind(d.find00426850, 0x426850);
     Bind(d.test009EBF50, 0x9EBF50);
+    d.construct00449B60 = Construct00449B60;
+    d.construct0044A4D0 = Construct0044A4D0;
+    d.construct0044B2A0 = Construct0044B2A0;
+    d.query00449A50 = Query00449A50;
     return d;
 }
 

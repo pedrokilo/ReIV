@@ -1,5 +1,7 @@
 # rage::ptxRulePropList
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 7 funciones reconstruidas en `source/rage/suite/src/rmptfx/ptxRulePropList.{h,cpp}`. Atribución en el EXE: vtable `0x00EB8750` (RTTI `.?AVptxRulePropList@rage@@`, locator `0x00F00568`), ranuras `0x0055D660`, `0x0055CEF0`, `0x0055D650`. La vtable se escribe en `0x0055CD62`, `0x0055CE2A` y `0x0058466A`. Objeto de `0x31C` bytes (reserva en `0x00585134`): array en `+0x04`/`+0x08`/`+0x0A` y 15 miembros `rage::rmPtfxKeyframe` (vtable `0x00EB92CC`) de `0x34` bytes desde `+0x10`. Sin nombres de fuente real: nombres de función descriptivos y campos por desplazamiento.
 
 ```powershell

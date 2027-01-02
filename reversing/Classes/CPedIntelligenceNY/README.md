@@ -1,5 +1,7 @@
 # CPedIntelligenceNY
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 8 funciones de `CPedIntelligenceNY` y 2 del padre `CPedIntelligence` (**del padre**, las exige la hija) en `source/game/Peds/PedIntelligence/CPedIntelligenceNY.{h,cpp}`. Atribución en el EXE (`run.ps1` la repite): vtable `0x00E9F3DC` (RTTI `.?AVCPedIntelligenceNY@@`, 9 ranuras); el constructor `0x00451A20` solo lo llama la fábrica (`0x00443B91`); `0x009C3F40` solo lo llama ese constructor. Vtable del padre `0x00D81CE8`. Tamaños `0x460`/`0x2F0` según plugin-sdk. Campos por desplazamiento.
 
 ```powershell

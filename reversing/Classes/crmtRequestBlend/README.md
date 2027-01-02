@@ -1,5 +1,7 @@
 # rage::crmtRequestBlend
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución comprobada en el EXE (`run.ps1` la repite): vtable `0x00EB6EA4`, RTTI `rage::crmtRequestBlend` (bases `crmtRequestSource<2>`, `crmtRequest`), ranuras `0x005115C0`, `0x00511700`, `0x005117A0`. Constructor y métodos `0x00511740`/`0x00511770`: su único llamante (`0x009EF0DF`–`0x009EF3B1`) los usa sobre el mismo objeto. Nombres descriptivos (no hay símbolos); campos `field_<offset>`.
 
 ```powershell

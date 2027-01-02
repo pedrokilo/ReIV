@@ -1,13 +1,47 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::pgBasicScheduler
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class pgBasicScheduler;
+struct pgBasicSchedulerDependencies {
+    void* context;
+    abi::ThreadSlots threadSlots;
+    std::uint32_t vtable00EBA17C;        // rage::pgBasicScheduler
+    std::uint32_t* global018A860C;       // puntero a la instancia actual
+    const float* constant00EBDECC;       // prioridad que queda al vaciar la petición pendiente
+    // 0x005C9930: recibe la petición en EAX y el búfer en EDI; devuelve un identificador o 0.
+    // No está reconstruida y su convención necesita un adaptador.
+    std::uint32_t(*issue005C9930)(void* request, void* buffer);
+};
+// Sin fuentes de nombres:
+//   field_04: petición activa; field_08: float (prioridad de la pendiente); field_0C: petición pendiente;
+//   field_10: petición cuya retrollamada queda por hacer; field_14/field_18: retrollamadas (activa,
+//   pendiente), cdecl(petición, búfer, argumento); field_1C/field_20/field_24: su argumento (pendiente,
+//   activa, por hacer); +0x28: dos búferes de 0x604 bytes; field_C30: índice del siguiente búfer;
+//   field_C34: lo que devolvió 0x005C9930. En la petición: field_04 identificador, field_08 bits de estado.
+// Los nombres de función son la ranura de la vtable 0x00EBA17C.
+class pgBasicScheduler {
+public:
+    static void* DeletingDestructor(void* self, std::uint32_t flags,
+                                    const pgBasicSchedulerDependencies& deps);           // 0x005C95C0
+    // Los argumentos cuarto y quinto del original no se usan. Devuelve el EAX que deja el original.
+    static std::uint32_t Slot1(void* self, void* request, float priority, std::uint32_t callback,
+                               std::uint32_t, std::uint32_t, std::uint32_t argument);    // 0x005C9600
+    static std::uint32_t Slot2(void* self, std::uint32_t request,
+                               const pgBasicSchedulerDependencies& deps);                // 0x005C96A0
+    static std::uint32_t Slot3(void* self);                                              // 0x005C9680
+    static std::uint32_t Slot4(void* self, void* request,
+                               const pgBasicSchedulerDependencies& deps);                // 0x005C97C0
+    static std::uint32_t Slot5(void* self, const pgBasicSchedulerDependencies& deps);    // 0x005C9720
+    static std::uint32_t Slot6(void* self);                                              // 0x005C96D0
+    static std::uint32_t Slot7(const void* self);                                        // 0x005C9700
+    static void Slot8(void* self, std::uint32_t request);                                // 0x005C9830
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_e33c51b767336ce0 {

@@ -1,5 +1,7 @@
 # Familia rage::crmtRequest: crmtRequestFrame y crmtRequestExtrapolate
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución comprobada en el EXE (RTTI de cada vtable; `run.ps1` lo repite): `0x00EB6D64` `rage::crmtRequest` (ranuras `0x0050FE40`, `0x0050FEA0`, `0x00401210`), `0x00EB6ED4` `rage::crmtRequestFrame` (`0x00511BB0`, `0x00511C80`, `0x00511CA0`), `0x00EB6EC4` `rage::crmtRequestExtrapolate` (`0x00511A70`, `0x00511B50`, `0x00511B60`). `rage::crmtRequestSource<1>` no tiene vtable propia.
 
 Nombres de función descriptivos (no hay símbolos); campos `field_<offset>`.

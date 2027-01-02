@@ -301,6 +301,9 @@ static const Case cases[] = {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x5CF940) return reinterpret_cast<void*>(&FindThunk);
+    if (va == 0x5CF9C0) return reinterpret_cast<void*>(&InsertThunk);
+    if (va == 0x5B95E0) return reinterpret_cast<void*>(&EncodingThunk);
     if (va == 0x51F8B0) return reinterpret_cast<void*>(&DestroyMap);
     if (va == 0x5B5180) return reinterpret_cast<void*>(&Write);
     if (va == 0x5B52F0) return reinterpret_cast<void*>(&Flush);

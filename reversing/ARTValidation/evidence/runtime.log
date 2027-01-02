@@ -1,61 +1,61 @@
-[info][14:03:55.253][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x00170020
-[info][14:03:55.254][ReIV.cpp:52]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
-[info][14:03:55.310][ReIV.cpp:60]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
-[debug][14:03:55.310][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
-[info][14:03:55.325][ReIV.cpp:106]: atStringHash bank passed; replacement installed
-[debug][14:03:55.356][ReIV.cpp:108]: Runtime catalog exported to ReIV-runtime-hooks.csv
-[info][14:04:10.127][ReIV.cpp:38]: SDK gameLoadEvent received
-[info][14:04:22.653][ARTStubsProbe.cpp:32]: ART virtual slot audit checked=353 failures=0 (addresses only; not calls)
-[info][14:04:22.657][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00047970 calls=64 failures=0
-[info][14:04:22.657][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x000487A0 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x000489D0 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00149100 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00150FF0 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0015A850 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0015C600 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0019BA00 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x001FDCD0 calls=64 failures=0
-[info][14:04:22.659][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00307920 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0004CB40 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001879B0 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3570 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3580 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3590 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E35B0 calls=64 failures=0
-[info][14:04:22.660][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E35E0 calls=64 failures=0
-[info][14:04:22.661][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3610 calls=64 failures=0
-[info][14:04:22.661][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3640 calls=64 failures=0
-[info][14:04:22.661][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE880 calls=64 failures=0
-[info][14:04:22.661][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE890 calls=64 failures=0
-[info][14:04:22.661][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8A0 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8B0 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8E0 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE910 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE940 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EFD40 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001F03B0 calls=64 failures=0
-[info][14:04:22.662][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001FF420 calls=64 failures=0
-[info][14:04:22.663][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x002038E0 calls=64 failures=0
-[info][14:04:22.663][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x00204060 calls=64 failures=0
-[info][14:04:22.663][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x00206880 calls=64 failures=0
-[info][14:04:22.663][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0020B000 calls=64 failures=0
-[info][14:04:22.663][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0020F090 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x000EE420 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x00384520 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x001FDD00 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E39E0 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E6340 calls=64 failures=0
-[info][14:04:22.664][ARTExtraProbe.cpp:36]: ART extra RVA 0x001EFC70 calls=64 failures=0
-[info][14:04:22.665][ARTExtraProbe.cpp:36]: ART extra RVA 0x00286BE0 calls=64 failures=0
-[info][14:04:22.665][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E35A0 calls=64 failures=0
-[info][14:04:22.665][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F1E70 calls=64 failures=0
-[info][14:04:22.665][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F3CE0 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F76A0 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x00200200 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x00202440 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x00205870 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x00205FE0 calls=64 failures=0
-[info][14:04:22.666][ARTExtraProbe.cpp:36]: ART extra RVA 0x00208760 calls=64 failures=0
-[info][14:04:33.878][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x068A36A0 matrix=0x07EBBCB0
-[info][14:04:35.973][ReIV.cpp:43]: SDK ingameStartupEvent received
-[info][14:04:36.498][ReIV.cpp:115]: ReIV process detach
+[info][19:43:53.309][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x00200790
+[info][19:43:53.309][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
+[info][19:43:53.362][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
+[debug][19:43:53.363][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
+[info][19:43:53.374][ReIV.cpp:108]: atStringHash bank passed; replacement installed
+[debug][19:43:53.402][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
+[info][19:44:04.699][ReIV.cpp:40]: SDK gameLoadEvent received
+[info][19:44:16.638][ARTStubsProbe.cpp:32]: ART virtual slot audit checked=353 failures=0 (addresses only; not calls)
+[info][19:44:16.642][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00047970 calls=64 failures=0
+[info][19:44:16.642][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x000487A0 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x000489D0 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00149100 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00150FF0 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0015A850 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0015C600 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x0019BA00 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x001FDCD0 calls=64 failures=0
+[info][19:44:16.643][ARTStubsProbe.cpp:96]: Pure art stub RVA 0x00307920 calls=64 failures=0
+[info][19:44:16.644][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0004CB40 calls=64 failures=0
+[info][19:44:16.644][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001879B0 calls=64 failures=0
+[info][19:44:16.644][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3570 calls=64 failures=0
+[info][19:44:16.644][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3580 calls=64 failures=0
+[info][19:44:16.644][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3590 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E35B0 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E35E0 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3610 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001E3640 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE880 calls=64 failures=0
+[info][19:44:16.645][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE890 calls=64 failures=0
+[info][19:44:16.646][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8A0 calls=64 failures=0
+[info][19:44:16.646][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8B0 calls=64 failures=0
+[info][19:44:16.646][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE8E0 calls=64 failures=0
+[info][19:44:16.646][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE910 calls=64 failures=0
+[info][19:44:16.649][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EE940 calls=64 failures=0
+[info][19:44:16.649][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001EFD40 calls=64 failures=0
+[info][19:44:16.649][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001F03B0 calls=64 failures=0
+[info][19:44:16.649][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x001FF420 calls=64 failures=0
+[info][19:44:16.650][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x002038E0 calls=64 failures=0
+[info][19:44:16.650][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x00204060 calls=64 failures=0
+[info][19:44:16.650][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x00206880 calls=64 failures=0
+[info][19:44:16.651][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0020B000 calls=64 failures=0
+[info][19:44:16.651][ARTFixtureProbe.cpp:37]: ART fixture RVA 0x0020F090 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x000EE420 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x00384520 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x001FDD00 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E39E0 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E6340 calls=64 failures=0
+[info][19:44:16.652][ARTExtraProbe.cpp:36]: ART extra RVA 0x001EFC70 calls=64 failures=0
+[info][19:44:16.654][ARTExtraProbe.cpp:36]: ART extra RVA 0x00286BE0 calls=64 failures=0
+[info][19:44:16.654][ARTExtraProbe.cpp:36]: ART extra RVA 0x001E35A0 calls=64 failures=0
+[info][19:44:16.655][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F1E70 calls=64 failures=0
+[info][19:44:16.655][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F3CE0 calls=64 failures=0
+[info][19:44:16.655][ARTExtraProbe.cpp:36]: ART extra RVA 0x001F76A0 calls=64 failures=0
+[info][19:44:16.656][ARTExtraProbe.cpp:36]: ART extra RVA 0x00200200 calls=64 failures=0
+[info][19:44:16.656][ARTExtraProbe.cpp:36]: ART extra RVA 0x00202440 calls=64 failures=0
+[info][19:44:16.656][ARTExtraProbe.cpp:36]: ART extra RVA 0x00205870 calls=64 failures=0
+[info][19:44:16.657][ARTExtraProbe.cpp:36]: ART extra RVA 0x00205FE0 calls=64 failures=0
+[info][19:44:16.657][ARTExtraProbe.cpp:36]: ART extra RVA 0x00208760 calls=64 failures=0
+[info][19:44:28.375][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x06720CE0 matrix=0x07D39220
+[info][19:44:30.473][ReIV.cpp:45]: SDK ingameStartupEvent received
+[info][19:44:30.914][ReIV.cpp:127]: ReIV process detach

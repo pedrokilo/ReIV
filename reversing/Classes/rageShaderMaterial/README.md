@@ -1,5 +1,7 @@
 # rage::rageShaderMaterial
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución en el EXE: vtable `0x00EBB514` (RTTI `.?AVrageShaderMaterial@rage@@`, sin base registrada, ranuras `0x006504A0` y `0x00650490`). `0x006508F0` escribe esa vtable; `0x00650EE0` lo llaman `0x006508F0` y el constructor `0x00650890` (que también la escribe) con el objeto en ESI. Código: `source/rage/base/src/shaderMaterial/rageShaderMaterial.{h,cpp}`. Nombres de función descriptivos y campos `field_<offset>`: no hay fuentes.
 
 ```powershell

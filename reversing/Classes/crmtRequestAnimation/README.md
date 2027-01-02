@@ -1,5 +1,7 @@
 # rage::crmtRequestAnimation
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Hija de `rage::crmtRequest` (reutiliza `crmtRequest::Destruct`, `crmtRequest::Slot1` y `crmtObserverFunctor::ParentDetach`). Fuente: `source/rage/suite/src/crmotiontree/crmtRequestAnimation.{h,cpp}`.
 
 Atribución en el EXE: RTTI de la vtable `0x00EB6D84` (ranuras `0x0050FFF0`, `0x00510140`, `0x005101B0`); `0x00510020` y `0x005100C0` escriben esa vtable; `0x00510180` no es virtual y se atribuye porque `0x009EDB64` lo llama sobre el objeto que `0x009EDB59` acaba de construir (`run.ps1` lo comprueba). Nombres de función descriptivos; campos `field_<offset>`.

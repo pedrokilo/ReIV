@@ -1,5 +1,7 @@
 # rage::ptxDomain
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 7 funciones reconstruidas en `source/rage/suite/src/rmptfx/ptxDomain.{h,cpp}`. Atribución en el EXE: vtable `0x00EB85A0` (RTTI `.?AVptxDomain@rage@@`, locator `0x00F003D8`), ranuras 0 a 6; padre `rage::datBase` (vtable `0x00D52950`, externo, solo se escribe). Sin nombres de fuente real: funciones por número de ranura, campos por desplazamiento (`+0x08` selector de forma, `rage::rmPtfxKeyframe` en `+0x10`/`+0x38`/`+0x60`/`+0x88`, vectores en `+0xE0` y `+0xF0`).
 
 ```powershell

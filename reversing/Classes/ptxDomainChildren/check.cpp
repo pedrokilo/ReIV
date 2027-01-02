@@ -154,6 +154,8 @@ static unsigned char* Stub(u32 at, const std::vector<unsigned char>& bytes, u32 
     Put32(p + immediate, U(target));
     return p;
 }
+static const void* hookedBase;
+static const void* hookedKey;
 static bool Load() {
     std::memset(code, 0xCC, 0x2000);
     for (const auto& b : bodies) {
@@ -163,9 +165,11 @@ static bool Load() {
     }
     // 0x557300: push [esp+8]; push [esp+8]; push esi; mov eax, stub; call eax; ret 8
     const auto* base = Stub(0x1000, { 0xFF, 0x74, 0x24, 0x08, 0xFF, 0x74, 0x24, 0x08, 0x56, 0xB8, 0, 0, 0, 0, 0xFF, 0xD0, 0xC2, 0x08, 0 }, 10, BaseStub);
+    hookedBase = base;
     // 0x557230: push edi; push edx; push [esp+0x18] x4; mov eax, stub; call eax; ret 0x10
     const auto* key = Stub(0x1040, { 0x57, 0x52, 0xFF, 0x74, 0x24, 0x18, 0xFF, 0x74, 0x24, 0x18, 0xFF, 0x74, 0x24, 0x18,
         0xFF, 0x74, 0x24, 0x18, 0xB8, 0, 0, 0, 0, 0xFF, 0xD0, 0xC2, 0x10, 0 }, 19, KeyStub);
+    hookedKey = key;
     for (u32 va : { 0x558CC0u, 0x5592B0u }) {
         unsigned char* const tls = Entry(va) + 0xAC;  // mov ecx, fs:[0x2C]
         if (tls[0] != 0x64 || tls[1] != 0x8B || tls[2] != 0x0D) return false;
@@ -213,6 +217,12 @@ static void Arrange(u32 seed) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x557300) return const_cast<void*>(hookedBase);
+    if (va == 0x557230) return const_cast<void*>(hookedKey);
+    if (va == 0x557F80) return reinterpret_cast<void*>(&Slot1Stub);
+    if (va == 0x528550) return reinterpret_cast<void*>(&RotationStub);
+    if (va == 0x424CA0) return reinterpret_cast<void*>(&LocalMultiplyStub);
+    if (va == 0x513430) return reinterpret_cast<void*>(&MultiplyStub);
     if (va == 0xE93650) return globals;
     if (va == 0xEBE440) return globals + 1;
     if (va == 0xEBE274) return globals + 2;
@@ -240,9 +250,6 @@ static Result Run(u32 va, u32 seed, bool original) {
     u32 eax = 0;
     using Three = u32(__fastcall*)(void*, void*, float*, const float*);
     using Timed = u32(__fastcall*)(void*, void*, u32, const void*);
-    // Constructores: mov eax, [esp+4]; mov edx, entrada; call edx; ret 4
-    const auto construct = reinterpret_cast<u32(__fastcall*)(void*, void*, u32)>(
-        Stub(0x1080, { 0x8B, 0x44, 0x24, 0x04, 0xBA, 0, 0, 0, 0, 0xFF, 0xD2, 0xC2, 0x04, 0 }, 5, Entry(va)));
     void* entry = original ? Entry(va) : nullptr;
 #ifdef PTXSHAPES_HOOKED
     if (!original) {
@@ -250,9 +257,12 @@ static Result Run(u32 va, u32 seed, bool original) {
         entry = reiv::hooks::HookedByVa(va);
     }
 #endif
+    // Constructores: mov eax, [esp+4]; mov edx, entrada; call edx; ret 4
+    const auto construct = reinterpret_cast<u32(__fastcall*)(void*, void*, u32)>(
+        Stub(0x1080, { 0x8B, 0x44, 0x24, 0x04, 0xBA, 0, 0, 0, 0, 0xFF, 0xD2, 0xC2, 0x04, 0 }, 5, entry ? static_cast<const unsigned char*>(entry) : Entry(va)));
     switch (va) {
-    case 0x558CC0: eax = original ? construct(self, nullptr, argument) : U(ptxDomainVortex::Construct(self, argument, deps)); break;
-    case 0x5592B0: eax = original ? construct(self, nullptr, argument) : U(ptxDomainSphere::Construct(self, argument, deps)); break;
+    case 0x558CC0: eax = entry ? construct(self, nullptr, argument) : U(ptxDomainVortex::Construct(self, argument, deps)); break;
+    case 0x5592B0: eax = entry ? construct(self, nullptr, argument) : U(ptxDomainSphere::Construct(self, argument, deps)); break;
     case 0x5591D0:
         eax = entry ? reinterpret_cast<Three>(entry)(self, nullptr, out, point) : U(ptxDomainVortex::Slot4(self, out, point, deps));
         break;
@@ -261,10 +271,10 @@ static Result Run(u32 va, u32 seed, bool original) {
         Put32(out + 3, 0);  // float de pila sin inicializar en el original
         break;
     case 0x558D90:
-        eax = original ? reinterpret_cast<Timed>(entry)(self, nullptr, timeBits, matrix) : ptxDomainVortex::Slot5(self, time, matrix, deps);
+        eax = entry ? reinterpret_cast<Timed>(entry)(self, nullptr, timeBits, matrix) : ptxDomainVortex::Slot5(self, time, matrix, deps);
         break;
     case 0x559380:
-        eax = original ? reinterpret_cast<Timed>(entry)(self, nullptr, timeBits, matrix) : ptxDomainSphere::Slot5(self, time, matrix, deps);
+        eax = entry ? reinterpret_cast<Timed>(entry)(self, nullptr, timeBits, matrix) : ptxDomainSphere::Slot5(self, time, matrix, deps);
         break;
     case 0x5574E0: eax = entry ? reinterpret_cast<u32(__fastcall*)(void*)>(entry)(self) : ptxDomainVortex::Slot6(deps); break;
     default: eax = entry ? reinterpret_cast<u32(__fastcall*)(void*)>(entry)(self) : ptxDomainSphere::Slot6(deps);

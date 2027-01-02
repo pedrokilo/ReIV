@@ -1,5 +1,7 @@
 # CEventGroup
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 19 funciones reconstruidas en `source/game/event/CEventGroup.{h,cpp}`. Atribución en el EXE: vtable `0x00D90084` (RTTI `.?AVCEventGroup@@`, una ranura: `0x00AA83D0`). `0x00AA7A90`, `0x00AA80C0` y `0x00AA83D0` la escriben o la ocupan; el resto está en el mismo bloque, usa `this+4/+8/+0x0C` y sus llamadores revisados pasan un grupo (`ped+0x224` `+0x84`, o el grupo global, que es una clase hija). Objeto de 0x4C bytes. Nombres descriptivos y campos `field_<offset>`: no hay fuentes.
 
 ```powershell

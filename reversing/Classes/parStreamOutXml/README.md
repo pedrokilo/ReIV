@@ -1,5 +1,7 @@
 # rage::parStreamOutXml
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 22 funciones reconstruidas en `source/rage/base/src/parser/parStreamOutXml.{h,cpp}` (21 propias y 1 del padre `rage::parStream`). Atribución en el EXE: vtable `0x00EB9ED8` (RTTI `.?AVparStreamOutXml@rage@@`, locator `0x00F02888`, 7 ranuras; bases `parStreamOut` y `parStream`). `0x005ACDD0` escribe esa vtable (constructor en línea; su dirección se registra en `0x005ACF7F`). Las demás no virtuales solo se llaman desde funciones de esta clase. `rage::parStreamOut` no tiene vtable ni cuerpos propios identificados. Nombres descriptivos y campos por desplazamiento: no hay símbolos.
 
 ```powershell

@@ -1,5 +1,7 @@
 # CHtmlNode
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 3 funciones reconstruidas en `source/game/frontend/html/CHtmlNode.{h,cpp}`. Atribución en el EXE: vtable `0x00E9EC78` (RTTI `.?AVCHtmlNode@@`, locator `0x00ED30B4`, una ranura: `0x0043B7E0`). `0x0043B780` y `0x0043B8B0` escriben esa vtable y los llaman como base los constructores y destructores derivados. Nombres descriptivos y campos `field_<offset>`: no hay fuentes. Tamaño del objeto sin verificar.
 
 ```powershell

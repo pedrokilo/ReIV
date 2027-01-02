@@ -1,5 +1,7 @@
 # rage::grmShaderPreset
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución en el EXE: vtable `0x00EBB2F4` (RTTI `.?AVgrmShaderPreset@rage@@`, base `rage::datBase`, una ranura: `0x00642830`). `0x006422D0` y `0x006422F0` escriben esa vtable. Código: `source/rage/base/src/grmodel/grmShaderPreset.{h,cpp}`. Nombres de función descriptivos y campos `field_<offset>`: no hay fuentes. Tamaño `0x1C`.
 
 ```powershell

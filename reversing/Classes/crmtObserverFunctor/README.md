@@ -1,5 +1,7 @@
 # rage::crmtObserverFunctor
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución en el EXE: vtable `0x00EB6BAC` (RTTI `.?AVcrmtObserverFunctor@rage@@`, ranuras `0x0050B810`, `0x0050B6E0`, `0x0050B6F0`, `0x0050B8C0`). Código: `source/rage/suite/src/crmotiontree/crmtObserverFunctor.{h,cpp}`. Nombres descriptivos (no hay símbolos); el Plugin SDK solo tiene `field_N` para el padre.
 
 ```powershell

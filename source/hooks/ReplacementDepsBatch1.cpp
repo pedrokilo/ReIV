@@ -3,6 +3,7 @@
 // los sitios que las usan están bloqueados.
 #include "Replacements.h"
 #include "ReplacementsBatch1.h"
+#include "Bridge.h"
 
 namespace reiv::hooks {
 
@@ -32,6 +33,24 @@ void Deliver(void*, void* receiver, const u32* a) {
     At<void(__fastcall*)(void*, void*, u32, u32, u32, u32, u32, u32, u32)>(0xB4E290)(
         receiver, nullptr, a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
 }
+
+// Originales con argumentos en registro (convención comprobada contra el ejecutable).
+void Call0061DE90(void*, void* array, u32 count) {
+    Regs r = {}; r.edi = U32(array);
+    const u32 a[] = { count }; Call(r, Map(0x61DE90), a);
+}
+void Call006709C0(void*, u32 count, void* array) {
+    Regs r = {}; r.eax = count;
+    const u32 a[] = { U32(array) }; Call(r, Map(0x6709C0), a);
+}
+void Call0050C890(void*, void* object, void* argument) {
+    Regs r = {}; r.esi = U32(object);
+    const u32 a[] = { U32(argument) }; Call(r, Map(0x50C890), a);
+}
+void Call0058CAB0(void*, void* node, u32 source, u32 first, u32 second) {
+    Regs r = {}; r.edi = U32(node);
+    const u32 a[] = { source, first, second }; Call(r, Map(0x58CAB0), a);
+}
 }  // namespace
 
 rage::ptxTimeLineDependencies MakeptxTimeLineDependencies() {
@@ -47,6 +66,8 @@ rage::rageShaderMaterialGroupDependencies MakerageShaderMaterialGroupDependencie
     d.threadSlots = Slots;
     d.g018A879C = static_cast<const std::uint32_t*>(Map(0x18A879C));
     d.vtable00EBB980 = Address(0xEBB980);
+    d.call0061DE90 = Call0061DE90;
+    d.call006709C0 = Call006709C0;
     return d;
 }
 
@@ -71,6 +92,7 @@ rage::crmtMotionTreeDependencies MakecrmtMotionTreeDependencies() {
     d.threadSlots = Slots;
     d.vtable00EB6C5C = Address(0xEB6C5C);
     d.vtable00D52950 = Address(0xD52950);
+    d.call0050C890 = Call0050C890;
     return d;
 }
 
@@ -114,6 +136,7 @@ rage::crmtFrameBufferDynamicDependencies MakecrmtFrameBufferDynamicDependencies(
     d.enterCriticalSection = static_cast<void (__stdcall* const*)(void*)>(Map(0xD4D240));
     d.leaveCriticalSection = static_cast<void (__stdcall* const*)(void*)>(Map(0xD4D23C));
     d.call0058C9C0 = DestroyNode;
+    d.call0058CAB0 = Call0058CAB0;
     return d;
 }
 

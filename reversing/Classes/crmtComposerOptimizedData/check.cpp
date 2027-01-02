@@ -144,6 +144,17 @@ static u32 CallConstructor(void* object) {
     return reinterpret_cast<u32(__cdecl*)(void*)>(thunk)(object);
 }
 
+// push esi; mov esi,[esp+8]; call [esp+0xC]; pop esi; ret  (this en ESI, destino como 2.º argumento)
+static u32 CallEsi(void* object, const void* target) {
+    static unsigned char* thunk = nullptr;
+    if (!thunk) {
+        thunk = code + 0x840;
+        const unsigned char bytes[] = { 0x56, 0x8B, 0x74, 0x24, 0x08, 0xFF, 0x54, 0x24, 0x0C, 0x5E, 0xC3 };
+        std::memcpy(thunk, bytes, sizeof bytes);
+    }
+    return reinterpret_cast<u32(__cdecl*)(void*, const void*)>(thunk)(object, target);
+}
+
 static void Setup(u32 seed) {
     state = seed * 2654435761u | 1;
     for (u32 o = 0; o < sizeof arena; o += 4) W(arena, o, Random());
@@ -175,14 +186,17 @@ static void* BankMap(std::uint32_t va) {
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(va));
 }
 #endif
-static const u32 functions[] = { 0x509A60, 0x509AF0, 0x509B20, 0x509BD0, 0x5099D0 };
+static const u32 functions[] = { 0x509A60, 0x509AF0, 0x509B20, 0x509BD0, 0x5099D0, 0x514500 };
 static u32 Run(u32 va, bool original, u32 flags) {
 #ifdef COMPOSERDATA_HOOKED
     if (!original) {
         reiv::hooks::ThreadSlotsBinding = BankSlots;
-        if (void* const hooked = reiv::hooks::HookedByVa(va))
+        if (void* const hooked = reiv::hooks::HookedByVa(va)) {
+            if (va == 0x509A60) return CallEsi(self, hooked);
+            if (va == 0x514500) { CallEsi(self + 4, hooked); return 0; }
             return va == 0x509AF0 ? reinterpret_cast<u32(__fastcall*)(void*, void*, u32)>(hooked)(self, nullptr, flags)
                                   : reinterpret_cast<u32(__fastcall*)(void*)>(hooked)(self);
+        }
     }
 #endif
     switch (va) {
@@ -195,6 +209,9 @@ static u32 Run(u32 va, bool original, u32 flags) {
         return original ? reinterpret_cast<u32(__fastcall*)(void*)>(Copy(va))(self) : Class::Destruct(self, deps);
     case 0x509BD0:
         return original ? reinterpret_cast<u32(__fastcall*)(void*)>(Copy(va))(self) : Class::Slot2(self);
+    case 0x514500:  // void
+        if (original) CallEsi(self + 4, Copy(va)); else Class::ReleaseEntries00514500(self + 4);
+        return 0;
     default:
         return original ? reinterpret_cast<u32(__fastcall*)(void*)>(Copy(va))(self) : Class::ParentDestruct(self, deps);
     }

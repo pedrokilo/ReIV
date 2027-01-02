@@ -423,6 +423,8 @@ static u32 Ours(u32 va, const Input& in) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x5B8C50) return reinterpret_cast<void*>(&FormatThunk);
+    if (va == 0x5B95E0) return reinterpret_cast<void*>(&EncodingThunk);
     if (va == 0x19AB8DC) return &settingsPointer;
     if (va == 0xFE7738) return alphabet;
     if (va == 0x5B5180) return reinterpret_cast<void*>(&Write);

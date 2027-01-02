@@ -48,6 +48,19 @@ inline void* HookedCopy(const char* owner, const char* name) {
             std::printf("hook %s.%s: %s\n", owner, name, reason);
             std::exit(9);
         }
+        // Mutación de registros: REIV_MUTATE=regs entrega a los sitios con manejador los
+        // registros cambiados (EAX<->ECX, ESI<->EDI); la comparación debe fallar.
+        char* text = nullptr;
+        std::size_t size = 0;
+        const bool swap = !_dupenv_s(&text, &size, "REIV_MUTATE") && text && !std::strcmp(text, "regs") && site->regs;
+        std::free(text);
+        if (swap) {
+            const unsigned char code[] = { 0x91, 0x87, 0xF7, 0xE9, 0, 0, 0, 0 };
+            std::memcpy(copy + 32, code, sizeof code);
+            const std::uint32_t rel = static_cast<std::uint32_t>(copy - (copy + 40));
+            std::memcpy(copy + 36, &rel, 4);
+            return copy + 32;
+        }
         return copy;
     }
     std::printf("hook %s.%s no registrado\n", owner, name);

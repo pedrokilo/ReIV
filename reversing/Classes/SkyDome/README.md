@@ -1,5 +1,7 @@
 # rage::SkyDome
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 3 funciones reconstruidas en `source/rage/suite/src/shadercontrollers/SkyDome.{h,cpp}`. Atribución en el EXE: vtable `0x00DC4D64` (RTTI `.?AVSkyDome@rage@@`, locator `0x00EFE4CC`), 1 ranura; padre `rage::datBase` (vtable `0x00D52950`, externo). Objeto de `0x330` bytes (IV SDK, `SkyDome.h`). Se accede por desplazamiento (`field_<desplazamiento>`); el IV SDK nombra `+0x10` `m_sSkyhatMiniNoise` y `+0x2F8`..`+0x310` como identificadores de técnica.
 
 ```powershell

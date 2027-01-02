@@ -10,7 +10,7 @@
     "source/rage/base/src/creature/crCreatureComponentExtraDofs.cpp": "6eb5d823ba26e67d1f5b6c5a2de155493a886034a32036841577855a973da5af",
     "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
     "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
-    "reversing/Classes/crCreatureComponentExtraDofs/check-extradofs.cpp": "beef630efcb424fe0fc4e5d5a56f22bce983c6a63098748ca83a8077aeea7573",
+    "reversing/Classes/crCreatureComponentExtraDofs/check-extradofs.cpp": "93f34a5f78d9fdd6d54c5450711dcd2ddff89d0f70aa00b6f1b1389a3998ca73",
     "reversing/Classes/crCreatureComponentExtraDofs/extradofs-fixture.h": "3e322e09a3fe3d65eb1fd9b2b511a31d7bd245b8ca0f56f9f7c0c76cb98faac5"
   }
 }

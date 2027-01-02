@@ -86,6 +86,7 @@ using Invoker = u32(__cdecl*)(const void*, u32, u32, u32, u32, u32, u32);
 static Invoker invoke;
 
 static const void* externals[3];  // 0x00584880, 0x005803B0, 0x0055CE20
+static const void* registerThunks[5];
 static void Load() {
     std::memset(code, 0xCC, 0x2000);
     thunk = code + 0x1800;
@@ -109,6 +110,7 @@ static void Load() {
         { 0x55CF00, Entry(0x55CF00) },
     };
     externals[0] = targets[5].address; externals[1] = targets[6].address; externals[2] = targets[7].address;
+    for (unsigned i = 0; i < 5; ++i) registerThunks[i] = targets[i].address;  // 55CCF0..584610
     for (const auto& b : fixture::Bodies) std::memcpy(Entry(b.va), b.bytes, b.size);
     for (const auto& c : fixture::Calls) {
         unsigned char* const at = Entry(c.va) + c.offset;
@@ -150,6 +152,11 @@ static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* const* BankSlots(void*) { return slots; }
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x55CCF0) return const_cast<void*>(registerThunks[0]);
+    if (va == 0x5802A0) return const_cast<void*>(registerThunks[1]);
+    if (va == 0x566A00) return const_cast<void*>(registerThunks[2]);
+    if (va == 0x585000) return const_cast<void*>(registerThunks[3]);
+    if (va == 0x584610) return const_cast<void*>(registerThunks[4]);
     if (va == 0x18A8570) return &globals[0];
     if (va == 0x584880) return const_cast<void*>(externals[0]);
     if (va == 0x5803B0) return const_cast<void*>(externals[1]);

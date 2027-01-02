@@ -9,11 +9,27 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 namespace reiv::hooks {
 
 enum class Mode : std::uint8_t { Off, Shadow, Replace };
+
+// Qué registros, además de ECX, XMM0-7, EBX, ESI, EDI y EBP (siempre), devuelve el puente
+// al llamador tal como llegaron. Sale del tipo de retorno del detour: el compilador de la
+// original pudo dejar vivo en un llamador cualquier registro que ella no toca.
+enum : std::uint32_t { KeepEax = 1, KeepEdx = 2, KeepEaxUpper = 4 };
+template <class R>
+constexpr std::uint32_t KeepFor() {
+    if constexpr (std::is_void_v<R> || std::is_floating_point_v<R>) return KeepEax | KeepEdx;
+    else if constexpr (sizeof(R) == 1) return KeepEaxUpper | KeepEdx;
+    else if constexpr (sizeof(R) <= 4) return KeepEdx;
+    else return 0;
+}
+template <class R, class... A> constexpr std::uint32_t KeepMask(R(__fastcall*)(A...)) { return KeepFor<R>(); }
+template <class R, class... A> constexpr std::uint32_t KeepMask(R(__cdecl*)(A...)) { return KeepFor<R>(); }
+template <class R, class... A> constexpr std::uint32_t KeepMask(R(__stdcall*)(A...)) { return KeepFor<R>(); }
 
 struct Site {
     const char* owner;        // grupo de configuración (clase)
@@ -26,12 +42,15 @@ struct Site {
     bool shadow;              // admite Shadow
     const char* blocked;      // motivo por el que no se puede instalar, o nullptr
     void* detour;
+    std::uint32_t keep;       // KeepMask del detour
+    bool regs;                // detour es un RegHandler (hooks/Bridge.h)
     // Estado en ejecución.
     Mode requested;
     Mode mode;
     std::uint8_t* target;
     std::uint8_t* trampoline;
     std::uint8_t saved[16];
+    std::uint8_t* entry;      // destino del salto: carga el sitio y entra en ReIVBridge
     volatile long calls, comparisons, mismatches;
 };
 

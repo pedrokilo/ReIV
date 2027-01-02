@@ -1,5 +1,7 @@
 # rage::phRopeContact
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 23 direcciones reconstruidas (2.897 bytes): las 15 ranuras de la vtable y 8 del **padre** `rage::phContact` y sus auxiliares. Código: `source/rage/base/src/physics/phRopeContact.{h,cpp}`. No hay símbolos: nombres descriptivos y campos por desplazamiento.
 
 Atribución en el EXE: vtable `0x00EBCA64` (RTTI `.?AVphRopeContact@rage@@`, locator `0x00F05BF0`, 15 ranuras). La jerarquía RTTI pone `phContact` (sin vtable) en `+0x10`. Las 8 del padre se le asignan porque reciben ese subobjeto desde esta clase, o las llaman las que lo reciben; no hay RTTI por función. `0x006954C0` y `0x00695570` no reciben el contacto: son auxiliares de `0x006955F0` y `0x006956B0` (y `0x006954C0`, también de la ranura 8). `0x00694780` lo llaman además `0x006946CA` y `0x006B1E97`; `0x00695080`, `0x00695157` y `0x006951C1` (sin revisar).

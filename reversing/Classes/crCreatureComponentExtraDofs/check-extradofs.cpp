@@ -288,6 +288,11 @@ static u32 Invoke(void* entry, unsigned count, const u32* a, u32* stack) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x524C80) return Thunk524C80;
+    if (va == 0x58E1F0) return Thunk58E1F0;
+    if (va == 0x58CAB0) return Thunk58CAB0;
+    if (va == 0x592200) return Thunk592200;
+    if (va == 0x5922D0) return Thunk5922D0;
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(va));
 }
 #endif

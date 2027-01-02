@@ -127,6 +127,7 @@ static bool Load() {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x5802A0) return code + 0x400;
     if (va == 0xE93650) return globals;
     if (va == 0x18A8484) return globals + 1;
     if (va == 0x5803B0) return reinterpret_cast<void*>(&KeyStub);

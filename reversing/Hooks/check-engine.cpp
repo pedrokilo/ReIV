@@ -14,6 +14,7 @@
 #include <string>
 #include "../../source/hooks/Replacements.h"
 #include "../../source/hooks/ReplacementStartup.h"
+#include "../../source/hooks/Bridge.h"
 
 using namespace reiv::hooks;
 using u8 = std::uint8_t;
@@ -88,7 +89,10 @@ static void Structure(Site& site) {
         if (reason) continue;
         u32 displacement;
         std::memcpy(&displacement, at + 1, 4);
-        Check(at[0] == 0xE9 && U(at) + 5 + displacement == U(site.detour), site, "salto al detour");
+        Check(at[0] == 0xE9 && U(at) + 5 + displacement == U(site.entry), site, "salto al puente");
+        u32 self;
+        std::memcpy(&self, site.entry + 1, 4);
+        Check(site.entry[0] == 0x68 && self == U(&site) && site.entry[5] == 0xE9, site, "entrada del puente");
         Check(!std::memcmp(at + 5, before + 5, sizeof before - 5), site, "bytes tras el salto");
         for (unsigned i = 0; i < site.length; ++i)
             if (site.rel < 0 || i < static_cast<unsigned>(site.rel) || i >= static_cast<unsigned>(site.rel) + 4)
@@ -156,7 +160,7 @@ static const Shape shapes[] = {
     { "crmtRequestBlend.SetField1C", None, 1 }, { "crmtRequestAnimation.Set20_21", Byte, 2 },
     { "rageShaderMaterialUserData.Slot1", Word, 0 }, { "ptxDomain.Slot6", Word, 0 }, { "ptxSpriteRulePropList.Slot2", Word, 0 }, { "ptxModelRulePropList.Slot2", Word, 0 }, { "CPedIntelligenceNY.GetField2F0", Word, 0 }, { "CPedIntelligenceNY.GetField330", Word, 0 }, { "fragTuneStruct.Slot1", Word, 0 },
     { "rageShaderMaterial.Slot1", Word, 0 }, { "CReplayButton.UpdateField48", None, 0 }, { "ptxDomainVortex.Slot6", Word, 0 }, { "ptxDomainSphere.Slot6", Word, 0 }, { "crCreatureComponentBlendShapes.Slot10", Word, 0 },
-    { "phSleep.Destructor", None, 0 }, { "phSleep.DefaultConstructor", None, 0 }, { "phSleep.Slot1", None, 0 }, { "phRopeContact.GetCount", Word, 0 }, { "parStreamInXml.Get_field_44F", Byte, 0 },
+    { "ProceduralTextureVerletWater.Slot5", Word, 0 }, { "phSleep.Destructor", None, 0 }, { "phSleep.DefaultConstructor", None, 0 }, { "phSleep.Slot1", None, 0 }, { "phRopeContact.GetCount", Word, 0 }, { "parStreamInXml.Get_field_44F", Byte, 0 },
 };
 
 static unsigned char object[0x1000], other[0x1000], input[0x100];
@@ -169,7 +173,7 @@ static const u32 globals[] = { 0x12308B0, 0xF1023C, 0xEBE030, 0xEBE02C, 0x11DDE7
                                0x11DDE74, 0xDCEA38, 0xD8F340, 0x18A857C, 0x18A879C, 0x18A847C, 0x18A8570, 0x18A874C,
                                0x18A8794, 0x18A8484, 0x18A8574, 0x18A8578, 0x18A8448,
                                0x18A8744, 0x18A848C, 0x18A8490,
-                               0xFD2858, 0xFD285C, 0x10BF564 };
+                               0xFD2858, 0xFD285C, 0x10BF564, 0x18A8454 };
 
 static u32 AnyValue() {
     const u32 floats[] = { 0, 0x80000000, 0x3F800000, 0xBF800000, 0x7F800000, 0x7FC00001, 0x7F800001, 1 };
@@ -273,6 +277,90 @@ static unsigned char* Impostor(const Shape& shape, bool cdecl_) {
     return code;
 }
 
+// ---- registros que conserva la original -----------------------------------------
+// Con marcas en todos los registros: lo que la original devuelve igual que lo recibió
+// (bit a bit en EAX; registro entero en los demás) también debe sobrevivir al hook.
+static Regs Marked(const Site& site, const Shape& shape, u32 seed, u32& popped) {
+    Seed(site, seed);
+    Regs r = {};
+    r.eax = 0xA1A2A3A4;
+    r.ecx = U(object);
+    r.edx = 0xD1D2D3D4;
+    r.ebx = 0xB1B2B3B4;
+    r.esi = 0x51525354;
+    r.edi = 0x61626364;
+    for (unsigned i = 0; i < 8; ++i)
+        for (unsigned j = 0; j < 4; ++j) r.xmm[i][j] = 0x3F000000 + i * 16 + j;
+    float st0 = 0;
+    const bool text = std::strcmp(site.name, "atStringHash") == 0;
+    u32 stack[6];
+    std::memcpy(stack, arguments, sizeof stack);
+    if (text) { stack[0] = U(input + 0x80); stack[1] = arguments[0]; }
+    RegCall(r, Address(site.va), stack, text ? 2 : shape.arguments, shape.kind == Float ? &st0 : nullptr);
+    popped = 0;
+    return r;
+}
+
+static unsigned registersKept, registerChecks;
+static void Registers(Site& site, const Shape& shape) {
+    constexpr unsigned Samples = 64;
+    u32 popped;
+    std::vector<Regs> original;
+    for (unsigned s = 0; s < Samples; ++s) original.push_back(Marked(site, shape, s, popped));
+    for (Mode mode : { Mode::Replace, Mode::Shadow }) {
+        site.requested = mode;
+        if (Install(site, Address(site.va), delta)) { Check(false, site, "no instala"); continue; }
+        bool eax = true, ecx = true, edx = true, others = true, xmm = true;
+        for (unsigned s = 0; s < Samples; ++s) {
+            const Regs a = original[s], b = Marked(site, shape, s, popped);
+            const u32 mark = 0xA1A2A3A4;
+            // Byte a byte: xor al,al conserva los tres bytes altos.
+            for (unsigned shift = 0; shift < 32; shift += 8)
+                if (((a.eax >> shift) & 0xFF) == ((mark >> shift) & 0xFF))
+                    eax &= ((b.eax >> shift) & 0xFF) == ((mark >> shift) & 0xFF);
+            if (a.ecx == U(object)) ecx &= b.ecx == U(object);
+            if (a.edx == 0xD1D2D3D4) edx &= b.edx == 0xD1D2D3D4;
+            others &= b.ebx == a.ebx && b.esi == a.esi && b.edi == a.edi;
+            for (unsigned i = 0; i < 8; ++i)
+                if (a.xmm[i][0] == 0x3F000000 + i * 16) xmm &= !std::memcmp(a.xmm[i], b.xmm[i], 16);
+        }
+        Check(eax, site, "EAX que la original conserva");
+        Check(ecx, site, "ECX que la original conserva");
+        Check(edx, site, "EDX que la original conserva");
+        Check(others, site, "EBX/ESI/EDI");
+        Check(xmm, site, "XMM que la original conserva");
+        registerChecks += 5;
+        Check(Remove(site), site, "restaurar");
+    }
+    ++registersKept;
+}
+
+// La comprobación de arriba debe fallar sin el puente: un detour en C++ saltado
+// directamente pisa ECX o EDX, como hacía la versión que tumbó el juego.
+static void RegisterMutation() {
+    for (Site* each : Sites()) {
+        Site& site = *each;
+        if (std::strcmp(site.owner, "CPlayerPed") || std::strcmp(site.name, "ReturnZeroSlot48")) continue;
+        unsigned char* const at = static_cast<unsigned char*>(Address(site.va));
+        site.requested = Mode::Shadow;
+        if (Install(site, at, delta)) { Check(false, site, "no instala"); return; }
+        Shape shape{ "", Word, 0 };
+        unsigned char saved[5];
+        std::memcpy(saved, at, 5);
+        const u32 displacement = U(site.detour) - (U(at) + 5);
+        std::memcpy(at + 1, &displacement, 4);
+        u32 popped;
+        const Regs direct = Marked(site, shape, 1, popped);
+        std::memcpy(at, saved, 5);
+        const Regs bridged = Marked(site, shape, 1, popped);
+        Check(direct.ecx != U(object) || direct.edx != 0xD1D2D3D4, site, "el detour directo no pisa nada");
+        Check(bridged.ecx == U(object) && bridged.edx == 0xD1D2D3D4, site, "el puente no conserva ECX/EDX");
+        Check(Remove(site), site, "restaurar");
+        return;
+    }
+    ++failures;
+}
+
 static unsigned Behaviour(Site& site, const Shape& shape) {
     constexpr unsigned Samples = 2000;
     unsigned char* const at = static_cast<unsigned char*>(Address(site.va));
@@ -339,7 +427,7 @@ static void Startup() {
         text.assign(buffer, std::fread(buffer, 1, sizeof buffer, file));
         std::fclose(file);
     }
-    Check(text.find("basura") != std::string::npos && text.find("0 de 474 sitios instalados") != std::string::npos,
+    Check(text.find("basura") != std::string::npos && text.find("0 de 504 sitios instalados") != std::string::npos,
           first, "arranque con configuración");
     for (const Site* site : Sites()) Check(site->mode == Mode::Off, *site, "instalado fuera del juego");
     DeleteFileW(ini.c_str());
@@ -375,7 +463,10 @@ int main(int count, char** argument) {
             if (key == s.key) shape = &s;
         if (!shape) { Check(false, *site, "Shadow sin prueba de comportamiento"); continue; }
         calls += Behaviour(*site, *shape);
+        Registers(*site, *shape);
     }
+    RegisterMutation();
+    std::printf("registros comprobados en %u sitios (%u comprobaciones)\n", registersKept, registerChecks);
     std::printf("sites=%u installable=%u shadow=%u blocked=%u\n", static_cast<unsigned>(Sites().size()), installable, shadow, blocked);
     if (failures) { std::printf("FAILED checks=%u failures=%u\n", checks, failures); return 1; }
     std::printf("PASS checks=%u hooked_calls=%u failures=0\n", checks, calls);

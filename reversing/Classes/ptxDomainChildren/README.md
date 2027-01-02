@@ -1,5 +1,7 @@
 # rage::ptxDomainVortex y rage::ptxDomainSphere
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 8 funciones propias reconstruidas (4 por clase), hijas de [`rage::ptxDomain`](../ptxDomain/README.md). Código en `source/rage/suite/src/rmptfx/`: `ptxDomainVortex.{h,cpp}`, `ptxDomainSphere.{h,cpp}` y lo común en `ptxDomainShape.{h,cpp}`.
 
 ```powershell

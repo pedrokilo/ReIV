@@ -8059,7 +8059,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00548af0,0x00148af0,.text,codigo,12,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTexture,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTexture,alta,,reconstruir
 0x00548b00,0x00148b00,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTexture,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTexture,baja,,reconstruir
 0x00548b10,0x00148b10,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTexture,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTexture,alta,,reconstruir
-0x00548b40,0x00148b40,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,baja,,reconstruir
+0x00548b40,0x00148b40,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,baja,,reconstruir
 0x00548b50,0x00148b50,.text,codigo,184,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00548c10,0x00148c10,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralReflection,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralReflection,baja,,reconstruir
 0x00548c20,0x00148c20,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralReflection,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralReflection,alta,,reconstruir
@@ -8097,13 +8097,13 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00549320,0x00149320,.text,codigo,345,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00549480,0x00149480,.text,codigo,228,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00549570,0x00149570,.text,codigo,275,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x00549690,0x00149690,.text,codigo,336,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x005497e0,0x001497e0,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
-0x00549810,0x00149810,.text,codigo,69,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x00549860,0x00149860,.text,codigo,538,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
-0x00549a80,0x00149a80,.text,codigo,102,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
-0x00549af0,0x00149af0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,alta,,reconstruir
-0x00549b50,0x00149b50,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,baja,,reconstruir
+0x00549690,0x00149690,.text,codigo,336,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x005497e0,0x001497e0,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
+0x00549810,0x00149810,.text,codigo,69,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x00549860,0x00149860,.text,codigo,538,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
+0x00549a80,0x00149a80,.text,codigo,102,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTextureVerletWater,alta,,reconstruir
+0x00549af0,0x00149af0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,alta,,reconstruir
+0x00549b50,0x00149b50,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::ProceduralTextureVerletWater,baja,,reconstruir
 0x00549b60,0x00149b60,.text,codigo,664,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00549e00,0x00149e00,.text,codigo,903,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0054a190,0x0014a190,.text,codigo,138,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -8816,8 +8816,8 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00575a00,0x00175a00,.text,codigo,297,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00575b30,0x00175b30,.text,codigo,130,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00575bc0,0x00175bc0,.text,codigo,62,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x00575c00,0x00175c00,.text,codigo,507,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTexture,alta,,reconstruir
-0x00575e00,0x00175e00,.text,codigo,86,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x00575c00,0x00175c00,.text,codigo,507,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,rage::ProceduralTexture,alta,,reconstruir
+0x00575e00,0x00175e00,.text,codigo,86,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::ProceduralTextureVerletWater,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00575e60,0x00175e60,.text,codigo,225,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00575f50,0x00175f50,.text,codigo,126,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00575fd0,0x00175fd0,.text,codigo,145,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -10704,15 +10704,15 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x005c9470,0x001c9470,.text,codigo,46,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x005c94a0,0x001c94a0,.text,codigo,166,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x005c9550,0x001c9550,.text,codigo,111,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,media,1,confirmada,,,,reconstruir
-0x005c95c0,0x001c95c0,.text,codigo,59,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
-0x005c9600,0x001c9600,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
-0x005c9680,0x001c9680,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
-0x005c96a0,0x001c96a0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
-0x005c96d0,0x001c96d0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
-0x005c9700,0x001c9700,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
-0x005c9720,0x001c9720,.text,codigo,148,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
-0x005c97c0,0x001c97c0,.text,codigo,106,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
-0x005c9830,0x001c9830,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c95c0,0x001c95c0,.text,codigo,59,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
+0x005c9600,0x001c9600,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c9680,0x001c9680,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c96a0,0x001c96a0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c96d0,0x001c96d0,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c9700,0x001c9700,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
+0x005c9720,0x001c9720,.text,codigo,148,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
+0x005c97c0,0x001c97c0,.text,codigo,106,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,DEFAULT,ghidra_candidate,,1,,rage::pgBasicScheduler,alta,,reconstruir
+0x005c9830,0x001c9830,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::pgBasicScheduler,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::pgBasicScheduler,alta,,reconstruir
 0x005c9860,0x001c9860,.text,codigo,158,Sin procedencia identificada,ninguna,Desconocido,,,llamada_directa,static_entry_candidate,fuerte,1,confirmada,,,,reconstruir
 0x005c9900,0x001c9900,.text,codigo,43,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x005c9930,0x001c9930,.text,codigo,90,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
@@ -12420,7 +12420,7 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x00645e20,0x00245e20,.text,codigo,327,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00645f70,0x00245f70,.text,codigo,91,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00645fd0,0x00245fd0,.text,codigo,88,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x00646030,0x00246030,.text,codigo,75,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBuffer,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBuffer,alta,,reconstruir
+0x00646030,0x00246030,.text,codigo,75,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBuffer;rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBuffer,alta,,reconstruir
 0x00646080,0x00246080,.text,codigo,71,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x006460d0,0x002460d0,.text,codigo,118,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x00646150,0x00246150,.text,codigo,82,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grbTarget,,DEFAULT,ghidra_candidate,,1,,rage::grbTarget,alta,,reconstruir
@@ -12551,19 +12551,19 @@ va,rva,section,kind,body_bytes,provenance,basis,status,owners,reference_names,so
 0x0064ef90,0x0024ef90,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x0064efc0,0x0024efc0,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x0064eff0,0x0024eff0,.text,codigo,64,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f030,0x0024f030,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f060,0x0024f060,.text,codigo,120,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f030,0x0024f030,.text,codigo,44,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f060,0x0024f060,.text,codigo,120,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f0e0,0x0024f0e0,.text,codigo,62,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f120,0x0024f120,.text,codigo,113,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f1a0,0x0024f1a0,.text,codigo,107,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f210,0x0024f210,.text,codigo,213,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f2f0,0x0024f2f0,.text,codigo,133,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
-0x0064f380,0x0024f380,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f390,0x0024f390,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f3a0,0x0024f3a0,.text,codigo,112,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f410,0x0024f410,.text,codigo,102,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f480,0x0024f480,.text,codigo,27,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
-0x0064f4a0,0x0024f4a0,.text,codigo,91,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f210,0x0024f210,.text,codigo,213,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f2f0,0x0024f2f0,.text,codigo,133,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
+0x0064f380,0x0024f380,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f390,0x0024f390,.text,codigo,0,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,RTTI_vtable,vtable_target_candidate,,1,confirmada,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f3a0,0x0024f3a0,.text,codigo,112,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f410,0x0024f410,.text,codigo,102,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f480,0x0024f480,.text,codigo,27,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,rage::grcIndexBufferD3D,alta,,reconstruir
+0x0064f4a0,0x0024f4a0,.text,codigo,91,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::grcIndexBufferD3D,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f500,0x0024f500,.text,codigo,126,Sin procedencia identificada,ninguna,Desconocido,,,DEFAULT,ghidra_candidate,,1,,,,,reconstruir
 0x0064f580,0x0024f580,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir
 0x0064f5b0,0x0024f5b0,.text,codigo,33,Sin procedencia identificada,ninguna,Desconocido,,,puntero_en_codigo,static_entry_candidate,media,1,confirmada,,,,reconstruir

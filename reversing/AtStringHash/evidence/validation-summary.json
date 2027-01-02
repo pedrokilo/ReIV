@@ -1,10 +1,10 @@
 {
-  "date": "2026-10-11T14:01:03.3695398-06:00",
+  "date": "2027-01-01T19:41:16.7889047-06:00",
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "asi_sha256": "e25d681877752d54cf7dfad4af28dd38daf7c700fae2faf923f32b5603b395d4",
+  "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
   "implementation_sha256": "7447c932ca9100cca94e711ac158669c69c8d81cf9c4c4ba87f061b601d6ec11",
   "probe_sha256": "c66c0518eb718f232dc12e7a8c9e7eb654f41619c872ef0c7683435f7664c17c",
-  "pid": 19492,
+  "pid": 2416,
   "exit_code": 0,
   "forced_stop": false,
   "passed": true,
@@ -14,22 +14,22 @@
     "bank_pairs": 8320,
     "bank_failures": 0,
     "hooked": true,
-    "hook_calls": 382517,
+    "hook_calls": 381958,
     "runtime_pairs": 4096,
     "runtime_failures": 0,
     "game_loaded": true,
     "ingame_started": true,
-    "script_ticks": 448
+    "script_ticks": 428
   },
-  "artifacts_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\atStringHash-20261011-140012",
-  "entrypoint_sha256": "467089b5fa0651736597e461fbac77daa758cb07996f265122bb01442c1a1ecf",
-  "installed_asi_sha256": "e25d681877752d54cf7dfad4af28dd38daf7c700fae2faf923f32b5603b395d4",
+  "artifacts_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\atStringHash-20270101-194032",
+  "entrypoint_sha256": "d09093b74d0944cf97efd5cd374a6e1547427dacd50e17051066a3caa59b6188",
+  "installed_asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
   "installed_directory": "D:\\GTA IV\\Grand Theft Auto IV - copia",
-  "project_sha256": "0f143df49e78623fd574531617c0c5192004d1be4b6e2d9bf2916fd15e42a375",
-  "runner_sha256": "6cac7429928ecf556dfac2292167603ba7370278472b889e6dbeae3c71ed1dc8",
+  "project_sha256": "a9d2e2b8e0d1518df7e4c58c27d02c9aeaffe482aa9087cc34252b882fc3aa49",
+  "runner_sha256": "e48a6ac95c8568f9b2cb66a699c7022d323cdbdf5a4ad92207aef2ec040fe581",
   "signature_sha256": "dee69832731b710a273ece3d9601b0f06e8949090037a0b87a6f41e35c8df67e",
-  "additional_source_sha256":  {
-    "source/rage/AtStringHash.h":  "7447c932ca9100cca94e711ac158669c69c8d81cf9c4c4ba87f061b601d6ec11",
-    "source/rage/AtStringHash.cpp":  "ecc7b113ae4b1544636cb4d73ad752d66b07475e04f8ccf3cbf3b321ee26f711"
+  "additional_source_sha256": {
+    "source/rage/AtStringHash.h": "7447c932ca9100cca94e711ac158669c69c8d81cf9c4c4ba87f061b601d6ec11",
+    "source/rage/AtStringHash.cpp": "ecc7b113ae4b1544636cb4d73ad752d66b07475e04f8ccf3cbf3b321ee26f711"
   }
 }

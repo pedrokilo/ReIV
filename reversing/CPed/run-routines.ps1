@@ -19,7 +19,7 @@ $out = 'build/checks/routines'
 New-Item -ItemType Directory -Force "$out/obj", "$out/mutant" | Out-Null
 $ped = 'source/game/Peds/CPed.cpp'
 $player = 'source/game/Peds/CPlayerPed.cpp'
-$others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
+$others = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
     'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp',
     'source/game/renderer/DrawLists/CBaseDC.cpp', 'source/game/renderer/DrawLists/CDrawRectDC.cpp',
     'source/game/renderer/DrawLists/CDrawSpriteDC.cpp', 'source/rage/AtStringHash.cpp', 'source/hooks/ReplacementStartup.cpp',
@@ -84,7 +84,12 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source
     'source/rage/base/src/physics/phSleep.cpp',
     'source/rage/base/src/physics/phRopeContact.cpp',
     'source/rage/base/src/parser/parStreamOutRbf.cpp',
-    'source/rage/base/src/parser/parStreamInXml.cpp')
+    'source/rage/base/src/parser/parStreamInXml.cpp',
+    'source/hooks/ReplacementDepsBatch8.cpp',
+    'source/hooks/ReplacementDetoursBatch8.cpp',
+    'source/rage/base/src/paging/pgBasicScheduler.cpp',
+    'source/rage/base/src/grcore/grcIndexBufferD3D.cpp',
+    'source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

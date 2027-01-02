@@ -130,6 +130,10 @@ static unsigned char* Entry(u32 va) {
 }
 using Thunk = u32(__cdecl*)(void* entry, u32 ecx, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 eax, u32 edx, u32* popped);
 static Thunk invoke;
+static void* registerThunk510D50;
+static void* registerThunk510CC0;
+static void* registerThunk50CB00;
+static void* registerThunk510DF0;
 static bool Load() {
     code = static_cast<unsigned char*>(VirtualAlloc(nullptr, 0x2000, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
     if (!code) return false;
@@ -142,12 +146,16 @@ static bool Load() {
         0xFF, 0x55, 0x08, 0x8B, 0xD4, 0x2B, 0xD5, 0x83, 0xC2, 0x20, 0x8B, 0x4D, 0x2C, 0x89, 0x11,
         0x8D, 0x65, 0xF4, 0x5F, 0x5E, 0x5B, 0x5D, 0xC3 }));
     unsigned char* const replace = Emit({ 0xFF, 0x74, 0x24, 0x04, 0x57, 0x50 });  // EAX, EDI, [esp+4]
+    registerThunk510D50 = replace;
     EmitCall(reinterpret_cast<void*>(&Replace)); Emit({ 0x83, 0xC4, 0x0C, 0xC2, 0x04, 0x00 });
     unsigned char* const detach = Emit({ 0x50 });  // EAX
+    registerThunk510CC0 = detach;
     EmitCall(reinterpret_cast<void*>(&Detach)); Emit({ 0x59, 0xC3 });
     unsigned char* const refresh = Emit({ 0x50 });  // EAX
+    registerThunk50CB00 = refresh;
     EmitCall(reinterpret_cast<void*>(&Refresh)); Emit({ 0x59, 0xC3 });
     unsigned char* const attach = Emit({ 0x57, 0x56 });  // ESI, EDI
+    registerThunk510DF0 = attach;
     EmitCall(reinterpret_cast<void*>(&Observed)); Emit({ 0x83, 0xC4, 0x08, 0xC3 });
 
     for (const auto& c : addsubtract_fixture::Calls) {
@@ -290,6 +298,10 @@ static u32 Ours(u32 va, const Input& in) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x510D50) return registerThunk510D50;
+    if (va == 0x510CC0) return registerThunk510CC0;
+    if (va == 0x50CB00) return registerThunk50CB00;
+    if (va == 0x510DF0) return registerThunk510DF0;
     if (va == 0xEB6B98) return ParentTable();
     if (va == 0x515840) return reinterpret_cast<void*>(&CreateNode);
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(va));

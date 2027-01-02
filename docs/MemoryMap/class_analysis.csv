@@ -1297,11 +1297,11 @@ rage::MatrixT<double>,,1,1,2,0,0,0,115,0,0,3,1,0,,1,1,0,0,0x005a07d0:A:ctor_dtor
 rage::ParseClass<rage::ptxSimpleEmitter>,,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,1,
 rage::ParseClass<rage::ptxgpuRenderSettings>,,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,1,
 rage::ProceduralReflection,rage::datBase,2,0,2,0,0,0,50,0,1,1,0,0,,2,2,41,0,0x00548c10:A:vtable:v 0x00548c20:A:vtable:v
-rage::ProceduralTexture,rage::datBase,3,1,4,0,0,0,569,0,1,9,12,0,,6,3,41,2,0x00548af0:A:vtable:v 0x00548b00:A:vtable:v 0x00548b10:A:vtable:v 0x00575c00:A:ctor_dtor
+rage::ProceduralTexture,rage::datBase,3,1,4,0,0,1,569,0,1,9,12,0,,6,3,41,2,0x00548af0:A:vtable:v 0x00548b00:A:vtable:v 0x00548b10:A:vtable:v 0x00575c00:A:ctor_dtor
 rage::ProceduralTextureRenderTargetDef,,2,0,2,0,0,0,47,0,0,1,0,0,,2,2,0,0,0x00575730:A:vtable:v 0x00575740:A:vtable:v
 rage::ProceduralTextureShaderDef,,2,0,2,0,0,0,75,0,1,1,2,0,,2,2,0,0,0x00575770:A:vtable:v 0x00575780:A:vtable:v
 rage::ProceduralTextureSkyhat,rage::ProceduralTexture;rage::datBase,5,1,6,0,0,0,636,0,10,4,30,0,,6,5,103,0,0x00548c50:A:vtable:v 0x0054a220:A:ctor_dtor 0x0054a2b0:A:vtable:v 0x0054a390:A:vtable:v 0x0054ab90:A:vtable:v 0x0054ae00:A:vtable:v
-rage::ProceduralTextureVerletWater,rage::ProceduralTexture;rage::datBase,6,0,6,0,0,0,787,2,9,7,9,0,,6,6,103,0,0x00548b40:A:vtable:v 0x005497e0:A:vtable:v 0x00549860:A:vtable:v 0x00549a80:A:vtable:v 0x00549af0:A:vtable:v 0x00549b50:A:vtable:v
+rage::ProceduralTextureVerletWater,rage::ProceduralTexture;rage::datBase,6,3,9,0,0,9,1278,4,9,10,9,0,,6,6,103,0,0x00548b40:A:vtable:v 0x00549690:A:registro_previo 0x005497e0:A:vtable:v 0x00549810:A:registro_previo 0x00549860:A:vtable:v 0x00549a80:A:vtable:v 0x00549af0:A:vtable:v 0x00549b50:A:vtable:v 0x00575e00:A:registro_previo
 rage::ResourceBackupData,,1,0,1,0,0,0,51,0,0,1,1,0,,1,1,0,0,0x00623da0:A:vtable:v
 rage::ResourceData,,1,0,1,0,0,0,51,0,0,1,1,0,,1,1,0,0,0x00623d60:A:vtable:v
 rage::ShaderFragment,rage::datBase,3,1,4,0,0,0,244,0,0,5,2,0,,7,3,41,12,0x0052ba50:A:ctor_dtor 0x0052bb30:A:vtable:v 0x0052bb90:A:vtable:v 0x00573350:A:vtable:v
@@ -1535,9 +1535,9 @@ rage::fragType,rage::pgBase;rage::datBase,5,2,7,0,0,0,8676,16,96,106,46,0,,6,5,1
 rage::fragTypeChild,rage::datBase,1,0,1,0,0,0,44,0,1,1,0,0,,1,1,41,0,0x00550a80:A:vtable:v
 rage::grbTarget,rage::datBase,1,0,1,0,0,0,82,0,0,2,2,0,,1,1,41,0,0x00646150:A:vtable:v
 rage::grbTargetManager,rage::datBase,1,0,1,0,0,0,45,0,1,1,0,0,,3,1,41,0,0x00645210:A:vtable:v
-rage::grcIndexBuffer,rage::datBase,1,0,1,0,0,0,75,0,0,2,1,0,,6,1,41,2,0x00646030:A:vtable:v
-rage::grcIndexBufferD3D,rage::grcIndexBuffer;rage::datBase,6,1,7,0,0,0,376,0,11,4,7,0,,6,6,116,0,0x0064eff0:A:ctor_dtor 0x0064f030:A:vtable:v 0x0064f380:A:vtable:v 0x0064f390:A:vtable:v 0x0064f3a0:A:vtable:v 0x0064f410:A:vtable:v 0x0064f480:A:vtable:v
-rage::grcIndexBufferGCM,rage::grcIndexBuffer;rage::datBase,1,0,1,0,0,0,44,0,1,1,0,0,,6,1,116,0,0x00659960:A:vtable:v
+rage::grcIndexBuffer,rage::datBase,1,0,1,0,0,1,75,0,0,2,1,0,,6,1,41,2,0x00646030:A:vtable:v
+rage::grcIndexBufferD3D,rage::grcIndexBuffer;rage::datBase,6,5,11,0,0,10,933,0,11,12,7,0,,6,6,41,0,0x0064eff0:A:ctor_dtor 0x0064f030:A:vtable:v 0x0064f060:A:registro_previo 0x0064f210:A:registro_previo 0x0064f2f0:A:registro_previo 0x0064f380:A:vtable:v 0x0064f390:A:vtable:v 0x0064f3a0:A:vtable:v 0x0064f410:A:vtable:v 0x0064f480:A:vtable:v 0x0064f4a0:A:registro_previo
+rage::grcIndexBufferGCM,rage::grcIndexBuffer;rage::datBase,1,0,1,0,0,0,44,0,1,1,0,0,,6,1,41,0,0x00659960:A:vtable:v
 rage::grcRenderTarget,rage::grcTexture;rage::pgBase;rage::datBase,3,1,4,0,0,0,375,0,2,4,8,0,,41,3,116,1,0x0061d1b0:A:vtable:v 0x0061d1c0:A:vtable:v 0x0061d930:A:ctor_dtor 0x0061dc50:A:vtable:v
 rage::grcRenderTargetPC,rage::grcRenderTarget;rage::grcTexture;rage::pgBase;rage::datBase,7,1,8,0,0,0,640,0,8,13,12,0,,41,10,397,0,0x0062a340:A:vtable:v 0x0062a350:A:vtable:v 0x0062c200:A:vtable:v 0x0062c320:A:vtable:v 0x0062c350:A:ctor_dtor 0x0062c8e0:A:vtable:v 0x0062ca10:A:vtable:v 0x0062cba0:A:vtable:v
 rage::grcResourceCache,,1,1,2,0,0,0,254,0,4,2,24,0,,1,1,0,0,0x00624610:A:vtable:v 0x00624640:A:ctor_dtor
@@ -1618,7 +1618,7 @@ rage::parStreamOutXml,rage::parStreamOut;rage::parStream,6,15,21,0,0,21,4489,0,7
 rage::parStructure,,3,3,4,0,2,0,1162,0,7,13,9,0,,3,3,0,1,0x005c99f0:A:vtable:v 0x005c9b60:A:vtable:v 0x005c9b90:A:ctor_dtor 0x005c9fd0:B:this_llamada 0x005ca010:A:vtable:v 0x005ca2c0:B:this_llamada
 rage::pgBase,rage::datBase,1,2,3,0,0,0,232,0,3,3,1,1,,3,1,41,22,0x005b4d30:A:vtable:v 0x005b4d80:A:ctor_dtor 0x005b4e00:A:ctor_dtor
 rage::pgBaseWrapper<rage::datOwner<rage::phBound>_>,rage::pgBase;rage::datBase,1,0,1,0,0,0,30,0,1,0,0,0,,3,1,116,0,0x00c0a2a0:A:vtable:v
-rage::pgBasicScheduler,,9,0,9,0,0,0,596,0,1,4,11,0,,9,9,0,0,0x005c95c0:A:vtable:v 0x005c9600:A:vtable:v 0x005c9680:A:vtable:v 0x005c96a0:A:vtable:v 0x005c96d0:A:vtable:v 0x005c9700:A:vtable:v 0x005c9720:A:vtable:v 0x005c97c0:A:vtable:v 0x005c9830:A:vtable:v
+rage::pgBasicScheduler,,9,0,9,0,0,9,596,0,1,4,11,0,,9,9,0,0,0x005c95c0:A:vtable:v 0x005c9600:A:vtable:v 0x005c9680:A:vtable:v 0x005c96a0:A:vtable:v 0x005c96d0:A:vtable:v 0x005c9700:A:vtable:v 0x005c9720:A:vtable:v 0x005c97c0:A:vtable:v 0x005c9830:A:vtable:v
 rage::pgDictionary<gtaDrawable>,rage::pgBase;rage::datBase,3,2,5,0,0,0,394,0,6,4,6,0,,3,3,116,0,0x00907c40:A:ctor_dtor 0x00907ca0:A:vtable:v 0x00907cd0:A:vtable:v 0x00907d50:A:ctor_dtor 0x00907dd0:A:vtable:v
 rage::pgDictionary<rage::crAnimation>,rage::pgBase;rage::datBase,2,2,4,0,0,0,317,0,6,2,6,0,,3,2,116,0,0x00909550:A:ctor_dtor 0x009095b0:A:vtable:v 0x00909600:A:ctor_dtor 0x00909690:A:vtable:v
 rage::pgDictionary<rage::grcTexture>,rage::pgBase;rage::datBase,1,3,4,0,0,0,431,0,3,7,9,0,,3,1,116,0,0x0043b600:A:ctor_dtor 0x0043b6c0:A:vtable:v 0x0043fa00:A:ctor_dtor 0x00440370:A:ctor_dtor

@@ -1,5 +1,7 @@
 # rage::fragTuneStruct
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 4 funciones reconstruidas en `source/rage/suite/src/fragment/fragTuneStruct.{h,cpp}`. Atribución en el EXE: vtable `0x00EB78F8` (RTTI `.?AVfragTuneStruct@rage@@`, locator `0x00EFE7F8`), 2 ranuras; padre `rage::datBase` (vtable `0x00D52950`, externo). El constructor y el destructor escriben esa vtable. Objeto de `0x848` bytes (reserva en `0x00A73F21` antes de llamar al constructor). Sin nombres de campos: `field_<desplazamiento>`.
 
 ```powershell

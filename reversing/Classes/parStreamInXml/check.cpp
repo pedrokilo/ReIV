@@ -380,6 +380,7 @@ static int __fastcall ReadShifted(void* stream, void*, void* buffer, int size) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x5B6990) return reinterpret_cast<void*>(&DataThunk);
     if (va == 0x5B5080) return reinterpret_cast<void*>(&Read);
     if (va == 0x5B5081) return reinterpret_cast<void*>(&ReadShifted);
     if (va == 0x5B6B20) return reinterpret_cast<void*>(&Parse);

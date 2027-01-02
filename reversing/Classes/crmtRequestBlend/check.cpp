@@ -136,6 +136,11 @@ static unsigned char* Entry(u32 va) {
 // regs: ECX, EAX, EDX, ESI, EDI y cinco argumentos de pila; devuelve EAX y los bytes desapilados.
 using Thunk = u32(__cdecl*)(void* entry, const u32* regs, u32* popped);
 static Thunk invoke;
+static void* registerThunk510D50;
+static void* registerThunk510CC0;
+static void* registerThunk50CB00;
+static void* registerThunk510DF0;
+static void* registerThunk5160F0;
 static bool Load() {
     code = static_cast<unsigned char*>(VirtualAlloc(nullptr, 0x2000, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
     if (!code) return false;
@@ -148,15 +153,20 @@ static bool Load() {
         0xFF, 0x55, 0x08, 0x8B, 0xD4, 0x2B, 0xD5, 0x83, 0xC2, 0x20, 0x8B, 0x4D, 0x10, 0x89, 0x11,
         0x8D, 0x65, 0xF4, 0x5F, 0x5E, 0x5B, 0x5D, 0xC3 }));
     unsigned char* const replace = Emit({ 0xFF, 0x74, 0x24, 0x04, 0x57, 0x50 });  // EAX, EDI, [esp+4]
+    registerThunk510D50 = replace;
     EmitCall(reinterpret_cast<void*>(&Replace)); Emit({ 0x83, 0xC4, 0x0C, 0xC2, 0x04, 0x00 });
     unsigned char* const detach = Emit({ 0x50 });  // EAX
+    registerThunk510CC0 = detach;
     EmitCall(reinterpret_cast<void*>(&Detach)); Emit({ 0x59, 0xC3 });
     unsigned char* const refresh = Emit({ 0x50 });  // EAX
+    registerThunk50CB00 = refresh;
     EmitCall(reinterpret_cast<void*>(&Refresh)); Emit({ 0x59, 0xC3 });
     unsigned char* const attach = Emit({ 0x57, 0x56 });  // ESI, EDI
+    registerThunk510DF0 = attach;
     EmitCall(reinterpret_cast<void*>(&Attach)); Emit({ 0x83, 0xC4, 0x08, 0xC3 });
     unsigned char* const init = Emit({ 0xFF, 0x74, 0x24, 0x10, 0xFF, 0x74, 0x24, 0x10, 0xFF, 0x74, 0x24, 0x10,
                                        0xFF, 0x74, 0x24, 0x10, 0x57, 0x56 });  // ESI, EDI, cuatro en la pila
+    registerThunk5160F0 = init;
     EmitCall(reinterpret_cast<void*>(&InitNode)); Emit({ 0x83, 0xC4, 0x18, 0xC2, 0x10, 0x00 });
 
     for (const auto& c : blend_fixture::Calls) {
@@ -326,6 +336,11 @@ static u32 Ours(u32 va, const Input& in) {
 static void* BankMap(std::uint32_t va);
 #include "../../Hooks/hooked-copy.h"
 static void* BankMap(std::uint32_t va) {
+    if (va == 0x510D50) return registerThunk510D50;
+    if (va == 0x510CC0) return registerThunk510CC0;
+    if (va == 0x50CB00) return registerThunk50CB00;
+    if (va == 0x510DF0) return registerThunk510DF0;
+    if (va == 0x5160F0) return registerThunk5160F0;
     if (va == 0xEB6B98) return ParentTable();
     if (va == 0x515FF0) return reinterpret_cast<void*>(&CreateNode);
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(va));

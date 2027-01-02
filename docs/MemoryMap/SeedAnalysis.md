@@ -4,11 +4,11 @@
 
 > Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
 
-Semillas: 474 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+Semillas: 504 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 0 | 1233 | 586 |
+| Atribuidas por primera vez | 0 | 1230 | 582 |
 | Promovidas (a esta confianza) | 60 | 1100 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
@@ -21,12 +21,12 @@ Se ocultan funciones virtuales cuya clase es segura por RTTI (3655, pliegues no 
 | --- | --- | ---: | ---: | ---: |
 | antes | alta | 0 | - | - |
 | antes | media | 18 | 44 % | 100 % |
-| antes | baja | 32 | 78 % | 91 % |
-| antes | total | 50 | 66 % | 94 % |
+| antes | baja | 33 | 79 % | 91 % |
+| antes | total | 51 | 67 % | 94 % |
 | despues | alta | 174 | 86 % | 100 % |
-| despues | media | 326 | 14 % | 96 % |
+| despues | media | 327 | 14 % | 96 % |
 | despues | baja | 23 | 70 % | 91 % |
-| despues | total | 523 | 41 % | 97 % |
+| despues | total | 524 | 41 % | 97 % |
 
 Limite: las funciones virtuales casi nunca se llaman directamente, asi que la cobertura sobre ellas es baja y la precision puede no trasladarse igual a las no virtuales.
 
@@ -36,7 +36,7 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 | Regla | Casos | Exacta | Linea | Nivel |
 | --- | ---: | ---: | ---: | --- |
-| `reenvia1_1` | 272 | 10 % | 95 % | media |
+| `reenvia1_1` | 278 | 11 % | 95 % | media |
 | `constructor` | 231 | 90 % | 100 % | alta |
 | `this_1` | 82 | 15 % | 96 % | media |
 | `this_hermanas_3` | 27 | 89 % | 100 % | alta |
@@ -63,7 +63,7 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 
 ## Externas con registro llamadas por codigo reconstruido
 
-57 externas, llamadas por 66 funciones reconstruidas.
+67 externas, llamadas por 72 funciones reconstruidas.
 
 | VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -78,15 +78,15 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 | `0x005b5660` |  | EAX | 63 | 3 | 1 |
 | `0x0042f5d0` | CEventStaticCountReachedMax | EAX | 169 | 2 | 82 |
 | `0x009e9440` |  | EAX | 159 | 2 | 39 |
+| `0x006242d0` | rage::datBase | EDI | 822 | 2 | 6 |
 | `0x00557230` |  | EDX/EDI | 188 | 2 | 5 |
 | `0x00557300` | rage::ptxDomain | ESI | 331 | 2 | 4 |
+| `0x006237d0` | rage::grcResourceCache | EAX/EDI | 138 | 2 | 4 |
 | `0x0050cb00` |  | EAX | 53 | 2 | 3 |
 | `0x00510cc0` |  | EAX | 139 | 2 | 3 |
 | `0x00592200` |  | EAX | 206 | 2 | 3 |
 | `0x005922d0` |  | EAX | 669 | 2 | 3 |
 | `0x00524c80` |  | EAX | 86 | 2 | 2 |
-| `0x005b95e0` |  | EAX | 298 | 2 | 2 |
-| `0x00a4dbc0` |  | EAX | 142 | 1 | 57 |
 
 ## Auxiliares compartidas sin reconstruir
 

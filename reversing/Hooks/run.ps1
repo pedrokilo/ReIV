@@ -21,7 +21,7 @@ $env:PATH = "$tool/bin/Hostx64/x86;$env:PATH"
 
 $out = 'build/checks/hooks'
 New-Item -ItemType Directory -Force "$out/obj" | Out-Null
-$sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
+$sources = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/ReplacementDeps.cpp', 'source/hooks/ReplacementDepsPed.cpp',
     'source/hooks/ReplacementDetours.cpp', 'source/hooks/ReplacementDetoursPed.cpp', 'source/game/Peds/CPed.cpp',
     'source/game/Peds/CPlayerPed.cpp', 'source/game/renderer/DrawLists/CBaseDC.cpp',
     'source/game/renderer/DrawLists/CDrawRectDC.cpp', 'source/game/renderer/DrawLists/CDrawSpriteDC.cpp',
@@ -77,7 +77,12 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/ReplacementDeps.cpp', 'sourc
     'source/rage/base/src/physics/phSleep.cpp',
     'source/rage/base/src/physics/phRopeContact.cpp',
     'source/rage/base/src/parser/parStreamOutRbf.cpp',
-    'source/rage/base/src/parser/parStreamInXml.cpp')
+    'source/rage/base/src/parser/parStreamInXml.cpp',
+    'source/hooks/ReplacementDepsBatch8.cpp',
+    'source/hooks/ReplacementDetoursBatch8.cpp',
+    'source/rage/base/src/paging/pgBasicScheduler.cpp',
+    'source/rage/base/src/grcore/grcIndexBufferD3D.cpp',
+    'source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
@@ -94,7 +99,8 @@ $report = [ordered]@{ exe_sha256 = $canonical; engine = $null; banks = [ordered]
 Build 'check-engine' 'reversing/Hooks/check-engine.cpp'
 $output = & "$out/check-engine.exe" $GameExe
 if ($LASTEXITCODE) { $output; throw 'check-engine falló' }
-$report.engine = @($output | Select-Object -Last 2)
+$report.engine = @($output | Select-Object -Last 3)
+$report.engine
 
 # banco = mutación que debe detectar (dependencia:sustituta), o vacío.
 $banks = [ordered]@{
@@ -114,6 +120,20 @@ $banks = [ordered]@{
     pedintelligence = 'E9F3C8:D52950'; fragtune = 'EB78F8:D52950'
     shadermaterial = 'EBB514:EBB524'; parstream = 'EB9ED8:EB9EA4'; replaybutton = 'DBBDEC:DBAE0C'; ptxshapes = '18A848C:18A8490'; blendshapes = 'EB94EC:EB951C'
     sleep = 'FD2858:FD285C'; ropecontact = 'EBCA64:EBBCE0'; streamoutrbf = 'EBA3D8:EB9EA4'; streaminxml = '5B5080:5B5081'
+    scheduler = '18A860C:EBDECC'; indexbuffer = '18A8730:18A8734'; verletwater = '18A8454:DCE034'
+}
+# Mutaciones añadidas a los bancos con convenciones por registro: "regs" cambia los registros
+# de entrada de los sitios con manejador y el par hex desvía un externo que recibe registros.
+$registerMutations = @{
+    batch1 = 'regs', '61DE90:6709C0'; composerdata = @('regs'); functor = @('regs'); frame = @('regs')
+    ruleprops = 'regs', '55CCF0:5802A0'; extradofs = 'regs', '592200:5922D0'; request = 'regs', '510CC0:50CB00'
+    addsubtract = 'regs', '510CC0:50CB00'; blend = 'regs', '510CC0:50CB00'; animation = @('510D50:50F020')
+    skydome = @('52E8B0:54A2E0'); userdata = @('6703C0:66F9E0'); ptxdomain = @('5802A0:5803B0')
+    ptxchildren = 'regs', '55DA20:56A8F0'; pedintelligence = 'regs', '449B60:44A4D0'; shadermaterial = @('regs')
+    parstream = 'regs', '5B8C50:5B95E0'; ptxshapes = 'regs', '528550:424CA0'; blendshapes = 'regs', '659830:6597B0'
+    sleep = @('69AEA0:401240'); ropecontact = @('regs'); streamoutrbf = 'regs', '5CF940:5CF9C0'
+    streaminxml = 'regs', '5B6990:5B5080'
+    scheduler = @('5C9930:18A860C'); indexbuffer = 'regs', '64F0E0:64F120', '19AF3A8:D49250'; verletwater = 'regs', '54AEE0:54AF90'
 }
 $used = @{}
 $failed = @()
@@ -128,20 +148,22 @@ foreach ($bank in $banks.Keys) {
     $report.banks[$bank] = @{ exit = $code; summary = "$summary" }
     "{0,-15} exit={1} {2}" -f $bank, $code, "$summary"
     if ($code) { $failed += $bank }
-    if ($banks[$bank]) {
-        $env:REIV_MUTATE = $banks[$bank]
+    $mutations = @($banks[$bank]) + @($registerMutations[$bank]) | Where-Object { $_ }
+    if ($mutations) { $report.mutations[$bank] = @() }
+    foreach ($mutation in $mutations) {
+        $env:REIV_MUTATE = $mutation
         & "$out/hooked-$bank.exe" *> $null
         $code = $LASTEXITCODE
         $env:REIV_MUTATE = $null
-        $report.mutations[$bank] = @{ mutation = $banks[$bank]; detected = [bool]$code }
-        "{0,-15} mutación {1} detectada={2}" -f $bank, $banks[$bank], [bool]$code
-        if (!$code) { $failed += "$bank (mutación)" }
+        $report.mutations[$bank] += @{ mutation = $mutation; detected = [bool]$code }
+        "{0,-15} mutación {1} detectada={2}" -f $bank, $mutation, [bool]$code
+        if (!$code) { $failed += "$bank (mutación $mutation)" }
     }
 }
 $report.sites_exercised_through_hooks = @($used.Keys | Sort-Object)
 $report.passed = $failed.Count -eq 0
 $sourceHashes = [ordered]@{}
-foreach ($file in @($sources) + 'source/core/Hooks.h', 'source/hooks/Replacements.h', 'source/core/X87.cpp') {
+foreach ($file in @($sources) + 'source/core/Hooks.h', 'source/hooks/Replacements.h', 'source/hooks/Bridge.h', 'source/core/X87.cpp') {
     $sourceHashes[$file] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
 }
 $report.source_sha256 = $sourceHashes

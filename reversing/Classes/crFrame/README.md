@@ -1,5 +1,7 @@
 # rage::crFrame
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución en el EXE: vtable `0x00EB94D4` (RTTI `.?AVcrFrame@rage@@`, ranuras `0x0058C870`, `0x0058DA30`, `0x0058DA40`). Código: `source/rage/base/src/cranimation/crFrame.{h,cpp}`. Nombres descriptivos (no hay símbolos); campos sin nombre.
 
 ```powershell

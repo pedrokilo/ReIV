@@ -1,5 +1,7 @@
 # rage::crmtComposerOptimizedData
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 Atribución comprobada en el EXE 1.0.7.0 (SHA-256 verificado): vtable `0x00EB6B88`, RTTI
 `.?AVcrmtComposerOptimizedData@rage@@`, base `rage::crmtComposerData` (vtable `0x00EB6B78`).
 

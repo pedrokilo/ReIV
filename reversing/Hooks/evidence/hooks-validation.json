@@ -1,420 +1,709 @@
 {
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
-    "sites=474 installable=358 shadow=84 blocked=116",
-    "PASS checks=128744 hooked_calls=336000 failures=0"
+    "registros comprobados en 85 sitios (850 comprobaciones)",
+    "sites=504 installable=499 shadow=85 blocked=5",
+    "PASS checks=147889 hooked_calls=340000 failures=0"
   ],
   "banks": {
     "virtual": {
-      "summary": "PASS comparisons=1053696 bodies=25 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=1053696 bodies=25 failures=0"
     },
     "small": {
-      "summary": "PASS comparisons=368640 bodies=13 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=368640 bodies=13 failures=0"
     },
     "large": {
-      "summary": "PASS comparisons=208896 bodies=4 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=208896 bodies=4 failures=0"
     },
     "residue": {
-      "summary": "PASS comparisons=319488 bodies=4 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=319488 bodies=4 failures=0"
     },
     "final": {
-      "summary": "PASS comparisons=393216 bodies=4 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=393216 bodies=4 failures=0"
     },
     "ground": {
-      "summary": "PASS comparisons=294912 bodies=2 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=294912 bodies=2 failures=0"
     },
     "inherited": {
-      "summary": "PASS comparisons=1112448 bodies=20 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=1112448 bodies=20 failures=0"
     },
     "destructor": {
-      "summary": "PASS comparisons=256 failures=0 null_member_access_violation=matched dependencies=deterministic_stubs",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=256 failures=0 null_member_access_violation=matched dependencies=deterministic_stubs"
     },
     "control": {
-      "summary": "PASS comparisons=512 failures=0 dependencies=deterministic_stubs",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=512 failures=0 dependencies=deterministic_stubs"
     },
     "counter": {
-      "summary": "passed 258048 complete-body comparisons with callback traces",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 258048 complete-body comparisons with callback traces"
     },
     "constructor": {
-      "summary": "passed 49152 constructor comparisons including buffers globals callbacks FPU",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 49152 constructor comparisons including buffers globals callbacks FPU"
     },
     "nonvirtual": {
-      "summary": "passed 16384 nonvirtual original-body comparisons",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 16384 nonvirtual original-body comparisons"
     },
     "initialization": {
-      "summary": "passed 41472 initialization original-body comparisons",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 41472 initialization original-body comparisons"
     },
     "modelreset": {
-      "summary": "PASS comparisons=10752 failures=0 globals_trace_buffers_fp_state_matched=1",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=10752 failures=0 globals_trace_buffers_fp_state_matched=1"
     },
     "referenceclear": {
-      "summary": "PASS comparisons=512 failures=0 full_buffer_and_ordered_callback_matched=1",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=512 failures=0 full_buffer_and_ordered_callback_matched=1"
     },
     "relatedflags": {
-      "summary": "PASS comparisons=4096 failures=0 raw_eax_full_buffers_trace_wrap_reloads_virtual_dispatch_fp_matched=1",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=4096 failures=0 raw_eax_full_buffers_trace_wrap_reloads_virtual_dispatch_fp_matched=1"
     },
     "accumulation": {
-      "summary": "passed 204800 accumulation body comparisons including full buffers and MXCSR",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 204800 accumulation body comparisons including full buffers and MXCSR"
     },
     "extrafields": {
-      "summary": "passed 409600 extra-field body comparisons including full buffers and MXCSR",
-      "exit": 0
+      "exit": 0,
+      "summary": "passed 409600 extra-field body comparisons including full buffers and MXCSR"
     },
     "statehelpers": {
-      "summary": "{\"passed\":true,\"comparisons\":73728,\"failures\":0,\"scope\":\"three canonical complete caller bodies; controlled query callback, latched destination and receiver mutation, raw global bits, float edge patterns, PC/RC/DAZ/FTZ, full three buffers and FP state; no in-game calls\"}",
-      "exit": 0
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":73728,\"failures\":0,\"scope\":\"three canonical complete caller bodies; controlled query callback, latched destination and receiver mutation, raw global bits, float edge patterns, PC/RC/DAZ/FTZ, full three buffers and FP state; no in-game calls\"}"
     },
     "protected": {
-      "summary": "{\"passed\":true,\"comparisons\":325248,\"failures\":0,\"comparisons_per_body\":46464,\"scope\":\"seven canonical bodies with patched explicit dependencies; mocked xlive callbacks; complete object and callback log, x87/MXCSR, float edge cases and rounding; no in-game calls\"}",
-      "exit": 0
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":325248,\"failures\":0,\"comparisons_per_body\":46464,\"scope\":\"seven canonical bodies with patched explicit dependencies; mocked xlive callbacks; complete object and callback log, x87/MXCSR, float edge cases and rounding; no in-game calls\"}"
     },
     "receivers": {
-      "summary": "PASS comparisons=38400 per_method=7680 failures=0 full_buffers_trace_return_fp_matched=1",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=38400 per_method=7680 failures=0 full_buffers_trace_return_fp_matched=1"
     },
     "drawrect": {
-      "summary": "{\"passed\":true,\"comparisons\":413056,\"failures\":0,\"per_method\":[200000,8192,4096,256,256,256,100000,100000]}",
-      "exit": 0
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":413056,\"failures\":0,\"per_method\":[200000,8192,4096,256,256,256,100000,100000]}"
     },
     "drawsprite": {
-      "summary": "{\"passed\":true,\"comparisons\":274496,\"failures\":0,\"per_method\":[200000,8192,65536,256,256,256]}",
-      "exit": 0
+      "exit": 0,
+      "summary": "{\"passed\":true,\"comparisons\":274496,\"failures\":0,\"per_method\":[200000,8192,65536,256,256,256]}"
     },
     "methods": {
-      "summary": "PASS comparisons=327680 bodies=28 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=327680 bodies=28 failures=0"
     },
     "routines": {
-      "summary": "PASS comparisons=65536 bodies=8 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS comparisons=65536 bodies=8 failures=0"
     },
     "batch1": {
-      "summary": "PASS functions=36 pairs=144000 failures=0",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS functions=36 pairs=144000 failures=0"
     },
     "cpostfx": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "composerdata": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "combining": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "functor": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "frame": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "shader": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "preset": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "ruleprops": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "extradofs": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "request": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "template": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "htmlnode": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "addsubtract": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "blend": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "animation": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "skydome": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "userdata": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "eventgroup": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "ptxdomain": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "ptxchildren": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "pedintelligence": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "fragtune": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "shadermaterial": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "parstream": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "replaybutton": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "ptxshapes": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "blendshapes": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "sleep": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "ropecontact": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "streamoutrbf": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
     },
     "streaminxml": {
-      "summary": "PASS hooked",
-      "exit": 0
+      "exit": 0,
+      "summary": "PASS hooked"
+    },
+    "scheduler": {
+      "exit": 0,
+      "summary": "PASS hooked"
+    },
+    "indexbuffer": {
+      "exit": 0,
+      "summary": "PASS hooked"
+    },
+    "verletwater": {
+      "exit": 0,
+      "summary": "PASS hooked"
     }
   },
   "mutations": {
-    "virtual": {
-      "detected": true,
-      "mutation": "1666884:1666880"
-    },
-    "residue": {
-      "detected": true,
-      "mutation": "D50398:D85E58"
-    },
-    "final": {
-      "detected": true,
-      "mutation": "D694E4:D694F0"
-    },
-    "inherited": {
-      "detected": true,
-      "mutation": "9E6AF0:9E6B00"
-    },
-    "destructor": {
-      "detected": true,
-      "mutation": "1548F88:18A82AC"
-    },
-    "constructor": {
-      "detected": true,
-      "mutation": "447610:89E5A0"
-    },
-    "modelreset": {
-      "detected": true,
-      "mutation": "8A92C0:8A07E0"
-    },
-    "accumulation": {
-      "detected": true,
-      "mutation": "D81948:D81950"
-    },
-    "statehelpers": {
-      "detected": true,
-      "mutation": "D50398:F1D9D8"
-    },
-    "drawrect": {
-      "detected": true,
-      "mutation": "F1023C:EBE030"
-    },
-    "drawsprite": {
-      "detected": true,
-      "mutation": "852540:852570"
-    },
-    "methods": {
-      "detected": true,
-      "mutation": "11DDE74:DCEA38"
-    },
-    "routines": {
-      "detected": true,
-      "mutation": "D50398:EBE030"
-    },
-    "batch1": {
-      "detected": true,
-      "mutation": "EB6C5C:D52950"
-    },
-    "cpostfx": {
-      "detected": true,
-      "mutation": "D50398:11E8F10"
-    },
-    "composerdata": {
-      "detected": true,
-      "mutation": "EB6B78:D52950"
-    },
-    "combining": {
-      "detected": true,
-      "mutation": "EB6F88:EB6F70"
-    },
-    "functor": {
-      "detected": true,
-      "mutation": "EB6BAC:D52950"
-    },
-    "frame": {
-      "detected": true,
-      "mutation": "EB94D4:D61B88"
-    },
-    "shader": {
-      "detected": true,
-      "mutation": "EB858C:18A847C"
-    },
-    "preset": {
-      "detected": true,
-      "mutation": "EBB2F4:D52950"
-    },
-    "ruleprops": {
-      "detected": true,
-      "mutation": "55CE20:55CF00"
-    },
-    "extradofs": {
-      "detected": true,
-      "mutation": "EB94EC:EB9550"
-    },
-    "request": {
-      "detected": true,
-      "mutation": "EB6D64:D52950"
-    },
-    "template": {
-      "detected": true,
-      "mutation": "EBB520:EBB524"
-    },
-    "htmlnode": {
-      "detected": true,
-      "mutation": "E9EC78:D52950"
-    },
-    "addsubtract": {
-      "detected": true,
-      "mutation": "EB6EB4:D52950"
-    },
-    "blend": {
-      "detected": true,
-      "mutation": "EB6EA4:D52950"
-    },
-    "animation": {
-      "detected": true,
-      "mutation": "EB6D84:D52950"
-    },
-    "skydome": {
-      "detected": true,
-      "mutation": "DC4D64:D52950"
-    },
-    "userdata": {
-      "detected": true,
-      "mutation": "18A8794:670C10"
-    },
-    "eventgroup": {
-      "detected": true,
-      "mutation": "D90084:D90080"
-    },
-    "ptxdomain": {
-      "detected": true,
-      "mutation": "E93650:18A8484"
-    },
-    "ptxchildren": {
-      "detected": true,
-      "mutation": "18A8574:18A8578"
-    },
-    "pedintelligence": {
-      "detected": true,
-      "mutation": "E9F3C8:D52950"
-    },
-    "fragtune": {
-      "detected": true,
-      "mutation": "EB78F8:D52950"
-    },
-    "shadermaterial": {
-      "detected": true,
-      "mutation": "EBB514:EBB524"
-    },
-    "parstream": {
-      "detected": true,
-      "mutation": "EB9ED8:EB9EA4"
-    },
-    "replaybutton": {
-      "detected": true,
-      "mutation": "DBBDEC:DBAE0C"
-    },
-    "ptxshapes": {
-      "detected": true,
-      "mutation": "18A848C:18A8490"
-    },
-    "blendshapes": {
-      "detected": true,
-      "mutation": "EB94EC:EB951C"
-    },
-    "sleep": {
-      "detected": true,
-      "mutation": "FD2858:FD285C"
-    },
-    "ropecontact": {
-      "detected": true,
-      "mutation": "EBCA64:EBBCE0"
-    },
-    "streamoutrbf": {
-      "detected": true,
-      "mutation": "EBA3D8:EB9EA4"
-    },
-    "streaminxml": {
-      "detected": true,
-      "mutation": "5B5080:5B5081"
-    }
+    "virtual": [
+      {
+        "mutation": "1666884:1666880",
+        "detected": true
+      }
+    ],
+    "residue": [
+      {
+        "mutation": "D50398:D85E58",
+        "detected": true
+      }
+    ],
+    "final": [
+      {
+        "mutation": "D694E4:D694F0",
+        "detected": true
+      }
+    ],
+    "inherited": [
+      {
+        "mutation": "9E6AF0:9E6B00",
+        "detected": true
+      }
+    ],
+    "destructor": [
+      {
+        "mutation": "1548F88:18A82AC",
+        "detected": true
+      }
+    ],
+    "constructor": [
+      {
+        "mutation": "447610:89E5A0",
+        "detected": true
+      }
+    ],
+    "modelreset": [
+      {
+        "mutation": "8A92C0:8A07E0",
+        "detected": true
+      }
+    ],
+    "accumulation": [
+      {
+        "mutation": "D81948:D81950",
+        "detected": true
+      }
+    ],
+    "statehelpers": [
+      {
+        "mutation": "D50398:F1D9D8",
+        "detected": true
+      }
+    ],
+    "drawrect": [
+      {
+        "mutation": "F1023C:EBE030",
+        "detected": true
+      }
+    ],
+    "drawsprite": [
+      {
+        "mutation": "852540:852570",
+        "detected": true
+      }
+    ],
+    "methods": [
+      {
+        "mutation": "11DDE74:DCEA38",
+        "detected": true
+      }
+    ],
+    "routines": [
+      {
+        "mutation": "D50398:EBE030",
+        "detected": true
+      }
+    ],
+    "batch1": [
+      {
+        "mutation": "EB6C5C:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "61DE90:6709C0",
+        "detected": true
+      }
+    ],
+    "cpostfx": [
+      {
+        "mutation": "D50398:11E8F10",
+        "detected": true
+      }
+    ],
+    "composerdata": [
+      {
+        "mutation": "EB6B78:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      }
+    ],
+    "combining": [
+      {
+        "mutation": "EB6F88:EB6F70",
+        "detected": true
+      }
+    ],
+    "functor": [
+      {
+        "mutation": "EB6BAC:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      }
+    ],
+    "frame": [
+      {
+        "mutation": "EB94D4:D61B88",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      }
+    ],
+    "shader": [
+      {
+        "mutation": "EB858C:18A847C",
+        "detected": true
+      }
+    ],
+    "preset": [
+      {
+        "mutation": "EBB2F4:D52950",
+        "detected": true
+      }
+    ],
+    "ruleprops": [
+      {
+        "mutation": "55CE20:55CF00",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "55CCF0:5802A0",
+        "detected": true
+      }
+    ],
+    "extradofs": [
+      {
+        "mutation": "EB94EC:EB9550",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "592200:5922D0",
+        "detected": true
+      }
+    ],
+    "request": [
+      {
+        "mutation": "EB6D64:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "510CC0:50CB00",
+        "detected": true
+      }
+    ],
+    "template": [
+      {
+        "mutation": "EBB520:EBB524",
+        "detected": true
+      }
+    ],
+    "htmlnode": [
+      {
+        "mutation": "E9EC78:D52950",
+        "detected": true
+      }
+    ],
+    "addsubtract": [
+      {
+        "mutation": "EB6EB4:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "510CC0:50CB00",
+        "detected": true
+      }
+    ],
+    "blend": [
+      {
+        "mutation": "EB6EA4:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "510CC0:50CB00",
+        "detected": true
+      }
+    ],
+    "animation": [
+      {
+        "mutation": "EB6D84:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "510D50:50F020",
+        "detected": true
+      }
+    ],
+    "skydome": [
+      {
+        "mutation": "DC4D64:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "52E8B0:54A2E0",
+        "detected": true
+      }
+    ],
+    "userdata": [
+      {
+        "mutation": "18A8794:670C10",
+        "detected": true
+      },
+      {
+        "mutation": "6703C0:66F9E0",
+        "detected": true
+      }
+    ],
+    "eventgroup": [
+      {
+        "mutation": "D90084:D90080",
+        "detected": true
+      }
+    ],
+    "ptxdomain": [
+      {
+        "mutation": "E93650:18A8484",
+        "detected": true
+      },
+      {
+        "mutation": "5802A0:5803B0",
+        "detected": true
+      }
+    ],
+    "ptxchildren": [
+      {
+        "mutation": "18A8574:18A8578",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "55DA20:56A8F0",
+        "detected": true
+      }
+    ],
+    "pedintelligence": [
+      {
+        "mutation": "E9F3C8:D52950",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "449B60:44A4D0",
+        "detected": true
+      }
+    ],
+    "fragtune": [
+      {
+        "mutation": "EB78F8:D52950",
+        "detected": true
+      }
+    ],
+    "shadermaterial": [
+      {
+        "mutation": "EBB514:EBB524",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      }
+    ],
+    "parstream": [
+      {
+        "mutation": "EB9ED8:EB9EA4",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "5B8C50:5B95E0",
+        "detected": true
+      }
+    ],
+    "replaybutton": [
+      {
+        "mutation": "DBBDEC:DBAE0C",
+        "detected": true
+      }
+    ],
+    "ptxshapes": [
+      {
+        "mutation": "18A848C:18A8490",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "528550:424CA0",
+        "detected": true
+      }
+    ],
+    "blendshapes": [
+      {
+        "mutation": "EB94EC:EB951C",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "659830:6597B0",
+        "detected": true
+      }
+    ],
+    "sleep": [
+      {
+        "mutation": "FD2858:FD285C",
+        "detected": true
+      },
+      {
+        "mutation": "69AEA0:401240",
+        "detected": true
+      }
+    ],
+    "ropecontact": [
+      {
+        "mutation": "EBCA64:EBBCE0",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      }
+    ],
+    "streamoutrbf": [
+      {
+        "mutation": "EBA3D8:EB9EA4",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "5CF940:5CF9C0",
+        "detected": true
+      }
+    ],
+    "streaminxml": [
+      {
+        "mutation": "5B5080:5B5081",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "5B6990:5B5080",
+        "detected": true
+      }
+    ],
+    "scheduler": [
+      {
+        "mutation": "18A860C:EBDECC",
+        "detected": true
+      },
+      {
+        "mutation": "5C9930:18A860C",
+        "detected": true
+      }
+    ],
+    "indexbuffer": [
+      {
+        "mutation": "18A8730:18A8734",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "64F0E0:64F120",
+        "detected": true
+      },
+      {
+        "mutation": "19AF3A8:D49250",
+        "detected": true
+      }
+    ],
+    "verletwater": [
+      {
+        "mutation": "18A8454:DCE034",
+        "detected": true
+      },
+      {
+        "mutation": "regs",
+        "detected": true
+      },
+      {
+        "mutation": "54AEE0:54AF90",
+        "detected": true
+      }
+    ]
   },
   "sites_exercised_through_hooks": [
     "AgentComponentsManager.ScalarDeletingDestructor",
@@ -436,6 +725,7 @@
     "CDrawSpriteDC.GetSize",
     "CDrawSpriteDC.GetSlot5Value",
     "CEventGroup.Add",
+    "CEventGroup.Construct",
     "CEventGroup.Contains",
     "CEventGroup.Destruct",
     "CEventGroup.Flush",
@@ -574,10 +864,13 @@
     "CPed.UpdateVectorBE0",
     "CPedIntelligence.Construct",
     "CPedIntelligence.Destruct",
+    "CPedIntelligenceNY.Construct",
     "CPedIntelligenceNY.GetField2F0",
     "CPedIntelligenceNY.GetField330",
     "CPedIntelligenceNY.ScalarDeletingDestructor",
     "CPedIntelligenceNY.Slot3",
+    "CPedIntelligenceNY.Slot4",
+    "CPedIntelligenceNY.Slot5",
     "CPedIntelligenceNY.Slot6",
     "CPlayerPed.AddProtectedAndFlags",
     "CPlayerPed.AdvanceFieldEE0",
@@ -611,17 +904,38 @@
     "CPostFX.Construct",
     "CPostFX.Destruct",
     "CPostFX.ScalarDeletingDestructor",
+    "crCreatureComponent.BaseResourceConstruct",
+    "crCreatureComponentBlendShapes.AllocateEntries",
     "crCreatureComponentBlendShapes.Clone",
+    "crCreatureComponentBlendShapes.Construct",
+    "crCreatureComponentBlendShapes.CopyConstruct",
+    "crCreatureComponentBlendShapes.CopyEntries",
     "crCreatureComponentBlendShapes.Create",
+    "crCreatureComponentBlendShapes.DefaultConstruct",
+    "crCreatureComponentBlendShapes.Initialize",
     "crCreatureComponentBlendShapes.PlacementConstruct",
     "crCreatureComponentBlendShapes.Release",
+    "crCreatureComponentBlendShapes.ResourceConstruct",
     "crCreatureComponentBlendShapes.ScalarDeletingDestructor",
     "crCreatureComponentBlendShapes.Slot10",
+    "crCreatureComponentBlendShapes.Slot3",
+    "crCreatureComponentBlendShapes.Slot4",
+    "crCreatureComponentBlendShapes.Slot5",
+    "crCreatureComponentBlendShapes.Slot6",
+    "crCreatureComponentBlendShapes.Slot7",
     "crCreatureComponentBlendShapes.Slot8",
     "crCreatureComponentExtraDofs.Clone",
+    "crCreatureComponentExtraDofs.Create",
+    "crCreatureComponentExtraDofs.Initialize",
+    "crCreatureComponentExtraDofs.PlacementConstruct",
     "crCreatureComponentExtraDofs.Release",
     "crCreatureComponentExtraDofs.ScalarDeletingDestructor",
     "crCreatureComponentExtraDofs.Slot10",
+    "crCreatureComponentExtraDofs.Slot4",
+    "crCreatureComponentExtraDofs.Slot5",
+    "crCreatureComponentExtraDofs.Slot6",
+    "crCreatureComponentExtraDofs.Slot7",
+    "crCreatureComponentExtraDofs.Slot8",
     "CReplayButton.Construct",
     "CReplayButton.Destruct",
     "CReplayButton.ScalarDeletingDestructor",
@@ -631,24 +945,37 @@
     "CReplayButton.UpdateField48",
     "CReplayWidget.ConstructWidget",
     "crFrame.Construct",
+    "crFrame.CreateDof",
     "crFrame.Destruct",
+    "crFrame.ReleaseDofs",
     "crFrame.ScalarDeletingDestructor",
     "crFrame.Slot1",
     "crFrame.Slot2",
     "crFrameFilters80.Slot4",
     "crmtComposerData.Destruct",
+    "crmtComposerOptimizedData.Construct",
     "crmtComposerOptimizedData.Destruct",
+    "crmtComposerOptimizedData.ReleaseEntries00514500",
     "crmtComposerOptimizedData.ScalarDeletingDestructor",
     "crmtComposerOptimizedData.Slot2",
+    "crmtFrameBufferDynamic.Destroy",
     "crmtFrameBufferDynamic.ScalarDeletingDestructor",
+    "crmtFrameBufferDynamic.Slot1",
     "crmtFrameBufferDynamic.Slot2",
     "crmtMotionTree.Construct",
+    "crmtMotionTree.Destruct",
+    "crmtMotionTree.Reset",
+    "crmtMotionTree.ScalarDeletingDestructor",
+    "crmtObserver.ParentDetach",
     "crmtObserverFunctor.Add",
+    "crmtObserverFunctor.AllocateEntries",
     "crmtObserverFunctor.Construct",
     "crmtObserverFunctor.Destruct",
+    "crmtObserverFunctor.GrowEntries",
     "crmtObserverFunctor.Reset",
     "crmtObserverFunctor.ScalarDeletingDestructor",
     "crmtObserverFunctor.Slot3",
+    "crmtRequest.GenerateNode",
     "crmtRequest.ScalarDeletingDestructor",
     "crmtRequest.Slot1",
     "crmtRequestAddSubtract.Construct",
@@ -656,27 +983,36 @@
     "crmtRequestAddSubtract.ScalarDeletingDestructor",
     "crmtRequestAddSubtract.SetField1C",
     "crmtRequestAddSubtract.Slot1",
+    "crmtRequestAddSubtract.Slot2",
     "crmtRequestAnimation.Construct",
     "crmtRequestAnimation.Destruct",
     "crmtRequestAnimation.ScalarDeletingDestructor",
     "crmtRequestAnimation.Set20_21",
     "crmtRequestAnimation.Slot1",
+    "crmtRequestAnimation.Slot2",
     "crmtRequestBlend.Construct",
     "crmtRequestBlend.Destruct",
     "crmtRequestBlend.ScalarDeletingDestructor",
     "crmtRequestBlend.SetField1C",
     "crmtRequestBlend.SetField28",
     "crmtRequestBlend.Slot1",
+    "crmtRequestBlend.Slot2",
     "crmtRequestExtrapolate.Construct",
     "crmtRequestExtrapolate.Destruct",
     "crmtRequestExtrapolate.ScalarDeletingDestructor",
     "crmtRequestExtrapolate.Slot1",
+    "crmtRequestExtrapolate.Slot2",
     "crmtRequestFrame.Construct",
     "crmtRequestFrame.Destruct",
     "crmtRequestFrame.ScalarDeletingDestructor",
     "crmtRequestFrame.Slot1",
+    "crmtRequestFrame.Slot2",
+    "crmtRequestSource1.GenerateSource",
+    "crmtRequestSource2.AddChild",
+    "crmtRequestSource2.GenerateSources",
     "crWeightSet.Construct",
     "crWeightSet.ConstructFrom",
+    "crWeightSet.Destruct",
     "crWeightSet.Reset",
     "crWeightSet.ScalarDeletingDestructor",
     "ExpressionFilter.ScalarDeletingDestructor",
@@ -686,28 +1022,82 @@
     "fragTuneStruct.Destruct",
     "fragTuneStruct.ScalarDeletingDestructor",
     "fragTuneStruct.Slot1",
+    "grcIndexBufferD3D.Create",
+    "grcIndexBufferD3D.DeletingDestructor",
+    "grcIndexBufferD3D.Destructor",
+    "grcIndexBufferD3D.Lock",
+    "grcIndexBufferD3D.LockReadOnly",
+    "grcIndexBufferD3D.LockWrite",
+    "grcIndexBufferD3D.ParentDeletingDestructor",
+    "grcIndexBufferD3D.Release",
+    "grcIndexBufferD3D.Restore",
+    "grcIndexBufferD3D.Unlock",
+    "grcIndexBufferD3D.Upload",
     "grmShaderPreset.Construct",
     "grmShaderPreset.DeletingDestructor",
     "grmShaderPreset.Destruct",
     "parStream.ScalarDeletingDestructor",
+    "parStreamInXml.Construct",
+    "parStreamInXml.Expect",
     "parStreamInXml.Get_field_44F",
+    "parStreamInXml.GetChar",
+    "parStreamInXml.Match",
+    "parStreamInXml.PushBack",
+    "parStreamInXml.PushBackDecoded",
     "parStreamInXml.PushBackWord",
     "parStreamInXml.ReadBeginElement",
+    "parStreamInXml.ReadData",
+    "parStreamInXml.ReadDecodedChar",
     "parStreamInXml.ReadEndElement",
+    "parStreamInXml.ReadName",
+    "parStreamInXml.ReadText",
     "parStreamInXml.SkipElement",
+    "parStreamInXml.SkipProlog",
+    "parStreamInXml.SkipUntil",
+    "parStreamInXml.SkipWhitespace",
     "parStreamInXml.Slot6",
     "parStreamInXml.Slot9",
+    "parStreamOutRbf.BeginElement",
     "parStreamOutRbf.Create",
     "parStreamOutRbf.EndElement",
     "parStreamOutRbf.FlushData",
+    "parStreamOutRbf.LeafElement",
     "parStreamOutRbf.ScalarDeletingDestructor",
     "parStreamOutRbf.WriteComment",
     "parStreamOutRbf.WriteData",
+    "parStreamOutRbf.WriteEncoded",
     "parStreamOutRbf.WriteHeader",
+    "parStreamOutRbf.WriteTag",
+    "parStreamOutXml.BeginElement",
     "parStreamOutXml.Create",
     "parStreamOutXml.EndElement",
+    "parStreamOutXml.EscapeChar",
+    "parStreamOutXml.FlushBase64",
+    "parStreamOutXml.Indent",
+    "parStreamOutXml.Slot3",
+    "parStreamOutXml.Slot4",
+    "parStreamOutXml.WriteBase64",
+    "parStreamOutXml.WriteChars",
     "parStreamOutXml.WriteComment",
     "parStreamOutXml.WriteData",
+    "parStreamOutXml.WriteFloats",
+    "parStreamOutXml.WriteHeader",
+    "parStreamOutXml.WriteInts",
+    "parStreamOutXml.WriteShorts",
+    "parStreamOutXml.WriteString",
+    "parStreamOutXml.WriteVector2s",
+    "parStreamOutXml.WriteVector3s",
+    "parStreamOutXml.WriteVector4s",
+    "parStreamOutXml.WriteWideString",
+    "pgBasicScheduler.DeletingDestructor",
+    "pgBasicScheduler.Slot1",
+    "pgBasicScheduler.Slot2",
+    "pgBasicScheduler.Slot3",
+    "pgBasicScheduler.Slot4",
+    "pgBasicScheduler.Slot5",
+    "pgBasicScheduler.Slot6",
+    "pgBasicScheduler.Slot7",
+    "pgBasicScheduler.Slot8",
     "phRopeContact.ApplyForce",
     "phRopeContact.ApplyForceWith",
     "phRopeContact.DeletingDestructor",
@@ -720,7 +1110,13 @@
     "phRopeContact.GetVector40",
     "phRopeContact.GetVector60",
     "phRopeContact.ParentApply",
+    "phRopeContact.ParentApplyWith",
     "phRopeContact.ParentGetEnd",
+    "phRopeContact.ParentNormalVelocity6955F0",
+    "phRopeContact.ParentNormalVelocity6956B0",
+    "phRopeContact.ParentReset",
+    "phRopeContact.ParentVelocity6954C0",
+    "phRopeContact.ParentVelocity695570",
     "phRopeContact.Reset",
     "phRopeContact.SumVelocity6955F0",
     "phRopeContact.SumVelocity6956B0",
@@ -729,21 +1125,49 @@
     "phSleep.DeletingDestructor",
     "phSleep.Destructor",
     "phSleep.Slot1",
+    "phSleep.Slot2",
+    "ProceduralTextureVerletWater.Construct",
+    "ProceduralTextureVerletWater.Destruct",
+    "ProceduralTextureVerletWater.ParentDestruct",
+    "ProceduralTextureVerletWater.ParentLoad",
+    "ProceduralTextureVerletWater.ScalarDeletingDestructor",
+    "ProceduralTextureVerletWater.Slot1",
+    "ProceduralTextureVerletWater.Slot2",
+    "ProceduralTextureVerletWater.Slot3",
+    "ProceduralTextureVerletWater.Slot4",
+    "ProceduralTextureVerletWater.Slot5",
+    "ptxDomain.ScalarDeletingDestructor",
     "ptxDomain.Slot1",
     "ptxDomain.Slot2",
     "ptxDomain.Slot3",
     "ptxDomain.Slot4",
     "ptxDomain.Slot5",
     "ptxDomain.Slot6",
+    "ptxDomainSphere.Construct",
     "ptxDomainSphere.Slot4",
+    "ptxDomainSphere.Slot5",
     "ptxDomainSphere.Slot6",
+    "ptxDomainVortex.Construct",
     "ptxDomainVortex.Slot4",
+    "ptxDomainVortex.Slot5",
     "ptxDomainVortex.Slot6",
+    "ptxModelRulePropList.Construct",
+    "ptxModelRulePropList.Destruct",
+    "ptxModelRulePropList.ResourceConstruct",
+    "ptxModelRulePropList.ScalarDeletingDestructor",
     "ptxModelRulePropList.Slot1",
     "ptxModelRulePropList.Slot2",
+    "ptxRulePropList.Construct",
+    "ptxRulePropList.Destruct",
+    "ptxRulePropList.ResourceConstruct",
     "ptxRulePropList.ScalarDeletingDestructor",
+    "ptxRulePropList.SetupProperties",
     "ptxRulePropList.Slot1",
     "ptxRulePropList.Slot2",
+    "ptxSpriteRulePropList.Construct",
+    "ptxSpriteRulePropList.Destruct",
+    "ptxSpriteRulePropList.ResourceConstruct",
+    "ptxSpriteRulePropList.ScalarDeletingDestructor",
     "ptxSpriteRulePropList.Slot1",
     "ptxSpriteRulePropList.Slot2",
     "ptxTimeLine.Destruct",
@@ -751,26 +1175,33 @@
     "ptxTimeLine.ScalarDeletingDestructor",
     "rageShaderMaterial.DeletingDestructor",
     "rageShaderMaterial.Destruct",
+    "rageShaderMaterial.Reset",
     "rageShaderMaterial.Slot1",
+    "rageShaderMaterialGroup.Destruct",
     "rageShaderMaterialGroup.GetGlobal18A879C",
+    "rageShaderMaterialGroup.ScalarDeletingDestructor",
     "rageShaderMaterialTemplate.DeletingDestructor",
     "rageShaderMaterialTemplate.Destruct",
     "rageShaderMaterialTemplate.Slot1",
+    "rageShaderMaterialUserData.DeletingDestructor",
+    "rageShaderMaterialUserData.Destruct",
     "rageShaderMaterialUserData.Slot1",
     "rmPtfxShader.Create",
     "rmPtfxShader.Destruct",
     "rmPtfxShader.ScalarDeletingDestructor",
     "rmPtfxShader.Slot1",
     "SkyDome.Construct",
+    "SkyDome.Destruct",
     "SkyDome.ScalarDeletingDestructor"
   ],
   "passed": true,
   "source_sha256": {
-    "source/core/Hooks.cpp": "068bf3b682ac7483a2cfa9ad92b2f63da0e53cf29627edff610bb3749d03426b",
+    "source/core/Hooks.cpp": "41b580f0fb7c8b18f751027ffcd47163980ef38143de3995554a1e5b3b790259",
+    "source/hooks/Bridge.cpp": "cc146dffdbf6578660d70b747252060a31b60396ec6f19a4d6ec67bc863d5775",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "ee89c68003bf64da329195a0199e167b17496a565b1505a2fd3ee55288cb585d",
-    "source/hooks/ReplacementDetoursPed.cpp": "890a4c338c375188b9afee12f977b7a0473960d7a900174189a6191b00366c07",
+    "source/hooks/ReplacementDetours.cpp": "04095a1fc98fe115ca8b93c8f1c4a6117baf7137d118c2ae5a826a37283ab002",
+    "source/hooks/ReplacementDetoursPed.cpp": "0ae0691e333fe0c8c48bd6869fe0f0fd981138177d00ef2e3b958b7a23e07748",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
     "source/game/renderer/DrawLists/CBaseDC.cpp": "9595957557ada5b9e4e5146fcd3a8dd76aaf3c22b24a4d1bdd38e8c8081789a7",
@@ -779,8 +1210,8 @@
     "source/rage/AtStringHash.cpp": "ecc7b113ae4b1544636cb4d73ad752d66b07475e04f8ccf3cbf3b321ee26f711",
     "source/hooks/ReplacementStartup.cpp": "44c1860bdfa77baca2d27815516ef689e8e5d3925ac31731bc93422273d6e98c",
     "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
-    "source/hooks/ReplacementDepsBatch1.cpp": "22afb198a694006013ecba2b0894d611b1a4edae499394be25b41c331a5f8d57",
-    "source/hooks/ReplacementDetoursBatch1.cpp": "163eb666203900b156930d30d41fd69e61d87cc0aa74f452abc438a8b103c349",
+    "source/hooks/ReplacementDepsBatch1.cpp": "2ddfe7d17894fc51957b878e36835d386f083eb9ccaa4dded51e2791fb1c03ec",
+    "source/hooks/ReplacementDetoursBatch1.cpp": "2a7480775edc80391538707632333c1c7599749614e04fc6776fbf0736e4a55a",
     "source/rage/suite/src/rmptfx/ptxTimeLine.cpp": "380988632cc5b58203f4fed997d4087821fe3cf63656976ba18badac6f775092",
     "source/rage/base/src/shaderMaterial/rageShaderMaterialGroup.cpp": "6c3fc940443e4bb5f33982d23c9e81522ebd531c2a6e10b902a29437dc2b213d",
     "source/rage/suite/src/animExprData/crExpressionProcessor/ExpressionFilter.cpp": "64b483187e7d292eab9730037b13adf53ae03568f7405ef0b7b8d9f76a5a9ef5",
@@ -791,13 +1222,13 @@
     "source/external/ART/AssetManager.cpp": "541fa9536136ccb15f107d09ac3761540f874184e7d0457bc5927a8764c194c0",
     "source/game/frontend/CMediaStreamReaderCallback.cpp": "c8517520ce4285c585e4ec0db78eb309140329da19a446db0dcdac718e1b266d",
     "source/hooks/ReplacementDepsBatch2.cpp": "54ae090e221d45ee22c5be992d2218adaf19c0f82d38a67f5fbc6e09a75d3f98",
-    "source/hooks/ReplacementDetoursBatch2.cpp": "3c57e24dd200d48eff713971c46c05cb951ba1e89aa6b49b3a2dbb17c9f20622",
+    "source/hooks/ReplacementDetoursBatch2.cpp": "0f6377b3f6ff80f0ff3a3d27d3b5f512af643f19f365db324a7e3d450cc2ed92",
     "source/rage/base/src/grpostfx/CPostFX.cpp": "8c1b2ef229021ac92175642940c7405d5f0bc06c82dd5cb9a307df43854eb05e",
     "source/rage/suite/src/crmotiontree/crmtComposerOptimizedData.cpp": "004d428bdaa9fd3970905e0601b190de7b595de30a58cc4165f24675c4e0c53d",
     "source/rage/suite/src/crmotiontree/crmtComposerOptimized/CombiningFilter.cpp": "1aeffa0e68590f3754911d7ef72a22d94e87c370468c44f2a7161d1d38ee10d2",
     "source/rage/suite/src/crmotiontree/crmtObserverFunctor.cpp": "936854d314b5b63fbdec2a612cb8d11c35749e5a04c37ae10735c578f99b5471",
-    "source/hooks/ReplacementDepsBatch3.cpp": "015323ec0c7451480068a51072e4904bc0befd8484b2ccb24673c71af41c0712",
-    "source/hooks/ReplacementDetoursBatch3.cpp": "81e4f31d840660b8331f7c7519185340ec42579d2a35c2356f52822da26be0dc",
+    "source/hooks/ReplacementDepsBatch3.cpp": "e621c0834d1291d4280f1c071b8d88914d755d8bf9e5c545b3962b8df40b5a75",
+    "source/hooks/ReplacementDetoursBatch3.cpp": "4d703f240c14ed8729a25a38fb2eb162dbd29a639a8fb4636ece4531b9b675ac",
     "source/rage/base/src/cranimation/crFrame.cpp": "19de23a109a0287e3ccea2d06226d238b0ebf25cbe0bfe190b1349d70f71920e",
     "source/rage/suite/src/rmptfx/rmPtfxShader.cpp": "582e552e59c2051710e4d9431ae301d5f8bfc0bae9c9b60804ffc2bf1e7ebd59",
     "source/rage/base/src/grmodel/grmShaderPreset.cpp": "e9941bfaae6132142c2f04a317d189dd65d2bb7d5400fced142fde58e019a4ca",
@@ -807,8 +1238,8 @@
     "source/rage/suite/src/crmotiontree/crmtRequestSource_1_77ed73fe66fd.cpp": "7635bb8012bee70a45874c8b6986a26d832fc8b254802563fbd15975c5d89c53",
     "source/rage/suite/src/crmotiontree/crmtRequestFrame.cpp": "a8811890bf50fa3997440f4e72ca9ca3f80672635f5b3fc8dcbcec0109d016f8",
     "source/rage/suite/src/crmotiontree/crmtRequestExtrapolate.cpp": "f3e0971c7e0691209ffb1e8ed6561af2441c3cca90dee28b2ea30d643dc8a284",
-    "source/hooks/ReplacementDepsBatch4.cpp": "da76133f4936635df92770690ff55c547fb72ac760b29d58d52e8b310f7d2b94",
-    "source/hooks/ReplacementDetoursBatch4.cpp": "051d7575258288130537300ba7489d6b33554320f0463eef09e0347fc6726c5d",
+    "source/hooks/ReplacementDepsBatch4.cpp": "6937f632dab156e000d6f4b2292865c67dc552e5d3368ceb4c1a2d42de48aeb4",
+    "source/hooks/ReplacementDetoursBatch4.cpp": "85b2dca55970e3794b0103e7fd0a08da52aa8262022b51c60bf23835aa9e22c6",
     "source/rage/base/src/shaderMaterial/rageShaderMaterialTemplate.cpp": "0267faf81c871762a5d94ad684ba8467c87a263b90c5dfadbc6a6aa9ca2f1ddf",
     "source/game/frontend/html/CHtmlNode.cpp": "68941bf828bb56fd1ca22c91a9dff3cc8212e48829949ff6594797546e92f915",
     "source/rage/suite/src/crmotiontree/crmtRequestSource_2_2416d6ba70dd.cpp": "cfb166d9df57f23aef785add47e1be0741ef71b3495081b76e86e92efb204705",
@@ -816,8 +1247,8 @@
     "source/rage/suite/src/crmotiontree/crmtRequestBlend.cpp": "86910041c6c4866446c80e7b052edac75a54e853bdb67d2244b77d31485729a5",
     "source/rage/suite/src/crmotiontree/crmtRequestAnimation.cpp": "7f4c562d9aa6f7a41ae3dc3f6d34c2e1bc1a8d0eb945663f4e21c6935f860fc8",
     "source/rage/suite/src/shadercontrollers/SkyDome.cpp": "634053b552c4ced5656ca22cfbe64f21e068ca70f0b0956b2a67d815b4219c9a",
-    "source/hooks/ReplacementDepsBatch5.cpp": "ef2dfa4f87fff2d152ba1a5be782b33e6ac38cec34dccd40634f1c099d3764ac",
-    "source/hooks/ReplacementDetoursBatch5.cpp": "b0fa8b90b6244bf55d90948809fee02e9589bcbecca67aa0f09fb8f305a8420c",
+    "source/hooks/ReplacementDepsBatch5.cpp": "ccc52253820fa220a952123f20f5677b00f2088ece386b3335bc59b94e49a819",
+    "source/hooks/ReplacementDetoursBatch5.cpp": "ce5f43f4825af6c774f293a8c76df308678fd3d934f849a39964fb8c72cb351d",
     "source/rage/base/src/shaderMaterial/rageShaderMaterialUserData.cpp": "09aeec3bde51180ea9921b1b1f5b0e86e82666481564e4b69b03d13cf3f2712e",
     "source/game/event/CEventGroup.cpp": "7de2139b790c7da6024e12cc8d1e8285d3d702414a1d630f603a7ac4888cbd81",
     "source/rage/suite/src/rmptfx/ptxDomain.cpp": "816b472bd30dade59e9c128e99e76da808b7af064d8ac05227727218da5e03fb",
@@ -825,8 +1256,8 @@
     "source/rage/suite/src/rmptfx/ptxModelRulePropList.cpp": "3e6070e4f02f11c9b839c876e5923b6f43ea8e796823d33fe5206dd05dd8fbff",
     "source/game/Peds/PedIntelligence/CPedIntelligenceNY.cpp": "35889e59002e0e7ff35185d36932aa94f22859d25309a38c2a3bcc65937f2c94",
     "source/rage/suite/src/fragment/fragTuneStruct.cpp": "54c758b5538310f526f890aad1b2da75e8ddfd8980d4a40e11413118b9a72830",
-    "source/hooks/ReplacementDepsBatch6.cpp": "ca70b5fdf8d7ef3ec49b5ec4da5d79fc5a30d2fbe0112548767ca2dc7d7e4ca3",
-    "source/hooks/ReplacementDetoursBatch6.cpp": "c8b20730160fe6109b26877b60f8acbaebd96e762c3d0841927778fa51625391",
+    "source/hooks/ReplacementDepsBatch6.cpp": "906e81329c2a26711217d2459d2c51a8ea64ed1055f7102f3a39561280cdd547",
+    "source/hooks/ReplacementDetoursBatch6.cpp": "eeabae5cf48299f69ffd586ea64228dbe25b1c335e5440bee6ee14cd7497cc33",
     "source/rage/base/src/shaderMaterial/rageShaderMaterial.cpp": "0a3b57bcc9badb38c4e27d5b4ecb9effe3a1994a0bf449c4383585323764d137",
     "source/rage/base/src/parser/parStreamOutXml.cpp": "d0d333d0a17a0a7c8110106bcbc4e76d6784e80977e46a5766a53a6aac93d88b",
     "source/game/control/replay/CReplayButton.cpp": "ecd8ec413aa1cef5afd28b4f2d01c414191760b4adb1291ed5511ceacbcab71f",
@@ -834,14 +1265,20 @@
     "source/rage/suite/src/rmptfx/ptxDomainVortex.cpp": "a434fa9b268c51171018a07eb2972cba7bbc360c0bf1a9ba3f465b95cbdaf098",
     "source/rage/suite/src/rmptfx/ptxDomainSphere.cpp": "089fc1b0769141afe5c50d496a5fcb219b821f26ff06588578c9190332b0293c",
     "source/rage/base/src/creature/crCreatureComponentBlendShapes.cpp": "ac72b1a199e3a8027efaffe59567c42ed54e9c30706d340289141434aac20c60",
-    "source/hooks/ReplacementDepsBatch7.cpp": "cae406b543efe1f5d4b0ee8c424aaa31478795c2d44c1ec736646e86ed10566f",
-    "source/hooks/ReplacementDetoursBatch7.cpp": "8d7fa85ecce76fc0910326928db1660cd736afa09400971b9b859b37306bbfca",
+    "source/hooks/ReplacementDepsBatch7.cpp": "a98ffa9a9e8ba0527af4dc79b75fbaff21e0565d1ae1aad163b2b99f4cd9dc03",
+    "source/hooks/ReplacementDetoursBatch7.cpp": "da783c5ba0408c650b47c9cd5b7974c1ed19c48c5ff50906ba7af641161ee434",
     "source/rage/base/src/physics/phSleep.cpp": "c1bb501c44e7b36fc50c2b03a66f8088e56ab18c074a151628e7eddb3f741780",
     "source/rage/base/src/physics/phRopeContact.cpp": "11ebfde4a1e94a31a3e2a88540575036455734ddc1391dae0dfb49549ac74372",
     "source/rage/base/src/parser/parStreamOutRbf.cpp": "e97f073b5d79a790223c443b802285ec47461f1f2f0bc0142284ae29bf56a6e6",
     "source/rage/base/src/parser/parStreamInXml.cpp": "f17e8d1c82892a093f98b45a5c4e2ee6cdebcaa386bc0284539518907ee75440",
-    "source/core/Hooks.h": "48f6e585e5e2279924f28543d5713dcc4d1b831e98e50668c581e3f57fe0a2d7",
+    "source/hooks/ReplacementDepsBatch8.cpp": "096274f133e44e16d616602471afaa2b236920ff9202024cacc70bfff042f6d1",
+    "source/hooks/ReplacementDetoursBatch8.cpp": "bb6fca40bc62717cf7c8baa3372e829124918ff7f593f9aef868ca1f90df5902",
+    "source/rage/base/src/paging/pgBasicScheduler.cpp": "52e4705f50e74f8231d8edd1b293d5b6fb865610c516c61b36e14960b64a8d3e",
+    "source/rage/base/src/grcore/grcIndexBufferD3D.cpp": "19ef5f92897df9b495a7326bce07d91130adaa13f6d8c987c5d4bdbdb083f73f",
+    "source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp": "a9207851468b1b9497f5e1adee203625a3016118fd5509192dc8cf09f07f238b",
+    "source/core/Hooks.h": "875bcddff5f1cf4cee465e3bbc2806f71028488bf44b15e78e937f0a58972c32",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
+    "source/hooks/Bridge.h": "d659608e4eabf93bb79a5ec642b0d96bf51b8dbb2651cd9b89de63bea9e5d793",
     "source/core/X87.cpp": "135ce7545986cce117fa4cd3b2c33337393f40f6d0d162eb1d5970f1f1ebbd44"
   }
 }

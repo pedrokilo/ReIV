@@ -1,5 +1,7 @@
 # CReplayButton
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 8 funciones reconstruidas en `source/game/control/replay/CReplayButton.{h,cpp}`: 7 propias y **1 del padre `CReplayWidget`** (`0x00CD77E0`, constructor). Atribución en el EXE: vtable `0x00DBBDEC` (RTTI `.?AVCReplayButton@@`, locator `0x00ECEAD8`, ranuras `0x00C3AA10`, `0x00C3A5E0`, `0x00C3A850`); padre vtable `0x00DBAE0C` (`.?AVCReplayWidget@@`). `0x00C3A6E0` y `0x00C3A7F0` escriben la vtable; `0x00C3A560` solo la llama el constructor; `0x00C3A5C0` la llama `0x00C3A9D0` sobre un elemento de su array (atribución por uso de `+0x1C`). Objeto de `0x4C` bytes (reserva en `0x00C3B960`). Sin fuentes: nombres descriptivos y campos `field_<offset>`.
 
 ```powershell

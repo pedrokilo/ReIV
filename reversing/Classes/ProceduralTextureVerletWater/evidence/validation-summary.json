@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "10 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 10/10",
+  "comparisons": "EAX (AL en Slot2, nada en los void), traza de llamadas externas y 24 KB de memoria sintética; excluidos +0x94/+0xA4 del constructor y +4 del delegado local (pila sin inicializar)",
+  "source_sha256": {
+    "source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.h": "b83c234a817ec3e11c4c2979b6f2b4161292eb818ce77f612edf2dfd072e8779",
+    "source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp": "a9207851468b1b9497f5e1adee203625a3016118fd5509192dc8cf09f07f238b",
+    "reversing/Classes/ProceduralTextureVerletWater/check.cpp": "6ed34930ab8a03e0a8e1f217e3796fe6d9f1993521a15d8e1cfb5f43603f83d0"
+  }
+}

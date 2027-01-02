@@ -1138,8 +1138,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00548b50,nuevo,rage::ProceduralReflection,media,,184,ESI,constructor_reg,escribe vtable en [esi]
 0x00548d60,nuevo,rage::VerletWaterSimulation,media,,70,ESI,constructor_reg,escribe vtable en [esi]
 0x00548f00,nuevo,rage::VerletWaterPerturbation,media,,70,ESI,constructor_reg,escribe vtable en [esi]
-0x00549690,nuevo,rage::ProceduralTextureVerletWater,media,,336,EAX,constructor_reg,escribe vtable en [eax]
-0x00549810,nuevo,rage::ProceduralTextureVerletWater,media,,69,ESI,constructor_reg,escribe vtable en [esi]
 0x0054a190,nuevo,rage::ProceduralReflection,media,,138,EAX,constructor_reg,escribe vtable en [eax]
 0x0054a2e0,nuevo,rage::ProceduralTextureSkyhat,media,,142,ESI,constructor_reg,escribe vtable en [esi]
 0x0054a4e0,nuevo,rage::ProceduralTextureSkyhat,baja,,275,ESI,this_reg_1_generica,0x0054a390
@@ -1205,7 +1203,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00574830,nuevo,rage::IntervalShadows,baja,,229,EAX,objeto_nuevo_reg_1,0x00574ee0
 0x00575b30,nuevo,rage::ProceduralTextureRenderTargetDef,media,,130,EAX/ECX/ESI,constructor_reg,escribe vtable en [esi]
 0x00575bc0,nuevo,rage::ProceduralTextureRenderTargetDef,media,,62,ESI,constructor_reg,escribe vtable en [esi]
-0x00575e00,nuevo,rage::ProceduralTexture,baja,,86,ESI,this_reg_linea_2_generica,0x00548af0 0x00549a80
 0x00575f50,nuevo,rage::ProceduralTextureRenderTargetDef,media,,126,EAX/EDX,constructor_reg,escribe vtable en [eax]
 0x005768a0,nuevo,rage::rlTaskBase,baja,,64,ECX/ESI,objeto_nuevo_hermanas_3_mixta,0x00541710 0x0057c6b0 0x00773ba0 0x00773dd0
 0x00577a70,nuevo,rage::snQueryHostConfigTask,media,,219,ESI/EDI,constructor_reg,escribe vtable en [esi]
@@ -1404,12 +1401,8 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00646670,nuevo,rage::grcTextureReference,media,,77,ESI,constructor_reg,escribe vtable en [esi]
 0x0064bb10,nuevo,rage::grmGeometryQB,media,,103,ESI,constructor_reg,escribe vtable en [esi]
 0x0064bbb0,nuevo,rage::grmGeometryQB,media,,167,ESI,constructor_reg,escribe vtable en [esi]
-0x0064f060,nuevo,rage::grcIndexBufferD3D,baja,,120,EAX,this_reg_3_generica,0x0064eff0 0x0064f1a0 0x0064f480
 0x0064f120,nuevo,rage::grcIndexBufferD3D,baja,,113,EDI,this_reg_1,0x0064f210
 0x0064f1a0,nuevo,rage::grcIndexBufferD3D,media,,107,EAX,constructor_reg,escribe vtable en [eax]
-0x0064f210,nuevo,rage::grcIndexBufferD3D,media,,213,ESI,constructor_reg,escribe vtable en [esi]
-0x0064f2f0,nuevo,rage::grcIndexBufferD3D,baja,,133,EAX/ESI,this_reg_3,0x0064f1a0 0x0064f380 0x0064f390
-0x0064f4a0,nuevo,rage::grcIndexBufferD3D,baja,,91,EAX/EBX,this_reg_1_generica,0x0064f480
 0x0064f6a0,nuevo,rage::grcVertexBufferD3D,media,,177,EAX,constructor_reg,escribe vtable en [eax]
 0x0064f760,nuevo,rage::grcVertexBufferD3D,media,,204,EAX,constructor_reg,escribe vtable en [eax]
 0x0064f870,nuevo,rage::grcVertexBufferD3D,baja,,138,EAX,this_reg_2_generica,0x0064f6a0 0x0064fda0

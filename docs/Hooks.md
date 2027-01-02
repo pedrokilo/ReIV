@@ -37,7 +37,8 @@ Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` 
 `crmtRequestAddSubtract`, `crmtRequestSource2`, `crmtRequestBlend`, `crmtRequestAnimation`, `SkyDome`, `rageShaderMaterialUserData`,
 `CEventGroup`, `ptxDomain`, `ptxSpriteRulePropList`, `ptxModelRulePropList`, `CPedIntelligenceNY`,
 `CPedIntelligence`, `fragTuneStruct`, `rageShaderMaterial`, `parStream`, `parStreamOutXml`, `CReplayWidget`,
-`CReplayButton`, `ptxDomainVortex`, `ptxDomainSphere`, `crCreatureComponentBlendShapes`, `crCreatureComponent`, `phSleep`, `phRopeContact`, `parStreamOutRbf` y `parStreamInXml`.
+`CReplayButton`, `ptxDomainVortex`, `ptxDomainSphere`, `crCreatureComponentBlendShapes`, `crCreatureComponent`, `phSleep`, `phRopeContact`, `parStreamOutRbf`, `parStreamInXml`, `pgBasicScheduler`, `grcIndexBufferD3D` y
+`ProceduralTextureVerletWater`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -60,13 +61,13 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-474 direcciones registradas:
+504 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 358 |
-| De ellos, admiten `shadow` | 84 |
-| No instalables | 116 |
+| Instalables en `replace` | 499 |
+| De ellos, admiten `shadow` | 85 |
+| No instalables | 5 |
 
 **Shadow** solo se ofrece donde la original no llama a nada, así que se sabe todo
 lo que escribe: las que solo leen se ejecutan dos veces sobre el estado real; las
@@ -75,21 +76,31 @@ global) y después se comparan. Ningún efecto se aplica dos veces. Las demás l
 a otras funciones del juego: ejecutarlas dos veces duplicaría sus efectos, así que
 pedir `shadow` las deja en `off` y lo anota.
 
-**No instalables.** Ocho de la tanda 1: la función, o una a la que llama, pasa `this`
-o argumentos por registro, y `source/` no usa ensamblador. Cinco de reversing/Classes
-por lo mismo (`crmtComposerOptimizedData.Construct` y `.ReleaseEntries00514500`,
-`crmtObserverFunctor.GrowEntries` y `.AllocateEntries`, `crmtObserver.ParentDetach`) y 18 de
-las seis clases añadidas después (2 de `crFrame`, 4 de `ptxRulePropList`, 8 de
-`crCreatureComponentExtraDofs` y 4 de la familia `crmtRequest`), también por registros. Otros 6 de la tercera tanda de clases (`Slot2` de las tres
-peticiones, `crmtRequestSource2.GenerateSources` y `.AddChild`, `SkyDome.Destruct`) y 15 de la cuarta (2 de `rageShaderMaterialUserData`,
-`CEventGroup.Construct`, `ptxDomain.ScalarDeletingDestructor`, 8 de las listas de reglas
-Sprite y Model y 3 de `CPedIntelligenceNY`) y 35 de la quinta (1 de `rageShaderMaterial`, 17 de
-`parStreamOutXml`, 4 de los dominios Vortex y Sphere y 13 de la familia BlendShapes; `parStreamOutXml.WriteHeader`
-y `.Indent` tienen un salto corto en el prólogo) y 24 de la sexta (1 de `phSleep`, 6 de `phRopeContact`, 4 de
-`parStreamOutRbf` y 13 de `parStreamInXml`, por registros o retorno en XMM0). Y cinco de CPlayerPed (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
-`SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`), cuyos cuerpos
+**No instalables.** Cinco de CPlayerPed (`CPlayerPed.UpdateIsolated`, `AdjustValueIsolated`,
+`SelectInputIsolated`, `ActInRangeIsolated`, `RequestActionIsolated`): sus cuerpos
 usan variables propias como copia por valor de globales del juego. Enlazarlas
 exige reescribirlas para que reciban punteros.
+
+## Puentes
+
+Todo sitio instalado entra por `ReIVBridge` (`source/hooks/Bridge.cpp`). Es, con
+`RegCall` del mismo archivo, el único ensamblador de `source/`; el código de juego
+sigue siendo C++ puro.
+
+- **Registros que se conservan.** Muchas originales no tocan `ECX`, `EDX`, `EAX` o
+  `XMM0-7` y el compilador del juego lo aprovechó: `CPlayerPed.ReturnZeroSlot48`
+  (`0x007BDC00`, `xor eax,eax; ret`, cuerpo compartido) la llama `0x00B93090`
+  contando con que `ECX` sobrevive; con el detour `__fastcall` directo el juego
+  caía en `0x00B930A4`. El puente devuelve `ECX`, `XMM0-7`, `EBX`, `ESI`, `EDI` y
+  `EBP` como llegaron; `EAX` y `EDX` solo los cambia si el tipo de retorno los usa.
+  Vale para `replace` y `shadow`.
+- **Convenciones por registro.** Los sitios cuya original recibe `this` o argumentos
+  en `EAX`, `ESI`, `EDI`, `ECX`/`EDX`, o devuelve en `XMM0`, tienen un manejador que
+  lee del estado de entrada y escribe solo las salidas de la original. Las llamadas
+  de la reconstrucción a originales con esa convención pasan por `RegCall`
+  (`ReplacementDeps*.cpp`). Cada convención está leída del ejecutable.
+- Los cinco sitios con salto corto en el prólogo no admiten `shadow` (el
+  trampolín no es válido); en `replace` no usan el trampolín.
 
 ## Cómo se valida
 
@@ -105,24 +116,43 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   rechazo de bytes distintos. En los 84 sitios con `shadow` ejecuta además los tres
   estados y mete un impostor en el trampolín: `replace` no debe cambiar y `shadow`
   debe verlo.
-- `hooked-*`: los bancos diferenciales que ya existían, sin cambiarlos, con la
-  reconstrucción llamada a través de su hook (salto, detour y enlaces a las
-  direcciones del juego, resueltas hacia los stubs del banco). Varios bancos se
-  repiten con un enlace cambiado a propósito y deben fallar.
+- `check-engine` comprueba además, en cada sitio con `shadow`, que los registros que
+  conserva la original siguen intactos a través del hook, y que saltar sin puente
+  al detour sí los estropea.
+- `hooked-*`: los bancos diferenciales, con la reconstrucción llamada a través de su
+  hook (salto, puente y enlaces a las direcciones del juego, resueltas hacia los
+  stubs del banco). Varios bancos se repiten con un enlace cambiado a propósito y
+  deben fallar; los que tienen convenciones por registro se repiten además con un
+  externo por registro desviado y, donde hay manejadores, con `EAX`/`ECX` y
+  `ESI`/`EDI` intercambiados a la entrada.
 
-De los 358 instalables, 356 se ejecutan a través de su hook en alguno de los dos
-bancos. `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la
-comprobación de estructura: los bancos entran por `DestroyDeleting` y
-`UpdateSlot73`, que llaman a las mismas reconstrucciones con los mismos enlaces.
+De los 499 instalables, 497 se ejecutan a través de su hook: 487 en los bancos
+`hooked-*` y el resto en las pruebas de comportamiento de `check-engine`.
+`CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la comprobación de
+estructura: los bancos entran por `DestroyDeleting` y `UpdateSlot73`, que llaman a
+las mismas reconstrucciones con los mismos enlaces.
+
+## Prueba en el juego
+
+Todos los grupos en `replace`, 90 s desde el arranque con el personaje parado: el
+juego sigue respondiendo. Nada jugado, y los sitios que no llegan a llamarse en ese
+rato siguen sin ejercitar en el juego. Los cinco `*Isolated` no se instalan, y
+`rage.atStringHash` queda en `off` porque la ASI ya lo sustituye por otra vía (sus
+bytes de entrada no coinciden). Una segunda pasada con
+`grcIndexBufferD3D.DeletingDestructor=off` cubre el manejador de `Destructor`.
+
+La primera pasada con todos los hooks cerraba el juego por
+`grcIndexBufferD3D`: la reconstrucción pasaba al juego `0x019AF3A8` y `0x00D49250`
+sin reubicar (el ejecutable usa ASLR). Ahora llegan como dependencias traducidas
+con `Map`. **Toda dirección del ejecutable que salga de `source/` debe pasar por
+`Map`**; los bancos usan para ellas un valor distinto del literal.
 
 ## Límites
 
-- Los métodos no virtuales los llama el juego directamente. El compilador original
-  pudo optimizar alguna llamada contando con que una función pequeña no tocaba
-  registros como `ECX`, `EDX` o `XMM0`; los bancos no pueden demostrar lo contrario.
-- **Nada de esto se ha probado jugando.** Los bancos demuestran que cada hook
-  enruta bien y que la reconstrucción coincide con la original en los casos
-  generados, no que el juego funcione con ellos puestos.
+- El puente conserva los registros que la original recibe; no imita restos que la
+  original deje escritos en registros volátiles.
+- **Nada de esto se ha probado jugando.** Lo único hecho en el juego está en
+  «Prueba en el juego».
 - `CombiningFilter.Slot3` (`0x00512A00`) devuelve `bool`: se compara solo `AL` y no
   admite `shadow`.
 - `crmtObserverFunctor.Slot3` (`0x0050B8C0`) solo garantiza al functor sus tres

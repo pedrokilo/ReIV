@@ -1,5 +1,7 @@
 # rage::parStreamInXml
 
+> Con los puentes de registros (`docs/Hooks.md`, «Puentes») todas las funciones de esta clase son instalables; las marcas «bloqueado» de abajo describen el estado anterior.
+
 20 funciones propias reconstruidas en `source/rage/base/src/parser/parStreamInXml.{h,cpp}`. Ninguna del padre que registrar de nuevo. Atribución en el EXE: vtable `0x00EB9EAC` (RTTI `.?AVparStreamInXml@rage@@`, locator `0x00F028D8`, 10 ranuras; bases `parStreamIn` y `parStream`). `0x005B5730` escribe esa vtable. Las no virtuales usan la pila de devolución (`+0x48`/`+0x448`) y se llaman desde funciones de la clase; varias también desde `0x00450680..0x00450F43` (rango de la clase derivada `CHtmlParser`). Nombres descriptivos y campos por desplazamiento: no hay símbolos.
 
 **Subconjunto**: quedan sin reconstruir `0x005B7220` (ranura 2), `0x005B6B20` (lectura de etiqueta), `0x005B6990` (lectura de datos) y sus lectores por tipo.
