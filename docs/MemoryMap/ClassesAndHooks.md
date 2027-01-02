@@ -7,10 +7,10 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,521 |
-| Tipos con entradas asociadas | 3,141 |
-| Tipos sin entradas asociadas | 875 |
-| Entradas asociadas por nombre exacto | 16,475 |
+| Entradas del catálogo de hooks | 16,543 |
+| Tipos con entradas asociadas | 3,143 |
+| Tipos sin entradas asociadas | 873 |
+| Entradas asociadas por nombre exacto | 16,497 |
 | Entradas sin tipo RTTI asociado | 46 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
@@ -1536,6 +1536,30 @@ Alcance de las pruebas:
 - `ReturnStub_RVA_00091800`: 64 calls; complete RET 12 body; three explicit synthetic stack arguments discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_00150FF0`: 64 calls; complete RET 4 body; one explicit synthetic stack argument discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_005C80B0`: 64 calls; complete XOR EAX,EAX/RET 20 body; five synthetic arguments discarded; zero checked; no class ABI or gameplay semantics established; inferred descriptive name.
+
+### `CAnimPlayer`
+
+Tipo: `class`. Descriptor VA `0x00f366e0`, RVA `0x00b366e0`. Vtables: `0x00d8acb8`.
+
+Header: [abrir archivo](../../source/game/animation/CAnimPlayer.h). Bases registradas: —.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `Reset` | `0x00A4C280` | `0x0064C280` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayer.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+| `Slot1` | `0x00A4C3B0` | `0x0064C3B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayerX87.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+| `Slot2` | `0x00A4D670` | `0x0064D670` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayerX87.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+| `Construct` | `0x00A4D920` | `0x0064D920` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayer.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+| `Destruct` | `0x00A4D980` | `0x0064D980` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayer.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+| `ScalarDeletingDestructor` | `0x00A4DC50` | `0x0064DC50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/animation/CAnimPlayer.cpp) · [Evidencia](../../reversing/Classes/CAnimPlayer/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `Reset`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot1`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot2`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
+- `Construct`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
+- `Destruct`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX (80-bit ST0 instead in Slot1/Slot2), x87 state, MXCSR, call trace and 8 KB. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `CAnimTaskInfo`
 
@@ -22919,6 +22943,28 @@ Alcance de las pruebas:
 - `ReturnStub_RVA_006AAF20`: 64 calls; complete RET 4 body; one explicit synthetic stack argument discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_00091800`: 64 calls; complete RET 12 body; three explicit synthetic stack arguments discarded; no class ABI or gameplay semantics established; inferred descriptive name.
 
+### `CVehicleFactoryNY`
+
+Tipo: `class`. Descriptor VA `0x0108f430`, RVA `0x00c8f430`. Vtables: `0x00e9ed50`.
+
+Header: [abrir archivo](../../source/game/Vehicles/CVehicleFactoryNY.h). Bases registradas: `CVehicleFactory`.
+
+| Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `ScalarDeletingDestructor` | `0x00443D30` | `0x00043D30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Vehicles/CVehicleFactoryNY.cpp) · [Evidencia](../../reversing/Classes/CVehicleFactoryNY/evidence/validation-summary.json) |
+| `CreateVehicle` | `0x00443D60` | `0x00043D60` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Vehicles/CVehicleFactoryNY.cpp) · [Evidencia](../../reversing/Classes/CVehicleFactoryNY/evidence/validation-summary.json) |
+| `Slot3` | `0x00443F50` | `0x00043F50` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Vehicles/CVehicleFactoryNY.cpp) · [Evidencia](../../reversing/Classes/CVehicleFactoryNY/evidence/validation-summary.json) |
+| `Slot4` | `0x00443F60` | `0x00043F60` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Vehicles/CVehicleFactoryNY.cpp) · [Evidencia](../../reversing/Classes/CVehicleFactoryNY/evidence/validation-summary.json) |
+| `Slot5` | `0x00443F70` | `0x00043F70` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/game/Vehicles/CVehicleFactoryNY.cpp) · [Evidencia](../../reversing/Classes/CVehicleFactoryNY/evidence/validation-summary.json) |
+
+Alcance de las pruebas:
+
+- `ScalarDeletingDestructor`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX, x87 tags, call trace and 16 KB; external routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `CreateVehicle`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX, x87 tags, call trace and 16 KB; external routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot3`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX, x87 tags, call trace and 16 KB; external routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot4`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX, x87 tags, call trace and 16 KB; external routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot5`: Isolated Win32 bank over the complete original body: 100000 seeds per function plus mutations of the original that must be detected. Full EAX, x87 tags, call trace and 16 KB; external routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+
 ### `CVehicleModelInfo`
 
 Tipo: `class`. Descriptor VA `0x00f2a634`, RVA `0x00b2a634`. Vtables: `0x00d7d384`.
@@ -24080,10 +24126,16 @@ Header: [abrir archivo](../../source/rage/base/src/audioengine/audVariableCurveS
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_0052C4D0` | `0x0092C4D0` | `0x0052C4D0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
+| `Construct` | `0x00CFDE20` | `0x008FDE20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audVariableCurveSound.cpp) · [Evidencia](../../reversing/Classes/audVariableCurveSound/evidence/validation-summary.json) |
+| `Slot7` | `0x00CFDE40` | `0x008FDE40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audVariableCurveSound.cpp) · [Evidencia](../../reversing/Classes/audVariableCurveSound/evidence/validation-summary.json) |
+| `DeletingDestructor` | `0x00CFE1B0` | `0x008FE1B0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audVariableCurveSound.cpp) · [Evidencia](../../reversing/Classes/audVariableCurveSound/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_0052C4D0`: 64 calls of complete return_only_stack_pop machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
+- `Construct`: Isolated Win32 bank over the complete original body: 50000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Slot7), call trace and memory; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Slot7`: Isolated Win32 bank over the complete original body: 50000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Slot7), call trace and memory; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body: 50000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Slot7), call trace and memory; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `rage::audVariablePrintValueSound`
 
@@ -24230,10 +24282,18 @@ Header: [abrir archivo](../../source/rage/base/src/audioengine/audWrapperSound.h
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_0052C4D0` | `0x0092C4D0` | `0x0052C4D0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
+| `Constructor` | `0x00D02AB0` | `0x00902AB0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audWrapperSound.cpp) · [Evidencia](../../reversing/Classes/audWrapperSound/evidence/validation-summary.json) |
+| `Destructor` | `0x00D02AD0` | `0x00902AD0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audWrapperSound.cpp) · [Evidencia](../../reversing/Classes/audWrapperSound/evidence/validation-summary.json) |
+| `Initialise` | `0x00D02B30` | `0x00902B30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audWrapperSound.cpp) · [Evidencia](../../reversing/Classes/audWrapperSound/evidence/validation-summary.json) |
+| `DeletingDestructor` | `0x00D02D40` | `0x00902D40` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/audioengine/audWrapperSound.cpp) · [Evidencia](../../reversing/Classes/audWrapperSound/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_0052C4D0`: 64 calls of complete return_only_stack_pop machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
+- `Constructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Initialise, nothing for Destructor), call trace and 128 KB; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Destructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Initialise, nothing for Destructor), call trace and 128 KB; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `Initialise`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Initialise, nothing for Destructor), call trace and 128 KB; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX (AL for Initialise, nothing for Destructor), call trace and 128 KB; audSound routines substituted. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `rage::AutoIdDescriptor`
 
@@ -26508,10 +26568,18 @@ Header: [abrir archivo](../../source/rage/suite/src/fragment/fragDrawable.h). Ba
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_00047970` | `0x00447970` | `0x00047970` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
+| `DeletingDestructor` | `0x00552200` | `0x00152200` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/fragment/fragDrawable.cpp) · [Evidencia](../../reversing/Classes/fragDrawable/evidence/validation-summary.json) |
+| `FindByName` | `0x005524E0` | `0x001524E0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/fragment/fragDrawable.cpp) · [Evidencia](../../reversing/Classes/fragDrawable/evidence/validation-summary.json) |
+| `Load` | `0x00552E80` | `0x00152E80` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/fragment/fragDrawable.cpp) · [Evidencia](../../reversing/Classes/fragDrawable/evidence/validation-summary.json) |
+| `ResourceConstructor` | `0x00552F20` | `0x00152F20` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/suite/src/fragment/fragDrawable.cpp) · [Evidencia](../../reversing/Classes/fragDrawable/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_00047970`: 64 calls of complete return_zero_stack_pop machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX, call trace and 16 KB; register-argument externals substituted; the key passed to 0x00553560 is compared by content. Synthetic objects; descriptive names; no gameplay validation..
+- `FindByName`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX, call trace and 16 KB; register-argument externals substituted; the key passed to 0x00553560 is compared by content. Synthetic objects; descriptive names; no gameplay validation..
+- `Load`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX, call trace and 16 KB; register-argument externals substituted; the key passed to 0x00553560 is compared by content. Synthetic objects; descriptive names; no gameplay validation..
+- `ResourceConstructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus mutations of the original that must be detected. Full EAX, call trace and 16 KB; register-argument externals substituted; the key passed to 0x00553560 is compared by content. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `rage::fragHeapAllocator`
 
@@ -70829,7 +70897,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CAnimAssociations` | [Header](../../source/game/animation/CAnimAssociations.h) | `0x0108f38c`<br>`0x00c8f38c` | `0x00ec3360` | `0x00d77b24` | — | 0 / 0 / 0 |
 | `CAnimAssociationsNY` | [Header](../../source/game/animation/CAnimAssociationsNY.h) | `0x0108f3ac`<br>`0x00c8f3ac` | `0x00ed34c4` | `0x00e9ed28` | `CAnimAssociations` | 0 / 0 / 0 |
 | `CAnimatedBuilding` | [Header](../../source/game/animation/CAnimatedBuilding.h) | `0x00f41134`<br>`0x00b41134` | `0x00ecfb14` | `0x00dc3434` | `CDynamicEntity;CEntity;CVirtualBase` | 14 / 0 / 14 |
-| `CAnimPlayer` | [Header](../../source/game/animation/CAnimPlayer.h) | `0x00f366e0`<br>`0x00b366e0` | `0x00ec7d6c` | `0x00d8acb8` | — | 0 / 0 / 0 |
+| `CAnimPlayer` | [Header](../../source/game/animation/CAnimPlayer.h) | `0x00f366e0`<br>`0x00b366e0` | `0x00ec7d6c` | `0x00d8acb8` | — | 6 / 6 / 6 |
 | `CAnimRequestHelper` | [Header](../../source/game/animation/CAnimRequestHelper.h) | `0x00f2294c`<br>`0x00b2294c` | `0x00ec1cfc` | `0x00d6ca04` | — | 0 / 0 / 0 |
 | `CAnimTaskInfo` | [Header](../../source/game/task/Animation/CAnimTaskInfo.h) | `0x00f2c800`<br>`0x00b2c800` | `0x00ec42ac` | `0x00d7f45c` | `CAnimTaskInfoBase;CTaskInfo` | 7 / 0 / 7 |
 | `CAnimTaskInfoBase` | [Header](../../source/game/task/Animation/CAnimTaskInfoBase.h) | `0x00f2c7e0`<br>`0x00b2c7e0` | — | — | — | 0 / 0 / 0 |
@@ -71842,7 +71910,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `CVehicle` | [Header](../../source/game/Vehicles/CVehicle.h) | `0x00f22240`<br>`0x00b22240` | `0x00ec59f4` | `0x00d82164` | `CPhysical;CDynamicEntity;CEntity;CVirtualBase` | 23 / 0 / 23 |
 | `CVehicleComponentControlEvent` | [Header](../../source/game/network/Events/CVehicleComponentControlEvent.h) | `0x010906a0`<br>`0x00c906a0` | `0x00ed56f8` | `0x00ea02a4` | `CNetworkEvent` | 6 / 0 / 6 |
 | `CVehicleFactory` | [Header](../../source/game/Vehicles/CVehicleFactory.h) | `0x0108f410`<br>`0x00c8f410` | `0x00ec35f4` | `0x00d7b708` | — | 0 / 0 / 0 |
-| `CVehicleFactoryNY` | [Header](../../source/game/Vehicles/CVehicleFactoryNY.h) | `0x0108f430`<br>`0x00c8f430` | `0x00ed35d8` | `0x00e9ed50` | `CVehicleFactory` | 0 / 0 / 0 |
+| `CVehicleFactoryNY` | [Header](../../source/game/Vehicles/CVehicleFactoryNY.h) | `0x0108f430`<br>`0x00c8f430` | `0x00ed35d8` | `0x00e9ed50` | `CVehicleFactory` | 5 / 5 / 5 |
 | `CVehicleModelInfo` | [Header](../../source/game/modelinfo/CVehicleModelInfo.h) | `0x00f2a634`<br>`0x00b2a634` | `0x00ec3bc8` | `0x00d7d384` | `CBaseModelInfo;CVirtualBase` | 3 / 0 / 3 |
 | `CVehicleScanner` | [Header](../../source/game/Peds/PedIntelligence/CVehicleScanner.h) | `0x00f369b4`<br>`0x00b369b4` | `0x00ec8274` | `0x00d8b7a0` | `CEntityScanner;CExpensiveProcess` | 0 / 0 / 0 |
 | `CVehicleTaskInfo` | [Header](../../source/game/task/Vehicle/CVehicleTaskInfo.h) | `0x00f2c9c8`<br>`0x00b2c9c8` | `0x00ec466c` | `0x00d7f7dc` | `CStatusAndTargetTaskInfo;CStatusTaskInfo;CTaskInfoWithCloneTask;CTaskInfo` | 8 / 0 / 8 |
@@ -72071,7 +72139,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::audTracker` | [Header](../../source/rage/base/src/audioengine/audTracker.h) | `0x00f21f74`<br>`0x00b21f74` | `0x00ed190c` | `0x00ddc534` | — | 0 / 0 / 0 |
 | `rage::audTwinLoopSound` | [Header](../../source/rage/base/src/audioengine/audTwinLoopSound.h) | `0x00f43c1c`<br>`0x00b43c1c` | `0x00ed2264` | `0x00de0294` | `rage::audSound` | 1 / 0 / 1 |
 | `rage::audVariableBlockSound` | [Header](../../source/rage/base/src/audioengine/audVariableBlockSound.h) | `0x00f439a4`<br>`0x00b439a4` | `0x00ed1e3c` | `0x00ddedc4` | `rage::audSound` | 1 / 0 / 1 |
-| `rage::audVariableCurveSound` | [Header](../../source/rage/base/src/audioengine/audVariableCurveSound.h) | `0x00f43a60`<br>`0x00b43a60` | `0x00ed1f6c` | `0x00ddf3a4` | `rage::audSound` | 1 / 0 / 1 |
+| `rage::audVariableCurveSound` | [Header](../../source/rage/base/src/audioengine/audVariableCurveSound.h) | `0x00f43a60`<br>`0x00b43a60` | `0x00ed1f6c` | `0x00ddf3a4` | `rage::audSound` | 4 / 3 / 4 |
 | `rage::audVariablePrintValueSound` | [Header](../../source/rage/base/src/audioengine/audVariablePrintValueSound.h) | `0x00f43a2c`<br>`0x00b43a2c` | `0x00ed1f20` | `0x00ddf22c` | `rage::audSound` | 1 / 0 / 1 |
 | `rage::audVariableSetTimeSound` | [Header](../../source/rage/base/src/audioengine/audVariableSetTimeSound.h) | `0x00f439d4`<br>`0x00b439d4` | `0x00ed1e88` | `0x00ddef3c` | `rage::audSound` | 1 / 0 / 1 |
 | `rage::audVoiceDSound` | [Header](../../source/rage/base/src/audioengine/audVoiceDSound.h) | `0x00f43c6c`<br>`0x00b43c6c` | `0x00ed22fc` | `0x00de059c` | `rage::audVoicePhysical` | 2 / 0 / 2 |
@@ -72081,7 +72149,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::audVoiceSoft` | [Header](../../source/rage/base/src/audioengine/audVoiceSoft.h) | `0x00f43cc0`<br>`0x00b43cc0` | `0x00ed2394` | `0x00de08a0` | `rage::audVoicePhysical` | 1 / 0 / 1 |
 | `rage::audWaveshaperEffect` | [Header](../../source/rage/base/src/audioengine/audWaveshaperEffect.h) | `0x00f4378c`<br>`0x00b4378c` | `0x00ed1b90` | `0x00dde5fc` | `rage::audEffect` | 2 / 0 / 2 |
 | `rage::audWaveshaperEffectPc` | [Header](../../source/rage/base/src/audioengine/audWaveshaperEffectPc.h) | `0x00f43d78`<br>`0x00b43d78` | `0x00ed24ac` | `0x00de0d4c` | `rage::audDspEffect` | 1 / 0 / 1 |
-| `rage::audWrapperSound` | [Header](../../source/rage/base/src/audioengine/audWrapperSound.h) | `0x00f43bcc`<br>`0x00b43bcc` | `0x00ed21cc` | `0x00ddff6c` | `rage::audSound` | 1 / 0 / 1 |
+| `rage::audWrapperSound` | [Header](../../source/rage/base/src/audioengine/audWrapperSound.h) | `0x00f43bcc`<br>`0x00b43bcc` | `0x00ed21cc` | `0x00ddff6c` | `rage::audSound` | 5 / 4 / 5 |
 | `rage::AutoIdDescriptor` | [Header](../../source/rage/base/src/rline/AutoIdDescriptor.h) | `0x0108f230`<br>`0x00c8f230` | `0x00ed3260` | `0x00e9ecf4` | — | 1 / 0 / 1 |
 | `rage::AutoIdDescriptor_T<rage::netEvent>` | [Header](../../source/rage/base/src/rline/AutoIdDescriptor_T_rage_netEvent_a4c3dec5b826.h) | `0x010c6d74`<br>`0x00cc6d74` | `0x00f07db4` | `0x00ebd9e8` | `rage::AutoIdDescriptor` | 0 / 0 / 0 |
 | `rage::AutoIdDescriptor_T<rage::netMessage>` | [Header](../../source/rage/base/src/rline/AutoIdDescriptor_T_rage_netMessage_13e76ecacf66.h) | `0x0108f254`<br>`0x00c8f254` | `0x00ed324c` | `0x00e9ecfc` | `rage::AutoIdDescriptor` | 0 / 0 / 0 |
@@ -72212,7 +72280,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::FogControl` | [Header](../../source/rage/suite/src/shadercontrollers/FogControl.h) | `0x010c282c`<br>`0x00cc282c` | `0x00f00a4c` | `0x00eb8ba8` | `rage::ShaderFragment;rage::datBase` | 1 / 0 / 1 |
 | `rage::FogControl::FogControlVarCache` | [Header](../../source/rage/suite/src/shadercontrollers/FogControl/FogControlVarCache.h) | `0x010c27f8`<br>`0x00cc27f8` | `0x00f00a00` | `0x00eb8bc8` | `rage::VarCache` | 1 / 0 / 1 |
 | `rage::fragCachePoolManager` | [Header](../../source/rage/suite/src/fragment/fragCachePoolManager.h) | `0x010c2020`<br>`0x00cc2020` | `0x00effbe4` | `0x00eb8124` | `rage::datBase` | 0 / 0 / 0 |
-| `rage::fragDrawable` | [Header](../../source/rage/suite/src/fragment/fragDrawable.h) | `0x010c20ec`<br>`0x00cc20ec` | `0x00effce4` | `0x00eb813c` | `rage::rmcDrawable;rage::rmcDrawableBase;rage::pgBase;rage::datBase` | 1 / 0 / 1 |
+| `rage::fragDrawable` | [Header](../../source/rage/suite/src/fragment/fragDrawable.h) | `0x010c20ec`<br>`0x00cc20ec` | `0x00effce4` | `0x00eb813c` | `rage::rmcDrawable;rage::rmcDrawableBase;rage::pgBase;rage::datBase` | 5 / 4 / 5 |
 | `rage::fragHeapAllocator` | [Header](../../source/rage/suite/src/fragment/fragHeapAllocator.h) | `0x010c2978`<br>`0x00cc2978` | `0x00f00c64` | `0x00eb8c74` | `rage::sysMemAllocator` | 10 / 0 / 10 |
 | `rage::fragInst` | [Header](../../source/rage/framework/src/phframework/fragInst.h) | `0x010c0d58`<br>`0x00cc0d58` | `0x00efdefc`<br>`0x00efdf10` | `0x00eb728c`<br>`0x00eb7394` | `rage::phInstBreakable;rage::phInst;rage::datBase;rage::pgStreamableRef<rage::fragType>;rage::pgStreamableRefBase` | 11 / 0 / 11 |
 | `rage::fragInstNM` | [Header](../../source/rage/suite/src/fragment/fragInstNM.h) | `0x010c3b50`<br>`0x00cc3b50` | `0x00f02eec`<br>`0x00f02f00` | `0x00eba42c`<br>`0x00eba538` | `rage::fragInst;rage::phInstBreakable;rage::phInst;rage::datBase;rage::pgStreamableRef<rage::fragType>;rage::pgStreamableRefBase` | 11 / 0 / 11 |
@@ -74765,7 +74833,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `a1541a27707ad128aaa9ab142ab747af18cd67393c54cb628b2f50d3700f2c63`.
+- `docs/hooks.csv`: `4c1af0c2e2f967599f89952c9b420be6aac2a803a181ee6118446d788a2a72b5`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

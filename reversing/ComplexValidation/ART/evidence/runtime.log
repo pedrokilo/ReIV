@@ -1,222 +1,222 @@
-[info][22:56:46.692][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x008C05FA
-[info][22:56:46.692][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
-[info][22:56:46.742][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
-[debug][22:56:46.742][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
-[info][22:56:46.754][ReIV.cpp:108]: atStringHash bank passed; replacement installed
-[debug][22:56:46.783][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
-[info][22:56:57.818][ReIV.cpp:40]: SDK gameLoadEvent received
-[info][22:57:09.664][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035470 calls=64 failures=0
-[info][22:57:09.691][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000354D0 calls=64 failures=0
-[info][22:57:09.692][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035520 calls=64 failures=0
-[info][22:57:09.692][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035660 calls=64 failures=0
-[info][22:57:09.693][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035680 calls=64 failures=0
-[info][22:57:09.694][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00047B40 calls=64 failures=0
-[info][22:57:09.694][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000496C0 calls=64 failures=0
-[info][22:57:09.694][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00054080 calls=64 failures=0
-[info][22:57:09.694][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000579A0 calls=64 failures=0
-[info][22:57:09.695][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0008D8D0 calls=64 failures=0
-[info][22:57:09.695][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0009F3E0 calls=64 failures=0
-[info][22:57:09.695][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A22B0 calls=64 failures=0
-[info][22:57:09.696][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A22C0 calls=64 failures=0
-[info][22:57:09.696][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A4EA0 calls=64 failures=0
-[info][22:57:09.696][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E4450 calls=64 failures=0
-[info][22:57:09.697][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E6860 calls=64 failures=0
-[info][22:57:09.697][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E71E0 calls=64 failures=0
-[info][22:57:09.697][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E8750 calls=64 failures=0
-[info][22:57:09.697][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000F54F0 calls=64 failures=0
-[info][22:57:09.698][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000FB550 calls=64 failures=0
-[info][22:57:09.698][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00303530 calls=64 failures=0
-[info][22:57:09.698][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x003C55D0 calls=64 failures=0
-[info][22:57:09.698][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004259D0 calls=64 failures=0
-[info][22:57:09.698][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004399E0 calls=64 failures=0
-[info][22:57:09.699][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004B8740 calls=64 failures=0
-[info][22:57:09.699][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00519B60 calls=64 failures=0
-[info][22:57:09.699][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00548FD0 calls=64 failures=0
-[info][22:57:09.700][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0054EA70 calls=64 failures=0
-[info][22:57:09.700][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005AE3C0 calls=64 failures=0
-[info][22:57:09.700][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005AE480 calls=64 failures=0
-[info][22:57:09.703][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005F0B90 calls=64 failures=0
-[info][22:57:09.704][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0060B900 calls=64 failures=0
-[info][22:57:09.704][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00618BF0 calls=64 failures=0
-[info][22:57:09.704][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00618C00 calls=64 failures=0
-[info][22:57:09.705][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061B140 calls=64 failures=0
-[info][22:57:09.705][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061E350 calls=64 failures=0
-[info][22:57:09.706][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061E860 calls=64 failures=0
-[info][22:57:09.706][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0062BF10 calls=64 failures=0
-[info][22:57:09.706][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006353F0 calls=64 failures=0
-[info][22:57:09.707][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00647930 calls=64 failures=0
-[info][22:57:09.707][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00647950 calls=64 failures=0
-[info][22:57:09.707][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD60 calls=64 failures=0
-[info][22:57:09.708][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD70 calls=64 failures=0
-[info][22:57:09.708][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD80 calls=64 failures=0
-[info][22:57:09.708][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675BE0 calls=64 failures=0
-[info][22:57:09.709][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675DB0 calls=64 failures=0
-[info][22:57:09.709][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675E50 calls=64 failures=0
-[info][22:57:09.709][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006760C0 calls=64 failures=0
-[info][22:57:09.709][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00676740 calls=64 failures=0
-[info][22:57:09.710][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006769F0 calls=64 failures=0
-[info][22:57:09.710][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00676A00 calls=64 failures=0
-[info][22:57:09.710][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00677700 calls=64 failures=0
-[info][22:57:09.711][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006B9A60 calls=64 failures=0
-[info][22:57:09.711][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EA60 calls=64 failures=0
-[info][22:57:09.711][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EA80 calls=64 failures=0
-[info][22:57:09.711][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EEC0 calls=64 failures=0
-[info][22:57:09.713][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EEE0 calls=64 failures=0
-[info][22:57:09.713][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007781A0 calls=64 failures=0
-[info][22:57:09.713][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00786530 calls=64 failures=0
-[info][22:57:09.713][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007C64C0 calls=64 failures=0
-[info][22:57:09.714][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007C97D0 calls=64 failures=0
-[info][22:57:09.714][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007CC9F0 calls=64 failures=0
-[info][22:57:09.714][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007E1080 calls=64 failures=0
-[info][22:57:09.714][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00803390 calls=64 failures=0
-[info][22:57:09.715][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008128B0 calls=64 failures=0
-[info][22:57:09.715][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008427F0 calls=64 failures=0
-[info][22:57:09.715][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0084C720 calls=64 failures=0
-[info][22:57:09.715][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00871460 calls=64 failures=0
-[info][22:57:09.716][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00893E40 calls=64 failures=0
-[info][22:57:09.717][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008CEB10 calls=64 failures=0
-[info][22:57:09.722][GameComplexProbe.cpp:26]: Game complex RVA 0x000352F0 calls=64 failures=0
-[info][22:57:09.722][GameComplexProbe.cpp:26]: Game complex RVA 0x00035320 calls=64 failures=0
-[info][22:57:09.724][GameComplexProbe.cpp:26]: Game complex RVA 0x00035330 calls=64 failures=0
-[info][22:57:09.724][GameComplexProbe.cpp:26]: Game complex RVA 0x00035370 calls=64 failures=0
-[info][22:57:09.724][GameComplexProbe.cpp:26]: Game complex RVA 0x00035380 calls=64 failures=0
-[info][22:57:09.725][GameComplexProbe.cpp:26]: Game complex RVA 0x00035390 calls=64 failures=0
-[info][22:57:09.725][GameComplexProbe.cpp:26]: Game complex RVA 0x00035610 calls=64 failures=0
-[info][22:57:09.726][GameComplexProbe.cpp:26]: Game complex RVA 0x00035620 calls=64 failures=0
-[info][22:57:09.726][GameComplexProbe.cpp:26]: Game complex RVA 0x00035700 calls=64 failures=0
-[info][22:57:09.726][GameComplexProbe.cpp:26]: Game complex RVA 0x00035730 calls=64 failures=0
-[info][22:57:09.727][GameComplexProbe.cpp:26]: Game complex RVA 0x00035750 calls=64 failures=0
-[info][22:57:09.727][GameComplexProbe.cpp:26]: Game complex RVA 0x00035770 calls=64 failures=0
-[info][22:57:09.728][GameComplexProbe.cpp:26]: Game complex RVA 0x000357C0 calls=64 failures=0
-[info][22:57:09.728][GameComplexProbe.cpp:26]: Game complex RVA 0x0003B870 calls=64 failures=0
-[info][22:57:09.729][GameComplexProbe.cpp:26]: Game complex RVA 0x00047B20 calls=64 failures=0
-[info][22:57:09.729][GameComplexProbe.cpp:26]: Game complex RVA 0x0004CB30 calls=64 failures=0
-[info][22:57:09.729][GameComplexProbe.cpp:26]: Game complex RVA 0x00054340 calls=64 failures=0
-[info][22:57:09.729][GameComplexProbe.cpp:26]: Game complex RVA 0x0008A520 calls=64 failures=0
-[info][22:57:09.730][GameComplexProbe.cpp:26]: Game complex RVA 0x00093F80 calls=64 failures=0
-[info][22:57:09.730][GameComplexProbe.cpp:26]: Game complex RVA 0x000E0B30 calls=64 failures=0
-[info][22:57:09.730][GameComplexProbe.cpp:26]: Game complex RVA 0x000F0140 calls=64 failures=0
-[info][22:57:09.730][GameComplexProbe.cpp:26]: Game complex RVA 0x000F0CF0 calls=64 failures=0
-[info][22:57:09.731][GameComplexProbe.cpp:26]: Game complex RVA 0x005C5360 calls=64 failures=0
-[info][22:57:09.733][GameComplexProbe.cpp:26]: Game complex RVA 0x005C5430 calls=64 failures=0
-[info][22:57:09.733][GameComplexProbe.cpp:26]: Game complex RVA 0x006B9A50 calls=64 failures=0
-[info][22:57:09.733][GameComplexProbe.cpp:26]: Game complex RVA 0x00828260 calls=64 failures=0
-[info][22:57:09.733][GameComplexProbe.cpp:26]: Game complex RVA 0x00828270 calls=64 failures=0
-[info][22:57:09.734][GameComplexProbe.cpp:26]: Game complex RVA 0x00828830 calls=64 failures=0
-[info][22:57:09.734][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E35C0 calls=64 failures=0
-[info][22:57:09.734][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E35F0 calls=64 failures=0
-[info][22:57:09.735][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E3620 calls=64 failures=0
-[info][22:57:09.735][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E3650 calls=64 failures=0
-[info][22:57:09.736][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE8C0 calls=64 failures=0
-[info][22:57:09.736][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE8F0 calls=64 failures=0
-[info][22:57:09.738][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE920 calls=64 failures=0
-[info][22:57:09.738][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE950 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E41C0 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E4460 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EEE40 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EF060 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001FDCF0 calls=64 failures=0
-[info][22:57:09.739][ARTComplexProbe.cpp:35]: ART complex RVA 0x001FDD60 calls=64 failures=0
-[info][22:57:09.740][ARTComplexProbe.cpp:35]: ART complex RVA 0x00286CD0 calls=64 failures=0
-[info][22:57:09.740][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00022150 calls=64 failures=0
-[info][22:57:09.740][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0003B880 calls=64 failures=0
-[info][22:57:09.741][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00040600 calls=64 failures=0
-[info][22:57:09.741][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00041E30 calls=64 failures=0
-[info][22:57:09.742][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00043CF0 calls=64 failures=0
-[info][22:57:09.742][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00054710 calls=64 failures=0
-[info][22:57:09.742][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0005DEC0 calls=64 failures=0
-[info][22:57:09.744][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0006D1A0 calls=64 failures=0
-[info][22:57:09.744][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00081200 calls=64 failures=0
-[info][22:57:09.745][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00096800 calls=64 failures=0
-[info][22:57:09.745][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00096840 calls=64 failures=0
-[info][22:57:09.745][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000A5840 calls=64 failures=0
-[info][22:57:09.745][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000A5870 calls=64 failures=0
-[info][22:57:09.746][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000C34A0 calls=64 failures=0
-[info][22:57:09.746][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001050B0 calls=64 failures=0
-[info][22:57:09.746][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0010A6F0 calls=64 failures=0
-[info][22:57:09.747][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00113EB0 calls=64 failures=0
-[info][22:57:09.747][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001155B0 calls=64 failures=0
-[info][22:57:09.747][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00116F20 calls=64 failures=0
-[info][22:57:09.747][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00117080 calls=64 failures=0
-[info][22:57:09.748][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0011F250 calls=64 failures=0
-[info][22:57:09.748][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00120120 calls=64 failures=0
-[info][22:57:09.748][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D8E0 calls=64 failures=0
-[info][22:57:09.748][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D910 calls=64 failures=0
-[info][22:57:09.749][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D970 calls=64 failures=0
-[info][22:57:09.749][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D9A0 calls=64 failures=0
-[info][22:57:09.749][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00134B90 calls=64 failures=0
-[info][22:57:09.749][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0013CCE0 calls=64 failures=0
-[info][22:57:09.751][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001538B0 calls=64 failures=0
-[info][22:57:09.752][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00167B30 calls=64 failures=0
-[info][22:57:09.752][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00172CC0 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00175740 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0017F820 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001879E0 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0018B630 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019AE90 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019E4D0 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019F0C0 calls=64 failures=0
-[info][22:57:09.753][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001AC320 calls=64 failures=0
-[info][22:57:09.754][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001B5630 calls=64 failures=0
-[info][22:57:09.754][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001C13C0 calls=64 failures=0
-[info][22:57:09.754][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001C9990 calls=64 failures=0
-[info][22:57:09.754][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D4F10 calls=64 failures=0
-[info][22:57:09.755][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D4F40 calls=64 failures=0
-[info][22:57:09.755][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D64D0 calls=64 failures=0
-[info][22:57:09.755][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D6500 calls=64 failures=0
-[info][22:57:09.755][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D6FC0 calls=64 failures=0
-[info][22:57:09.755][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D7010 calls=64 failures=0
-[info][22:57:09.756][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0A70 calls=64 failures=0
-[info][22:57:09.756][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0AA0 calls=64 failures=0
-[info][22:57:09.756][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0AD0 calls=64 failures=0
-[info][22:57:09.756][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E2B20 calls=64 failures=0
-[info][22:57:09.756][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E3540 calls=64 failures=0
-[info][22:57:09.757][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001FDCA0 calls=64 failures=0
-[info][22:57:09.757][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0020C220 calls=64 failures=0
-[info][22:57:09.757][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002AC2E0 calls=64 failures=0
-[info][22:57:09.757][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002BF150 calls=64 failures=0
-[info][22:57:09.758][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002F8640 calls=64 failures=0
-[info][22:57:09.758][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0030BAD0 calls=64 failures=0
-[info][22:57:09.758][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0030BB60 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00328920 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00332E60 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00334080 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x003340B0 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00339A00 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0034C2C0 calls=64 failures=0
-[info][22:57:09.760][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00358890 calls=64 failures=0
-[info][22:57:09.762][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0035D760 calls=64 failures=0
-[info][22:57:09.762][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0036C1F0 calls=64 failures=0
-[info][22:57:09.762][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0036EEC0 calls=64 failures=0
-[info][22:57:09.763][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA290 calls=64 failures=0
-[info][22:57:09.763][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA440 calls=64 failures=0
-[info][22:57:09.763][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA6E0 calls=64 failures=0
-[info][22:57:09.764][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD2F0 calls=64 failures=0
-[info][22:57:09.764][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD4B0 calls=64 failures=0
-[info][22:57:09.764][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD810 calls=64 failures=0
-[info][22:57:09.765][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD9C0 calls=64 failures=0
-[info][22:57:09.765][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDBC0 calls=64 failures=0
-[info][22:57:09.765][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDC20 calls=64 failures=0
-[info][22:57:09.766][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDDD0 calls=64 failures=0
-[info][22:57:09.766][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDE30 calls=64 failures=0
-[info][22:57:09.767][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE620 calls=64 failures=0
-[info][22:57:09.767][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE890 calls=64 failures=0
-[info][22:57:09.767][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE900 calls=64 failures=0
-[info][22:57:09.767][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEAE0 calls=64 failures=0
-[info][22:57:09.768][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEC30 calls=64 failures=0
-[info][22:57:09.768][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEC90 calls=64 failures=0
-[info][22:57:09.768][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0013BE10 calls=64 failures=0
-[info][22:57:09.769][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0017A170 calls=64 failures=0
-[info][22:57:09.769][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9680 calls=64 failures=0
-[info][22:57:09.769][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9700 calls=64 failures=0
-[info][22:57:09.769][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9830 calls=64 failures=0
-[info][22:57:09.769][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0022C8E0 calls=64 failures=0
-[info][22:57:09.770][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0025FB10 calls=64 failures=0
-[info][22:57:09.770][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030D5F0 calls=64 failures=0
-[info][22:57:09.770][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030D620 calls=64 failures=0
-[info][22:57:09.770][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030DE40 calls=64 failures=0
-[info][22:57:09.771][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x003756F0 calls=64 failures=0
-[info][22:57:09.773][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x00375B20 calls=64 failures=0
-[info][22:57:21.728][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x07219E80 matrix=0x08832400
-[info][22:57:23.794][ReIV.cpp:45]: SDK ingameStartupEvent received
-[info][22:57:24.220][ReIV.cpp:127]: ReIV process detach
+[info][01:09:26.177][DebugLog.cpp:57]: Debug console always enabled | visible=true writable=true hwnd=0x00A20652
+[info][01:09:26.184][ReIV.cpp:54]: ReIV bootstrap loaded | GTA IV 1.0.7.0 | x86
+[info][01:09:26.235][ReIV.cpp:62]: CDynamicEntity::GetBoneMatrix original binding available | RVA 0x005C7710 | root-bone historical test passed
+[debug][01:09:26.235][GetBoneMatrixProbe.cpp:42]: GetBoneMatrix test enabled: waiting for a live player
+[info][01:09:26.249][ReIV.cpp:108]: atStringHash bank passed; replacement installed
+[debug][01:09:26.277][ReIV.cpp:119]: Runtime catalog exported to ReIV-runtime-hooks.csv
+[info][01:09:41.009][ReIV.cpp:40]: SDK gameLoadEvent received
+[info][01:09:53.514][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035470 calls=64 failures=0
+[info][01:09:53.517][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000354D0 calls=64 failures=0
+[info][01:09:53.518][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035520 calls=64 failures=0
+[info][01:09:53.520][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035660 calls=64 failures=0
+[info][01:09:53.521][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00035680 calls=64 failures=0
+[info][01:09:53.521][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00047B40 calls=64 failures=0
+[info][01:09:53.521][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000496C0 calls=64 failures=0
+[info][01:09:53.522][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00054080 calls=64 failures=0
+[info][01:09:53.523][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000579A0 calls=64 failures=0
+[info][01:09:53.523][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0008D8D0 calls=64 failures=0
+[info][01:09:53.523][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0009F3E0 calls=64 failures=0
+[info][01:09:53.524][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A22B0 calls=64 failures=0
+[info][01:09:53.524][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A22C0 calls=64 failures=0
+[info][01:09:53.524][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000A4EA0 calls=64 failures=0
+[info][01:09:53.525][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E4450 calls=64 failures=0
+[info][01:09:53.525][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E6860 calls=64 failures=0
+[info][01:09:53.525][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E71E0 calls=64 failures=0
+[info][01:09:53.525][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000E8750 calls=64 failures=0
+[info][01:09:53.526][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000F54F0 calls=64 failures=0
+[info][01:09:53.526][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x000FB550 calls=64 failures=0
+[info][01:09:53.526][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00303530 calls=64 failures=0
+[info][01:09:53.526][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x003C55D0 calls=64 failures=0
+[info][01:09:53.526][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004259D0 calls=64 failures=0
+[info][01:09:53.527][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004399E0 calls=64 failures=0
+[info][01:09:53.527][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x004B8740 calls=64 failures=0
+[info][01:09:53.527][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00519B60 calls=64 failures=0
+[info][01:09:53.528][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00548FD0 calls=64 failures=0
+[info][01:09:53.528][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0054EA70 calls=64 failures=0
+[info][01:09:53.529][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005AE3C0 calls=64 failures=0
+[info][01:09:53.530][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005AE480 calls=64 failures=0
+[info][01:09:53.530][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x005F0B90 calls=64 failures=0
+[info][01:09:53.530][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0060B900 calls=64 failures=0
+[info][01:09:53.531][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00618BF0 calls=64 failures=0
+[info][01:09:53.531][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00618C00 calls=64 failures=0
+[info][01:09:53.531][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061B140 calls=64 failures=0
+[info][01:09:53.532][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061E350 calls=64 failures=0
+[info][01:09:53.532][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0061E860 calls=64 failures=0
+[info][01:09:53.533][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0062BF10 calls=64 failures=0
+[info][01:09:53.533][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006353F0 calls=64 failures=0
+[info][01:09:53.534][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00647930 calls=64 failures=0
+[info][01:09:53.534][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00647950 calls=64 failures=0
+[info][01:09:53.535][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD60 calls=64 failures=0
+[info][01:09:53.535][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD70 calls=64 failures=0
+[info][01:09:53.535][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0066DD80 calls=64 failures=0
+[info][01:09:53.536][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675BE0 calls=64 failures=0
+[info][01:09:53.536][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675DB0 calls=64 failures=0
+[info][01:09:53.537][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00675E50 calls=64 failures=0
+[info][01:09:53.537][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006760C0 calls=64 failures=0
+[info][01:09:53.538][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00676740 calls=64 failures=0
+[info][01:09:53.538][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006769F0 calls=64 failures=0
+[info][01:09:53.539][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00676A00 calls=64 failures=0
+[info][01:09:53.539][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00677700 calls=64 failures=0
+[info][01:09:53.539][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x006B9A60 calls=64 failures=0
+[info][01:09:53.540][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EA60 calls=64 failures=0
+[info][01:09:53.540][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EA80 calls=64 failures=0
+[info][01:09:53.540][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EEC0 calls=64 failures=0
+[info][01:09:53.540][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0074EEE0 calls=64 failures=0
+[info][01:09:53.541][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007781A0 calls=64 failures=0
+[info][01:09:53.541][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00786530 calls=64 failures=0
+[info][01:09:53.541][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007C64C0 calls=64 failures=0
+[info][01:09:53.541][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007C97D0 calls=64 failures=0
+[info][01:09:53.541][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007CC9F0 calls=64 failures=0
+[info][01:09:53.542][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x007E1080 calls=64 failures=0
+[info][01:09:53.543][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00803390 calls=64 failures=0
+[info][01:09:53.543][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008128B0 calls=64 failures=0
+[info][01:09:53.544][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008427F0 calls=64 failures=0
+[info][01:09:53.545][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x0084C720 calls=64 failures=0
+[info][01:09:53.545][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00871460 calls=64 failures=0
+[info][01:09:53.546][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x00893E40 calls=64 failures=0
+[info][01:09:53.546][GameComplexScalarProbe.cpp:115]: Game complex scalar RVA 0x008CEB10 calls=64 failures=0
+[info][01:09:53.548][GameComplexProbe.cpp:26]: Game complex RVA 0x000352F0 calls=64 failures=0
+[info][01:09:53.549][GameComplexProbe.cpp:26]: Game complex RVA 0x00035320 calls=64 failures=0
+[info][01:09:53.549][GameComplexProbe.cpp:26]: Game complex RVA 0x00035330 calls=64 failures=0
+[info][01:09:53.550][GameComplexProbe.cpp:26]: Game complex RVA 0x00035370 calls=64 failures=0
+[info][01:09:53.550][GameComplexProbe.cpp:26]: Game complex RVA 0x00035380 calls=64 failures=0
+[info][01:09:53.551][GameComplexProbe.cpp:26]: Game complex RVA 0x00035390 calls=64 failures=0
+[info][01:09:53.551][GameComplexProbe.cpp:26]: Game complex RVA 0x00035610 calls=64 failures=0
+[info][01:09:53.551][GameComplexProbe.cpp:26]: Game complex RVA 0x00035620 calls=64 failures=0
+[info][01:09:53.552][GameComplexProbe.cpp:26]: Game complex RVA 0x00035700 calls=64 failures=0
+[info][01:09:53.552][GameComplexProbe.cpp:26]: Game complex RVA 0x00035730 calls=64 failures=0
+[info][01:09:53.553][GameComplexProbe.cpp:26]: Game complex RVA 0x00035750 calls=64 failures=0
+[info][01:09:53.554][GameComplexProbe.cpp:26]: Game complex RVA 0x00035770 calls=64 failures=0
+[info][01:09:53.555][GameComplexProbe.cpp:26]: Game complex RVA 0x000357C0 calls=64 failures=0
+[info][01:09:53.556][GameComplexProbe.cpp:26]: Game complex RVA 0x0003B870 calls=64 failures=0
+[info][01:09:53.556][GameComplexProbe.cpp:26]: Game complex RVA 0x00047B20 calls=64 failures=0
+[info][01:09:53.556][GameComplexProbe.cpp:26]: Game complex RVA 0x0004CB30 calls=64 failures=0
+[info][01:09:53.557][GameComplexProbe.cpp:26]: Game complex RVA 0x00054340 calls=64 failures=0
+[info][01:09:53.557][GameComplexProbe.cpp:26]: Game complex RVA 0x0008A520 calls=64 failures=0
+[info][01:09:53.558][GameComplexProbe.cpp:26]: Game complex RVA 0x00093F80 calls=64 failures=0
+[info][01:09:53.558][GameComplexProbe.cpp:26]: Game complex RVA 0x000E0B30 calls=64 failures=0
+[info][01:09:53.558][GameComplexProbe.cpp:26]: Game complex RVA 0x000F0140 calls=64 failures=0
+[info][01:09:53.559][GameComplexProbe.cpp:26]: Game complex RVA 0x000F0CF0 calls=64 failures=0
+[info][01:09:53.559][GameComplexProbe.cpp:26]: Game complex RVA 0x005C5360 calls=64 failures=0
+[info][01:09:53.560][GameComplexProbe.cpp:26]: Game complex RVA 0x005C5430 calls=64 failures=0
+[info][01:09:53.560][GameComplexProbe.cpp:26]: Game complex RVA 0x006B9A50 calls=64 failures=0
+[info][01:09:53.566][GameComplexProbe.cpp:26]: Game complex RVA 0x00828260 calls=64 failures=0
+[info][01:09:53.567][GameComplexProbe.cpp:26]: Game complex RVA 0x00828270 calls=64 failures=0
+[info][01:09:53.567][GameComplexProbe.cpp:26]: Game complex RVA 0x00828830 calls=64 failures=0
+[info][01:09:53.568][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E35C0 calls=64 failures=0
+[info][01:09:53.568][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E35F0 calls=64 failures=0
+[info][01:09:53.568][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E3620 calls=64 failures=0
+[info][01:09:53.569][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E3650 calls=64 failures=0
+[info][01:09:53.569][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE8C0 calls=64 failures=0
+[info][01:09:53.569][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE8F0 calls=64 failures=0
+[info][01:09:53.570][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE920 calls=64 failures=0
+[info][01:09:53.570][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EE950 calls=64 failures=0
+[info][01:09:53.570][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E41C0 calls=64 failures=0
+[info][01:09:53.571][ARTComplexProbe.cpp:35]: ART complex RVA 0x001E4460 calls=64 failures=0
+[info][01:09:53.571][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EEE40 calls=64 failures=0
+[info][01:09:53.571][ARTComplexProbe.cpp:35]: ART complex RVA 0x001EF060 calls=64 failures=0
+[info][01:09:53.571][ARTComplexProbe.cpp:35]: ART complex RVA 0x001FDCF0 calls=64 failures=0
+[info][01:09:53.571][ARTComplexProbe.cpp:35]: ART complex RVA 0x001FDD60 calls=64 failures=0
+[info][01:09:53.572][ARTComplexProbe.cpp:35]: ART complex RVA 0x00286CD0 calls=64 failures=0
+[info][01:09:53.572][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00022150 calls=64 failures=0
+[info][01:09:53.572][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0003B880 calls=64 failures=0
+[info][01:09:53.573][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00040600 calls=64 failures=0
+[info][01:09:53.573][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00041E30 calls=64 failures=0
+[info][01:09:53.574][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00043CF0 calls=64 failures=0
+[info][01:09:53.574][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00054710 calls=64 failures=0
+[info][01:09:53.575][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0005DEC0 calls=64 failures=0
+[info][01:09:53.575][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0006D1A0 calls=64 failures=0
+[info][01:09:53.575][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00081200 calls=64 failures=0
+[info][01:09:53.576][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00096800 calls=64 failures=0
+[info][01:09:53.576][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00096840 calls=64 failures=0
+[info][01:09:53.576][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000A5840 calls=64 failures=0
+[info][01:09:53.578][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000A5870 calls=64 failures=0
+[info][01:09:53.578][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x000C34A0 calls=64 failures=0
+[info][01:09:53.578][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001050B0 calls=64 failures=0
+[info][01:09:53.579][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0010A6F0 calls=64 failures=0
+[info][01:09:53.579][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00113EB0 calls=64 failures=0
+[info][01:09:53.579][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001155B0 calls=64 failures=0
+[info][01:09:53.579][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00116F20 calls=64 failures=0
+[info][01:09:53.580][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00117080 calls=64 failures=0
+[info][01:09:53.580][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0011F250 calls=64 failures=0
+[info][01:09:53.580][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00120120 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D8E0 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D910 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D970 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0012D9A0 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00134B90 calls=64 failures=0
+[info][01:09:53.581][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0013CCE0 calls=64 failures=0
+[info][01:09:53.582][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001538B0 calls=64 failures=0
+[info][01:09:53.582][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00167B30 calls=64 failures=0
+[info][01:09:53.582][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00172CC0 calls=64 failures=0
+[info][01:09:53.582][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00175740 calls=64 failures=0
+[info][01:09:53.583][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0017F820 calls=64 failures=0
+[info][01:09:53.583][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001879E0 calls=64 failures=0
+[info][01:09:53.584][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0018B630 calls=64 failures=0
+[info][01:09:53.584][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019AE90 calls=64 failures=0
+[info][01:09:53.584][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019E4D0 calls=64 failures=0
+[info][01:09:53.584][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0019F0C0 calls=64 failures=0
+[info][01:09:53.584][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001AC320 calls=64 failures=0
+[info][01:09:53.585][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001B5630 calls=64 failures=0
+[info][01:09:53.585][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001C13C0 calls=64 failures=0
+[info][01:09:53.585][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001C9990 calls=64 failures=0
+[info][01:09:53.586][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D4F10 calls=64 failures=0
+[info][01:09:53.586][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D4F40 calls=64 failures=0
+[info][01:09:53.586][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D64D0 calls=64 failures=0
+[info][01:09:53.586][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D6500 calls=64 failures=0
+[info][01:09:53.587][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D6FC0 calls=64 failures=0
+[info][01:09:53.587][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001D7010 calls=64 failures=0
+[info][01:09:53.587][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0A70 calls=64 failures=0
+[info][01:09:53.587][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0AA0 calls=64 failures=0
+[info][01:09:53.587][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E0AD0 calls=64 failures=0
+[info][01:09:53.588][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E2B20 calls=64 failures=0
+[info][01:09:53.588][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001E3540 calls=64 failures=0
+[info][01:09:53.588][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x001FDCA0 calls=64 failures=0
+[info][01:09:53.588][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0020C220 calls=64 failures=0
+[info][01:09:53.589][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002AC2E0 calls=64 failures=0
+[info][01:09:53.589][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002BF150 calls=64 failures=0
+[info][01:09:53.589][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x002F8640 calls=64 failures=0
+[info][01:09:53.590][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0030BAD0 calls=64 failures=0
+[info][01:09:53.590][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0030BB60 calls=64 failures=0
+[info][01:09:53.590][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00328920 calls=64 failures=0
+[info][01:09:53.590][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00332E60 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00334080 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x003340B0 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00339A00 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0034C2C0 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x00358890 calls=64 failures=0
+[info][01:09:53.591][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0035D760 calls=64 failures=0
+[info][01:09:53.592][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0036C1F0 calls=64 failures=0
+[info][01:09:53.592][DestructorModeProbe.cpp:28]: Destructor restricted mode RVA0x0036EEC0 calls=64 failures=0
+[info][01:09:53.592][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA290 calls=64 failures=0
+[info][01:09:53.593][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA440 calls=64 failures=0
+[info][01:09:53.593][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CA6E0 calls=64 failures=0
+[info][01:09:53.594][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD2F0 calls=64 failures=0
+[info][01:09:53.594][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD4B0 calls=64 failures=0
+[info][01:09:53.594][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD810 calls=64 failures=0
+[info][01:09:53.595][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CD9C0 calls=64 failures=0
+[info][01:09:53.595][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDBC0 calls=64 failures=0
+[info][01:09:53.595][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDC20 calls=64 failures=0
+[info][01:09:53.596][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDDD0 calls=64 failures=0
+[info][01:09:53.596][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CDE30 calls=64 failures=0
+[info][01:09:53.597][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE620 calls=64 failures=0
+[info][01:09:53.597][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE890 calls=64 failures=0
+[info][01:09:53.597][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CE900 calls=64 failures=0
+[info][01:09:53.598][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEAE0 calls=64 failures=0
+[info][01:09:53.598][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEC30 calls=64 failures=0
+[info][01:09:53.598][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x000CEC90 calls=64 failures=0
+[info][01:09:53.599][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0013BE10 calls=64 failures=0
+[info][01:09:53.599][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0017A170 calls=64 failures=0
+[info][01:09:53.599][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9680 calls=64 failures=0
+[info][01:09:53.599][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9700 calls=64 failures=0
+[info][01:09:53.600][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x001C9830 calls=64 failures=0
+[info][01:09:53.600][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0022C8E0 calls=64 failures=0
+[info][01:09:53.601][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0025FB10 calls=64 failures=0
+[info][01:09:53.601][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030D5F0 calls=64 failures=0
+[info][01:09:53.601][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030D620 calls=64 failures=0
+[info][01:09:53.602][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x0030DE40 calls=64 failures=0
+[info][01:09:53.602][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x003756F0 calls=64 failures=0
+[info][01:09:53.603][RageComplexProbe.cpp:662]: Rage complete CFG RVA 0x00375B20 calls=64 failures=0
+[info][01:10:04.621][GetBoneMatrixProbe.cpp:56]: GetBoneMatrix PASSED | calls=64 failures=0 exceptions=0 | entity=0x067BC710 matrix=0x07DD4C70
+[info][01:10:06.719][ReIV.cpp:45]: SDK ingameStartupEvent received
+[info][01:10:07.222][ReIV.cpp:127]: ReIV process detach

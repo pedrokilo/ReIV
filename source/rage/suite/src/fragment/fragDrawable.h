@@ -1,13 +1,48 @@
 #pragma once
 #include <cstdint>
+#include "rage/base/src/data/datResource.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::fragDrawable
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
+// Los nombres de función y de dependencia son descriptivos, no símbolos confirmados.
 
 namespace reiv { namespace rage {
-class fragDrawable;
+struct fragDrawableDependencies {
+    datResourceDependencies resource;      // TLS (también da el asignador) y aviso de GetFixup
+    void* context;
+    // Destructor sin liberar. Original: this en EDI.
+    void (*destructor00552230)(void* context, void* self);
+    // Constructor de recurso de rmcDrawable. Original: this en ESI, 1 argumento, ret 4.
+    void (*baseConstructor006361C0)(void* context, void* self, std::uint32_t argument);
+    // Reubica el puntero guardado en `field`.
+    void(__cdecl* fixup005535D0)(void* field);
+    // Reubica una colección. thiscall, 2 argumentos, ret 8 (el segundo es siempre 1).
+    void(__fastcall* fixup00552FE0)(void* array, void* unused, const void* resource, std::uint32_t flag);
+    // Original: `field` en EAX.
+    void (*fixup00553350)(void* context, void* field);
+    void (*fixup00553660)(void* context, void* field);
+    // Búsqueda por nombre en el árbol. Original: `root` en EAX, `key` en ECX.
+    std::uint32_t (*find00553560)(void* context, const void* root, const std::uint32_t* key);
+    // thiscall, 3 argumentos, ret 0xC (cuerpo de rmcDrawable).
+    std::uint32_t(__fastcall* load00635500)(void* self, void* unused, std::uint32_t a, std::uint32_t b, std::uint32_t c);
+    std::uint32_t vtable00EB813C;          // rage::fragDrawable
+};
+
+class fragDrawable {
+public:
+    // Slot 0. Devuelve `self`.
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const fragDrawableDependencies& deps);  // 0x00552200
+    // Slot 22. Busca `name` en el árbol cuya raíz está en self+0xD4.
+    static std::uint32_t FindByName(void* self, std::uint32_t name, const fragDrawableDependencies& deps);   // 0x005524E0
+    // Slot 5: salto directo al cuerpo de rmcDrawable.
+    static std::uint32_t Load(void* self, std::uint32_t a, std::uint32_t b, std::uint32_t c,
+                              const fragDrawableDependencies& deps);                                         // 0x00552E80
+    // Original: this en ECX, `argument` en EAX, datResource en EDI; devuelve `self`.
+    static void* ResourceConstructor(void* self, std::uint32_t argument, const void* resource,
+                                     const fragDrawableDependencies& deps);                                  // 0x00552F20
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_9a9e4ce822200af8 {

@@ -3,11 +3,42 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::audWrapperSound
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; inheritance remains unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class audWrapperSound;
+// Sonido que crea y posee un sonido hijo. Objeto de 0xB0 bytes, vtable 0x00DDFF6C. Sin símbolos:
+// campos por desplazamiento y nombres de función descriptivos (ranura de vtable o papel en el EXE).
+// Campos de rage::audSound usados aquí: +0x39 (bit 0x40: el destructor no borra el hijo), +0x40 (byte,
+// banco del pool), +0x48 (byte, índice del hijo en el pool; 0xFF = sin hijo), +0x94 (puntero cuyo primer
+// dword identifica el sonido que hay que crear).
+struct audWrapperSoundDependencies {
+    void* context;
+    std::uint32_t vtable00DDFF6C;
+    const std::uint32_t* slotSize0171903C;       // tamaño de un hueco del pool de sonidos
+    const std::uint32_t* pool01719060;           // dirección de los bancos; cada uno mide 0x6F40
+    void* factory01716F18;                       // this de 0x00CEF2F0
+    void* soundPool01718F78;                     // this de 0x00CFA900
+    // rage::audSound, sin reconstruir. Todas thiscall.
+    void (*audSoundConstructor00CE0B00)(void* context, void* self);
+    void (*audSoundDestructor00CE1160)(void* context, void* self);
+    bool (*audSoundInitialise00CE3560)(void* context, void* self, std::uint32_t first, std::uint32_t second,
+        std::uint32_t third);
+    void (*deleteChild00CEBE90)(void* context, void* self, std::uint32_t child);
+    void* (*createSound00CEF2F0)(void* context, void* factory, std::uint32_t metadata, void* parent,
+        std::uint32_t second, std::uint32_t third);
+    void (*freeSound00CFA900)(void* context, void* pool, void* sound, std::uint32_t bank);
+};
+class audWrapperSound {
+public:
+    static void* Constructor(void* self, const audWrapperSoundDependencies& deps);                  // 0x00D02AB0
+    static void Destructor(void* self, const audWrapperSoundDependencies& deps);                    // 0x00D02AD0
+    // Ranura 7 (thiscall, ret 0xC).
+    static bool Initialise(void* self, std::uint32_t first, std::uint32_t second, std::uint32_t third,
+        const audWrapperSoundDependencies& deps);                                                   // 0x00D02B30
+    // Ranura 5 (thiscall, ret 4).
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const audWrapperSoundDependencies& deps);  // 0x00D02D40
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_673b928f05e4341e {

@@ -41,54 +41,54 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 553/45,165 · 1.22% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 575/45,165 · 1.27% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
-| Sin revertir | `████░░░░░░░░░░░░░░░░` | 9,886/45,165 · 21.89% |
-| Desconocido | `███████████████░░░░░` | 34,726/45,165 · 76.89% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 9,871/45,165 · 21.86% |
+| Desconocido | `███████████████░░░░░` | 34,719/45,165 · 76.87% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 207 | 0 | 5,421 | 0 | 5,628 |
-| RAGE (motor) | 316 | 0 | 3,886 | 0 | 4,202 |
+| GTA IV (juego) | 218 | 0 | 5,413 | 0 | 5,631 |
+| RAGE (motor) | 327 | 0 | 3,879 | 0 | 4,206 |
 | ART (NaturalMotion) | 7 | 0 | 181 | 0 | 188 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
 | Compartida entre varios origenes | 23 | 0 | 395 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,726 | 34,726 |
-| **Total** | 553 | 0 | 9,886 | 34,726 | 45,165 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,719 | 34,719 |
+| **Total** | 575 | 0 | 9,871 | 34,719 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,726 |
-| RTTI/vtable, referencia o catalogo con propietario | 10,233 |
+| ninguna | 34,719 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,240 |
 | solo nombre de referencia (SDK) | 206 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 553 entradas
+### Completamente revertidas · 575 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 553 |
+| `.text` | 575 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 9,886 entradas
+### Sin revertir · 9,871 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 9,886 |
+| `.text` | 9,871 |
 
-### Desconocido · 34,726 entradas
+### Desconocido · 34,719 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,726 |
+| `.text` | 34,719 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 

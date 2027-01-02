@@ -6274,29 +6274,29 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x00a4c020,nuevo,gtaDrawable,baja,,131,ECX,senales:V1,V:0x00a4c0f0
 0x00a4c0b0,nuevo,gtaDrawable,baja,,58,ECX,senales:V1,V:0x00a4c0f0
 0x00a4c170,nuevo,gtaDrawable,baja,,213,,senales:V1_sin_this,V:0x00a4c120
-0x00a4c280,promovido,CAnimPlayer,media,CAnimPlayer:B,162,ECX,this_1,0x00a4d920
-0x00a4c330,nuevo,CAnimPlayer,baja,,28,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c350,nuevo,CAnimPlayer,baja,,17,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c370,nuevo,CTaskComplexReact,media,,40,ECX,senales:L1O1_conflicto,L:0x00a21320 O:0x00a4c370
-0x00a4c3a0,nuevo,CAnimPlayer,baja,,14,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c3e0,nuevo,CAnimPlayer,baja,,39,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c410,nuevo,CAnimPlayer,baja,,49,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c450,nuevo,CAnimPlayer,baja,,20,ECX,senales:V1,V:0x00a4c3b0
+0x00a4c250,nuevo,CAnimPlayer,baja,,43,ECX,senales:V1,V:0x00a4c280
+0x00a4c330,nuevo,CAnimPlayer,media,,28,ECX,senales:V2O1,V:0x00a4c280 O:0x00a4c330
+0x00a4c350,nuevo,CAnimPlayer,media,,17,ECX,senales:V2,V:0x00a4c280
+0x00a4c370,nuevo,CAnimPlayer,baja,,40,ECX,senales:V2O1_conflicto,V:0x00a4c280 O:0x00a4c370
+0x00a4c3a0,nuevo,CAnimPlayer,media,,14,ECX,senales:V2,V:0x00a4c280
+0x00a4c3e0,nuevo,CAnimPlayer,baja,,39,ECX,senales:V1O1,V:0x00a4c3b0 O:0x00a4c3e0
+0x00a4c410,nuevo,CAnimPlayer,baja,,49,ECX,senales:V1O1,V:0x00a4c3b0 O:0x00a4c410
+0x00a4c450,nuevo,CAnimPlayer,baja,,20,ECX,senales:V1O1,V:0x00a4c3b0 O:0x00a4c450
 0x00a4c470,nuevo,CAnimPlayer,baja,,14,ECX,senales:V1,V:0x00a4c3b0
-0x00a4c480,nuevo,CAnimPlayer,baja,,62,ECX,senales:V1,V:0x00a4c3b0
+0x00a4c480,nuevo,CAnimPlayer,media,,62,ECX,senales:V1O2,V:0x00a4c3b0 O:0x00a4c480
 0x00a4c590,nuevo,CTaskSimpleReloadGun,baja,,476,ECX,senales:L1,L:0x00ccb130
-0x00a4d5f0,nuevo,CAnimPlayer,baja,,98,ECX,senales:V1,V:0x00a4d670
+0x00a4d5f0,nuevo,CAnimPlayer,media,,98,ECX,senales:V1O2,V:0x00a4d670 O:0x00a4d5f0
 0x00a4d660,nuevo,CAnimPlayer,baja,,16,ECX,senales:V1,V:0x00a4d670
-0x00a4d6e0,nuevo,CAnimPlayer,media,,43,ECX,senales:V4,V:0x00a4d670
-0x00a4d710,nuevo,CAnimPlayer,media,,58,EAX/ECX,senales:V4,V:0x00a4d670
-0x00a4d750,nuevo,CAnimPlayer,media,,230,ECX,senales:V4,V:0x00a4d670
+0x00a4d6e0,nuevo,CAnimPlayer,media,,43,ECX,senales:V4O1,V:0x00a4d670 O:0x00a4d6e0
+0x00a4d710,nuevo,CAnimPlayer,media,,58,EAX/ECX,senales:V4O1,V:0x00a4d670 O:0x00a4d710
+0x00a4d750,nuevo,CAnimPlayer,media,,230,ECX,senales:V4O2,V:0x00a4d670 O:0x00a4d750
 0x00a4d840,nuevo,CAnimPlayer,media,,113,ECX,senales:V4,V:0x00a4d670
-0x00a4d8c0,nuevo,CAnimPlayer,media,,46,ECX,senales:V4,V:0x00a4d670
+0x00a4d8c0,nuevo,CAnimPlayer,media,,46,ECX,senales:V4O1,V:0x00a4d670 O:0x00a4d8c0
 0x00a4d8f0,nuevo,CAnimPlayer,media,,35,ECX,senales:V4,V:0x00a4d670
-0x00a4d9c0,nuevo,CAnimPlayer,media,,379,ECX,senales:V2,V:0x00a4d980
-0x00a4db40,nuevo,CAnimatedBuilding,media,,39,ECX,senales:L1O1_conflicto,L:0x00c79580 O:0x00a4db40
-0x00a4db70,nuevo,CAnimPlayer,media,,67,EAX/ECX,senales:V2,V:0x00a4d980
-0x00a4dbc0,nuevo,CAnimPlayer,media,,142,EAX/ECX,senales:V2,V:0x00a4d980
+0x00a4d9c0,nuevo,CAnimPlayer,media,,379,ECX,senales:V2O2,V:0x00a4d980 O:0x00a4d9c0
+0x00a4db40,nuevo,CAnimPlayer,baja,,39,ECX,senales:V2O1_conflicto,V:0x00a4d980 O:0x00a4db40
+0x00a4db70,nuevo,CAnimPlayer,media,,67,EAX/ECX,senales:V2O1,V:0x00a4d980 O:0x00a4db70
+0x00a4dbc0,nuevo,CAnimPlayer,media,,142,EAX/ECX,senales:V2O1,V:0x00a4d980 O:0x00a4dbc0
 0x00a4dca0,nuevo,crmtObserverPooledObject,baja,,180,ECX,senales:V1,V:0x00a4dc70
 0x00a4dd60,nuevo,crmtObserverPooledObject,baja,,1066,ECX,senales:V1,V:0x00a4dc70
 0x00a4e520,nuevo,CTaskComplexSlideIntoCover,media,,161,,senales:D1_sin_this,D:0x00ebe148

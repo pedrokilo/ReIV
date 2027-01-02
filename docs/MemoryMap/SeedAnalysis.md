@@ -4,12 +4,12 @@
 
 > Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
 
-Semillas: 553 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+Semillas: 575 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 55 | 3826 | 3941 |
-| Promovidas (a esta confianza) | 69 | 1096 | 0 |
+| Atribuidas por primera vez | 55 | 3829 | 3939 |
+| Promovidas (a esta confianza) | 69 | 1095 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
 
@@ -36,7 +36,7 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 | Regla | Casos | Exacta | Linea | Nivel |
 | --- | ---: | ---: | ---: | --- |
-| `reenvia1_1` | 279 | 11 % | 95 % | media |
+| `reenvia1_1` | 281 | 12 % | 95 % | media |
 | `constructor` | 231 | 90 % | 100 % | alta |
 | `this_1` | 82 | 15 % | 96 % | media |
 | `this_hermanas_3` | 27 | 89 % | 100 % | alta |
@@ -63,31 +63,31 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 
 ## Senales combinadas
 
-Vecindad de direcciones (`V`), llamadores (`L`), llamados (`C`), datos y cadenas compartidos (`D`), campos de this que la clase ya usa (`O`, solo corrobora) y coincidencia con el flujo de this (`F` misma clase, `f` derivada de ella). El numero es la fuerza de la senal. Verdad conocida: ranuras de vtable, constructores/destructores y reconstruidas (10749). Cinco pliegues por funcion; se calibra en 0-2 y se mide en 3-4. Alta: dos senales como minimo, exacta >= 90 % en calibracion, tambien solo en no virtuales (20 y 10 casos como minimo), sin conflicto. Una combinacion con `O` tambien alcanza alta si la alcanzan las demas senales.
+Vecindad de direcciones (`V`), llamadores (`L`), llamados (`C`), datos y cadenas compartidos (`D`), campos de this que la clase ya usa (`O`, solo corrobora) y coincidencia con el flujo de this (`F` misma clase, `f` derivada de ella). El numero es la fuerza de la senal. Verdad conocida: ranuras de vtable, constructores/destructores y reconstruidas (10750). Cinco pliegues por funcion; se calibra en 0-2 y se mide en 3-4. Alta: dos senales como minimo, exacta >= 90 % en calibracion, tambien solo en no virtuales (20 y 10 casos como minimo), sin conflicto. Una combinacion con `O` tambien alcanza alta si la alcanzan las demas senales.
 
 | Medicion (pliegues 3-4) | Nivel | Deducidas | Exacta | Linea |
 | --- | --- | ---: | ---: | ---: |
-| todas (4395) | alta | 44 | 98 % | 100 % |
-| todas (4395) | media | 1191 | 64 % | 91 % |
-| todas (4395) | baja | 1517 | 38 % | 43 % |
-| todas (4395) | alta anadida por `H` | 29 | 100 % | 100 % |
-| todas (4395) | alta solo flujo, sin `constructor` | 26 | 77 % | 100 % |
-| todas (4395) | alta flujo + senales | 89 | 92 % | 100 % |
-| no virtuales (735) | alta | 44 | 98 % | 100 % |
-| no virtuales (735) | media | 143 | 38 % | 90 % |
-| no virtuales (735) | baja | 253 | 57 % | 63 % |
-| no virtuales (735) | alta anadida por `H` | 11 | 100 % | 100 % |
-| no virtuales (735) | alta solo flujo, sin `constructor` | 1 | 0 % | 100 % |
-| no virtuales (735) | alta flujo + senales | 56 | 96 % | 100 % |
+| todas (4396) | alta | 44 | 98 % | 100 % |
+| todas (4396) | media | 1192 | 64 % | 91 % |
+| todas (4396) | baja | 1517 | 38 % | 43 % |
+| todas (4396) | alta anadida por `H` | 29 | 100 % | 100 % |
+| todas (4396) | alta solo flujo, sin `constructor` | 26 | 77 % | 100 % |
+| todas (4396) | alta flujo + senales | 89 | 92 % | 100 % |
+| no virtuales (736) | alta | 44 | 98 % | 100 % |
+| no virtuales (736) | media | 144 | 38 % | 90 % |
+| no virtuales (736) | baja | 253 | 57 % | 63 % |
+| no virtuales (736) | alta anadida por `H` | 11 | 100 % | 100 % |
+| no virtuales (736) | alta solo flujo, sin `constructor` | 1 | 0 % | 100 % |
+| no virtuales (736) | alta flujo + senales | 56 | 96 % | 100 % |
 
-Prueba dura: ocultando a la vez las 1814 no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen 307 con exacta 99 % y linea 99 %.
+Prueba dura: ocultando a la vez las 1815 no virtuales conocidas (anclas solo de vtable), las reglas de nivel alta deducen 307 con exacta 99 % y linea 99 %.
 
 | Combinacion | Calibracion | Exacta | No virtuales | Exacta | Medicion | Exacta | Nivel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `V1` | 1017 | 37 % | 144 | 30 % | 648 | 36 % | baja |
 | `V1_sin_this` | 724 | 24 % | 3 | 67 % | 450 | 23 % | baja |
-| `C1` | 274 | 49 % | 57 | 5 % | 212 | 43 % | media |
-| `C1F` | 197 | 5 % | 1 | 0 % | 163 | 3 % | media |
+| `C1` | 273 | 49 % | 57 | 5 % | 212 | 43 % | media |
+| `C1F` | 198 | 6 % | 1 | 0 % | 163 | 3 % | media |
 | `V4` | 186 | 98 % | 7 | 71 % | 168 | 99 % | media |
 | `V1O1` | 132 | 66 % | 26 | 54 % | 96 | 70 % | baja |
 | `V2` | 111 | 93 % | 15 | 80 % | 89 | 67 % | media |
@@ -99,7 +99,7 @@ Prueba dura: ocultando a la vez las 1814 no virtuales conocidas (anclas solo de 
 | `D1` | 61 | 25 % | 6 | 33 % | 28 | 32 % | baja |
 | `V1L1` | 44 | 98 % | 44 | 98 % | 24 | 96 % | alta |
 | `V2_sin_this` | 43 | 93 % | 4 | 100 % | 13 | 100 % | media |
-| `L1F` | 38 | 8 % | 4 | 50 % | 21 | 33 % | media |
+| `L1F` | 38 | 8 % | 4 | 50 % | 22 | 36 % | media |
 | `V2O1` | 37 | 89 % | 4 | 100 % | 23 | 91 % | media |
 | `C1O1` | 28 | 43 % | 0 | - | 16 | 44 % | baja |
 | `C1O1_conflicto` | 27 | 85 % | 0 | - | 15 | 87 % | media |
@@ -116,8 +116,8 @@ Grupos (mismas senales sin mirar la fuerza), usados cuando la combinacion tiene 
 | `V` | 1314 | 50 % | 166 | 36 % |
 | `V_sin_this` | 850 | 35 % | 7 | 86 % |
 | `VO` | 440 | 85 % | 68 | 72 % |
-| `C` | 283 | 48 % | 57 | 5 % |
-| `CF` | 200 | 6 % | 1 | 0 % |
+| `C` | 282 | 48 % | 57 | 5 % |
+| `CF` | 201 | 6 % | 1 | 0 % |
 | `L` | 115 | 58 % | 112 | 60 % |
 | `D` | 72 | 29 % | 7 | 43 % |
 | `CO_conflicto` | 58 | 88 % | 1 | 0 % |
@@ -137,7 +137,7 @@ Grupos (mismas senales sin mirar la fuerza), usados cuando la combinacion tiene 
 | `LO_conflicto` | 20 | 55 % | 20 | 55 % |
 | `VLO` | 18 | 100 % | 18 | 100 % |
 | `DO_conflicto` | 17 | 82 % | 1 | 100 % |
-| `CF_conflicto` | 15 | 0 % | 0 | - |
+| `CF_conflicto` | 16 | 6 % | 0 | - |
 | `L_conflicto` | 14 | 0 % | 13 | 0 % |
 | `D_sin_this` | 13 | 54 % | 0 | - |
 | `VOF` | 13 | 100 % | 2 | 100 % |
@@ -152,11 +152,11 @@ Grupos (mismas senales sin mirar la fuerza), usados cuando la combinacion tiene 
 
 Probadas y descartadas (1 de enero de 2027, elegidas sin mirar los pliegues 3-4 salvo la ultima): objeto compartido entre llamadas, llamados poco comunes compartidos, tablas estaticas de punteros a funciones y acuerdo con la derivada que da el flujo, porque no anadian altas por encima del umbral; segunda pasada con las altas nuevas como ancla: 5 de 5 correctas en validacion cruzada de los pliegues 0-2, pero 2 de 3 en los pliegues 3-4.
 
-55 funciones sin clase la reciben con confianza alta por senales; 5997 quedan como candidatas media o baja. 9 candidatas de `class_analysis.csv` suben a alta por senales (9 con la misma clase que ya tenian, el resto en la misma linea de herencia). Clases con funciones confirmadas por reconstruir: 2152 (2140 sin ninguna reconstruida); solo con `class_analysis.csv`: 2150 (2139).
+55 funciones sin clase la reciben con confianza alta por senales; 5998 quedan como candidatas media o baja. 9 candidatas de `class_analysis.csv` suben a alta por senales (9 con la misma clase que ya tenian, el resto en la misma linea de herencia). Clases con funciones confirmadas por reconstruir: 2149 (2135 sin ninguna reconstruida); solo con `class_analysis.csv`: 2145 (2134).
 
 ## Externas con registro llamadas por codigo reconstruido
 
-67 externas, llamadas por 72 funciones reconstruidas.
+72 externas, llamadas por 75 funciones reconstruidas.
 
 | VA | Clase | Registros | Bytes | Reconstruidas que la llaman | Clases que la llaman |
 | --- | --- | --- | ---: | ---: | ---: |

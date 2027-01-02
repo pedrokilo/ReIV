@@ -108,9 +108,19 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/Re
     'source/hooks/ReplacementDetoursBatch10.cpp',
     'source/rage/base/src/data/datBitStream.cpp',
     'source/rage/base/src/file/fiStream.cpp',
-    'source/rage/base/src/atl/atDelegate.cpp')
+    'source/rage/base/src/atl/atDelegate.cpp',
+    'source/hooks/ReplacementDepsBatch11.cpp',
+    'source/hooks/ReplacementDetoursBatch11.cpp',
+    'source/rage/base/src/audioengine/audWrapperSound.cpp',
+    'source/rage/base/src/audioengine/audVariableCurveSound.cpp',
+    'source/rage/suite/src/fragment/fragDrawable.cpp',
+    'source/game/Vehicles/CVehicleFactoryNY.cpp',
+    'source/game/animation/CAnimPlayer.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
+# x87 sin SSE, como X87.cpp.
+cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/game/animation/CAnimPlayerX87.cpp "/Fo$out/obj/CAnimPlayerX87.obj" | Out-Null
+if ($LASTEXITCODE) { throw 'CAnimPlayerX87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1
 if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compila' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source /I reversing/CPlayerPed /I reversing/CPed reversing/CPed/check-routines.cpp "/Fo$out/obj/check-routines.obj" 2>&1

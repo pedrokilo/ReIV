@@ -41,7 +41,8 @@ Grupos: `CPed`, `CPlayerPed`, `CDrawRectDC`, `CDrawSpriteDC`, `CBaseDC`, `rage` 
 `ProceduralTextureVerletWater`; y de la base del motor ([plan](MemoryMap/EngineBase.md)), `engineMemory`,
 `datBase`, `CPool`, `ReferenceList`, `cString`, `atStringBuffer`, `atStringMap`, `atHashTable`,
 `atStringArray`, `atNamedTable`, `datResourceMap`, `datResource`, `pgBase`, `datBitStream`, `fiStream` y
-`atDelegate`.
+`atDelegate`; y `audWrapperSound`, `audVariableCurveSound`, `fragDrawable`, `CVehicleFactoryNY` y
+`CAnimPlayer`.
 Los nombres son los del registro ([hooks.csv](hooks.csv)). Las ranuras que
 `CPlayerPed` hereda de `CPed` comparten dirección: hay un solo hook y se llama
 `CPed.<nombre>`. El destructor que el enlazador fundió para `CDrawRectDC` y
@@ -64,11 +65,11 @@ juego; para quitarlo todo, borrar el archivo.
 
 ## Cobertura
 
-553 direcciones registradas:
+575 direcciones registradas:
 
 | | Sitios |
 |---|---|
-| Instalables en `replace` | 548 |
+| Instalables en `replace` | 570 |
 | De ellos, admiten `shadow` | 85 |
 | No instalables | 5 |
 
@@ -129,7 +130,7 @@ Sin lanzar el juego. Evidencia en `reversing/Hooks/evidence/hooks-validation.jso
   externo por registro desviado y, donde hay manejadores, con `EAX`/`ECX` y
   `ESI`/`EDI` intercambiados a la entrada.
 
-De los 548 instalables, 546 se ejecutan a través de su hook: 536 en los bancos
+De los 570 instalables, 568 se ejecutan a través de su hook: 558 en los bancos
 `hooked-*` y el resto en las pruebas de comportamiento de `check-engine`.
 `CPlayerPed.Destroy` y `CPlayerPed.UpdateCounter` solo tienen la comprobación de
 estructura: los bancos entran por `DestroyDeleting` y `UpdateSlot73`, que llaman a
@@ -149,6 +150,12 @@ La primera pasada con todos los hooks cerraba el juego por
 sin reubicar (el ejecutable usa ASLR). Ahora llegan como dependencias traducidas
 con `Map`. **Toda dirección del ejecutable que salga de `source/` debe pasar por
 `Map`**; los bancos usan para ellas un valor distinto del literal.
+
+Con `audWrapperSound`, `audVariableCurveSound`, `fragDrawable`, `CVehicleFactoryNY` y
+`CAnimPlayer` (22 sitios, sin `shadow`) se instalan 569 en `replace` y reciben alguna llamada 289;
+de los nuevos, 14: tres de `audWrapperSound`, dos de `fragDrawable`, los cinco de
+`CVehicleFactoryNY` y cuatro de `CAnimPlayer`. La pasada en `shadow` instala 84 sitios, llama 44 y
+no registra diferencias. Nada de esto se jugó.
 
 ### Partida jugada (2027-01-01)
 

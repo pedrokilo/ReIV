@@ -5,7 +5,7 @@ source/core/GameAbi.cpp,cpp,core,53,1,0,0,0
 source/core/GameAbi.h,h-data,core,29,1,0,0,0
 source/core/Hooks.cpp,cpp,core,223,1,0,0,0
 source/core/Hooks.h,h-manual,core,120,1,0,0,7
-source/core/HooksCatalog.h,h-data,core,16528,0,0,0,0
+source/core/HooksCatalog.h,h-data,core,16550,0,0,0,0
 source/core/OriginalCall.cpp,cpp,core,93,1,0,0,0
 source/core/OriginalCall.h,h-manual,core,40,1,0,0,1
 source/core/PendingHook.h,h-data,core,20,0,0,0,0
@@ -130,11 +130,14 @@ source/game/Vehicles/CPlane.h,h-rtti,game/Vehicles,154,0,0,0,0
 source/game/Vehicles/CTrain.h,h-rtti,game/Vehicles,148,0,0,0,0
 source/game/Vehicles/CVehicle.h,h-rtti,game/Vehicles,160,0,0,0,0
 source/game/Vehicles/CVehicleFactory.h,h-rtti,game/Vehicles,43,0,0,0,0
-source/game/Vehicles/CVehicleFactoryNY.h,h-rtti,game/Vehicles,43,0,0,0,0
+source/game/Vehicles/CVehicleFactoryNY.cpp,cpp,game/Vehicles,85,1,0,0,0
+source/game/Vehicles/CVehicleFactoryNY.h,h-rtti,game/Vehicles,80,1,0,0,0
 source/game/Vehicles/rmcInstanceWheelData.h,h-rtti,game/Vehicles,46,0,0,0,0
 source/game/animation/CAnimAssociations.h,h-rtti,game/animation,40,0,0,0,0
 source/game/animation/CAnimAssociationsNY.h,h-rtti,game/animation,40,0,0,0,0
-source/game/animation/CAnimPlayer.h,h-rtti,game/animation,40,0,0,0,0
+source/game/animation/CAnimPlayer.cpp,cpp,game/animation,95,1,0,0,0
+source/game/animation/CAnimPlayer.h,h-rtti,game/animation,73,1,0,0,0
+source/game/animation/CAnimPlayerX87.cpp,cpp,game/animation,39,0,0,0,0
 source/game/animation/CAnimRequestHelper.h,h-rtti,game/animation,38,0,0,0,0
 source/game/animation/CAnimatedBuilding.h,h-rtti,game/animation,92,0,0,0,0
 source/game/animation/CAtdNodeAnimChangePooledObject.h,h-rtti,game/animation,38,0,0,0,0
@@ -1360,6 +1363,7 @@ source/hooks/RageWriteProbe.cpp,cpp,hooks,29,1,0,0,0
 source/hooks/RageWriteProbe.h,h-data,hooks,32,1,0,0,0
 source/hooks/ReplacementDeps.cpp,cpp,hooks,177,0,0,0,0
 source/hooks/ReplacementDepsBatch1.cpp,cpp,hooks,159,0,0,0,0
+source/hooks/ReplacementDepsBatch11.cpp,cpp,hooks,125,0,0,0,0
 source/hooks/ReplacementDepsBatch2.cpp,cpp,hooks,67,0,0,0,0
 source/hooks/ReplacementDepsBatch3.cpp,cpp,hooks,160,0,0,0,0
 source/hooks/ReplacementDepsBatch4.cpp,cpp,hooks,108,0,0,0,0
@@ -1369,9 +1373,10 @@ source/hooks/ReplacementDepsBatch7.cpp,cpp,hooks,86,0,0,0,0
 source/hooks/ReplacementDepsBatch8.cpp,cpp,hooks,117,0,0,0,0
 source/hooks/ReplacementDepsBatch9.cpp,cpp,hooks,42,0,0,0,0
 source/hooks/ReplacementDepsPed.cpp,cpp,hooks,417,0,0,0,0
-source/hooks/ReplacementDetours.cpp,cpp,hooks,678,0,0,0,0
+source/hooks/ReplacementDetours.cpp,cpp,hooks,681,0,0,0,0
 source/hooks/ReplacementDetoursBatch1.cpp,cpp,hooks,410,0,0,0,0
 source/hooks/ReplacementDetoursBatch10.cpp,cpp,hooks,104,0,0,0,0
+source/hooks/ReplacementDetoursBatch11.cpp,cpp,hooks,238,0,0,0,0
 source/hooks/ReplacementDetoursBatch2.cpp,cpp,hooks,250,0,0,0,0
 source/hooks/ReplacementDetoursBatch3.cpp,cpp,hooks,514,0,0,0,0
 source/hooks/ReplacementDetoursBatch4.cpp,cpp,hooks,334,0,0,0,0
@@ -1386,6 +1391,7 @@ source/hooks/ReplacementStartup.h,h-data,hooks,10,1,0,0,0
 source/hooks/Replacements.h,h-data,hooks,42,0,0,0,0
 source/hooks/ReplacementsBatch1.h,h-data,hooks,29,0,0,0,0
 source/hooks/ReplacementsBatch10.h,h-data,hooks,6,0,0,0,0
+source/hooks/ReplacementsBatch11.h,h-data,hooks,18,0,0,0,0
 source/hooks/ReplacementsBatch2.h,h-data,hooks,16,0,0,0,0
 source/hooks/ReplacementsBatch3.h,h-data,hooks,23,0,0,0,0
 source/hooks/ReplacementsBatch4.h,h-data,hooks,20,0,0,0,0
@@ -1471,7 +1477,8 @@ source/rage/base/src/audioengine/audSwitchSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audTracker.h,h-rtti,rage/base,39,0,0,0,0
 source/rage/base/src/audioengine/audTwinLoopSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audVariableBlockSound.h,h-rtti,rage/base,47,0,0,0,0
-source/rage/base/src/audioengine/audVariableCurveSound.h,h-rtti,rage/base,47,0,0,0,0
+source/rage/base/src/audioengine/audVariableCurveSound.cpp,cpp,rage/base,55,1,0,0,0
+source/rage/base/src/audioengine/audVariableCurveSound.h,h-rtti,rage/base,81,1,0,0,0
 source/rage/base/src/audioengine/audVariablePrintValueSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audVariableSetTimeSound.h,h-rtti,rage/base,47,0,0,0,0
 source/rage/base/src/audioengine/audVoiceDSound.h,h-rtti,rage/base,50,0,0,0,0
@@ -1481,7 +1488,8 @@ source/rage/base/src/audioengine/audVoicePhysical.h,h-rtti,rage/base,49,0,0,0,0
 source/rage/base/src/audioengine/audVoiceSoft.h,h-rtti,rage/base,49,0,0,0,0
 source/rage/base/src/audioengine/audWaveshaperEffect.h,h-rtti,rage/base,44,0,0,0,0
 source/rage/base/src/audioengine/audWaveshaperEffectPc.h,h-rtti,rage/base,40,0,0,0,0
-source/rage/base/src/audioengine/audWrapperSound.h,h-rtti,rage/base,47,0,0,0,0
+source/rage/base/src/audioengine/audWrapperSound.cpp,cpp,rage/base,47,1,0,0,0
+source/rage/base/src/audioengine/audWrapperSound.h,h-rtti,rage/base,78,1,0,0,0
 source/rage/base/src/cranimation/crAnimChannel.h,h-rtti,rage/base,58,0,0,0,0
 source/rage/base/src/cranimation/crAnimChannelCurveFloat.h,h-rtti,rage/base,58,0,0,0,0
 source/rage/base/src/cranimation/crAnimChannelDeltaFloat.h,h-rtti,rage/base,58,0,0,0,0
@@ -4038,7 +4046,8 @@ source/rage/suite/src/crmotiontree/crmtUpdater.h,h-rtti,rage/suite,42,0,0,0,0
 source/rage/suite/src/event/evtInstance.h,h-rtti,rage/suite,41,0,0,0,0
 source/rage/suite/src/event/evtSet.h,h-rtti,rage/suite,38,0,0,0,0
 source/rage/suite/src/fragment/fragCachePoolManager.h,h-rtti,rage/suite,38,0,0,0,0
-source/rage/suite/src/fragment/fragDrawable.h,h-rtti,rage/suite,60,0,0,0,0
+source/rage/suite/src/fragment/fragDrawable.cpp,cpp,rage/suite,46,1,0,0,0
+source/rage/suite/src/fragment/fragDrawable.h,h-rtti,rage/suite,95,1,0,0,0
 source/rage/suite/src/fragment/fragHeapAllocator.h,h-rtti,rage/suite,66,0,0,0,0
 source/rage/suite/src/fragment/fragInstNM.h,h-rtti,rage/suite,106,0,0,0,0
 source/rage/suite/src/fragment/fragManager.h,h-rtti,rage/suite,40,0,0,0,0

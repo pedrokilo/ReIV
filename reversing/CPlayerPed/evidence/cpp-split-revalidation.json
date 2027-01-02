@@ -2,7 +2,7 @@
   "schema": 2,
   "passed": true,
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "generated": "2027-01-02T04:50:58Z",
+  "generated": "2027-01-02T07:04:39Z",
   "scope": "Isolated Win32 banks rerun against the current CPlayerPed.h/.cpp, CPed.h/.cpp and core/X87 helpers; same comparison counts as the original evidence. Not an in-game validation.",
   "items": {
     "reversing/CPlayerPed/evidence/destruction-validation.json": {
@@ -12,7 +12,7 @@
           "check": "reversing/CPlayerPed/check-destructor.cpp",
           "check_sha256": "2fe8b331e70b56e3b055e30827599afd122933569ce31f4ec30e6182f1a87df7",
           "exe": "check-destructor-CPlayerPed.exe",
-          "exe_sha256": "ab02436dcd330e9e182f57ad57ddc4444b85b1c9300eb4ccc2c53648c3f53c50",
+          "exe_sha256": "1af87c53f46675791bf24c064d58ab8fc479842f376cb8be319b3954726a42c9",
           "comparisons": 256
         }
       ],
@@ -34,7 +34,7 @@
           "check": "reversing/CPlayerPed/check-control.cpp",
           "check_sha256": "5af4ce4f02bebe71434973be9519655655132e6dd88d3108709cad02eb83eddc",
           "exe": "check-control-CPlayerPed.exe",
-          "exe_sha256": "84564132555decd949640a0ce0e25df5cd9af2bdb5a6fc12742976305760264e",
+          "exe_sha256": "fd9530f7f78a0a9f202a007a228f6db3bf21e30d7e3a0cf71849983b676db416",
           "comparisons": 512
         }
       ],
@@ -56,7 +56,7 @@
           "check": "reversing/CPlayerPed/counter-check.cpp",
           "check_sha256": "8827b9aaac99e9c6c67b358665afb751829656482f2d4f354bf28dca3220f05e",
           "exe": "counter-check-CPlayerPed.exe",
-          "exe_sha256": "2a61cbcee54453b3619ca824bc99b56cb4ea55ee1c85ef7e54127db4a17abfa1",
+          "exe_sha256": "acb7d16689a4b108851caec0aa9c644ad2ee0110d743d6cb5b9d138c9f690e3a",
           "comparisons": 258048
         }
       ],
@@ -78,7 +78,7 @@
           "check": "reversing/PlayerPedProtectedValue/check.cpp",
           "check_sha256": "30b5d3df0a534e0a19313f19b75fbbcabb3b60e67486ff54593f79c3471b975e",
           "exe": "check-PlayerPedProtectedValue.exe",
-          "exe_sha256": "c9ae508d4da76eedb4c9d604f3f9a913de824425f2b52d6c0eea8db756b8fa42",
+          "exe_sha256": "0b331893c9bef373d06783fa8b2aaf7eb5fb2fad430de8ca676a6634abc1e0fa",
           "comparisons": 325248
         }
       ],
@@ -100,7 +100,7 @@
           "check": "reversing/CPlayerPed/constructor-check.cpp",
           "check_sha256": "0dd2a9ac3f8dd3b07ed145ad766e1bb4b403daa3211dc3ecf3abc2e32f5eb631",
           "exe": "constructor-check-CPlayerPed.exe",
-          "exe_sha256": "f069616bc52a3c38348b39bc7eb2fe85b6bddc5f282e026ac8724121654f8a82",
+          "exe_sha256": "fbb3001ece95f7e0d6af7548c36f545c95dd44cebca9b61ec7d980074b202a24",
           "comparisons": 49152
         }
       ],
@@ -122,7 +122,7 @@
           "check": "reversing/CPlayerPed/check-model-reset.cpp",
           "check_sha256": "4fc31174c1f162f959107598b42926b0a37360eecd5cf3243efe66174a410a6b",
           "exe": "check-model-reset-CPlayerPed.exe",
-          "exe_sha256": "bfc5a6d6acf99f037167591cd8cd342bc95cb018101fadb08f2bfbc856b87355",
+          "exe_sha256": "fd4fa1e5b4dbfce4a99835473aa4cfe5b8c1669a77ecf2b587947addabc68281",
           "comparisons": 10752
         }
       ],
@@ -144,14 +144,14 @@
           "check": "reversing/CPlayerPed/nonvirtual-check.cpp",
           "check_sha256": "1d4ecdcd747009f9cc947b5e870d3168657191aeb29b71922045e30f48c33dcb",
           "exe": "nonvirtual-check-CPlayerPed.exe",
-          "exe_sha256": "3e81326bf6a444c4de8082f633092a0475f36a926d60079e080b0702c4b9cb6f",
+          "exe_sha256": "4d0045b548d632e178e937850127171c8a3f8dc98931bdfb26d04c03476883da",
           "comparisons": 16384
         },
         {
           "check": "reversing/CPlayerPed/initialization-check.cpp",
           "check_sha256": "f42ab7f475a685ce8b926a5e0b97de8aea37d2bb695d56bba10f26dae38ac433",
           "exe": "initialization-check-CPlayerPed.exe",
-          "exe_sha256": "ec74bc4242b6cc1151c81dee0ba92ce2cfa6f8dce4d3ff163a06121da77f6db6",
+          "exe_sha256": "3169c1294f569df622be302cdb5c7f221212d404549576f624214a9ece02e6ee",
           "comparisons": 41472
         }
       ],
@@ -173,7 +173,7 @@
           "check": "reversing/PlayerPedStateHelpers/check.cpp",
           "check_sha256": "91e1257d90223555f418cfc9f264627ef14805d840661beb45bc13cf5412faf0",
           "exe": "check-PlayerPedStateHelpers.exe",
-          "exe_sha256": "8de5f4339d5a7557dd3bca06b662ba38c7185233d6e15126e017df084e5d77c3",
+          "exe_sha256": "66784c24bc9bb5307f11aaa43088d392b37339678b57c1db784c9940b01d6f15",
           "comparisons": 73728
         }
       ],
@@ -195,7 +195,7 @@
           "check": "reversing/CPlayerPed/check-reference-clear.cpp",
           "check_sha256": "30d6651c003dc04ab63ea4db44ca35464d96f9c6bce163be74903515c703c1b9",
           "exe": "check-reference-clear-CPlayerPed.exe",
-          "exe_sha256": "37f628eafd02a689f7e8ecd9fe160f67d7137d97374d176708ebed3a83ff0e75",
+          "exe_sha256": "cab8d68ae6cbe6218fad5a32968b33281bf35d786a4b5ab80cbdfd9926ecb148",
           "comparisons": 512
         }
       ],
@@ -217,7 +217,7 @@
           "check": "reversing/CPlayerPed/check-receiver-helpers.cpp",
           "check_sha256": "525d99fa18864208d64599e3d32b09469f4191b4aad903921ef596d0885a1230",
           "exe": "check-receiver-helpers-CPlayerPed.exe",
-          "exe_sha256": "6416cf61be13b151718a1d77fcef50dcdb2c328e795bfbbd6251b4cbecbf12c4",
+          "exe_sha256": "10aca272f810620120f2e0887a1fe14693054f14f22d3981ad1544750431728c",
           "comparisons": 38400
         }
       ],
@@ -239,7 +239,7 @@
           "check": "reversing/CPlayerPed/check-related-flags.cpp",
           "check_sha256": "21013df7c4d8bb8649516f2bb34261a85157678e4e360c3b98e43a52d1c69058",
           "exe": "check-related-flags-CPlayerPed.exe",
-          "exe_sha256": "7d95a3c648e580babf8fdfba6d5f8500995b1f06f67a30b12af5fcaa293a7ba1",
+          "exe_sha256": "9e73aca08e86b348eb06f56b5c700b97a329d790e9c7aca98dbb9ae74e04e6d8",
           "comparisons": 4096
         }
       ],
@@ -261,7 +261,7 @@
           "check": "reversing/CPlayerPed/check-actions.cpp",
           "check_sha256": "843e3340461383780ae49babf03984b2ea3a9e11e184d1c8189fd914e0818580",
           "exe": "check-actions-CPlayerPed.exe",
-          "exe_sha256": "22a7708790b150e9f9372ab84c5bf0493e959acf928413aa81bc91086b954863",
+          "exe_sha256": "a79ad0ea0fbd8aeb29c6a828292e2afb30c8ec19763da937e818608caa3b12bd",
           "comparisons": 42320
         }
       ],
@@ -283,7 +283,7 @@
           "check": "reversing/CPlayerPed/check-action-selection.cpp",
           "check_sha256": "4883ac36fe54821f9042e10a563bb2e4f9a21693b92d0f50f7121e9b9bd71295",
           "exe": "check-action-selection-CPlayerPed.exe",
-          "exe_sha256": "2b5313661e47f6d96720c297ece0c277439408f18f1c12aae65a9619d28a6661",
+          "exe_sha256": "3043c8351fe798893c0993009b3c90abf328a0264e360b213700188dfe1259f4",
           "comparisons": 168960
         }
       ],
@@ -306,7 +306,7 @@
           "check": "reversing/CPlayerPed/accumulation-check.cpp",
           "check_sha256": "b8041f6f7de54695e0ef1d5ec56c9822329f51c8b5c3222a714e63a0ccb6ca2f",
           "exe": "accumulation-check-CPlayerPed.exe",
-          "exe_sha256": "a627d635d1e0340268de0badf05ecd571335203d23246ab6598729cec8543804",
+          "exe_sha256": "2a6d92ea2f260b70c4fd4117de15d763d6fa0917ac27c962feb096c329047682",
           "comparisons": 204800
         }
       ],
@@ -328,7 +328,7 @@
           "check": "reversing/CPlayerPed/extra-fields-check.cpp",
           "check_sha256": "10bbad9da9be81d9df206869977cb30ec15de39b89c499a25ecd8883ebe65fbd",
           "exe": "extra-fields-check-CPlayerPed.exe",
-          "exe_sha256": "63cbdd03e240ea2bb408c5d75faa773934a600d918dcf7f08c852b05a291811a",
+          "exe_sha256": "cfa8053446c48303717830b7d8c22b46386fdda3508a811f7fd4b3ddec5bc2db",
           "comparisons": 409600
         }
       ],
@@ -350,7 +350,7 @@
           "check": "reversing/CPlayerPed/check-update.cpp",
           "check_sha256": "2f0c5882656e9096e34c7703d659dedf12dce8c0c6cab6d88a27eddd4efc2033",
           "exe": "check-upd-CPlayerPed.exe",
-          "exe_sha256": "e5f9e2b6002bbbab0d183e04cb44f9d46b37b5962afc4fd74be6b444454d3996",
+          "exe_sha256": "bbf335db313d74d3b9e0ad25629550e05183a46d1cbc106aecbd48dcf4ff0ef6",
           "comparisons": 139920
         }
       ],
@@ -372,7 +372,7 @@
           "check": "reversing/CPlayerPed/check-value-adjust.cpp",
           "check_sha256": "c46755ace0f2e8dd138cd934ed1b3b214699cc717decef2d69d814e78426cb0a",
           "exe": "check-value-adjust-CPlayerPed.exe",
-          "exe_sha256": "e030ddffd30feaabd16ec5dddb983ccd2c6cd162ab3c4f44c48f3986b7a865c9",
+          "exe_sha256": "8afe7671bc292a9c4af8785bad04e0d98d527484a671877b1c09f1f8e1f17d35",
           "comparisons": 2457600
         }
       ],
@@ -394,7 +394,7 @@
           "check": "reversing/CPlayerPed/check-input-select.cpp",
           "check_sha256": "bacd596c09720e75dba2e38b991c38beb046b3523e95e356e2eb676c958c8e2c",
           "exe": "check-input-select-CPlayerPed.exe",
-          "exe_sha256": "02c0c02dcd31ef65f6b784d331ae7472450eaa72ae2aac25aa971fa3b0fe7eca",
+          "exe_sha256": "d608971ac856de9690ff633c46a7800c9772dc5498619ff2b61f5db1c09d8bf1",
           "comparisons": 74448
         }
       ],
@@ -416,7 +416,7 @@
           "check": "reversing/CPlayerPed/check-inherited-slots.cpp",
           "check_sha256": "bc70916a135a7dcc2a4f83c94db26769382ca7ae40d695e6213993ba55c6753d",
           "exe": "check-inherited-slots-CPlayerPed.exe",
-          "exe_sha256": "53ab166f5ebc5b485378c95c122e5a12649c26af746f2f00f74cae2a619fa102",
+          "exe_sha256": "3aaf6b57c4472169e5e68422baa5041363f4334a99ea3c2b559faeb0b9860d1c",
           "comparisons": 1112448
         }
       ],
@@ -438,7 +438,7 @@
           "check": "reversing/CPed/check-virtual-slots.cpp",
           "check_sha256": "a81ba5b95b00365bc9490595230f8f48932a9017639629f71efe20c1428b0490",
           "exe": "check-virtual-slots-CPed.exe",
-          "exe_sha256": "98607430ae8867fb2e98d441b61e215b40320511bbd236136e1032249c71b481",
+          "exe_sha256": "b0d1420136593d5f9c7cef38a44dc8fb5cf5a70804d3b387cb3be50cbedfa466",
           "comparisons": 1053696
         }
       ],
@@ -460,7 +460,7 @@
           "check": "reversing/CPed/check-small-slots.cpp",
           "check_sha256": "cb245afab07fc3e83b7f2443337ce2a7b1eb050efb097c18668465111180b729",
           "exe": "check-small-slots-CPed.exe",
-          "exe_sha256": "3a906007b8232fc84d8ec07798796df4cac15633280c6cf5c8a492ffc7cc9c58",
+          "exe_sha256": "23e78e36a628779be9f83ba584ef1b91356655d29a535f7bb2ae2114605fe9df",
           "comparisons": 368640
         }
       ],
@@ -482,7 +482,7 @@
           "check": "reversing/CPed/check-large-slots.cpp",
           "check_sha256": "24b76ee49bef9d170e99b38022298c2432aea746282826e35354cb48154f5e65",
           "exe": "check-large-slots-CPed.exe",
-          "exe_sha256": "d17cf51960c28d6c7f508e113238a5e9d943aba204fe768fb1a1e119de58871a",
+          "exe_sha256": "abe505a563d51c8e6b672c6ec23782d9e529cd67a425a3a56295340406b11b98",
           "comparisons": 208896
         }
       ],
@@ -504,7 +504,7 @@
           "check": "reversing/CPed/check-residue-slots.cpp",
           "check_sha256": "79d22a687166c462c376385f0553181982b939ffed0c5a628e374d274e637cab",
           "exe": "check-residue-slots-CPed.exe",
-          "exe_sha256": "605d9cbbd7baf84a9156139fbe3755347c5ad3214a5dd2041785d9c6d71300ab",
+          "exe_sha256": "dd0e3fe5fae4e59cae3ec385fc5fefe58a6ee8b9ab74e9639983117e6d6a6210",
           "comparisons": 319488
         }
       ],
@@ -527,7 +527,7 @@
           "check": "reversing/CPed/check-final-slots.cpp",
           "check_sha256": "527bc01ee3ad7b1ff6a86d80c8e2cd5cef5c40ebb1948449a329d7ffe192d425",
           "exe": "check-final-slots-CPed.exe",
-          "exe_sha256": "a101443caa02dfe8a2436c0a6ed23e794774f595ba88b4169472acee974a8ee7",
+          "exe_sha256": "35cd6b8e9186dbc5a7167d46ae237a7288c80168a30f8dbb94b82a8335198d53",
           "comparisons": 393216
         }
       ],
@@ -550,7 +550,7 @@
           "check": "reversing/CPed/check-ground-slots.cpp",
           "check_sha256": "7b212b9b86936ca41f9f873b53a148a3ffaee8e148ae96d661dfb893263fff53",
           "exe": "check-ground-slots-CPed.exe",
-          "exe_sha256": "7d855fc1f57b7c9e055ff38b13cd32c371440658b1d340a0062ad4a283ba2da7",
+          "exe_sha256": "9772cfeab8ecc8e47ada24ec87daea230c3de785b25f3e40cf415211fe116697",
           "comparisons": 294912
         }
       ],
@@ -573,7 +573,7 @@
           "check": "reversing/PlayerPedFloatCopy/check.cpp",
           "check_sha256": "656637c787c4e33a77dbd808c731709a6a712aee2556c1998a4fe8b38e5a4515",
           "exe": "check-PlayerPedFloatCopy.exe",
-          "exe_sha256": "d9aae7fbf32f150feb54513600f4b456a7293fa5ae60c4b79234d00390b2ae26",
+          "exe_sha256": "9793e2d7c555810ef1c5ec04f5b6eecd4b0b49e6d86ef2e9a7bd19695b5951b4",
           "comparisons": 62976
         }
       ],

@@ -169,13 +169,17 @@ También se registrarán bloqueos, dependencias y vigencia de las pruebas. Un ca
 | 8 · Comparación adicional | Contrastar otras versiones PC, Xbox 360 y EFLC cuando ayuden | Hipótesis confirmadas en el binario canónico |
 | 9 · Independencia | Sustituir llamadas y dependencias del EXE | Auditoría de dependencias y pruebas de integración |
 | 10 · Standalone | Integrar arranque, motor y carga de recursos en ejecutable propio | Ejecución sin funciones del `GTAIV.exe` original |
+| 11 · NaturalMotion (al final) | Reconstruir NaturalMotion ART/euphoria y `NMutils`: no se puede conseguir para enlazarla | Reacciones de personajes equivalentes sin las funciones originales |
+| 12 · Online (lo último) | Todo lo de multijugador: clases de red del juego y de RAGE, y reemplazo de GameSpy (sus servidores cerraron) | Partida en línea con infraestructura propia |
+
+Las fases 11 y 12 se dejan para el final por decisión del usuario (2027-01-01). La 10 no se podrá cerrar con las reacciones de euphoria hasta completar la 11.
 
 Orden inicial por dependencias: núcleo de RAGE, matemáticas y memoria; streaming; entidades y mundo; peds y vehículos; física y animación; IA y tareas; armas; audio; renderizado; scripts y UI. El orden se ajustará a lo que revele el análisis.
 
 ### Siguientes pasos
 
 1. **Clases pequeñas y baratas**, con funciones de clase confirmada: ver «Clases objetivo» en [ClassAnalysis.md](docs/MemoryMap/ClassAnalysis.md). Al reconstruirlas se espera confirmar más funciones y abrir nuevos caminos; no está garantizado. Primera tanda hecha: 9 clases, 36 funciones ([banco](reversing/Batch1/README.md)).
-   **El multijugador va al final** (decisión del usuario): las clases de red (`CNetObj*`, `CNetworkObject*` y la red de RAGE) se dejan fuera de las tandas hasta entonces.
+   **El multijugador va al final** (decisión del usuario): las clases de red (`CNetObj*`, `CNetworkObject*`, `CParse*` de datos de red y la red de RAGE) y todo lo online se dejan fuera de las tandas hasta entonces (fase 12).
 2. **Bases de RAGE desde pronto** (memoria, matemáticas, contenedores), porque las clases del juego dependen de ellas.
 3. **Los 18 métodos no virtuales confirmados de `CPed`**, aplazados ([lista](reversing/CPed/README.md)).
 4. **Nombres de campos en el código**, a partir de [Layouts](docs/MemoryMap/Layouts.md) y [Fields_CPed](docs/MemoryMap/Fields_CPed.md). El EXE confirma posición y ancho, no el nombre.

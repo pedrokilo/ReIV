@@ -1,13 +1,46 @@
 #pragma once
 #include <cstdint>
+#include "game/templates/CPool.h"
+#include "rage/base/src/system/engineMemory.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: CAnimPlayer
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace game {
-class CAnimPlayer;
+struct CAnimPlayerDependencies {
+    rage::engineMemoryDependencies memory;
+    std::uint32_t vtable00D8ACB8;    // CAnimPlayer
+    std::uint32_t vtable00D8ACA4;    // crmtObserverPooledObject
+    std::uint32_t function00C28820;  // puntero a código que se guarda en +0x20
+    const float* constant00EBDED4;   // -1.0
+    const float* constant00D50398;   // 1.0
+    const float* constant00D886BC;   // -4.0
+    const float* constant00D50978;   // 30.0
+    const float* global011DDE7C;     // float global (sin nombre)
+    reiv::CPool* const* global016397C8;  // pool de observadores
+    // cdecl. Su EAX puede ser el retorno de Destruct.
+    std::uint32_t(__cdecl* release009C0A70)(std::int32_t index);
+    // thiscall sin argumentos (constructor de rage::crmtObserver, no reconstruido).
+    void(__fastcall* construct0050B710)(void* self);
+};
+// Nombres de función descriptivos (no hay símbolos); campos sin nombre, por desplazamiento.
+class CAnimPlayer {
+public:
+    static std::uint32_t Reset(void* self, const CAnimPlayerDependencies& deps);               // 0x00A4C280
+    static void* Construct(void* self, const CAnimPlayerDependencies& deps);                   // 0x00A4D920
+    static std::uint32_t Destruct(void* self, const CAnimPlayerDependencies& deps);            // 0x00A4D980
+    static void* ScalarDeletingDestructor(void* self, std::uint32_t flags,
+                                          const CAnimPlayerDependencies& deps);                // 0x00A4DC50
+    // Devuelven un float en ST0 sin redondear a simple; double conserva ese valor.
+    // Definidas en CAnimPlayerX87.cpp (x87, /arch:IA32).
+    static double Slot1(const void* self, const CAnimPlayerDependencies& deps);                // 0x00A4C3B0
+    static double Slot2(const void* self, const CAnimPlayerDependencies& deps);                // 0x00A4D670
+    // Partes SSE de Slot1/Slot2 (dependen de MXCSR); definidas en CAnimPlayer.cpp.
+    static bool IsEqual(const float& value, const float& other);                               // ucomiss
+    static void ClampedRate(const float& rate, const float& scale, const float& one, float& result);
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_bc80406d92556d05 {

@@ -101,10 +101,20 @@ $sources = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/R
     'source/hooks/ReplacementDetoursBatch10.cpp',
     'source/rage/base/src/data/datBitStream.cpp',
     'source/rage/base/src/file/fiStream.cpp',
-    'source/rage/base/src/atl/atDelegate.cpp')
+    'source/rage/base/src/atl/atDelegate.cpp',
+    'source/hooks/ReplacementDepsBatch11.cpp',
+    'source/hooks/ReplacementDetoursBatch11.cpp',
+    'source/rage/base/src/audioengine/audWrapperSound.cpp',
+    'source/rage/base/src/audioengine/audVariableCurveSound.cpp',
+    'source/rage/suite/src/fragment/fragDrawable.cpp',
+    'source/game/Vehicles/CVehicleFactoryNY.cpp',
+    'source/game/animation/CAnimPlayer.cpp')
 # Mismas opciones de generación que la ASI para estas unidades (cmake/ReIV.vcxproj).
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
+# x87 sin SSE, como X87.cpp.
+cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/game/animation/CAnimPlayerX87.cpp "/Fo$out/obj/CAnimPlayerX87.obj" | Out-Null
+if ($LASTEXITCODE) { throw 'CAnimPlayerX87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /W3 /I source $sources "/Fo$out/obj/" 2>&1
 if ($LASTEXITCODE) { $log | Select-String 'error' | Select-Object -First 10; throw 'No compilan las sustituciones' }
 $objects = Get-ChildItem "$out/obj/*.obj" | ForEach-Object FullName
@@ -142,6 +152,8 @@ $banks = [ordered]@{
     scheduler = '18A860C:EBDECC'; indexbuffer = '18A8730:18A8734'; verletwater = '18A8454:DCE034'
     enginememory = 'D52950:D52954'; enginepools = '1639550:163955C'; enginecontainers = '1983330:198332C'; engineresources = 'E9EC6C:E9EC70'
     enginebitstream = ''; enginestreams = ''
+    wrappersound = 'DDFF6C:DDFF70'; curvesound = 'DDF3A4:DDF3A8'; fragdrawable = 'EB813C:EB8140'
+    vehiclefactory = 'E93650:E93F30'; animplayer = 'D50398:EBDED4'
 }
 # Mutaciones añadidas a los bancos con convenciones por registro: "regs" cambia los registros
 # de entrada de los sitios con manejador y el par hex desvía un externo que recibe registros.
@@ -156,6 +168,7 @@ $registerMutations = @{
     streaminxml = 'regs', '5B6990:5B5080'
     scheduler = @('5C9930:18A860C'); indexbuffer = 'regs', '64F0E0:64F120', '19AF3A8:D49250'; verletwater = 'regs', '54AEE0:54AF90'
     enginecontainers = 'regs', '4503C0:5C9D10'; engineresources = @('regs'); enginestreams = @('regs')
+    fragdrawable = 'regs', '553350:553660'
 }
 $used = @{}
 $failed = @()
@@ -185,7 +198,7 @@ foreach ($bank in $banks.Keys) {
 $report.sites_exercised_through_hooks = @($used.Keys | Sort-Object)
 $report.passed = $failed.Count -eq 0
 $sourceHashes = [ordered]@{}
-foreach ($file in @($sources) + 'source/core/Hooks.h', 'source/hooks/Replacements.h', 'source/hooks/Bridge.h', 'source/core/X87.cpp') {
+foreach ($file in @($sources) + 'source/core/Hooks.h', 'source/hooks/Replacements.h', 'source/hooks/Bridge.h', 'source/core/X87.cpp', 'source/game/animation/CAnimPlayerX87.cpp') {
     $sourceHashes[$file] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
 }
 $report.source_sha256 = $sourceHashes

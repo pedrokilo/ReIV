@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "4/4 funciones iguales, 20000 semillas cada una; avisos 14563, liberaciones 9968",
+  "mutations": "9/9 mutaciones detectadas (1 por excepcion)",
+  "comparisons": "EAX, traza de llamadas y 16 KB de memoria sintética; en los originales, bytes desapilados y EBX/ESI/EDI; la clave de 0x00553560 por contenido; sin instrucciones x87",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/data/datResource.cpp": "1c82e7ca65ba98256c3d3ac488a9d6c66c0d364f2d7562a685ad2f50e3eeaddb",
+    "source/rage/suite/src/fragment/fragDrawable.cpp": "179171c80947c73901964d24c6d9b823d82bd60438099554a62a19243be4a8c6",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "source/rage/base/src/data/datResource.h": "e3c05130742320d8ff0b5f8d24be4ee73fcefaf52b9f4c457b74b0a030ba357f",
+    "source/rage/suite/src/fragment/fragDrawable.h": "79b177a59e7e3398374a9838d70994e9f9683980e9b21d2d2400a7724896fcc5",
+    "reversing/Classes/fragDrawable/check.cpp": "fec2743b024ebcb5757bd00a9b34a339fd3316c9a519bd7fd8fb3eea030364cd"
+  }
+}

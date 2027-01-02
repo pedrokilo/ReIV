@@ -43,6 +43,11 @@
 | [Base del motor: recursos `pg`/`dat`](EngineResources/README.md) | 7 | P4 |
 | [Base del motor: flujo de bits](EngineBitStream/README.md) | 4 | P5 |
 | [Base del motor: streams de fichero y delegado](EngineStreams/README.md) | 5 | P6; incluye la auxiliar `0x005AC2D0` |
+| [`rage::audWrapperSound`](audWrapperSound/README.md) | 4 | |
+| [`rage::audVariableCurveSound`](audVariableCurveSound/README.md) | 3 | |
+| [`rage::fragDrawable`](fragDrawable/README.md) | 4 | Un puente de entrada |
+| [`CVehicleFactoryNY`](CVehicleFactoryNY/README.md) | 5 | |
+| [`CAnimPlayer`](CAnimPlayer/README.md) | 6 | Dos virtuales x87 |
 
 Con los puentes de registros (`docs/Hooks.md`) todas las sustituciones de estas clases son instalables.
 

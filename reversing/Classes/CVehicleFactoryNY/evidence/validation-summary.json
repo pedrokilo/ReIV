@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "5 funciones, 100000 semillas cada una sin diferencias",
+  "mutations": "mutaciones: 19/19 detectadas",
+  "comparisons": "EAX completo, bytes desapilados, EBX/ESI/EDI, etiquetas y tope x87, traza de llamadas con argumentos y resumen de memoria en cada una, y 16 KB de memoria sintética; no compara ECX/EDX/flags",
+  "source_sha256": {
+    "source/core/GameAbi.cpp": "0865ef692378f30f631c36acfca57beb90fb5f0702ddaffb37ab512c86c4093a",
+    "source/rage/base/src/system/engineMemory.cpp": "df0c8a7e4c4738f2dc2a58f3c5a62e2a913fe4770c90a8456ffeb939783d0c5c",
+    "source/game/Vehicles/CVehicleFactoryNY.cpp": "62b19b29bedcba0781ceb8e23fb88fde3a9176dd51f29039cc056efccc6bcc50",
+    "source/game/Vehicles/CVehicleFactoryNY.h": "4875b0c5fa71067f28a70b951320380173442d15f263ca1ee71b94540dd70561",
+    "source/rage/base/src/system/engineMemory.h": "ad2ca42332a968b5d886c129198e0aff1585abd9bfdafd930c36b88a68397863",
+    "source/core/GameAbi.h": "01199cd93d97bf1c088ee1f5d872366026cda99bba42daaf0978a60b1b7eb4a7",
+    "reversing/Classes/CVehicleFactoryNY/check.cpp": "7e600910c1f7ce51fb53681c9af5d421117a3daf246a0d71449716ef084356d0"
+  }
+}

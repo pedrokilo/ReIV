@@ -1,13 +1,47 @@
 #pragma once
 #include <cstdint>
+#include "core/GameAbi.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::audVariableCurveSound
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class audVariableCurveSound;
+// Sin reconstruir: las rutinas de la base rage::audSound y de su entorno. Todas son thiscall;
+// __fastcall con un segundo argumento sin usar es equivalente.
+struct audVariableCurveSoundDependencies {
+    std::uint32_t vtable00DDF3A4;          // rage::audVariableCurveSound
+    void* object01716F18;                  // this de 0x00CEF2F0
+    void* object01718F78;                  // this de 0x00CFA900
+    const std::uint32_t* global0171903C;   // tamaño de una ranura de sonido
+    const std::uint32_t* global01719060;   // base de los bancos (0x6F40 bytes cada uno)
+    void(__fastcall* audSoundConstruct)(void* self, void*);                                   // 0x00CE0B00
+    void(__fastcall* curveConstruct)(void* curve, void*);                                     // 0x00CE4330
+    std::uint8_t(__fastcall* audSoundInit)(void* self, void*, std::uint32_t, std::uint32_t,
+                                           std::uint32_t);                                    // 0x00CE3560
+    std::uint32_t(__fastcall* create00CEF2F0)(void* factory, void*, std::uint32_t metadata, void* parent,
+                                              std::uint32_t, std::uint32_t);                  // 0x00CEF2F0
+    void(__fastcall* setChild)(void* self, void*, std::uint32_t index, std::uint32_t child);  // 0x00CE1110
+    void(__fastcall* curveInit)(void* curve, void*, std::uint32_t metadata);                  // 0x00CE4A50
+    void(__fastcall* audSoundDestruct)(void* self, void*);                                    // 0x00CE1160
+    void(__fastcall* deleteChild)(void* self, void*, std::uint32_t index);                    // 0x00CEBE90
+    void(__fastcall* release00CFA900)(void* pool, void*, void* sound, std::uint32_t bank);    // 0x00CFA900
+};
+// Sin fuentes de nombres (campos por desplazamiento):
+//   +0x40 byte: banco; +0x48 byte: ranura del sonido hijo (0xFF = ninguno); +0x94: metadatos;
+//   +0xB0/+0xB4: las dos variables que devuelve la ranura 4 de la vtable; +0xB8: curva (0x28 bytes),
+//   con su byte +0x26 (objeto +0xDE) como indicador. En los metadatos: +0 hijo, +4 y +8 variables,
+//   +0xC curva. El objeto mide 0xE0.
+class audVariableCurveSound {
+public:
+    static void* Construct(void* self, const audVariableCurveSoundDependencies& deps);       // 0x00CFDE20
+    // Ranura 7. Devuelve bool: la original solo define AL.
+    static bool Slot7(void* self, std::uint32_t argument1, std::uint32_t argument2, std::uint32_t argument3,
+                      const audVariableCurveSoundDependencies& deps);                        // 0x00CFDE40
+    static void* DeletingDestructor(void* self, std::uint32_t flags,
+                                    const audVariableCurveSoundDependencies& deps);          // 0x00CFE1B0 (ranura 5)
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_c9a78293082ad392 {
