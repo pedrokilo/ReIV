@@ -167,6 +167,21 @@
     <ClCompile Include="..\source\rage\base\src\paging\pgBasicScheduler.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\base\src\grcore\grcIndexBufferD3D.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\suite\src\shadercontrollers\ProceduralTextureVerletWater.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDepsBatch9.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\hooks\ReplacementDetoursBatch9.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\system\engineMemory.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\data\datBase.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\data\datResource.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\paging\pgBase.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\cString.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atStringBuffer.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atStringMap.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atHashTable.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atStringArray.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atNamedTable.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\rage\base\src\atl\atRegionTable.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\templates\CPool.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
+    <ClCompile Include="..\source\game\templates\ReferenceList.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
     <ClCompile Include="..\source\rage\AtStringHash.cpp"><Optimization>MaxSpeed</Optimization></ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -89,7 +89,22 @@ $others = @('source/core/Hooks.cpp', 'source/hooks/Bridge.cpp', 'source/hooks/Re
     'source/hooks/ReplacementDetoursBatch8.cpp',
     'source/rage/base/src/paging/pgBasicScheduler.cpp',
     'source/rage/base/src/grcore/grcIndexBufferD3D.cpp',
-    'source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp')
+    'source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp',
+    'source/hooks/ReplacementDepsBatch9.cpp',
+    'source/hooks/ReplacementDetoursBatch9.cpp',
+    'source/rage/base/src/system/engineMemory.cpp',
+    'source/rage/base/src/data/datBase.cpp',
+    'source/rage/base/src/data/datResource.cpp',
+    'source/rage/base/src/paging/pgBase.cpp',
+    'source/rage/base/src/atl/cString.cpp',
+    'source/rage/base/src/atl/atStringBuffer.cpp',
+    'source/rage/base/src/atl/atStringMap.cpp',
+    'source/rage/base/src/atl/atHashTable.cpp',
+    'source/rage/base/src/atl/atStringArray.cpp',
+    'source/rage/base/src/atl/atNamedTable.cpp',
+    'source/rage/base/src/atl/atRegionTable.cpp',
+    'source/game/templates/CPool.cpp',
+    'source/game/templates/ReferenceList.cpp')
 cl /nologo /c /std:c++17 /O2 /arch:IA32 /MT /I source source/core/X87.cpp "/Fo$out/obj/X87.obj" | Out-Null
 if ($LASTEXITCODE) { throw 'X87' }
 $log = cl /nologo /c /std:c++17 /O2 /MT /EHsc /I source @others $ped $player "/Fo$out/obj/" 2>&1

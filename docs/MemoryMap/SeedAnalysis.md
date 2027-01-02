@@ -4,11 +4,11 @@
 
 > Generado por `tools/ReIV.Tools/SeedAnalysis.cs` sobre el EXE `ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c`. Solo analisis estatico. No editar a mano.
 
-Semillas: 504 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
+Semillas: 544 direcciones reconstruidas. Datos en [seed_analysis.csv](seed_analysis.csv). Las atribuciones no se han fusionado en `class_analysis.csv`.
 
 | Resultado | Alta | Media | Baja |
 | --- | ---: | ---: | ---: |
-| Atribuidas por primera vez | 0 | 1230 | 582 |
+| Atribuidas por primera vez | 0 | 1230 | 581 |
 | Promovidas (a esta confianza) | 60 | 1100 | 0 |
 
 Contradicen una asignacion previa (marcadas `contradice`, no aplicadas): 3. Entradas «probable» confirmadas: 0. Rondas hasta punto fijo: 6.
@@ -36,7 +36,7 @@ Flujo de datos propio sobre registros y pila (this, miembros, objetos globales, 
 
 | Regla | Casos | Exacta | Linea | Nivel |
 | --- | ---: | ---: | ---: | --- |
-| `reenvia1_1` | 278 | 11 % | 95 % | media |
+| `reenvia1_1` | 279 | 11 % | 95 % | media |
 | `constructor` | 231 | 90 % | 100 % | alta |
 | `this_1` | 82 | 15 % | 96 % | media |
 | `this_hermanas_3` | 27 | 89 % | 100 % | alta |
@@ -92,21 +92,21 @@ Reglas sin casos de calibracion: baja, salvo `constructor_reg` (escribe la vtabl
 
 | VA | Clase | Registros | Bytes | Clases que la llaman | Funciones que la llaman |
 | --- | --- | --- | ---: | ---: | ---: |
-| `0x00439cb0` |  | ECX | 93 | 443 | 1009 |
-| `0x00448300` |  | ECX | 34 | 351 | 352 |
-| `0x009e6580` |  |  | 72 | 236 | 513 |
-| `0x005b1c10` |  |  | 29 | 220 | 731 |
-| `0x009e6550` |  |  | 45 | 215 | 397 |
 | `0x00c28820` |  |  | 1 | 147 | 571 |
-| `0x00c79660` |  | ECX | 38 | 101 | 132 |
 | `0x00426910` |  | ECX | 81 | 93 | 214 |
 | `0x0042f5d0` | CEventStaticCountReachedMax | EAX/ECX | 169 | 82 | 246 |
 | `0x00462f90` |  |  | 70 | 80 | 442 |
-| `0x004011d0` |  |  | 28 | 76 | 704 |
 | `0x00d0cdb8` |  | ECX | 23 | 71 | 882 |
 | `0x00441ed0` |  | ECX | 79 | 64 | 261 |
 | `0x00924e80` |  |  | 27 | 61 | 278 |
 | `0x00a4dbc0` |  | EAX/ECX | 142 | 57 | 146 |
+| `0x00a4e400` |  |  | 113 | 49 | 113 |
+| `0x00401020` |  |  | 50 | 46 | 216 |
+| `0x009a9cf0` |  | ECX | 56 | 46 | 139 |
+| `0x00426850` |  | ECX | 188 | 39 | 115 |
+| `0x009e9440` |  | EAX/ECX | 159 | 39 | 135 |
+| `0x009ea460` | CEntity | ECX | 77 | 37 | 130 |
+| `0x0096d520` |  | ECX | 114 | 35 | 110 |
 
 ## Siguientes objetivos
 
@@ -114,18 +114,18 @@ Sin red, terceros ni audio; base pendiente <= 400 B; maximo 2 por base. Puntos =
 
 | # | Clase | Funciones | Alta | Bytes | x87 | Externas | Con registro | Bases pend. (B) | Puntos |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | rage::miniheapAllocator | 4 | 4 | 155 | 0 | 1 | 0 | 103 | 200 |
-| 2 | rage::crAnimChannelStaticInt | 4 | 4 | 153 | 0 | 0 | 0 | 237 | 212 |
-| 3 | CIntermezzoEvent | 4 | 4 | 158 | 0 | 3 | 0 | 0 | 218 |
-| 4 | rage::ShaderFragment | 4 | 4 | 244 | 0 | 0 | 0 | 41 | 254 |
-| 5 | CCamCinematography | 4 | 3 | 171 | 0 | 4 | 0 | 33 | 259 |
-| 6 | CEventDeath | 5 | 5 | 154 | 0 | 4 | 0 | 109 | 261 |
-| 7 | CSetCurrentViewportDC | 3 | 3 | 174 | 0 | 5 | 0 | 41 | 284 |
-| 8 | CParseNetworkObject | 3 | 3 | 208 | 0 | 4 | 0 | 0 | 288 |
-| 9 | rage::crmtNodeFrame | 5 | 5 | 216 | 0 | 1 | 0 | 229 | 293 |
-| 10 | CCustomShaderEffectPedProp | 6 | 6 | 171 | 0 | 6 | 0 | 30 | 298 |
-| 11 | CTaskSimpleTogglePedThreatScanner | 4 | 4 | 205 | 0 | 4 | 0 | 128 | 317 |
-| 12 | CEventSwitch2NM | 6 | 5 | 212 | 0 | 4 | 0 | 109 | 319 |
-| 13 | rage::fiDevice | 8 | 8 | 323 | 0 | 0 | 0 | 0 | 323 |
-| 14 | rage::VerletWaterSurface | 5 | 5 | 201 | 0 | 4 | 0 | 177 | 325 |
-| 15 | CCamCutscene | 6 | 5 | 219 | 0 | 5 | 0 | 33 | 327 |
+| 1 | CIntermezzoEvent | 4 | 4 | 158 | 0 | 2 | 0 | 0 | 198 |
+| 2 | rage::miniheapAllocator | 4 | 4 | 155 | 0 | 1 | 0 | 103 | 200 |
+| 3 | rage::crAnimChannelStaticInt | 4 | 4 | 153 | 0 | 0 | 0 | 237 | 212 |
+| 4 | CEventDeath | 5 | 5 | 154 | 0 | 2 | 0 | 109 | 221 |
+| 5 | CCamCinematography | 4 | 3 | 171 | 0 | 3 | 0 | 33 | 239 |
+| 6 | rage::ShaderFragment | 4 | 4 | 244 | 0 | 0 | 0 | 0 | 244 |
+| 7 | CTaskSimpleSetPedAsAutoDriver | 6 | 6 | 161 | 0 | 3 | 0 | 128 | 253 |
+| 8 | CCustomShaderEffectPedProp | 6 | 6 | 171 | 0 | 4 | 0 | 30 | 258 |
+| 9 | CSetCurrentViewportDC | 3 | 3 | 174 | 0 | 4 | 0 | 41 | 264 |
+| 10 | CTaskSimpleTogglePedThreatScanner | 4 | 4 | 205 | 0 | 2 | 0 | 128 | 277 |
+| 11 | CEventSwitch2NM | 6 | 5 | 212 | 0 | 2 | 0 | 109 | 279 |
+| 12 | CParseNetworkObject | 3 | 3 | 208 | 0 | 4 | 0 | 0 | 288 |
+| 13 | rage::crmtNodeFrame | 5 | 5 | 216 | 0 | 1 | 0 | 229 | 293 |
+| 14 | CCamCutscene | 6 | 5 | 219 | 0 | 4 | 0 | 33 | 307 |
+| 15 | CEventCallForCover | 5 | 5 | 226 | 0 | 2 | 0 | 172 | 309 |

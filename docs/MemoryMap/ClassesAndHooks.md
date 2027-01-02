@@ -7,11 +7,11 @@ Cruce por **igualdad exacta** entre `classes.csv:name` y `hooks.csv:class`. No s
 | Medición | Cantidad |
 | --- | ---: |
 | Tipos RTTI | 4,016 |
-| Entradas del catálogo de hooks | 16,473 |
+| Entradas del catálogo de hooks | 16,512 |
 | Tipos con entradas asociadas | 3,141 |
 | Tipos sin entradas asociadas | 875 |
-| Entradas asociadas por nombre exacto | 16,472 |
-| Entradas sin tipo RTTI asociado | 1 |
+| Entradas asociadas por nombre exacto | 16,475 |
+| Entradas sin tipo RTTI asociado | 37 |
 
 Un TypeDescriptor, un locator y una vtable son metadatos del tipo; **no son direcciones de métodos**. Las bases RTTI pueden ser transitivas. Una clase sin entradas aquí puede tener numerosos destinos en [virtual_slots.csv](virtual_slots.csv); simplemente no están incorporados a `hooks.csv`. No hay un porcentaje de métodos completados por clase porque su total todavía se desconoce.
 
@@ -26105,11 +26105,11 @@ Header: [abrir archivo](../../source/rage/base/src/data/datBase.h). Bases regist
 
 | Método | VA del método | RVA | Clase de entrada | Dirección comprobada | Reconstruido | Prueba de entrada | Reconstrucción validada | Fuente y evidencia |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `NonDeletingMode_RVA_0006D1A0` | `0x0046D1A0` | `0x0006D1A0` | `restricted_original_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/DestructorModeProbe.h) · [Evidencia](../../reversing/ComplexValidation/destructors/evidence/runtime-summary.json) |
+| `DeletingDestructor` | `0x0046D1A0` | `0x0006D1A0` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/data/datBase.cpp) · [Evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
-- `NonDeletingMode_RVA_0006D1A0`: 64 isolated-object samples; full body/envelope bytes checked; full memory guard; synthetic x86 convention; original class ABI and gameplay not established; ONLY flags bit0 clear; writes vtable and returns this; freeing/TLS allocator branch statically excluded and NEVER called; does not validate deleting mode.
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body: 4000 seeds per function plus a mutation of the original that must be detected. EAX where the function returns a value, popped bytes, EBX/ESI/EDI, allocator call trace and 64 KB; fake TLS and allocators. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `rage::DayLighting`
 
@@ -27601,11 +27601,17 @@ Header: [abrir archivo](../../source/rage/base/src/paging/pgBase.h). Bases regis
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `ReturnStub_RVA_00149100` | `0x00549100` | `0x00149100` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
 | `ReturnStub_RVA_00150FF0` | `0x00550FF0` | `0x00150FF0` | `pure_stub_call` | 1 | 0 | 1 | 0 | [Código](../../source/hooks/RageStubsProbe.h) · [Evidencia](../../reversing/RageValidation/evidence/runtime-summary.json) |
+| `DeletingDestructor` | `0x005B4D30` | `0x001B4D30` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBase.cpp) · [Evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `Constructor` | `0x005B4D80` | `0x001B4D80` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBase.cpp) · [Evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `Destructor` | `0x005B4E00` | `0x001B4E00` | `isolated_reconstruction_comparison` | 1 | 1 | 1 | 1 | [Código](../../source/rage/base/src/paging/pgBase.cpp) · [Evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 
 Alcance de las pruebas:
 
 - `ReturnStub_RVA_00149100`: 64 calls of complete return_only machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
 - `ReturnStub_RVA_00150FF0`: 64 calls of complete return_only_stack_pop machine-code body; return mask checked; synthetic stack arguments when RET n; no class ABI or gameplay semantics established; inferred descriptive name.
+- `DeletingDestructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus a mutation of the original that must be detected. Full EAX except the void functions, call trace and 16 KB; fake TLS, allocator and report. Synthetic objects; descriptive names; no gameplay validation..
+- `Constructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus a mutation of the original that must be detected. Full EAX except the void functions, call trace and 16 KB; fake TLS, allocator and report. Synthetic objects; descriptive names; no gameplay validation..
+- `Destructor`: Isolated Win32 bank over the complete original body: 20000 seeds per function plus a mutation of the original that must be detected. Full EAX except the void functions, call trace and 16 KB; fake TLS, allocator and report. Synthetic objects; descriptive names; no gameplay validation..
 
 ### `rage::pgBaseWrapper<rage::datOwner<rage::phBound>_>`
 
@@ -70662,6 +70668,42 @@ Se conservan aquí; no se atribuyen automáticamente a ninguna clase.
 | Propietario del catálogo | Función | VA / RVA | Estado | Evidencia |
 | --- | --- | --- | --- | --- |
 | `rage` | [atStringHash](../../source/rage/AtStringHash.h) | `0x005B1C30` / `0x001B1C30` | Namespace/grupo de motor, no una clase RTTI; `replacement_hook` | [Ver evidencia](../../reversing/AtStringHash/evidence/validation-summary.json) |
+| `rage::engineMemory` | [New](../../source/rage/base/src/system/engineMemory.cpp) | `0x004011D0` / `0x000011D0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [NewFromAllocator18](../../source/rage/base/src/system/engineMemory.cpp) | `0x005D4FE0` / `0x001D4FE0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [Delete](../../source/rage/base/src/system/engineMemory.cpp) | `0x005B1C10` / `0x001B1C10` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [FreeMember00](../../source/rage/base/src/system/engineMemory.cpp) | `0x005ABB60` / `0x001ABB60` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [FreeMemberF4](../../source/rage/base/src/system/engineMemory.cpp) | `0x004018F0` / `0x000018F0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [FreeMember04](../../source/rage/base/src/system/engineMemory.cpp) | `0x00401910` / `0x00001910` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `rage::engineMemory` | [Destructor0050E980](../../source/rage/base/src/system/engineMemory.cpp) | `0x0050E980` / `0x0010E980` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineMemory/evidence/validation-summary.json) |
+| `CPool` | [New](../../source/game/templates/CPool.cpp) | `0x00439CB0` / `0x00039CB0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [Sub0041F180](../../source/game/templates/CPool.cpp) | `0x0041F180` / `0x0001F180` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [GetAt](../../source/game/templates/CPool.cpp) | `0x00426700` / `0x00026700` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [Delete00448300](../../source/game/templates/CPool.cpp) | `0x00448300` / `0x00048300` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [Delete00C79660](../../source/game/templates/CPool.cpp) | `0x00C79660` / `0x00879660` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [Thunk00B25790](../../source/game/templates/CPool.cpp) | `0x00B25790` / `0x00725790` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `CPool` | [GetIndex](../../source/game/templates/CPool.cpp) | `0x0096C730` / `0x0056C730` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `ReferenceList` | [Add](../../source/game/templates/ReferenceList.cpp) | `0x009E6550` / `0x005E6550` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `ReferenceList` | [Remove](../../source/game/templates/ReferenceList.cpp) | `0x009E6580` / `0x005E6580` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `ReferenceList` | [Enter009E6480](../../source/game/templates/ReferenceList.cpp) | `0x009E6480` / `0x005E6480` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `ReferenceList` | [Leave009E6490](../../source/game/templates/ReferenceList.cpp) | `0x009E6490` / `0x005E6490` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EnginePools/evidence/validation-summary.json) |
+| `rage::cString` | [Duplicate](../../source/rage/base/src/atl/cString.cpp) | `0x0051F940` / `0x0011F940` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::cString` | [Hash](../../source/rage/base/src/atl/cString.cpp) | `0x005B4CA0` / `0x001B4CA0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [PrimeSize](../../source/rage/base/src/atl/atStringMap.cpp) | `0x005B4BE0` / `0x001B4BE0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringBuffer` | [Append](../../source/rage/base/src/atl/atStringBuffer.cpp) | `0x005AFFD0` / `0x001AFFD0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [InsertLowercase](../../source/rage/base/src/atl/atStringMap.cpp) | `0x00450180` / `0x00050180` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [Create](../../source/rage/base/src/atl/atStringMap.cpp) | `0x00450440` / `0x00050440` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [Rehash](../../source/rage/base/src/atl/atStringMap.cpp) | `0x0051FEF0` / `0x0011FEF0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [NewNode](../../source/rage/base/src/atl/atStringMap.cpp) | `0x00520000` / `0x00120000` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringMap` | [Insert](../../source/rage/base/src/atl/atStringMap.cpp) | `0x005ADF50` / `0x001ADF50` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atHashTable` | [Allocate](../../source/rage/base/src/atl/atHashTable.cpp) | `0x005A7660` / `0x001A7660` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atHashTable` | [Insert](../../source/rage/base/src/atl/atHashTable.cpp) | `0x005A7720` / `0x001A7720` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atStringArray` | [Fill](../../source/rage/base/src/atl/atStringArray.cpp) | `0x005C9C90` / `0x001C9C90` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atNamedTable` | [Find](../../source/rage/base/src/atl/atNamedTable.cpp) | `0x005B35B0` / `0x001B35B0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::atNamedTable` | [LowerBound](../../source/rage/base/src/atl/atNamedTable.cpp) | `0x005B3BD0` / `0x001B3BD0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineContainers/evidence/validation-summary.json) |
+| `rage::datResourceMap` | [FindOld](../../source/rage/base/src/data/datResource.cpp) | `0x0043B470` / `0x0003B470` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `rage::datResourceMap` | [FindNew](../../source/rage/base/src/data/datResource.cpp) | `0x0043B4C0` / `0x0003B4C0` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `rage::datResource` | [GetFixup](../../source/rage/base/src/data/datResource.cpp) | `0x0043B540` / `0x0003B540` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
+| `rage::datResourceMap` | [FillPageMap](../../source/rage/base/src/data/datResource.cpp) | `0x005B4E30` / `0x001B4E30` | Sin coincidencia exacta en classes.csv; `isolated_reconstruction_comparison` | [Ver evidencia](../../reversing/Classes/EngineResources/evidence/validation-summary.json) |
 
 ## Inventario completo por carpeta
 
@@ -72139,7 +72181,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::cvCurveCatRom` | [Header](../../source/rage/base/src/curve/cvCurveCatRom.h) | `0x010c592c`<br>`0x00cc592c` | `0x00f05aa8` | `0x00ebc894` | `rage::cvCurve<rage::Vector3>` | 2 / 0 / 2 |
 | `rage::cvCurveNurbs<rage::Vector3>` | [Header](../../source/rage/base/src/curve/cvCurveNurbs_rage_Vector3_b70aaf6085e9.h) | `0x010c5ae0`<br>`0x00cc5ae0` | `0x00f05e88` | `0x00ebcf48` | `rage::cvCurve<rage::Vector3>` | 1 / 0 / 1 |
 | `rage::CWMStreamReader` | [Header](../../source/rage/base/src/video/CWMStreamReader.h) | `0x00f43630`<br>`0x00b43630` | `0x00ed1ab4` | `0x00ddd428` | `rage::CBaseStreamReader` | 2 / 0 / 2 |
-| `rage::datBase` | [Header](../../source/rage/base/src/data/datBase.h) | `0x0108f10c`<br>`0x00c8f10c` | `0x00ed4f2c` | `0x00d52950` | — | 1 / 0 / 1 |
+| `rage::datBase` | [Header](../../source/rage/base/src/data/datBase.h) | `0x0108f10c`<br>`0x00c8f10c` | `0x00ed4f2c` | `0x00d52950` | — | 1 / 1 / 1 |
 | `rage::datBitBuffer` | [Header](../../source/rage/base/src/data/datBitBuffer.h) | `0x01090210`<br>`0x00c90210` | — | — | — | 0 / 0 / 0 |
 | `rage::DayLighting` | [Header](../../source/rage/suite/src/shadercontrollers/DayLighting.h) | `0x010c2704`<br>`0x00cc2704` | `0x00f00878` | `0x00eb8c2c` | `rage::ShaderFragment;rage::datBase` | 1 / 0 / 1 |
 | `rage::DayLighting::DayLightingVarCache` | [Header](../../source/rage/suite/src/shadercontrollers/DayLighting/DayLightingVarCache.h) | `0x010c26d0`<br>`0x00cc26d0` | `0x00f0082c` | `0x00eb8c4c` | `rage::VarCache` | 1 / 0 / 1 |
@@ -72261,7 +72303,7 @@ Cada uno de los tipos del CSV aparece una sola vez. La última columna cuenta en
 | `rage::parStreamOutRbf` | [Header](../../source/rage/base/src/parser/parStreamOutRbf.h) | `0x010c3b08`<br>`0x00cc3b08` | `0x00f02e00` | `0x00eba3d8` | `rage::parStreamOut;rage::parStream` | 11 / 11 / 11 |
 | `rage::parStreamOutXml` | [Header](../../source/rage/base/src/parser/parStreamOutXml.h) | `0x010c3870`<br>`0x00cc3870` | `0x00f02888` | `0x00eb9ed8` | `rage::parStreamOut;rage::parStream` | 22 / 21 / 22 |
 | `rage::parStructure` | [Header](../../source/rage/base/src/parser/parStructure.h) | `0x010c3a38`<br>`0x00cc3a38` | `0x00f02c8c` | `0x00eba204` | — | 0 / 0 / 0 |
-| `rage::pgBase` | [Header](../../source/rage/base/src/paging/pgBase.h) | `0x0108f128`<br>`0x00c8f128` | `0x00f02874` | `0x00db43e8` | `rage::datBase` | 2 / 0 / 2 |
+| `rage::pgBase` | [Header](../../source/rage/base/src/paging/pgBase.h) | `0x0108f128`<br>`0x00c8f128` | `0x00f02874` | `0x00db43e8` | `rage::datBase` | 5 / 3 / 5 |
 | `rage::pgBaseWrapper<rage::datOwner<rage::phBound>_>` | [Header](../../source/rage/base/src/paging/pgBaseWrapper_rage_datOwner_rage_phBound_259fd0d20106.h) | `0x00f3f230`<br>`0x00b3f230` | `0x00ece0c4` | `0x00db43f8` | `rage::pgBase;rage::datBase` | 2 / 0 / 2 |
 | `rage::pgBasicScheduler` | [Header](../../source/rage/base/src/paging/pgBasicScheduler.h) | `0x010c3960`<br>`0x00cc3960` | `0x00f02ac8` | `0x00eba17c` | — | 9 / 9 / 9 |
 | `rage::pgDictionary<gtaDrawable>` | [Header](../../source/rage/base/src/paging/pgDictionary_gtaDrawable_3383a34c091f.h) | `0x00f272e8`<br>`0x00b272e8` | `0x00ec23c0` | `0x00d70200` | `rage::pgBase;rage::datBase` | 0 / 0 / 0 |
@@ -74714,7 +74756,7 @@ Regenerar con `python reversing/HookRegistry/correlate_classes.py`, o con el gen
 SHA-256 de las fuentes usadas:
 
 - `docs/MemoryMap/classes.csv`: `8ae4cd3af3eccf750400d883445c1759a358d5c3695ec4522f8072db3d181f60`.
-- `docs/hooks.csv`: `d8ff18f70dc4c90a7e3d573044fcef7f70968ac53d163d79ec2b0bb93e65ed4d`.
+- `docs/hooks.csv`: `c2737169eb63976cdafa49aed93c5eada858905cc7b5ab9b93f6bdebb2d28074`.
 - `source/class-files.csv`: `ba7b8bfae19c49aeda7d54b89946960571541e3b846458e4f6bd69cbeb3510c3`.
 
 [Proceso de vinculación](../AddressBindingProcess.md) · [Progreso de reconstrucción](../ReversedClasses.md).

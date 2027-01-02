@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "11 funciones x 100000 semillas sin diferencias (lleno 25888, vuelta 18736, handle 50358/49642, quitar 36358/63642, sin nodos 25063)",
+  "mutations": "mutaciones detectadas: 11/11",
+  "comparisons": "EAX completo (salvo 0x009E6480/90, sin resultado) y 2 KB de memoria sintética con globales incluidos",
+  "source_sha256": {
+    "source/game/templates/CPool.h": "d7876aceeddcf5798bae7db167a1a85391711c9e4debd39b923d96969ce32ace",
+    "source/game/templates/CPool.cpp": "de06200731724bd5a5633166b1231b1139c5b3c1d3ba99b7fc6ca55be6fc2dc2",
+    "source/game/templates/ReferenceList.h": "453c1e1b094193aea375b59c1a7802cf5be75acd7bb0eacb826e9f2ea929cb20",
+    "source/game/templates/ReferenceList.cpp": "73de8532bac849222d138912fe1ab3a0db44acbdd490382d6c04dace2fad3faf",
+    "reversing/Classes/EnginePools/check.cpp": "70695579b8bec5faee901bd72d684c2aa60419d037998de8e5d42a29e919dfd2"
+  }
+}

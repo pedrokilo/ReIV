@@ -1,6 +1,6 @@
 va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x00401020,0x00001020,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x004011d0,0x000011d0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
+0x004011d0,0x000011d0,funcion,.text,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::engineMemory,,1,CPed
 0x00401950,0x00001950,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Update
 0x00404e90,0x00004e90,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CBaseDC,IV-SDK.Net:CBaseDC::Add;IV-SDK:CBaseDC::Add,1,CPed
 0x004255a0,0x000255a0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,InputSelection
@@ -11,7 +11,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x004269b0,0x000269b0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Update
 0x00426ab0,0x00026ab0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,IV-SDK.Net:CPed::GetVehicle;IV-SDK:CPed::GetVehicle,1,CPed
 0x004389d0,0x000389d0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,2,Update;ValueAdjustment
-0x00439cb0,0x00039cb0,funcion,.text,GTA IV (juego),solo nombre de referencia (SDK),Sin revertir,,IV-SDK.Net:CPool::New;IV-SDK:CPool::New,2,CPed;Control
+0x00439cb0,0x00039cb0,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPool,IV-SDK.Net:CPool::New;IV-SDK:CPool::New,2,CPed;Control
 0x00441f20,0x00041f20,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ActionSelection
 0x00444370,0x00044370,funcion,.text,GTA IV (juego),solo nombre de referencia (SDK),Sin revertir,,IV-SDK.Net:CTimer::GetIsPaused;IV-SDK:CTimer::GetIsPaused,1,CPed
 0x00444410,0x00044410,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPed,,1,CPed
@@ -21,7 +21,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x004479a0,0x000479a0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00447a20,0x00047a20,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00447a60,0x00047a60,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00448300,0x00048300,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,CPed;Destruction
+0x00448300,0x00048300,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPool,,2,CPed;Destruction
 0x00448330,0x00048330,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Counter
 0x00462f90,0x00062f90,funcion,.text,GTA IV (juego),solo nombre de referencia (SDK),Sin revertir,,IV-SDK.Net:CNetwork::IsNetworkGameRunning;IV-SDK:CNetwork::IsNetworkGameRunning,7,ActionRange;ActionRequest;ActionSelection;CPed;InputSelection;Update;ValueAdjustment
 0x004967c0,0x000967c0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
@@ -37,7 +37,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x00534930,0x00134930,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0053bda0,0x0013bda0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x0059a640,0x0019a640,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x005b1c10,0x001b1c10,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,Destruction
+0x005b1c10,0x001b1c10,funcion,.text,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage::engineMemory,,1,Destruction
 0x005b1c30,0x001b1c30,funcion,.text,RAGE (motor),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,rage,IV-SDK.Net:rage::atStringHash;IV-SDK:rage::atStringHash,1,CPed
 0x005be050,0x001be050,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x005d3060,0x001d3060,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
@@ -232,8 +232,8 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x009e3110,0x005e3110,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x009e3540,0x005e3540,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,CPed
 0x009e3980,0x005e3980,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x009e6550,0x005e6550,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x009e6580,0x005e6580,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,3,CPed;ReferenceClear
+0x009e6550,0x005e6550,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,ReferenceList,,1,CPed
+0x009e6580,0x005e6580,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,ReferenceList,,3,CPed;ReferenceClear
 0x009e6630,0x005e6630,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,2,CPed;Update
 0x009e6a10,0x005e6a10,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CBuilding;CDummyObject;CEntity;CInteriorInst;CPortalInst;CPrtSysEntity,,1,CPed
 0x009e6a80,0x005e6a80,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Sin revertir,CBuilding;CDummyObject;CEntity;CInteriorInst;CPortalInst;CPrtSysEntity,,1,CPed
@@ -305,7 +305,7 @@ va,rva,kind,section,provenance,basis,status,owners,reference_names,uses,modules
 0x00c70e60,0x00870e60,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00c72280,0x00872280,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00c72bd0,0x00872bd0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
-0x00c79660,0x00879660,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
+0x00c79660,0x00879660,funcion,.text,GTA IV (juego),"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CPool,,1,CPed
 0x00cba1f0,0x008ba1f0,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,CPed
 0x00cfaee0,0x008faee0,funcion,.text,Compartida entre varios origenes,"RTTI/vtable, referencia o catalogo con propietario",Completamente revertidas,CAlterWantedLevelEvent;CAnimTaskInfo;CAnimatedBuilding;CAutomobile;CBaseModelInfo;CBike;(+435),,1,CPed
 0x00d0c8e4,0x0090c8e4,funcion,.text,Sin procedencia identificada,ninguna,Desconocido,,,1,ActionSelection

@@ -22,6 +22,8 @@ extern Site* const Batch7Sites[];
 extern const std::size_t Batch7SiteCount;
 extern Site* const Batch8Sites[];
 extern const std::size_t Batch8SiteCount;
+extern Site* const Batch9Sites[];
+extern const std::size_t Batch9SiteCount;
 
 namespace {
 using game::CPlayerPed;
@@ -605,6 +607,7 @@ const std::vector<Site*>& Sites() {
         list.insert(list.end(), Batch6Sites, Batch6Sites + Batch6SiteCount);
         list.insert(list.end(), Batch7Sites, Batch7Sites + Batch7SiteCount);
         list.insert(list.end(), Batch8Sites, Batch8Sites + Batch8SiteCount);
+        list.insert(list.end(), Batch9Sites, Batch9Sites + Batch9SiteCount);
         for (Site* site : {
                  &S_CPlayerPed_GetFieldEBC,
                  &S_CPlayerPed_GetBlockEC0,

@@ -29,7 +29,21 @@ bool Parse(const std::string& value, Mode& mode) {
 bool Patch(std::uint8_t* at, const std::uint8_t* bytes, std::size_t size) {
     DWORD previous;
     if (!VirtualProtect(at, size, PAGE_EXECUTE_READWRITE, &previous)) return false;
-    std::memcpy(at, bytes, size);
+    // Otros hilos pueden estar entrando en la función (asignador, pools): si el parche cabe
+    // en 8 bytes alineados se escribe de una vez y nadie ve un salto a medias.
+    const auto address = reinterpret_cast<std::uintptr_t>(at);
+    if ((address & 7) + size <= 8) {
+        auto* const word = reinterpret_cast<volatile LONG64*>(address & ~std::uintptr_t(7));
+        LONG64 old, seen = *word;
+        do {
+            old = seen;
+            LONG64 value = old;
+            std::memcpy(reinterpret_cast<std::uint8_t*>(&value) + (address & 7), bytes, size);
+            seen = InterlockedCompareExchange64(word, value, old);
+        } while (seen != old);
+    } else {
+        std::memcpy(at, bytes, size);
+    }
     DWORD ignored;
     VirtualProtect(at, size, previous, &ignored);
     FlushInstructionCache(GetCurrentProcess(), at, size);

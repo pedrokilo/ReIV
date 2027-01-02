@@ -3,11 +3,17 @@
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::datBase
-// Layout, inheritance, signatures and behavior remain unverified.
+// Only the body of 0x0046D1A0 has reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
+#include "rage/base/src/system/engineMemory.h"
+
 namespace reiv { namespace rage {
-class datBase;
+class datBase {
+public:
+    // thiscall(flags), ret 4; devuelve this. Bit 0: libera con el asignador del hilo.
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const engineMemoryDependencies& deps);  // 0x0046D1A0
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_3d08d367547644e7 {

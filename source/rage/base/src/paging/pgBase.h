@@ -1,13 +1,25 @@
 #pragma once
 #include <cstdint>
+#include "rage/base/src/data/datResource.h"
 
 // GTA IV PC 1.0.7.0, x86. Reference from docs/MemoryMap/classes.csv.
 // RTTI type: rage::pgBase
-// Layout, inheritance, signatures and behavior remain unverified.
+// Own function bodies have scoped reconstruction evidence; layout and inheritance remain unverified.
 // Runtime VA = module base + RVA; these addresses are not instances.
 
 namespace reiv { namespace rage {
-class pgBase;
+struct pgBaseDependencies {
+    datResourceDependencies resource;      // su TLS da también el asignador (entrada 0 + 8)
+    std::uint32_t vtable00DB43E8;          // rage::pgBase
+    std::uint32_t vtable00D52950;          // rage::datBase
+};
+// +4 blockMap (Plugin SDK: pgPtr<BlockMap>).
+class pgBase {
+public:
+    static void* DeletingDestructor(void* self, std::uint32_t flags, const pgBaseDependencies& deps);  // 0x005B4D30
+    static void* Constructor(void* self, const pgBaseDependencies& deps);                              // 0x005B4D80
+    static void Destructor(void* self, const pgBaseDependencies& deps);                                // 0x005B4E00
+};
 } }
 
 namespace reiv { namespace memory_map { namespace type_c86622e1317e4696 {

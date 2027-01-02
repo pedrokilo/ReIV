@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "date": "2027-01-01T19:45:10.2410631-06:00",
+  "date": "2027-01-01T21:50:57.3582876-06:00",
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+  "asi_sha256": "7fefb1a113707e8efd08376f420a5e9954b2d4bbed69e872beb86990decf12be",
   "implementation_sha256": "b12a748dea1aa9a127576088865f2ddd778ebc6598deb6dc6db7115d3d091be6",
   "scope_sha256": "b360e503d4ac5fb57c1d60f751fc177bf9b524f1a49a3dbad411b9c90816a3a3",
   "result": {
@@ -104,12 +104,12 @@
     ]
   },
   "game_run": {
-    "date": "2027-01-01T19:45:10.2410631-06:00",
+    "date": "2027-01-01T21:50:57.3582876-06:00",
     "passed": true,
     "forced_stop": false,
     "exit_code": 0,
     "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+    "asi_sha256": "7fefb1a113707e8efd08376f420a5e9954b2d4bbed69e872beb86990decf12be",
     "wrapper_sha256": "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
     "probe_sha256": "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
     "result": {
@@ -120,19 +120,19 @@
       "failures": 0,
       "exceptions": 0,
       "ticks": 253,
-      "entity": "0x066C8C90",
-      "matrix": "0x07CE1280",
+      "entity": "0x071FEDC0",
+      "matrix": "0x088173F0",
       "position": [
-        -0.000700275123,
-        -0.00099395297,
-        -0.0100672478
+        -0.000864370493,
+        -0.00094638369,
+        -0.00986348558
       ],
       "game_loaded": true,
       "ingame_started": false
     },
-    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-194432",
+    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-215019",
     "console": {
-      "console_window": "0x00210790",
+      "console_window": "0x003F0580",
       "visible": true,
       "writable": true,
       "always_enabled": true
@@ -143,7 +143,7 @@
       "bank_pairs": 8320,
       "bank_failures": 0,
       "hooked": true,
-      "hook_calls": 368733,
+      "hook_calls": 368549,
       "runtime_pairs": 4096,
       "runtime_failures": 0,
       "game_loaded": true,

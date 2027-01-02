@@ -37,6 +37,10 @@
 | [`rage::pgBasicScheduler`](pgBasicScheduler/README.md) | 9 | |
 | [`rage::grcIndexBufferD3D`](grcIndexBufferD3D/README.md) | 11 | incluye 1 del padre |
 | [`rage::ProceduralTextureVerletWater`](ProceduralTextureVerletWater/README.md) | 10 | incluye 2 del padre; `0x00549B60` no reconstruida |
+| [Base del motor: memoria](EngineMemory/README.md) | 8 | P1 de [EngineBase.md](../../docs/MemoryMap/EngineBase.md) |
+| [Base del motor: pools y referencias](EnginePools/README.md) | 11 | P2 |
+| [Base del motor: cadenas y contenedores](EngineContainers/README.md) | 15 | P3; `0x0043B470` compartida con P4 |
+| [Base del motor: recursos `pg`/`dat`](EngineResources/README.md) | 7 | P4 |
 
 Con los puentes de registros (`docs/Hooks.md`) todas las sustituciones de estas clases son instalables.
 

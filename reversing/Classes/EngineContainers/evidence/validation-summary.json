@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
+  "bank": "15 funciones x 4000 semillas sin diferencias",
+  "mutations": "mutaciones detectadas: 15/15",
+  "comparisons": "EAX completo salvo AL en 0x005A7720, AX en 0x005B4BE0 y nada en las void; traza de asignaciones, liberaciones y llamadas externas (locales por contenido) y 32 KB de memoria sintética",
+  "source_sha256": {
+    "source/rage/base/src/atl/cString.h": "42ae6043f7e90953b7e80f454cc215c7db9cfcdb8f97e551da06c3c793bb2566",
+    "source/rage/base/src/atl/cString.cpp": "bb1310a5f4ef2af08f68989571917c7cf62ff6ac0cc22f791dbf4f1cde2511de",
+    "source/rage/base/src/atl/atStringBuffer.h": "18081ec745ffb7ba25a5e673a959c47fb742f05a243cb6c6a9d3a934574228b9",
+    "source/rage/base/src/atl/atStringBuffer.cpp": "15418067832bee2ae90e8ad56500e064db784f52eeb09aa05c240ba37e438e8d",
+    "source/rage/base/src/atl/atStringMap.h": "44a9fd2cdf6ba929f80749065dedfacb384bd6297d53120581c7f0215c9fa04c",
+    "source/rage/base/src/atl/atStringMap.cpp": "3bd1600e5384422c13434773c924627df87a557fa0c4a79d570725283a633a5b",
+    "source/rage/base/src/atl/atHashTable.h": "98a6e15d3efd5a42ed46a125feef3c28bcfab79c42fb3fb4fbec2370a2a160f4",
+    "source/rage/base/src/atl/atHashTable.cpp": "967d936794759ade199dc89bdfc509d80d245dc8eb0b21ab7683c68d532c4b5e",
+    "source/rage/base/src/atl/atStringArray.h": "184fdc3bf58e077d7dfb1d58ff9a5e6e020204f897739ed666e25ca30c218a45",
+    "source/rage/base/src/atl/atStringArray.cpp": "67368c69ab07cfe89d1731b0679a8f6c62d14793b7225abafb1a37d4190fb270",
+    "source/rage/base/src/atl/atNamedTable.h": "9806af2dcb5953260a41e14bdf94363e645caa192365b30d729ca9bda2f00d25",
+    "source/rage/base/src/atl/atNamedTable.cpp": "8e336205c8a6a3cd516c4c07ce0079695034111eb73ce7bb9b7515327ba14d83",
+    "source/rage/base/src/atl/atRegionTable.h": "ff00d7e4833514816f98819d65b31dfe0d8c7eba4289a6f743e7d1c1da47f09a",
+    "source/rage/base/src/atl/atRegionTable.cpp": "e9f21c4d411c0fe2be7fff259e3185aadbe9e62918e409d1409c6b149baad183",
+    "reversing/Classes/EngineContainers/check.cpp": "f140f0605ba6cf656d6af0e8cfc9ce6e1b6ae228a06b166caffbd5cf6472ea48"
+  }
+}

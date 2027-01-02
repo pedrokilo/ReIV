@@ -1096,7 +1096,6 @@ va,tipo,clase,confianza,previo,bytes,registros_entrada,regla,evidencia
 0x0051e580,nuevo,rage::pgStreamableRef<rage::fragType>,baja,,94,EAX,miembro_embebido_reg_3_mixta_generica,0x00517980 0x0051a180 0x0051e410
 0x0051edb0,nuevo,rage::spdApical,media,,286,EAX,constructor_reg,escribe vtable en [eax]
 0x0051ef30,nuevo,rage::spdShaft,media,,665,ESI,constructor_reg,escribe vtable en [esi]
-0x0051f940,nuevo,rage::datBase,baja,,70,EBX,this_reg_hermanas_3_generica,0x00581f40 0x00581fe0 0x005825e0 0x005829f0
 0x0051fb70,nuevo,rage::fragManagerTemplate<rage::fragTypeStub>,media,,410,EDI,constructor_reg,escribe vtable en [edi]
 0x00521ee0,nuevo,rage::fragType,baja,,201,ESI,this_reg_1_generica,0x00522f90
 0x00522740,nuevo,rage::fragType,baja,,129,ESI,this_reg_1_generica,0x00522f90

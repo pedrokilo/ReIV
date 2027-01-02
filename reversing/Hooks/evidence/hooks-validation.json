@@ -2,706 +2,758 @@
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
   "engine": [
     "registros comprobados en 85 sitios (850 comprobaciones)",
-    "sites=504 installable=499 shadow=85 blocked=5",
-    "PASS checks=147889 hooked_calls=340000 failures=0"
+    "sites=544 installable=539 shadow=85 blocked=5",
+    "PASS checks=169767 hooked_calls=340000 failures=0"
   ],
   "banks": {
     "virtual": {
-      "exit": 0,
-      "summary": "PASS comparisons=1053696 bodies=25 failures=0"
+      "summary": "PASS comparisons=1053696 bodies=25 failures=0",
+      "exit": 0
     },
     "small": {
-      "exit": 0,
-      "summary": "PASS comparisons=368640 bodies=13 failures=0"
+      "summary": "PASS comparisons=368640 bodies=13 failures=0",
+      "exit": 0
     },
     "large": {
-      "exit": 0,
-      "summary": "PASS comparisons=208896 bodies=4 failures=0"
+      "summary": "PASS comparisons=208896 bodies=4 failures=0",
+      "exit": 0
     },
     "residue": {
-      "exit": 0,
-      "summary": "PASS comparisons=319488 bodies=4 failures=0"
+      "summary": "PASS comparisons=319488 bodies=4 failures=0",
+      "exit": 0
     },
     "final": {
-      "exit": 0,
-      "summary": "PASS comparisons=393216 bodies=4 failures=0"
+      "summary": "PASS comparisons=393216 bodies=4 failures=0",
+      "exit": 0
     },
     "ground": {
-      "exit": 0,
-      "summary": "PASS comparisons=294912 bodies=2 failures=0"
+      "summary": "PASS comparisons=294912 bodies=2 failures=0",
+      "exit": 0
     },
     "inherited": {
-      "exit": 0,
-      "summary": "PASS comparisons=1112448 bodies=20 failures=0"
+      "summary": "PASS comparisons=1112448 bodies=20 failures=0",
+      "exit": 0
     },
     "destructor": {
-      "exit": 0,
-      "summary": "PASS comparisons=256 failures=0 null_member_access_violation=matched dependencies=deterministic_stubs"
+      "summary": "PASS comparisons=256 failures=0 null_member_access_violation=matched dependencies=deterministic_stubs",
+      "exit": 0
     },
     "control": {
-      "exit": 0,
-      "summary": "PASS comparisons=512 failures=0 dependencies=deterministic_stubs"
+      "summary": "PASS comparisons=512 failures=0 dependencies=deterministic_stubs",
+      "exit": 0
     },
     "counter": {
-      "exit": 0,
-      "summary": "passed 258048 complete-body comparisons with callback traces"
+      "summary": "passed 258048 complete-body comparisons with callback traces",
+      "exit": 0
     },
     "constructor": {
-      "exit": 0,
-      "summary": "passed 49152 constructor comparisons including buffers globals callbacks FPU"
+      "summary": "passed 49152 constructor comparisons including buffers globals callbacks FPU",
+      "exit": 0
     },
     "nonvirtual": {
-      "exit": 0,
-      "summary": "passed 16384 nonvirtual original-body comparisons"
+      "summary": "passed 16384 nonvirtual original-body comparisons",
+      "exit": 0
     },
     "initialization": {
-      "exit": 0,
-      "summary": "passed 41472 initialization original-body comparisons"
+      "summary": "passed 41472 initialization original-body comparisons",
+      "exit": 0
     },
     "modelreset": {
-      "exit": 0,
-      "summary": "PASS comparisons=10752 failures=0 globals_trace_buffers_fp_state_matched=1"
+      "summary": "PASS comparisons=10752 failures=0 globals_trace_buffers_fp_state_matched=1",
+      "exit": 0
     },
     "referenceclear": {
-      "exit": 0,
-      "summary": "PASS comparisons=512 failures=0 full_buffer_and_ordered_callback_matched=1"
+      "summary": "PASS comparisons=512 failures=0 full_buffer_and_ordered_callback_matched=1",
+      "exit": 0
     },
     "relatedflags": {
-      "exit": 0,
-      "summary": "PASS comparisons=4096 failures=0 raw_eax_full_buffers_trace_wrap_reloads_virtual_dispatch_fp_matched=1"
+      "summary": "PASS comparisons=4096 failures=0 raw_eax_full_buffers_trace_wrap_reloads_virtual_dispatch_fp_matched=1",
+      "exit": 0
     },
     "accumulation": {
-      "exit": 0,
-      "summary": "passed 204800 accumulation body comparisons including full buffers and MXCSR"
+      "summary": "passed 204800 accumulation body comparisons including full buffers and MXCSR",
+      "exit": 0
     },
     "extrafields": {
-      "exit": 0,
-      "summary": "passed 409600 extra-field body comparisons including full buffers and MXCSR"
+      "summary": "passed 409600 extra-field body comparisons including full buffers and MXCSR",
+      "exit": 0
     },
     "statehelpers": {
-      "exit": 0,
-      "summary": "{\"passed\":true,\"comparisons\":73728,\"failures\":0,\"scope\":\"three canonical complete caller bodies; controlled query callback, latched destination and receiver mutation, raw global bits, float edge patterns, PC/RC/DAZ/FTZ, full three buffers and FP state; no in-game calls\"}"
+      "summary": "{\"passed\":true,\"comparisons\":73728,\"failures\":0,\"scope\":\"three canonical complete caller bodies; controlled query callback, latched destination and receiver mutation, raw global bits, float edge patterns, PC/RC/DAZ/FTZ, full three buffers and FP state; no in-game calls\"}",
+      "exit": 0
     },
     "protected": {
-      "exit": 0,
-      "summary": "{\"passed\":true,\"comparisons\":325248,\"failures\":0,\"comparisons_per_body\":46464,\"scope\":\"seven canonical bodies with patched explicit dependencies; mocked xlive callbacks; complete object and callback log, x87/MXCSR, float edge cases and rounding; no in-game calls\"}"
+      "summary": "{\"passed\":true,\"comparisons\":325248,\"failures\":0,\"comparisons_per_body\":46464,\"scope\":\"seven canonical bodies with patched explicit dependencies; mocked xlive callbacks; complete object and callback log, x87/MXCSR, float edge cases and rounding; no in-game calls\"}",
+      "exit": 0
     },
     "receivers": {
-      "exit": 0,
-      "summary": "PASS comparisons=38400 per_method=7680 failures=0 full_buffers_trace_return_fp_matched=1"
+      "summary": "PASS comparisons=38400 per_method=7680 failures=0 full_buffers_trace_return_fp_matched=1",
+      "exit": 0
     },
     "drawrect": {
-      "exit": 0,
-      "summary": "{\"passed\":true,\"comparisons\":413056,\"failures\":0,\"per_method\":[200000,8192,4096,256,256,256,100000,100000]}"
+      "summary": "{\"passed\":true,\"comparisons\":413056,\"failures\":0,\"per_method\":[200000,8192,4096,256,256,256,100000,100000]}",
+      "exit": 0
     },
     "drawsprite": {
-      "exit": 0,
-      "summary": "{\"passed\":true,\"comparisons\":274496,\"failures\":0,\"per_method\":[200000,8192,65536,256,256,256]}"
+      "summary": "{\"passed\":true,\"comparisons\":274496,\"failures\":0,\"per_method\":[200000,8192,65536,256,256,256]}",
+      "exit": 0
     },
     "methods": {
-      "exit": 0,
-      "summary": "PASS comparisons=327680 bodies=28 failures=0"
+      "summary": "PASS comparisons=327680 bodies=28 failures=0",
+      "exit": 0
     },
     "routines": {
-      "exit": 0,
-      "summary": "PASS comparisons=65536 bodies=8 failures=0"
+      "summary": "PASS comparisons=65536 bodies=8 failures=0",
+      "exit": 0
     },
     "batch1": {
-      "exit": 0,
-      "summary": "PASS functions=36 pairs=144000 failures=0"
+      "summary": "PASS functions=36 pairs=144000 failures=0",
+      "exit": 0
     },
     "cpostfx": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "composerdata": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "combining": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "functor": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "frame": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "shader": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "preset": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "ruleprops": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "extradofs": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "request": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "template": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "htmlnode": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "addsubtract": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "blend": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "animation": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "skydome": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "userdata": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "eventgroup": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "ptxdomain": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "ptxchildren": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "pedintelligence": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "fragtune": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "shadermaterial": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "parstream": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "replaybutton": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "ptxshapes": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "blendshapes": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "sleep": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "ropecontact": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "streamoutrbf": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "streaminxml": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "scheduler": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "indexbuffer": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
     },
     "verletwater": {
-      "exit": 0,
-      "summary": "PASS hooked"
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "enginememory": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "enginepools": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "enginecontainers": {
+      "summary": "PASS hooked",
+      "exit": 0
+    },
+    "engineresources": {
+      "summary": "PASS hooked",
+      "exit": 0
     }
   },
   "mutations": {
     "virtual": [
       {
-        "mutation": "1666884:1666880",
-        "detected": true
+        "detected": true,
+        "mutation": "1666884:1666880"
       }
     ],
     "residue": [
       {
-        "mutation": "D50398:D85E58",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:D85E58"
       }
     ],
     "final": [
       {
-        "mutation": "D694E4:D694F0",
-        "detected": true
+        "detected": true,
+        "mutation": "D694E4:D694F0"
       }
     ],
     "inherited": [
       {
-        "mutation": "9E6AF0:9E6B00",
-        "detected": true
+        "detected": true,
+        "mutation": "9E6AF0:9E6B00"
       }
     ],
     "destructor": [
       {
-        "mutation": "1548F88:18A82AC",
-        "detected": true
+        "detected": true,
+        "mutation": "1548F88:18A82AC"
       }
     ],
     "constructor": [
       {
-        "mutation": "447610:89E5A0",
-        "detected": true
+        "detected": true,
+        "mutation": "447610:89E5A0"
       }
     ],
     "modelreset": [
       {
-        "mutation": "8A92C0:8A07E0",
-        "detected": true
+        "detected": true,
+        "mutation": "8A92C0:8A07E0"
       }
     ],
     "accumulation": [
       {
-        "mutation": "D81948:D81950",
-        "detected": true
+        "detected": true,
+        "mutation": "D81948:D81950"
       }
     ],
     "statehelpers": [
       {
-        "mutation": "D50398:F1D9D8",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:F1D9D8"
       }
     ],
     "drawrect": [
       {
-        "mutation": "F1023C:EBE030",
-        "detected": true
+        "detected": true,
+        "mutation": "F1023C:EBE030"
       }
     ],
     "drawsprite": [
       {
-        "mutation": "852540:852570",
-        "detected": true
+        "detected": true,
+        "mutation": "852540:852570"
       }
     ],
     "methods": [
       {
-        "mutation": "11DDE74:DCEA38",
-        "detected": true
+        "detected": true,
+        "mutation": "11DDE74:DCEA38"
       }
     ],
     "routines": [
       {
-        "mutation": "D50398:EBE030",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:EBE030"
       }
     ],
     "batch1": [
       {
-        "mutation": "EB6C5C:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6C5C:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "61DE90:6709C0",
-        "detected": true
+        "detected": true,
+        "mutation": "61DE90:6709C0"
       }
     ],
     "cpostfx": [
       {
-        "mutation": "D50398:11E8F10",
-        "detected": true
+        "detected": true,
+        "mutation": "D50398:11E8F10"
       }
     ],
     "composerdata": [
       {
-        "mutation": "EB6B78:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6B78:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "combining": [
       {
-        "mutation": "EB6F88:EB6F70",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6F88:EB6F70"
       }
     ],
     "functor": [
       {
-        "mutation": "EB6BAC:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6BAC:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "frame": [
       {
-        "mutation": "EB94D4:D61B88",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94D4:D61B88"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "shader": [
       {
-        "mutation": "EB858C:18A847C",
-        "detected": true
+        "detected": true,
+        "mutation": "EB858C:18A847C"
       }
     ],
     "preset": [
       {
-        "mutation": "EBB2F4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB2F4:D52950"
       }
     ],
     "ruleprops": [
       {
-        "mutation": "55CE20:55CF00",
-        "detected": true
+        "detected": true,
+        "mutation": "55CE20:55CF00"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "55CCF0:5802A0",
-        "detected": true
+        "detected": true,
+        "mutation": "55CCF0:5802A0"
       }
     ],
     "extradofs": [
       {
-        "mutation": "EB94EC:EB9550",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94EC:EB9550"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "592200:5922D0",
-        "detected": true
+        "detected": true,
+        "mutation": "592200:5922D0"
       }
     ],
     "request": [
       {
-        "mutation": "EB6D64:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6D64:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "template": [
       {
-        "mutation": "EBB520:EBB524",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB520:EBB524"
       }
     ],
     "htmlnode": [
       {
-        "mutation": "E9EC78:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "E9EC78:D52950"
       }
     ],
     "addsubtract": [
       {
-        "mutation": "EB6EB4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6EB4:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "blend": [
       {
-        "mutation": "EB6EA4:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6EA4:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "510CC0:50CB00",
-        "detected": true
+        "detected": true,
+        "mutation": "510CC0:50CB00"
       }
     ],
     "animation": [
       {
-        "mutation": "EB6D84:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB6D84:D52950"
       },
       {
-        "mutation": "510D50:50F020",
-        "detected": true
+        "detected": true,
+        "mutation": "510D50:50F020"
       }
     ],
     "skydome": [
       {
-        "mutation": "DC4D64:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "DC4D64:D52950"
       },
       {
-        "mutation": "52E8B0:54A2E0",
-        "detected": true
+        "detected": true,
+        "mutation": "52E8B0:54A2E0"
       }
     ],
     "userdata": [
       {
-        "mutation": "18A8794:670C10",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8794:670C10"
       },
       {
-        "mutation": "6703C0:66F9E0",
-        "detected": true
+        "detected": true,
+        "mutation": "6703C0:66F9E0"
       }
     ],
     "eventgroup": [
       {
-        "mutation": "D90084:D90080",
-        "detected": true
+        "detected": true,
+        "mutation": "D90084:D90080"
       }
     ],
     "ptxdomain": [
       {
-        "mutation": "E93650:18A8484",
-        "detected": true
+        "detected": true,
+        "mutation": "E93650:18A8484"
       },
       {
-        "mutation": "5802A0:5803B0",
-        "detected": true
+        "detected": true,
+        "mutation": "5802A0:5803B0"
       }
     ],
     "ptxchildren": [
       {
-        "mutation": "18A8574:18A8578",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8574:18A8578"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "55DA20:56A8F0",
-        "detected": true
+        "detected": true,
+        "mutation": "55DA20:56A8F0"
       }
     ],
     "pedintelligence": [
       {
-        "mutation": "E9F3C8:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "E9F3C8:D52950"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "449B60:44A4D0",
-        "detected": true
+        "detected": true,
+        "mutation": "449B60:44A4D0"
       }
     ],
     "fragtune": [
       {
-        "mutation": "EB78F8:D52950",
-        "detected": true
+        "detected": true,
+        "mutation": "EB78F8:D52950"
       }
     ],
     "shadermaterial": [
       {
-        "mutation": "EBB514:EBB524",
-        "detected": true
+        "detected": true,
+        "mutation": "EBB514:EBB524"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "parstream": [
       {
-        "mutation": "EB9ED8:EB9EA4",
-        "detected": true
+        "detected": true,
+        "mutation": "EB9ED8:EB9EA4"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5B8C50:5B95E0",
-        "detected": true
+        "detected": true,
+        "mutation": "5B8C50:5B95E0"
       }
     ],
     "replaybutton": [
       {
-        "mutation": "DBBDEC:DBAE0C",
-        "detected": true
+        "detected": true,
+        "mutation": "DBBDEC:DBAE0C"
       }
     ],
     "ptxshapes": [
       {
-        "mutation": "18A848C:18A8490",
-        "detected": true
+        "detected": true,
+        "mutation": "18A848C:18A8490"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "528550:424CA0",
-        "detected": true
+        "detected": true,
+        "mutation": "528550:424CA0"
       }
     ],
     "blendshapes": [
       {
-        "mutation": "EB94EC:EB951C",
-        "detected": true
+        "detected": true,
+        "mutation": "EB94EC:EB951C"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "659830:6597B0",
-        "detected": true
+        "detected": true,
+        "mutation": "659830:6597B0"
       }
     ],
     "sleep": [
       {
-        "mutation": "FD2858:FD285C",
-        "detected": true
+        "detected": true,
+        "mutation": "FD2858:FD285C"
       },
       {
-        "mutation": "69AEA0:401240",
-        "detected": true
+        "detected": true,
+        "mutation": "69AEA0:401240"
       }
     ],
     "ropecontact": [
       {
-        "mutation": "EBCA64:EBBCE0",
-        "detected": true
+        "detected": true,
+        "mutation": "EBCA64:EBBCE0"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       }
     ],
     "streamoutrbf": [
       {
-        "mutation": "EBA3D8:EB9EA4",
-        "detected": true
+        "detected": true,
+        "mutation": "EBA3D8:EB9EA4"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5CF940:5CF9C0",
-        "detected": true
+        "detected": true,
+        "mutation": "5CF940:5CF9C0"
       }
     ],
     "streaminxml": [
       {
-        "mutation": "5B5080:5B5081",
-        "detected": true
+        "detected": true,
+        "mutation": "5B5080:5B5081"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "5B6990:5B5080",
-        "detected": true
+        "detected": true,
+        "mutation": "5B6990:5B5080"
       }
     ],
     "scheduler": [
       {
-        "mutation": "18A860C:EBDECC",
-        "detected": true
+        "detected": true,
+        "mutation": "18A860C:EBDECC"
       },
       {
-        "mutation": "5C9930:18A860C",
-        "detected": true
+        "detected": true,
+        "mutation": "5C9930:18A860C"
       }
     ],
     "indexbuffer": [
       {
-        "mutation": "18A8730:18A8734",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8730:18A8734"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "64F0E0:64F120",
-        "detected": true
+        "detected": true,
+        "mutation": "64F0E0:64F120"
       },
       {
-        "mutation": "19AF3A8:D49250",
-        "detected": true
+        "detected": true,
+        "mutation": "19AF3A8:D49250"
       }
     ],
     "verletwater": [
       {
-        "mutation": "18A8454:DCE034",
-        "detected": true
+        "detected": true,
+        "mutation": "18A8454:DCE034"
       },
       {
-        "mutation": "regs",
-        "detected": true
+        "detected": true,
+        "mutation": "regs"
       },
       {
-        "mutation": "54AEE0:54AF90",
-        "detected": true
+        "detected": true,
+        "mutation": "54AEE0:54AF90"
+      }
+    ],
+    "enginememory": [
+      {
+        "detected": true,
+        "mutation": "D52950:D52954"
+      }
+    ],
+    "enginepools": [
+      {
+        "detected": true,
+        "mutation": "1639550:163955C"
+      }
+    ],
+    "enginecontainers": [
+      {
+        "detected": true,
+        "mutation": "1983330:198332C"
+      },
+      {
+        "detected": true,
+        "mutation": "regs"
+      },
+      {
+        "detected": true,
+        "mutation": "4503C0:5C9D10"
+      }
+    ],
+    "engineresources": [
+      {
+        "detected": true,
+        "mutation": "E9EC6C:E9EC70"
+      },
+      {
+        "detected": true,
+        "mutation": "regs"
       }
     ]
   },
@@ -713,6 +765,18 @@
     "AssetManager.ScalarDeletingDestructor",
     "AssetManager.Slot1",
     "AssetManager.Slot2",
+    "atHashTable.Allocate",
+    "atHashTable.Insert",
+    "atNamedTable.Find",
+    "atNamedTable.LowerBound",
+    "atStringArray.Fill",
+    "atStringBuffer.Append",
+    "atStringMap.Create",
+    "atStringMap.Insert",
+    "atStringMap.InsertLowercase",
+    "atStringMap.NewNode",
+    "atStringMap.PrimeSize",
+    "atStringMap.Rehash",
     "CBaseDC.Add",
     "CBaseDC.OperatorNew",
     "CDrawRectDC.Construct",
@@ -901,6 +965,13 @@
     "CPlayerPed.TestFieldEE4",
     "CPlayerPed.UpdateRelatedFlagsRaw",
     "CPlayerPed.UpdateSlot73",
+    "CPool.Delete00448300",
+    "CPool.Delete00C79660",
+    "CPool.GetAt",
+    "CPool.GetIndex",
+    "CPool.New",
+    "CPool.Sub0041F180",
+    "CPool.Thunk00B25790",
     "CPostFX.Construct",
     "CPostFX.Destruct",
     "CPostFX.ScalarDeletingDestructor",
@@ -1015,6 +1086,20 @@
     "crWeightSet.Destruct",
     "crWeightSet.Reset",
     "crWeightSet.ScalarDeletingDestructor",
+    "cString.Duplicate",
+    "cString.Hash",
+    "datBase.DeletingDestructor",
+    "datResource.GetFixup",
+    "datResourceMap.FillPageMap",
+    "datResourceMap.FindNew",
+    "datResourceMap.FindOld",
+    "engineMemory.Delete",
+    "engineMemory.Destructor0050E980",
+    "engineMemory.FreeMember00",
+    "engineMemory.FreeMember04",
+    "engineMemory.FreeMemberF4",
+    "engineMemory.New",
+    "engineMemory.NewFromAllocator18",
     "ExpressionFilter.ScalarDeletingDestructor",
     "ExpressionFilter.Slot3",
     "ExpressionFilter.Slot4",
@@ -1089,6 +1174,9 @@
     "parStreamOutXml.WriteVector3s",
     "parStreamOutXml.WriteVector4s",
     "parStreamOutXml.WriteWideString",
+    "pgBase.Constructor",
+    "pgBase.DeletingDestructor",
+    "pgBase.Destructor",
     "pgBasicScheduler.DeletingDestructor",
     "pgBasicScheduler.Slot1",
     "pgBasicScheduler.Slot2",
@@ -1186,6 +1274,10 @@
     "rageShaderMaterialUserData.DeletingDestructor",
     "rageShaderMaterialUserData.Destruct",
     "rageShaderMaterialUserData.Slot1",
+    "ReferenceList.Add",
+    "ReferenceList.Enter009E6480",
+    "ReferenceList.Leave009E6490",
+    "ReferenceList.Remove",
     "rmPtfxShader.Create",
     "rmPtfxShader.Destruct",
     "rmPtfxShader.ScalarDeletingDestructor",
@@ -1196,11 +1288,11 @@
   ],
   "passed": true,
   "source_sha256": {
-    "source/core/Hooks.cpp": "41b580f0fb7c8b18f751027ffcd47163980ef38143de3995554a1e5b3b790259",
+    "source/core/Hooks.cpp": "c1cc2435956de75cdb95d358fc8d0a8043f60fb4bba427f33edf3f68953aa551",
     "source/hooks/Bridge.cpp": "cc146dffdbf6578660d70b747252060a31b60396ec6f19a4d6ec67bc863d5775",
     "source/hooks/ReplacementDeps.cpp": "26c67e7f6a4f0b3c2c2c7ca0ba4e1ab18f6076f3df70f0c4cafbdcb434beb84b",
     "source/hooks/ReplacementDepsPed.cpp": "b8750803e085af1f2fb3e9ca87aa9aaa958f2673a850e86b4f9760d0ad356bac",
-    "source/hooks/ReplacementDetours.cpp": "04095a1fc98fe115ca8b93c8f1c4a6117baf7137d118c2ae5a826a37283ab002",
+    "source/hooks/ReplacementDetours.cpp": "ceee740391e6b9c187dd84f4919c98ad7ad905ce9bc6c82caf54c17e45c2dfac",
     "source/hooks/ReplacementDetoursPed.cpp": "0ae0691e333fe0c8c48bd6869fe0f0fd981138177d00ef2e3b958b7a23e07748",
     "source/game/Peds/CPed.cpp": "38a9b66099f06989e5ec4adfd993e92a80aa64c8a946e0fad9827dd8111a063a",
     "source/game/Peds/CPlayerPed.cpp": "53e091aee36bd0cd6ed02123e9541114d3757fe9687b89ceb2fa350a409e175e",
@@ -1276,6 +1368,21 @@
     "source/rage/base/src/paging/pgBasicScheduler.cpp": "52e4705f50e74f8231d8edd1b293d5b6fb865610c516c61b36e14960b64a8d3e",
     "source/rage/base/src/grcore/grcIndexBufferD3D.cpp": "19ef5f92897df9b495a7326bce07d91130adaa13f6d8c987c5d4bdbdb083f73f",
     "source/rage/suite/src/shadercontrollers/ProceduralTextureVerletWater.cpp": "a9207851468b1b9497f5e1adee203625a3016118fd5509192dc8cf09f07f238b",
+    "source/hooks/ReplacementDepsBatch9.cpp": "b1eb982d288fa412c26ca3a28cfe6e0376ef4b6944a903092750f7df9e346dbc",
+    "source/hooks/ReplacementDetoursBatch9.cpp": "1a645ead9b4b87aed20e5edc13defd2ba9168bd54969612db6417c76f4559497",
+    "source/rage/base/src/system/engineMemory.cpp": "df0c8a7e4c4738f2dc2a58f3c5a62e2a913fe4770c90a8456ffeb939783d0c5c",
+    "source/rage/base/src/data/datBase.cpp": "d5fd46968982375e63e8608d544472184f3b7198110e0996eee612b8c0d1ce16",
+    "source/rage/base/src/data/datResource.cpp": "1c82e7ca65ba98256c3d3ac488a9d6c66c0d364f2d7562a685ad2f50e3eeaddb",
+    "source/rage/base/src/paging/pgBase.cpp": "6c19f3f8ee8f808f06d439709181df616fdf0cdd06b18c03d7f60caa53e87123",
+    "source/rage/base/src/atl/cString.cpp": "bb1310a5f4ef2af08f68989571917c7cf62ff6ac0cc22f791dbf4f1cde2511de",
+    "source/rage/base/src/atl/atStringBuffer.cpp": "15418067832bee2ae90e8ad56500e064db784f52eeb09aa05c240ba37e438e8d",
+    "source/rage/base/src/atl/atStringMap.cpp": "3bd1600e5384422c13434773c924627df87a557fa0c4a79d570725283a633a5b",
+    "source/rage/base/src/atl/atHashTable.cpp": "967d936794759ade199dc89bdfc509d80d245dc8eb0b21ab7683c68d532c4b5e",
+    "source/rage/base/src/atl/atStringArray.cpp": "67368c69ab07cfe89d1731b0679a8f6c62d14793b7225abafb1a37d4190fb270",
+    "source/rage/base/src/atl/atNamedTable.cpp": "8e336205c8a6a3cd516c4c07ce0079695034111eb73ce7bb9b7515327ba14d83",
+    "source/rage/base/src/atl/atRegionTable.cpp": "e9f21c4d411c0fe2be7fff259e3185aadbe9e62918e409d1409c6b149baad183",
+    "source/game/templates/CPool.cpp": "de06200731724bd5a5633166b1231b1139c5b3c1d3ba99b7fc6ca55be6fc2dc2",
+    "source/game/templates/ReferenceList.cpp": "73de8532bac849222d138912fe1ab3a0db44acbdd490382d6c04dace2fad3faf",
     "source/core/Hooks.h": "875bcddff5f1cf4cee465e3bbc2806f71028488bf44b15e78e937f0a58972c32",
     "source/hooks/Replacements.h": "3f57ab408fa8a76facc1cfd8d2bc634ab3d8ceed5926b4b09306a8f8e5899530",
     "source/hooks/Bridge.h": "d659608e4eabf93bb79a5ec642b0d96bf51b8dbb2651cd9b89de63bea9e5d793",

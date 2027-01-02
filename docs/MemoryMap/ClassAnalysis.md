@@ -10,12 +10,12 @@
 
 | Medida | Funciones |
 | --- | ---: |
-| Desconocidas de partida | 30595 |
-| Asignadas a una clase | 3164 (10.3 %) |
-| - confianza alta | 1579 |
+| Desconocidas de partida | 30561 |
+| Asignadas a una clase | 3161 (10.3 %) |
+| - confianza alta | 1576 |
 | - confianza media | 258 |
 | - confianza baja | 1327 |
-| Siguen sin clase | 27431 |
+| Siguen sin clase | 27400 |
 | Compartidas entre jerarquias sin base comun (no asignadas) | 695 |
 | Con llamadores incompatibles o mayores que la clase (no asignadas) | 2 |
 
@@ -26,7 +26,7 @@ Total asignadas (incluidas las que ya tenian propietario): 12637 de 44766; clase
 | Evidencia | Alta | Media | Baja | De ellas desconocidas |
 | --- | ---: | ---: | ---: | ---: |
 | vtable | 9091 | 94 | 0 | 0 |
-| ctor_dtor | 1655 | 0 | 0 | 1564 |
+| ctor_dtor | 1655 | 0 | 0 | 1561 |
 | this_llamada | 0 | 259 | 1352 | 1583 |
 | registro_previo | 184 | 0 | 0 | 15 |
 | cadena | 0 | 0 | 2 | 2 |
@@ -54,14 +54,14 @@ Filtro: sin plantillas, 3-25 funciones propias, 150-2500 bytes, ninguna reconstr
 | 6 | rage::audVariableCurveSound | rage::audSound | 2 / 1 | 3 | 297 | 0 | 6 | 6 / 0 | 795 | 0 | 19 |
 | 7 | CAnimPlayer |  | 3 / 3 | 5 | 478 | 8 | 7 | 7 / 0 | 0 | 0 | 4 |
 | 8 | CVehicleFactoryNY | CVehicleFactory | 5 / 0 | 5 | 594 | 4 | 15 | 0 / 0 | 372 | 0 | 0 |
-| 9 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2893 | 0 | 0 |
+| 9 | rage::fragDrawable | rage::rmcDrawable | 3 / 1 | 4 | 227 | 0 | 11 | 3 / 0 | 2777 | 0 | 0 |
 | 10 | CParseDummyPed | CParseDynamicEntity | 6 / 1 | 6 | 706 | 0 | 23 | 1 / 0 | 208 | 0 | 0 |
 | 11 | ART::Rockstar::NmRsCBUDynamicBalancer | ART::Rockstar::CBUTaskBase | 6 / 0 | 6 | 771 | 6 | 19 | 23 / 0 | 102 | 0 | 6 |
 | 12 | ART::Rockstar::NmRsCBUHighFall | ART::Rockstar::CBUTaskBase | 5 / 0 | 5 | 927 | 0 | 29 | 20 / 0 | 102 | 0 | 6 |
 | 13 | rage::crmtRequestAddN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
 | 14 | rage::crmtRequestBlendN | rage::crmtRequestN | 2 / 2 | 4 | 537 | 32 | 11 | 29 / 0 | 314 | 0 | 1 |
 | 15 | rage::netBandwidthRecorder | rage::netPacketRecorder | 4 / 0 | 4 | 668 | 43 | 0 | 11 / 0 | 41 | 0 | 0 |
-| 16 | rage::grcVertexBufferD3D | rage::grcVertexBuffer | 8 / 0 | 8 | 1071 | 0 | 38 | 12 / 0 | 85 | 0 | 0 |
+| 16 | rage::grcVertexBufferD3D | rage::grcVertexBuffer | 8 / 0 | 8 | 1071 | 0 | 38 | 12 / 0 | 44 | 0 | 0 |
 | 17 | rage::grmShaderFactoryStandard | rage::grmShaderFactory | 7 / 0 | 7 | 1205 | 0 | 41 | 0 / 0 | 59 | 0 | 0 |
 | 18 | rage::audQTStreamReader | rage::CBaseStreamReader | 9 / 2 | 10 | 1350 | 3 | 36 | 12 / 0 | 31 | 0 | 1 |
 | 19 | rage::spdShaft | rage::spdApical | 5 / 0 | 5 | 1470 | 32 | 12 | 59 / 0 | 118 | 0 | 0 |

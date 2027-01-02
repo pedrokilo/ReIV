@@ -1,7 +1,7 @@
 {
   "passed": true,
   "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-  "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+  "asi_sha256": "b066b35813108b0d350f79ea630b12daead9cb2263eb1bcd2c6d4036914ae084",
   "implementation_sha256": "b1bb07c07f591e0be04da69e4f6ca23660c38e9928248fd83f2e202d1650e957",
   "additional_source_sha256": {
     "source/core/ReIV.cpp": "d09093b74d0944cf97efd5cd374a6e1547427dacd50e17051066a3caa59b6188",
@@ -30,12 +30,12 @@
     "scope": "Update slot29 only; no duplicate stateful comparison"
   },
   "baseline": {
-    "date": "2027-01-01T19:47:45.6595323-06:00",
+    "date": "2027-01-01T21:53:38.3284616-06:00",
     "passed": true,
     "forced_stop": false,
     "exit_code": 0,
     "exe_sha256": "ab21c0d90d2ca1c697785aca9dcf44635e1f8d48aa0df1d737e9190bddf0cb4c",
-    "asi_sha256": "38b6cd741b621cce77def539e0e61b2b362995d1cbcfbfba90d561e307958e67",
+    "asi_sha256": "b066b35813108b0d350f79ea630b12daead9cb2263eb1bcd2c6d4036914ae084",
     "wrapper_sha256": "d5f5d7e70167c725060ac1cbeb24416d991c1c374e2d3387fb280ae1da0e2ad3",
     "probe_sha256": "9238db9e7b5f42459461158963734d7702510d89f536daee331a00ae04bf6eb5",
     "result": {
@@ -45,20 +45,20 @@
       "calls": 64,
       "failures": 0,
       "exceptions": 0,
-      "ticks": 253,
-      "entity": "0x065AAE40",
-      "matrix": "0x07BC3420",
+      "ticks": 252,
+      "entity": "0x06DC2E40",
+      "matrix": "0x083DB420",
       "position": [
-        -0.000700648641,
-        -0.000993944821,
-        -0.010067042
+        -0.000622677442,
+        -0.000944267318,
+        -0.0100730164
       ],
       "game_loaded": true,
       "ingame_started": false
     },
-    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-194707",
+    "evidence_directory": "D:\\GTA IV\\ReIV\\reversing\\artifacts\\GetBoneMatrix-20270101-215300",
     "console": {
-      "console_window": "0x00270790",
+      "console_window": "0x0060066E",
       "visible": true,
       "writable": true,
       "always_enabled": true
@@ -69,12 +69,12 @@
       "bank_pairs": 8320,
       "bank_failures": 0,
       "hooked": true,
-      "hook_calls": 369721,
+      "hook_calls": 368764,
       "runtime_pairs": 4096,
       "runtime_failures": 0,
       "game_loaded": true,
       "ingame_started": true,
-      "script_ticks": 254
+      "script_ticks": 253
     },
     "atStringHash_passed": true
   },

@@ -7,14 +7,14 @@ rank,class,base,virtual_own,nonvirtual_own,high,bytes,x87,external_calls,indirec
 6,rage::audVariableCurveSound,rage::audSound,2,1,3,297,0,4,2,6,0,10,9,795,0,19,615
 7,CAnimPlayer,,3,3,5,478,8,4,3,7,0,3,3,0,0,4,818
 8,CVehicleFactoryNY,CVehicleFactory,5,0,5,594,4,10,5,0,0,6,6,372,0,0,1087
-9,rage::fragDrawable,rage::rmcDrawable,3,1,4,227,0,10,1,3,0,23,22,2893,0,0,1170
+9,rage::fragDrawable,rage::rmcDrawable,3,1,4,227,0,10,1,3,0,23,22,2777,0,0,1141
 10,CParseDummyPed,CParseDynamicEntity,6,1,6,706,0,18,5,1,0,7,7,208,0,0,1218
 11,ART::Rockstar::NmRsCBUDynamicBalancer,ART::Rockstar::CBUTaskBase,6,0,6,771,6,16,3,23,0,8,8,102,0,6,1326
 12,ART::Rockstar::NmRsCBUHighFall,ART::Rockstar::CBUTaskBase,5,0,5,927,0,12,17,20,0,8,8,102,0,6,1532
 13,rage::crmtRequestAddN,rage::crmtRequestN,2,2,4,537,32,4,7,29,0,3,3,314,0,1,1635
 14,rage::crmtRequestBlendN,rage::crmtRequestN,2,2,4,537,32,4,7,29,0,3,3,314,0,1,1635
 15,rage::netBandwidthRecorder,rage::netPacketRecorder,4,0,4,668,43,0,0,11,0,5,5,41,0,0,1753
-16,rage::grcVertexBufferD3D,rage::grcVertexBuffer,8,0,8,1071,0,10,28,12,0,8,8,85,0,0,1852
+16,rage::grcVertexBufferD3D,rage::grcVertexBuffer,8,0,8,1071,0,10,28,12,0,8,8,44,0,0,1842
 17,rage::grmShaderFactoryStandard,rage::grmShaderFactory,7,0,7,1205,0,29,12,0,0,8,8,59,0,0,2039
 18,rage::audQTStreamReader,rage::CBaseStreamReader,9,2,10,1350,3,34,2,12,0,10,10,31,0,1,2152
 19,rage::spdShaft,rage::spdApical,5,0,5,1470,32,12,0,59,0,6,6,118,0,0,2539

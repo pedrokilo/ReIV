@@ -19,8 +19,8 @@ La columna `scope` une [catalog_validation.csv](catalog_validation.csv), [catalo
 
 | Alcance | Entradas |
 | --- | ---: |
-| `reconstruir` | 40,998 |
-| `generado` | 3,170 |
+| `reconstruir` | 40,999 |
+| `generado` | 3,169 |
 | `terceros` | 862 |
 | `no_es_funcion` | 415 |
 | `crt` | 164 |
@@ -41,54 +41,54 @@ Formas de las candidatas estáticas: `codigo` 10,763; `thunk` 393; `retorno_vaci
 
 | Dimensión | Progreso | Medición |
 | --- | --- | --- |
-| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 504/45,165 · 1.12% |
+| Completamente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 544/45,165 · 1.20% |
 | Parcialmente revertidas | `░░░░░░░░░░░░░░░░░░░░` | 0/45,165 · 0.00% |
-| Sin revertir | `████░░░░░░░░░░░░░░░░` | 9,891/45,165 · 21.90% |
-| Desconocido | `███████████████░░░░░` | 34,770/45,165 · 76.98% |
+| Sin revertir | `████░░░░░░░░░░░░░░░░` | 9,886/45,165 · 21.89% |
+| Desconocido | `███████████████░░░░░` | 34,735/45,165 · 76.91% |
 
 ## Procedencia por estado
 
 | Procedencia | Completamente revertidas | Parcialmente revertidas | Sin revertir | Desconocido | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GTA IV (juego) | 196 | 0 | 5,424 | 0 | 5,620 |
-| RAGE (motor) | 278 | 0 | 3,888 | 0 | 4,166 |
+| GTA IV (juego) | 207 | 0 | 5,421 | 0 | 5,628 |
+| RAGE (motor) | 307 | 0 | 3,886 | 0 | 4,193 |
 | ART (NaturalMotion) | 7 | 0 | 181 | 0 | 188 |
 | NMutils | 0 | 0 | 3 | 0 | 3 |
 | Compartida entre varios origenes | 23 | 0 | 395 | 0 | 418 |
-| Sin procedencia identificada | 0 | 0 | 0 | 34,770 | 34,770 |
-| **Total** | 504 | 0 | 9,891 | 34,770 | 45,165 |
+| Sin procedencia identificada | 0 | 0 | 0 | 34,735 | 34,735 |
+| **Total** | 544 | 0 | 9,886 | 34,735 | 45,165 |
 
 ## Base de la clasificación
 
 | Base | Entradas |
 | --- | ---: |
-| ninguna | 34,770 |
-| RTTI/vtable, referencia o catalogo con propietario | 10,186 |
-| solo nombre de referencia (SDK) | 209 |
+| ninguna | 34,735 |
+| RTTI/vtable, referencia o catalogo con propietario | 10,224 |
+| solo nombre de referencia (SDK) | 206 |
 
 ## Secciones por estado
 
-### Completamente revertidas · 504 entradas
+### Completamente revertidas · 544 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 504 |
+| `.text` | 544 |
 
 ### Parcialmente revertidas · 0 entradas
 
 Ninguna entrada en esta categoría.
 
-### Sin revertir · 9,891 entradas
+### Sin revertir · 9,886 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 9,891 |
+| `.text` | 9,886 |
 
-### Desconocido · 34,770 entradas
+### Desconocido · 34,735 entradas
 
 | Sección del PE | Entradas |
 | --- | ---: |
-| `.text` | 34,770 |
+| `.text` | 34,735 |
 
 Detalle por dirección en [function_classification.csv](function_classification.csv).
 
